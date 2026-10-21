@@ -1,0 +1,10 @@
+{
+  "batch_id": "astra_agent_v1",
+  "status": "generated_and_validated",
+  "requested_model": "gpt-6-astra",
+  "agent_task": "/root/astra_augmentation",
+  "response_count": 50,
+  "min_words": 47,
+  "max_words": 206,
+  "strict_registry_ingested": false
+}

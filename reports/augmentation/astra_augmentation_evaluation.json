@@ -1,0 +1,24 @@
+{
+  "experiment": "50 experimental Astra texts added to baseline training only",
+  "validation": "Paired 5-fold StratifiedGroupKFold, prompt_id, shuffle=True, seed=42; external rows in training only",
+  "baseline_balanced_accuracy": 0.30705940840169027,
+  "augmented_balanced_accuracy": 0.30335570469798656,
+  "delta_percentage_points": -0.3703703703703709,
+  "paired_prompt_bootstrap": {
+    "resamples": 5000,
+    "seed": 42,
+    "delta_95_percentile_interval": [
+      -0.01037037037037037,
+      0.0025925925925925895
+    ],
+    "limitation": "Conditional on fixed OOF predictions; does not capture retraining variability or test distribution shift."
+  },
+  "decision": "Retain original baseline; no observed improvement. No Kaggle submission.",
+  "full_metrics_path": "outputs/astra_augmentation/metrics.json",
+  "input_and_code_sha256": {
+    "data/train.csv": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "data/augmentation/train_extra_astra_experimental.csv": "3dd4d7bc408d00fb78677377bd9526d61a6e4b3608b28505b7311b45b2844934",
+    "baseline.py": "546d938ef96f5f9bf125da28b61e8cb0a2e3409bca9d1a43d3ae762042bd6f29",
+    "evaluate_augmentation.py": "d116f99c3d7d15182b6b6c1466d14db4494d0ebde84cb821dbba1ce59ce09ae3"
+  }
+}

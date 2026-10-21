@@ -1,0 +1,11 @@
+{
+  "competition": "name-that-llm",
+  "kernel": "shengkaizhu/name-that-llm-tfidf-baseline",
+  "kernel_version": 1,
+  "submission_ref": 57227136,
+  "submitted_at_utc": "2026-10-15T10:45:21.507000Z",
+  "status": "COMPLETE",
+  "public_score": 0.302,
+  "new_training_samples": 0,
+  "remaining_submissions_after_submit": 3
+}

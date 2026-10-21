@@ -218,3 +218,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Name That LLM project data and local artifacts
+# Keep competition data and unfinished collections local.
+data/*
+!data/all_data.csv
+!data/augmentation/
+data/augmentation/*
+!data/augmentation/astra_agent_raw.jsonl
+!data/augmentation/astra_agent_experimental.jsonl
+!data/augmentation/astra_agent_manifest.json
+!data/augmentation/train_extra_astra_experimental.csv
+!data/augmentation/prompts.csv
+
+outputs/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.env.*
