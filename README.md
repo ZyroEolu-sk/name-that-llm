@@ -92,6 +92,32 @@ guardan en `outputs/benchmark/` y no sobrescriben los resultados históricos.
 El notebook de Kaggle permanece en `notebooks/kaggle/baseline.ipynb`, junto a
 `kernel-metadata.json`; funciona sin importar el paquete local del proyecto.
 
+## Clasificador con transformers
+
+[notebooks/attribution_transformer.ipynb](notebooks/attribution_transformer.ipynb)
+entrena DeBERTa con LoRA, DoRA o ajuste del encoder y permite combinarlo con el
+clasificador de texto y estilo. El código de entrenamiento e inferencia está en
+`tools/transformer_attribution.py` y `tools/classical_attribution.py`.
+
+Usa los datos oficiales de `data/all_data.csv`, conserva los prompts completos
+en cada partición y elige épocas y peso de la combinación únicamente en
+desarrollo. El holdout de la versión anterior ya se ha observado: su nueva
+evaluación se identifica como repetida. Superar el 50 % es un objetivo que debe
+comprobarse en los resultados, no una propiedad garantizada del método.
+
+Instalar primero una distribución de PyTorch compatible con la GPU y después
+`python -m pip install -r notebooks/requirements-transformer.txt`. La preparación
+del modelo base requiere descargar sus pesos una vez; el notebook explica cómo
+hacerlo y entrena con archivos locales. La configuración inicial se ha preparado
+para una GPU de 8 GB. Las cachés verifican datos, configuración y procedencia del
+modelo para evitar reutilizar entrenamientos incompatibles.
+
+Las ejecuciones se guardan en `outputs/transformer_attribution/`, con métricas,
+predicciones, checkpoints y un modelo final exportable sin conexión. Se puede
+clasificar texto nuevo sin reentrenar; `submission.parquet` se genera cuando
+existe `test.csv`. El notebook clásico anterior permanece en
+`notebooks/attribution_model.ipynb` como referencia.
+
 Para comprobar el registro de datos:
 
 ```bash

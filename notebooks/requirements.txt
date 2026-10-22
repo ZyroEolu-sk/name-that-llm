@@ -2,3 +2,4 @@
 jupyterlab>=4
 nbclient>=0.10
 matplotlib>=3.8
+cloudpickle>=3.1

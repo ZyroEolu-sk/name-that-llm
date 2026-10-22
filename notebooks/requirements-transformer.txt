@@ -1,0 +1,9 @@
+-r requirements.txt
+# Install the torch wheel matching your GPU/driver first (see the notebook).
+# Python 3.14 / RTX 5060 tested with torch 2.11.0+cu128.
+torch>=2.9,<2.12
+transformers==4.57.6
+peft==0.19.1
+accelerate>=1.10,<2
+sentencepiece>=0.2.1
+protobuf>=5

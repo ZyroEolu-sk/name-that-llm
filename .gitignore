@@ -239,3 +239,7 @@ __pycache__/
 .pytest_cache/
 .env
 .env.*
+
+# Local agent configuration
+.codex/
+AGENTS.md
