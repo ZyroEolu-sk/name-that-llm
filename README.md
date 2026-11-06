@@ -325,3 +325,116 @@ OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 /home/sheng/venvs/ml/bin/python -m tool
 Resultados completos en `outputs/astra_augmentation/metrics.json`, con hashes
 de entradas y código, versiones de librerías, métricas por partición y por clase.
 Las predicciones emparejadas están en `outputs/astra_augmentation/oof.csv`.
+
+## Ensemble privado Target60
+
+Notebook: [Name That LLM Target60 Private Ensemble](https://www.kaggle.com/code/kai0806dr/name-that-llm-target60-private-ensemble).
+Código autónomo y constructor en [notebooks/kaggle/target60](notebooks/kaggle/target60).
+
+Entrena un nuevo SVC con cuatro vistas TF-IDF usando las 2.699 filas oficiales
+y 75.783 textos públicos. Combina sus predicciones con checkpoints públicos de
+Qwen3-14B, Qwen2.5-14B, DeBERTa-v3-large, ModernBERT y Desklib. Los modelos
+neuronales se reutilizan; no se reentrenan en este notebook. La configuración
+procede de la [receta pública de 0,627](https://www.kaggle.com/code/mrpicklerick/ntl-0-627-encoder-ratio-6-to-1).
+Las atribuciones y licencias de los checkpoints y corpus se conservan en el notebook
+y en `source_credits.json`.
+
+El **SVC por separado** alcanzó **47,22 % de balanced accuracy** (255/540)
+en 30 prompts reservados, con semilla `20261023`. Para esta comprobación se
+excluyeron 855 textos externos cuya similitud TF-IDF de contenido con algún texto
+oficial era al menos 0,30. El filtro reduce contaminación, pero no certifica la
+independencia de los prompts externos. El ajuste final restaura el corpus público
+completo y usa las 78.482 filas, siguiendo la receta original.
+
+**El 62,7 % es una referencia publicada por otro autor, no una puntuación propia.**
+Los checkpoints neuronales han visto todo el entrenamiento oficial, por lo que
+no se atribuye al ensemble una validación independiente sobre esos datos.
+El objetivo propio de superar el 60 % queda pendiente de una evaluación autorizada
+en Kaggle. Este notebook es privado y funciona sin Internet; genera los archivos
+de predicciones y el envío a la competición se realiza por separado.
+
+Las salidas de Kaggle se guardan bajo `target60/`: clasificador entrenado y
+verificado mediante recarga en `svc/svc_model.joblib`, scores individuales en
+`neural/`, predicciones en `predictions.parquet` e informe en `run_summary.json`.
+Desde la versión 5 se copia también la predicción a `/kaggle/working/submission.parquet`,
+el nombre exacto que exige la competición para aceptar un envío.
+La prueba ejecuta todos los modelos también sobre las tres filas visibles;
+no utiliza la predicción ficticia que incorporaba el notebook público de referencia.
+
+El SVC se entrenó en la versión 1. Las versiones posteriores lo recuperan desde
+un [dataset de artefactos privado](https://www.kaggle.com/datasets/kai0806dr/name-that-llm-target60-trained-artifacts),
+verificando los hashes del modelo y de sus datos de entrenamiento. Las predicciones
+de Qwen guardadas solo se reutilizan cuando coincide el SHA256 del CSV completo;
+un test distinto obliga a calcularlas nuevamente. El SVC siempre predice el test
+actual a partir del modelo guardado.
+
+La adaptación del tokenizer de DeBERTa conserva su vocabulario e IDs. La advertencia
+de Transformers 4.57.6 sobre una expresión regular de Mistral en Desklib es un falso
+positivo: su tokenizer es Unigram/Metaspace. La comprobación sobre los 2.699 textos
+oficiales dio cero diferencias respecto de `tokenizer.json`; activar
+`fix_mistral_regex=True` cambiaba los 2.699 textos y no debe aplicarse a este checkpoint.
+
+El envío autorizado `57571546`, de la versión 5, quedó registrado el 23 de octubre
+de 2026. Su estado y puntuación se guardan en
+[reports/submissions/target60-result.json](reports/submissions/target60-result.json).
+
+Para reconstruir el notebook local, conservando sus fuentes y atribuciones:
+
+```bash
+conda run -n kaggle python notebooks/kaggle/target60/build_notebook.py
+```
+
+## Reliable Ensemble privado
+
+Notebook: [Name That LLM Reliable Private Ensemble](https://www.kaggle.com/code/kai0806dr/name-that-llm-reliable-private-ensemble).
+Fuentes y constructor en [notebooks/kaggle/reliable_ensemble](notebooks/kaggle/reliable_ensemble).
+Todos los nuevos entrenamientos, validaciones e inferencias se ejecutan en
+notebooks privados de Kaggle; el código se prepara y empaqueta localmente.
+
+La versión 1 parte del Target60 propio, cuya mejor submission obtuvo **0,626**,
+y añade ATLAS con una mezcla propia dependiente de la incertidumbre. Para márgenes
+entre las dos primeras clases inferiores a 0,4, el peso de ATLAS es
+`0.18 * (1 - margen / 0.4)`. Se mantiene el balanceo global histórico. ATLAS
+reutiliza el adaptador público de Joseph Adamski, con atribuciones, licencias y
+hashes verificados; no se incorpora su notebook ni un ensemble público completo.
+
+La ejecución de comprobación completó las tres filas visibles en 198,8 segundos,
+con todos los componentes disponibles y ATLAS procesando las tres filas. Esto
+verifica compatibilidad, no accuracy. La submission **57709617**, versión 1,
+se envió el 27 de octubre de 2026. Su estado y puntuación se registran en
+[reports/submissions/reliable-ensemble-result.json](reports/submissions/reliable-ensemble-result.json).
+
+Un experimento privado separado compara ponderaciones del corpus oficial y
+público para el SVC, en tres particiones agrupadas por prompt. Su incorporación
+requiere una mejora media de al menos 0,003 y ganar al menos dos particiones.
+Los checkpoints neuronales y ATLAS han visto todo el entrenamiento oficial;
+no se presenta una validación independiente del ensemble completo.
+
+Para empaquetar la versión sin el SVC experimental, sin ejecutar modelos:
+
+```bash
+conda run -n kaggle python notebooks/kaggle/reliable_ensemble/build_notebook.py
+```
+
+La opción `--with-domain` adjunta el experimento SVC privado terminado y activa
+la verificación de su criterio de aceptación antes de utilizar sus pesos.
+
+La **versión 2** incorpora al 50 % el nuevo SVC `official12`: las muestras
+oficiales reciben peso 12 y se mantienen las 74.928 muestras públicas filtradas.
+Su balanced accuracy media en los tres splits fue **0,473627**, frente a
+**0,464325** del control, con mejora en los tres. El intervalo bootstrap por
+78 prompts del incremento fue **[+0,072; +1,726] puntos porcentuales**;
+está condicionado a los modelos evaluados y no ajustado por selección.
+La comparación es del SVC, no del ensemble completo.
+
+El ajuste final se ejecutó en el
+[notebook CPU privado](https://www.kaggle.com/code/kai0806dr/name-that-llm-private-domain-svc),
+con 77.627 textos y verificación de recarga. Informe en
+[reports/experiments/domain-svc-result.json](reports/experiments/domain-svc-result.json).
+La versión 2 del ensemble completó la comprobación de las tres filas en
+231,5 segundos y se envió como **57711301**. Su evaluación se registra en
+[reports/submissions/reliable-domain-ensemble-result.json](reports/submissions/reliable-domain-ensemble-result.json).
+
+```bash
+conda run -n kaggle python notebooks/kaggle/reliable_ensemble/build_notebook.py --with-domain --domain-version 1
+```

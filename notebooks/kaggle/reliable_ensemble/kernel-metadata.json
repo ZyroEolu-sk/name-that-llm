@@ -1,0 +1,30 @@
+{
+  "id": "kai0806dr/name-that-llm-reliable-private-ensemble",
+  "title": "Name That LLM Reliable Private Ensemble",
+  "code_file": "reliable_ensemble.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "machine_shape": "NvidiaTeslaT4",
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "dataset_sources": [
+    "nishantdahal/ntl-handwriting-blend",
+    "nuridudak/ntl-two-stage-encoders",
+    "kai0806dr/name-that-llm-target60-trained-artifacts",
+    "josephadamski91/ntl-atlas-qwen3-8b-v1"
+  ],
+  "competition_sources": [
+    "name-that-llm"
+  ],
+  "kernel_sources": [
+    "kai0806dr/name-that-llm-offline-runtime/1",
+    "kai0806dr/name-that-llm-private-domain-svc/1"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "qwen-lm/qwen2.5/Transformers/14b/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1"
+  ]
+}

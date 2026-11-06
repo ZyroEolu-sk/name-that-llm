@@ -1,0 +1,387 @@
+{
+  "status": "complete",
+  "execution": "Kaggle only",
+  "is_private": true,
+  "competition": "name-that-llm",
+  "rows": 3,
+  "labels": [
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "claude-fable-5",
+    "qwen3.8-max",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "kimi-k3"
+  ],
+  "reference_submission": 57571546,
+  "reference_public_score": 0.626,
+  "own_public_score": null,
+  "full_ensemble_held_out_accuracy": null,
+  "domain_component_used": true,
+  "domain_share": 0.5,
+  "domain_experiment": {
+    "status": "completed",
+    "kernel": "kai0806dr/name-that-llm-private-domain-svc",
+    "experiment": "official-domain emphasis with separate smoothed class balancing",
+    "scope": "SVC only, not the complete Target60 ensemble",
+    "seeds": [
+      20261027,
+      20261028,
+      20261029
+    ],
+    "candidates": {
+      "baseline": {
+        "official_weight": 1.0,
+        "class_balance": "pooled"
+      },
+      "official4": {
+        "official_weight": 4.0,
+        "class_balance": "pooled"
+      },
+      "official12": {
+        "official_weight": 12.0,
+        "class_balance": "pooled"
+      },
+      "official4_domain": {
+        "official_weight": 4.0,
+        "class_balance": "separate_smoothed",
+        "smoothing": 100.0
+      }
+    },
+    "official_rows": 2699,
+    "public_rows": 75783,
+    "validation_public_rows": 74928,
+    "validation_pool_cosine_threshold": 0.3,
+    "validation_limitation": "External prompt independence is not guaranteed by cosine filtering. Repeated splits overlap and are used for selection.",
+    "final_fit_pool": "same filtered corpus used for validation; do not restore excluded public rows",
+    "input_sha256": {
+      "train": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+      "public_pool": "37750e899ff6634c147daa7888bfed048e92d3fb1381fe5d21f93bf72a84e8ec"
+    },
+    "selection_rule": "mean BA gain >=0.003 and positive gain in >=2 of 3 splits; choose highest mean BA",
+    "privacy": "private",
+    "internet": false,
+    "executed_on": "Kaggle CPU",
+    "competition_submission_performed": false,
+    "results": [
+      {
+        "seed": 20261027,
+        "candidate": "baseline",
+        "rows": 539,
+        "accuracy": 0.46567717996289426,
+        "balanced_accuracy": 0.4651979565772668,
+        "seconds": 242.27539110183716,
+        "max_solver_iterations": 32
+      },
+      {
+        "seed": 20261027,
+        "candidate": "official4",
+        "rows": 539,
+        "accuracy": 0.46938775510204084,
+        "balanced_accuracy": 0.46896551724137936,
+        "seconds": 284.5631401538849,
+        "max_solver_iterations": 40
+      },
+      {
+        "seed": 20261027,
+        "candidate": "official12",
+        "rows": 539,
+        "accuracy": 0.47680890538033394,
+        "balanced_accuracy": 0.4764367816091954,
+        "seconds": 325.1440818309784,
+        "max_solver_iterations": 50
+      },
+      {
+        "seed": 20261027,
+        "candidate": "official4_domain",
+        "rows": 539,
+        "accuracy": 0.4712430426716141,
+        "balanced_accuracy": 0.4708812260536399,
+        "seconds": 279.67293214797974,
+        "max_solver_iterations": 39
+      },
+      {
+        "seed": 20261028,
+        "candidate": "baseline",
+        "rows": 540,
+        "accuracy": 0.48148148148148145,
+        "balanced_accuracy": 0.48148148148148145,
+        "seconds": 241.80049896240234,
+        "max_solver_iterations": 33
+      },
+      {
+        "seed": 20261028,
+        "candidate": "official4",
+        "rows": 540,
+        "accuracy": 0.49444444444444446,
+        "balanced_accuracy": 0.49444444444444446,
+        "seconds": 285.4886784553528,
+        "max_solver_iterations": 43
+      },
+      {
+        "seed": 20261028,
+        "candidate": "official12",
+        "rows": 540,
+        "accuracy": 0.49074074074074076,
+        "balanced_accuracy": 0.4907407407407407,
+        "seconds": 341.63468956947327,
+        "max_solver_iterations": 52
+      },
+      {
+        "seed": 20261028,
+        "candidate": "official4_domain",
+        "rows": 540,
+        "accuracy": 0.48518518518518516,
+        "balanced_accuracy": 0.48518518518518516,
+        "seconds": 274.1436457633972,
+        "max_solver_iterations": 40
+      },
+      {
+        "seed": 20261029,
+        "candidate": "baseline",
+        "rows": 540,
+        "accuracy": 0.4462962962962963,
+        "balanced_accuracy": 0.4462962962962963,
+        "seconds": 229.04582047462463,
+        "max_solver_iterations": 32
+      },
+      {
+        "seed": 20261029,
+        "candidate": "official4",
+        "rows": 540,
+        "accuracy": 0.45,
+        "balanced_accuracy": 0.44999999999999996,
+        "seconds": 271.9720387458801,
+        "max_solver_iterations": 42
+      },
+      {
+        "seed": 20261029,
+        "candidate": "official12",
+        "rows": 540,
+        "accuracy": 0.4537037037037037,
+        "balanced_accuracy": 0.45370370370370366,
+        "seconds": 317.8350622653961,
+        "max_solver_iterations": 53
+      },
+      {
+        "seed": 20261029,
+        "candidate": "official4_domain",
+        "rows": 540,
+        "accuracy": 0.45,
+        "balanced_accuracy": 0.44999999999999996,
+        "seconds": 280.6430079936981,
+        "max_solver_iterations": 41
+      }
+    ],
+    "comparison": {
+      "baseline": {
+        "mean_balanced_accuracy": 0.46432524478501486,
+        "fold_balanced_accuracy": [
+          0.4651979565772668,
+          0.48148148148148145,
+          0.4462962962962963
+        ],
+        "mean_gain_vs_baseline": 0.0,
+        "winning_splits": 0,
+        "eligible": false
+      },
+      "official4": {
+        "mean_balanced_accuracy": 0.4711366538952746,
+        "fold_balanced_accuracy": [
+          0.46896551724137936,
+          0.49444444444444446,
+          0.44999999999999996
+        ],
+        "mean_gain_vs_baseline": 0.006811409110259736,
+        "winning_splits": 3,
+        "eligible": true,
+        "paired_prompt_bootstrap": {
+          "mean_difference": 0.006811409110259686,
+          "ci95": [
+            -0.0006244247647673102,
+            0.014370064718451744
+          ],
+          "probability_positive": 0.96525,
+          "repetitions": 4000,
+          "unique_validation_prompts": 78,
+          "unit": "prompt, with all its repeated-split occurrences",
+          "limitation": "Conditional on these fitted models and selected candidate; not selection-adjusted and not leaderboard accuracy."
+        }
+      },
+      "official12": {
+        "mean_balanced_accuracy": 0.4736270753512133,
+        "fold_balanced_accuracy": [
+          0.4764367816091954,
+          0.4907407407407407,
+          0.45370370370370366
+        ],
+        "mean_gain_vs_baseline": 0.009301830566198396,
+        "winning_splits": 3,
+        "eligible": true,
+        "paired_prompt_bootstrap": {
+          "mean_difference": 0.009301830566198387,
+          "ci95": [
+            0.0007186788138895515,
+            0.017255579064255015
+          ],
+          "probability_positive": 0.9845,
+          "repetitions": 4000,
+          "unique_validation_prompts": 78,
+          "unit": "prompt, with all its repeated-split occurrences",
+          "limitation": "Conditional on these fitted models and selected candidate; not selection-adjusted and not leaderboard accuracy."
+        }
+      },
+      "official4_domain": {
+        "mean_balanced_accuracy": 0.46868880374627503,
+        "fold_balanced_accuracy": [
+          0.4708812260536399,
+          0.48518518518518516,
+          0.44999999999999996
+        ],
+        "mean_gain_vs_baseline": 0.004363558961260154,
+        "winning_splits": 3,
+        "eligible": true,
+        "paired_prompt_bootstrap": {
+          "mean_difference": 0.0043635589612601115,
+          "ci95": [
+            -0.003154642763902185,
+            0.011855960760506034
+          ],
+          "probability_positive": 0.87975,
+          "repetitions": 4000,
+          "unique_validation_prompts": 78,
+          "unit": "prompt, with all its repeated-split occurrences",
+          "limitation": "Conditional on these fitted models and selected candidate; not selection-adjusted and not leaderboard accuracy."
+        }
+      }
+    },
+    "selected_candidate": "official12",
+    "final_model_trained": true,
+    "validation_seconds": 4317.624963998795,
+    "model_sha256": "302d19b0b7aa7e8570cc1a6767ba8c928fc1e3e371928d1cc944dfd1f9323c5b",
+    "model_bytes": 71712796,
+    "reload_verified": true,
+    "final_fit_rows": 77627,
+    "test_rows": 3,
+    "seconds": 4975.982268571854,
+    "environment": {
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "scikit-learn": "1.6.1",
+      "joblib": "1.6.0",
+      "pandas": "2.3.3"
+    },
+    "code_sha256": {
+      "domain_svc.py": "e4448eb3c81464ea51123656ec6dd2a7b5b6a89f4bdd99815a451c5dce188798",
+      "target60_features.py": "8aaff09086615e0dc048603eb7d1ee692754cd6b4edda5ec37de165d72f58db3"
+    }
+  },
+  "atlas_max_share": 0.18,
+  "atlas_margin": 0.4,
+  "atlas_weight_mean": 0.01283289519578773,
+  "atlas": {
+    "source": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+    "adapter_license": "CC-BY-SA-4.0",
+    "source_code_license": "Apache-2.0",
+    "base_model": "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "rows": 3,
+    "candidate_rows": 3,
+    "margin_limit": 0.4,
+    "visible_three_row_override": true,
+    "processed_rows": 3,
+    "candidate_coverage": 1.0,
+    "total_coverage": 1.0,
+    "budget_seconds": 28375.121378348,
+    "input_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "base_probabilities_sha256": "d52a9c04e58603f4f0e893f87ed8d5fbd710771442ef0d6c0661f92dd0381b06",
+    "bundle_sha256": "48f8d7e82bf0b12f9414a314f695216e31b5f4854b5091248d1015b98d9743de",
+    "adapter_sha256": "29e9b32e09679ae4e3b2cdf0729c7011ecee730fdb0f20982593af0b40806106",
+    "model_code_sha256": "3fb9394bf8f8535523ba6da4b66b2d24c3fa80a37767219b076422c3adc226fb",
+    "labels": [
+      "gpt-5.5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gemini-3.1-pro-preview",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "claude-fable-5",
+      "qwen3.8-max",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "kimi-k3"
+    ],
+    "max_length": 512,
+    "batch_size": 2,
+    "source_chunk": 2,
+    "oom_retries": 0,
+    "training_scope": "Public adapter fitted on all official rows; no independent OOF validation",
+    "unprocessed_policy": "Input probabilities retained; processed_mask marks actual likelihood evidence",
+    "stop_reason": "all_candidates_processed",
+    "model_loaded": true,
+    "artifacts_verified": true,
+    "base_path": "/kaggle/input/models/qwen-lm/qwen-3/transformers/8b-base/1",
+    "load_seconds": 95.14325462699992,
+    "candidate_token_count": 399,
+    "batch_seconds_mean": 4.789746496500015,
+    "batch_seconds_max": 5.4975975360000575,
+    "batch_seconds_total": 9.57949299300003,
+    "batch_count": 2,
+    "gpu_peak_allocated_bytes": [
+      7717746688,
+      9555837952
+    ],
+    "gpu_peak_reserved_bytes": [
+      7740588032,
+      9722396672
+    ],
+    "gpu_total_bytes": [
+      15636037632,
+      15636037632
+    ],
+    "seconds": 105.00408832699998
+  },
+  "changed_labels_vs_best_control": 0,
+  "grouping": "Historical 0.85 retained; wider clustering was not adopted after its precision audit.",
+  "weight_selection": "Fixed before submission; no official-training neural logits used for tuning.",
+  "limitations": [
+    "SVC prompt validation concerns only that component, not the complete ensemble.",
+    "Public neural and ATLAS checkpoints saw all official training labels.",
+    "External-pool cosine filtering does not certify external prompt independence.",
+    "Equal soft class-mass balancing is an inherited heuristic.",
+    "Budget-limited likelihood coverage is recorded; unprocessed rows retain the pre-likelihood mixture before global balancing."
+  ],
+  "train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+  "source_sha256": {
+    "likelihood_refiner.py": "28acaac7294fab6ce588d5722764274b0882769dae3353d83c8666c51888f5d9",
+    "neural_inference.py": "770e557d68409713e97f9354fdde342d768d5abf8afa14c9d705f403d9a0918c",
+    "refine_pipeline.py": "82855fd1b61cfcbccee5fdedaad7db56999c15ca1f84fb2644d782be31fb0dad",
+    "run_pipeline.py": "6cf5ac6c5f25103d072fcf45c9c3bac7280d7a080160da59beeaba3bd51ffe88",
+    "train_svc.py": "8aaff09086615e0dc048603eb7d1ee692754cd6b4edda5ec37de165d72f58db3"
+  },
+  "seconds": 231.48279342299998,
+  "competition_submission_performed_by_notebook": false,
+  "notebook_url": "https://www.kaggle.com/code/kai0806dr/name-that-llm-reliable-private-ensemble",
+  "kernel_version": 2,
+  "preflight_scope": "Three visible rows only; compatibility verification, not accuracy",
+  "submission_ref": 57711301,
+  "submission_journal": "reports/submissions/reliable-domain-ensemble-result.json"
+}

@@ -240,6 +240,18 @@ __pycache__/
 .env
 .env.*
 
+# Local credentials and private keys
+.kaggle/
+kaggle.json
+.aws/
+.ssh/
+.netrc
+.git-credentials
+*.pem
+*.key
+credentials.json
+service-account*.json
+
 # Local agent configuration
 .codex/
 AGENTS.md
