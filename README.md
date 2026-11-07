@@ -3,6 +3,11 @@
 Proyecto inicial para https://www.kaggle.com/competitions/name-that-llm.
 Datos y páginas oficiales consultados el 15 de octubre de 2026.
 
+La última submission, **Reliable Ensemble v2** (`57711301`, puntuación pública
+**0,632**), está organizada localmente en
+[submissions/reliable_ensemble_v2](submissions/reliable_ensemble_v2/README.md),
+con el notebook por etapas, sus módulos y una copia exacta de la versión enviada.
+
 ## Estructura del proyecto
 
 ```text
