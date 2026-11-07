@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "release_id": "v005_low",
+  "exported_utc": "2026-11-07T12:58:06.229914+00:00",
+  "active_rows": 812,
+  "evaluation_rows": 800,
+  "models_with_extra_data": 17,
+  "missing_extra_model": "gpt-5.5",
+  "surrogate_rows": 0,
+  "source_batches": {
+    "pilot_v004": 308,
+    "pilot_v005_low": 504
+  },
+  "active_rows_by_model": {
+    "claude-fable-5": 56,
+    "claude-opus-4-6": 56,
+    "claude-opus-4-8": 56,
+    "claude-opus-5": 56,
+    "claude-sonnet-5": 56,
+    "gpt-5.6-luna": 56,
+    "gpt-5.6-sol": 56,
+    "gpt-5.6-terra": 56,
+    "gpt-6-astra": 56,
+    "gemini-3.6-flash": 55,
+    "gemini-3.7-flash": 55,
+    "gemini-3.8-flash": 55,
+    "gemini-3.1-pro-preview": 54,
+    "glm-5.3-flash": 53,
+    "qwen3.8-max": 24,
+    "glm-5.3": 9,
+    "kimi-k3": 3
+  },
+  "official_train_or_test_texts_included": false,
+  "raw_cli_rollouts_included": false,
+  "source_files_sha256": {
+    "data/augmentation/pilot_v004/samples.csv": "d419eee6cfcaddd5bfb664eab878b7d89cf946f12fc0b85ded7cbe9cfff1f2fa",
+    "data/augmentation/pilot_v005_low/samples.csv": "c0023a8fa83731d7a16f9550e2907747293b3459fb248feee1898229aeaabce5",
+    "outputs/augmentation_v005_low/qwen14b_paired/samples_evaluated.csv": "b81158b7c0a23e64888d4bf66a2e23241e2d41ceed2c178bd583fcefe6b4b442"
+  },
+  "evaluation_recipe": {
+    "splitter": "GroupShuffleSplit",
+    "group": "prompt_id",
+    "split_seed": 20261023,
+    "test_size": 0.2,
+    "exclude_extra_if": "source_prompt_group belongs to official held-out prompt_ids",
+    "official_fit_rows": 2159,
+    "official_validation_rows": 540,
+    "evaluation_extra_fit_rows": 654,
+    "evaluation_extra_excluded_rows": 146,
+    "active_extra_fit_rows": 665,
+    "active_extra_excluded_rows": 147
+  },
+  "class_label": "model",
+  "provenance_join_key": "id == provenance_id",
+  "identity_statuses": {
+    "provider_metadata_verified": 280,
+    "experimental_ui_selected_model": 238,
+    "experimental_configured_model": 224,
+    "experimental_platform_selected_model": 58,
+    "experimental_platform_selected_bot": 12
+  },
+  "official_domains": [
+    "biology",
+    "computing",
+    "creative",
+    "mathematics",
+    "philosophy",
+    "physics"
+  ],
+  "versions_at_export": {
+    "pandas": "3.0.1",
+    "scikit-learn": "1.8.0"
+  },
+  "files_sha256": {
+    "AGENTS.md": "611085d5111cc49c01e62e5cd0078d579e783b30ddc8fc37d1e1980220753224",
+    "README.md": "dc05374ffd38d472b1061e282561913f10993a565074aaafec39b95a78ed4b34",
+    "active_samples.csv": "e21e2ddac0969368fe0f13c8a752185bf3e7fcce7b426ce8c52fc7963a84c1d3",
+    "coverage.csv": "df5cb7165075d1bc0302e74c3b3617a227803a58b4700b4b8734ae90b51b3dcb",
+    "evaluation_samples.csv": "d1d75171ac200e2a60ba8d4f9f08482ad3937d2f28390ec2283cb62067aa879d",
+    "load_data.py": "a81d7571a3accbe799dfcb545d341df6898d83ab5e0d18d50053342bbe57cc25",
+    "prompts.csv": "0ffb372dbbcbb9483b51d5061ec18c7290c6da8f11019c1e3784ef0a9f59ea52",
+    "provenance.jsonl": "79130d2b661542350b9685ba97b9a4491a86f9925da1f8838b828de6744c7f08",
+    "requirements.txt": "d55fd3a0d649cac6efe60e7ffdf3d369fb53b449c4bef2dab077b8537c4dad94"
+  }
+}

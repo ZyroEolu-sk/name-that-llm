@@ -255,3 +255,19 @@ service-account*.json
 # Local agent configuration
 .codex/
 AGENTS.md
+
+# Reviewed standalone synthetic augmentation release (no raw CLI sessions).
+!data/augmentation/releases/
+data/augmentation/releases/*
+!data/augmentation/releases/v005_low/
+data/augmentation/releases/v005_low/*
+!data/augmentation/releases/v005_low/AGENTS.md
+!data/augmentation/releases/v005_low/README.md
+!data/augmentation/releases/v005_low/active_samples.csv
+!data/augmentation/releases/v005_low/coverage.csv
+!data/augmentation/releases/v005_low/evaluation_samples.csv
+!data/augmentation/releases/v005_low/load_data.py
+!data/augmentation/releases/v005_low/manifest.json
+!data/augmentation/releases/v005_low/prompts.csv
+!data/augmentation/releases/v005_low/provenance.jsonl
+!data/augmentation/releases/v005_low/requirements.txt
