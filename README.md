@@ -3,6 +3,31 @@
 Proyecto inicial para https://www.kaggle.com/competitions/name-that-llm.
 Datos y páginas oficiales consultados el 15 de octubre de 2026.
 
+## Data augmentation v005_low para el equipo
+
+El [paquete documentado](data/augmentation/releases/v005_low/README.md) contiene
+**812 respuestas sintéticas activas**, incluidas **504 generaciones nuevas**
+de Claude y GPT con razonamiento low solicitado explícitamente. Publica también
+la copia de 800 muestras del ensayo v005, las 56 instrucciones compartidas,
+procedencia por respuesta, hashes y un cargador autónomo.
+
+El [AGENTS.md del paquete](data/augmentation/releases/v005_low/AGENTS.md) explica
+las etiquetas, la evidencia de identidad, el razonamiento y las exclusiones por
+grupo oficial. No concatenar los CSV activo y de evaluación: se solapan.
+No hay sustitutos de GPT-5.5 ni datos oficiales adicionales en esta publicación.
+
+Para verificarlo desde la raíz del repositorio:
+
+```bash
+python -m pip install -r data/augmentation/releases/v005_low/requirements.txt
+python data/augmentation/releases/v005_low/load_data.py --verify-only
+```
+
+La receta nueva lee los originales oficiales y uno de los CSV del paquete;
+`data/all_data.csv` es el catálogo histórico descrito más abajo. El README del
+paquete incluye el comando para reproducir la reserva de 540 ejemplos y excluir
+las variantes derivadas de sus prompts.
+
 ## Estructura del proyecto
 
 ```text
