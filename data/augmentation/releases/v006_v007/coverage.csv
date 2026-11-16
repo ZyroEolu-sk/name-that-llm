@@ -59,8 +59,8 @@ claude-sonnet-5,pilot_v007_six_areas_low,creative,40
 claude-sonnet-5,pilot_v007_six_areas_low,mathematics,40
 claude-sonnet-5,pilot_v007_six_areas_low,philosophy,40
 claude-sonnet-5,pilot_v007_six_areas_low,physics,40
-gemini-3.1-pro-preview,pilot_v006_six_areas,biology,34
-gemini-3.1-pro-preview,pilot_v006_six_areas,computing,34
+gemini-3.1-pro-preview,pilot_v006_six_areas,biology,35
+gemini-3.1-pro-preview,pilot_v006_six_areas,computing,35
 gemini-3.1-pro-preview,pilot_v006_six_areas,creative,34
 gemini-3.1-pro-preview,pilot_v006_six_areas,mathematics,35
 gemini-3.1-pro-preview,pilot_v006_six_areas,philosophy,35

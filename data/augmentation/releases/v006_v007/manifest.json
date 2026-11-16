@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 5419,
+  "accepted_rows": 5421,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,23 +20,23 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "fc87cef73636de13af3a4dfc3468d813a690ebbd264aac9e29ad89f0a3be0bd9",
-  "exported_utc": "2026-11-16T12:40:04.238684+00:00",
+  "content_digest": "60996febc421f0cb4609660cdcba453f0ac73f9d5672c9aa74752f7f481540c9",
+  "exported_utc": "2026-11-16T13:48:19.205245+00:00",
   "files_sha256": {
     "AGENTS.md": "a31cde2ecbce9473d9e664f7b5c1df0af90e484a91f943b362c5f0b402a575d7",
     "README.md": "a6ca0dba2c86827974db28c33312c3e74a01ec7da9c413291ab767a936418b14",
-    "coverage.csv": "125eb6e229c7263034b2d6f2caa84e62b5be5ef2c8623d947e49b0683bfb44b9",
+    "coverage.csv": "1f31a9443a95615d21e766fbe90cafd4fe91e438aa2ce06faffde035dffc1d71",
     "load_data.py": "94c80bc2f3a4e6b33897fb8c18d973003761499242bfba33f2fff95e44f17659",
     "prompts.csv": "c2fb3ccbbe2fe9f9c181516af8d38759a1c3e0c1aa0c90553d24b79c538cf7c7",
-    "provenance.jsonl": "9a0e08bf1982838ab29ee2d230e9450cacfd11e8ea66ee6042bb9a4a325b2ef4",
-    "samples.csv": "509355cab73a97ac4cbc22bc41b8f28e3cf5e5f18563ffb4dc1c47c916fd2e6e"
+    "provenance.jsonl": "594f576f25b231c80420ab2ea7d77f25a62ec12c18e3f179eb0d4c7e1e54044d",
+    "samples.csv": "3f1e873d4863d4710b8463bddf5c20bf8a4d8a34444af83bf6251af6bbbf00ef"
   },
   "frozen_evaluation_snapshot": false,
   "identity_statuses": {
     "experimental_configured_model": 1920,
     "experimental_platform_selected_bot": 218,
     "experimental_platform_selected_model": 129,
-    "experimental_ui_selected_model": 752,
+    "experimental_ui_selected_model": 754,
     "provider_metadata_verified": 2400
   },
   "identity_warning": "UI/platform/configured identities remain experimental; Poe bots require explicit opt-in in loader",
@@ -60,7 +60,7 @@
     "claude-opus-4-8": 480,
     "claude-opus-5": 480,
     "claude-sonnet-5": 480,
-    "gemini-3.1-pro-preview": 206,
+    "gemini-3.1-pro-preview": 208,
     "gemini-3.6-flash": 240,
     "gemini-3.7-flash": 129,
     "gemini-3.8-flash": 234,
@@ -76,14 +76,14 @@
   },
   "rows_by_source_batch": {
     "pilot_v006_poe": 218,
-    "pilot_v006_six_areas": 3041,
+    "pilot_v006_six_areas": 3043,
     "pilot_v007_six_areas_low": 2160
   },
   "schema_version": 1,
   "source_files_sha256": {
     "data/augmentation/pilot_v006_poe/samples.csv": "a2e5259a5d57d5da02b6b06e53ca4c66f3a00ee1b07d8315a430ee1880bddcff",
     "data/augmentation/pilot_v006_six_areas/prompts.csv": "c091e593c5d0e9bbb0bba064645198aec13ad9c84afa5e6d32717aa80e7e1e60",
-    "data/augmentation/pilot_v006_six_areas/samples.csv": "6067ddc10f347bea3f9e6356714ceab4e54d10ad7ea3d23ad6300653c0ac0753",
+    "data/augmentation/pilot_v006_six_areas/samples.csv": "43cdc7b4b91c91f03c9ce4de132def8a0b11bf7dd8bb68efcfec20d842f92a6e",
     "data/augmentation/pilot_v007_six_areas_low/prompts.csv": "71bcd20704b6384f8e3e1c19e9f50af00b9db62a8d164fac119cb0714f470357",
     "data/augmentation/pilot_v007_six_areas_low/samples.csv": "8a9b5289084620b31337ca5b0d58c6947be079b1c7cd34a8d8dacbd08172768e"
   },
