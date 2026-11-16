@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 2119,
+  "accepted_rows": 2158,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,20 +20,20 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "af74db830934b8c34dc75ebf178a4900d4cb0846fb38f77883c6d1cf2c9faba8",
-  "exported_utc": "2026-11-16T16:57:16.099919+00:00",
+  "content_digest": "77631b174dd26662fc7f90df1c275a0c2f929cf313ff59435b17a359f88108a9",
+  "exported_utc": "2026-11-16T17:12:23.590108+00:00",
   "files_sha256": {
     "AGENTS.md": "008916d87f56a2d7efc5ebe1cfab73e2ef6a674bddbe13e414772afaf76c8319",
     "README.md": "dd12c8a46d4aee469e4afd7407f3b17600ecc354ecd2881350f29851e31ace78",
-    "coverage.csv": "5db2cdab0ace97b6bed2ed0b5df2dc79c9b50b80b7c2552f2a6924f96b6b1aba",
+    "coverage.csv": "d6b41b9b17be7d3fbd3c257f122ebf93b2176553956ec86bc3c7459e143fcbf0",
     "load_data.py": "0530067d50a47a95fefc2e7b1197bcd6479b17bcdb20a7511634563711176400",
     "prompts.csv": "08170b202db444be5b2b46c36b96ff795d219d76c7e4c4fd72a15641f3077709",
-    "provenance.jsonl": "4ecefb9d47fc209c354734d893aea3112c35b93a708c964cbfac4b79a0fa803b",
-    "samples.csv": "ccf25adbd8a2fe8dd29aa30bfc33203db5a6f8b14b6e719741f2ad0de3613b24"
+    "provenance.jsonl": "69997b49598775caaa89df70ab24a1903766d74f37d9e737537331d369ca36d8",
+    "samples.csv": "5030047a86de07eee074259d98328cf82b843bed7db4949311b3028d3732f16a"
   },
   "frozen_evaluation_snapshot": false,
   "identity_statuses": {
-    "experimental_configured_model": 919,
+    "experimental_configured_model": 958,
     "provider_metadata_verified": 1200
   },
   "identity_warning": "UI/platform/configured identities remain experimental; Poe bots require explicit opt-in in loader",
@@ -66,18 +66,18 @@
     "gpt-5.5": 0,
     "gpt-5.6-luna": 239,
     "gpt-5.6-sol": 240,
-    "gpt-5.6-terra": 233,
-    "gpt-6-astra": 207,
+    "gpt-5.6-terra": 239,
+    "gpt-6-astra": 240,
     "kimi-k3": 0,
     "qwen3.8-max": 0
   },
   "rows_by_source_batch": {
-    "pilot_v008_six_areas_low": 2119
+    "pilot_v008_six_areas_low": 2158
   },
   "schema_version": 1,
   "source_files_sha256": {
     "data/augmentation/pilot_v008_six_areas_low/prompts.csv": "f6dd73abff28e7f8190d9e0661dcc8da8476a0b2fb4be62003edf3b4dcae5c32",
-    "data/augmentation/pilot_v008_six_areas_low/samples.csv": "bba3dd4fc322813fab535ebb956812680fb1595895491a7edb8a2d27da2dcdb9"
+    "data/augmentation/pilot_v008_six_areas_low/samples.csv": "109b16088da66650a0041f750a654bae288fd94008c2301b7bd5c06bcdf3d659"
   },
   "surrogate_rows": 0,
   "v008_planned_unique_cells": 2160
