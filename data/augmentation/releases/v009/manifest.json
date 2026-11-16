@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 722,
+  "accepted_rows": 1048,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,7 +20,7 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "942f2d735511c449269867467c8b9c7128b4678b87b06f417010007d6c0d78fb",
+  "content_digest": "f05b5e407ed997a949275dba888cf2cfd3274422c9d37e4e0bc115ce85bd3ab5",
   "discussion_url": "https://www.kaggle.com/competitions/name-that-llm/discussion/749455",
   "excluded_dev_groups": [
     "p008",
@@ -80,21 +80,21 @@
     "p139",
     "p140"
   ],
-  "exported_utc": "2026-11-16T22:00:31.624737+00:00",
+  "exported_utc": "2026-11-16T22:15:39.358583+00:00",
   "files_sha256": {
     "AGENTS.md": "ae9c71c28420615f8f54175f29c17ee694468e8e1f6aee0da286dbc32d484057",
     "README.md": "db46759795347d48902dee5d794fd0eaae47dde3e6bdfba3ea960486f01b17df",
-    "coverage.csv": "d82971b2550069170cf599329dc0cd861e2ab41cd09cec672f393db578e89f36",
+    "coverage.csv": "71c24c5f2e0d2dbc8d6c4d162d93f6cbd288f197e7570e8fd9a64486d08c6e93",
     "load_data.py": "17454602dd4b14a51e841e04dd3a321063639337fef213b457ef3dd7cc3754ba",
     "prompts.csv": "1be3dfca9333be264c62836139f4b9162cfd788c4f6a05505780d77a07e2464b",
-    "provenance.jsonl": "71640da3f665ee9ca07789dffc0d083025b578b4e94feb4c6b0452dd5daf9e78",
-    "samples.csv": "8de19e6a798dae6d59a49e62260d10fa231254426514e36d69697d5cfc03ac2c"
+    "provenance.jsonl": "a5a18c4d1c42b03b76df6dfe030195a326d9bdea5f5478cb8023e0803668140f",
+    "samples.csv": "9eecfe153a59e15499918cdb15ff06864032a6ebb45941d9db7bddb8f058946b"
   },
   "frozen_evaluation_snapshot": false,
   "global_reconstruction_protocol_used": false,
   "identity_statuses": {
-    "experimental_configured_model": 310,
-    "provider_metadata_verified": 412
+    "experimental_configured_model": 451,
+    "provider_metadata_verified": 597
   },
   "identity_warning": "UI/platform/configured identities remain experimental; Poe bots require explicit opt-in in loader",
   "official_domains": [
@@ -115,11 +115,11 @@
   "raw_cli_rollouts_included": false,
   "release_id": "v009",
   "rows_by_model": {
-    "claude-fable-5": 82,
-    "claude-opus-4-6": 79,
-    "claude-opus-4-8": 84,
-    "claude-opus-5": 82,
-    "claude-sonnet-5": 85,
+    "claude-fable-5": 118,
+    "claude-opus-4-6": 116,
+    "claude-opus-4-8": 121,
+    "claude-opus-5": 120,
+    "claude-sonnet-5": 122,
     "gemini-3.1-pro-preview": 0,
     "gemini-3.6-flash": 0,
     "gemini-3.7-flash": 0,
@@ -127,20 +127,20 @@
     "glm-5.3": 0,
     "glm-5.3-flash": 0,
     "gpt-5.5": 0,
-    "gpt-5.6-luna": 84,
-    "gpt-5.6-sol": 83,
-    "gpt-5.6-terra": 77,
-    "gpt-6-astra": 66,
+    "gpt-5.6-luna": 122,
+    "gpt-5.6-sol": 120,
+    "gpt-5.6-terra": 112,
+    "gpt-6-astra": 97,
     "kimi-k3": 0,
     "qwen3.8-max": 0
   },
   "rows_by_source_batch": {
-    "pilot_v009_reconstructed_fit_low": 722
+    "pilot_v009_reconstructed_fit_low": 1048
   },
   "schema_version": 1,
   "source_files_sha256": {
     "data/augmentation/pilot_v009_reconstructed_fit_low/prompts.csv": "ef692f449b97013fe9a0dca0f7d0715e0cfa7cc3f2d766271cee14a002b5ea8e",
-    "data/augmentation/pilot_v009_reconstructed_fit_low/samples.csv": "5c2a48d044755baefa4f03b75db71405652bccd24b519f57d729d0dbc1b1628a"
+    "data/augmentation/pilot_v009_reconstructed_fit_low/samples.csv": "41052bebd8295e7b18539f78d9650643849cd6d6b18c4f3e6dbe408e1002a911"
   },
   "source_fit_groups": [
     "p000",
