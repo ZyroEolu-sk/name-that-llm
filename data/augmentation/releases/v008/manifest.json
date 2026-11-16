@@ -1,0 +1,84 @@
+{
+  "accepted_rows": 27,
+  "class_labels": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "content_digest": "9fb761acdfb36c8064cabce063d7286cecb3c029af80ed55d08eab81ddb04006",
+  "exported_utc": "2026-11-16T15:25:45.252858+00:00",
+  "files_sha256": {
+    "AGENTS.md": "008916d87f56a2d7efc5ebe1cfab73e2ef6a674bddbe13e414772afaf76c8319",
+    "README.md": "dd12c8a46d4aee469e4afd7407f3b17600ecc354ecd2881350f29851e31ace78",
+    "coverage.csv": "1ab09c5302f9e12fd922da65b7a500517176275cfa2ba79e22bba3a13972351e",
+    "load_data.py": "0530067d50a47a95fefc2e7b1197bcd6479b17bcdb20a7511634563711176400",
+    "prompts.csv": "08170b202db444be5b2b46c36b96ff795d219d76c7e4c4fd72a15641f3077709",
+    "provenance.jsonl": "dd9ff4fca3c4846c1254f503272664915a6c9d19ed72defc150a7c32f7e41469",
+    "samples.csv": "c243fcfc25b8ac2e7a9d51b3ef712f051d18eb68bb1f366eceeacd345ca6b389"
+  },
+  "frozen_evaluation_snapshot": false,
+  "identity_statuses": {
+    "experimental_configured_model": 11,
+    "provider_metadata_verified": 16
+  },
+  "identity_warning": "UI/platform/configured identities remain experimental; Poe bots require explicit opt-in in loader",
+  "official_domains": [
+    "biology",
+    "computing",
+    "creative",
+    "mathematics",
+    "philosophy",
+    "physics"
+  ],
+  "official_train_or_test_texts_included": false,
+  "planned_unique_cells": 2160,
+  "private_conversation_urls_included": false,
+  "publication": "Incremental; pin Git commit; do not concatenate revisions",
+  "raw_cli_rollouts_included": false,
+  "release_id": "v008",
+  "rows_by_model": {
+    "claude-fable-5": 4,
+    "claude-opus-4-6": 3,
+    "claude-opus-4-8": 3,
+    "claude-opus-5": 3,
+    "claude-sonnet-5": 3,
+    "gemini-3.1-pro-preview": 0,
+    "gemini-3.6-flash": 0,
+    "gemini-3.7-flash": 0,
+    "gemini-3.8-flash": 0,
+    "glm-5.3": 0,
+    "glm-5.3-flash": 0,
+    "gpt-5.5": 0,
+    "gpt-5.6-luna": 3,
+    "gpt-5.6-sol": 3,
+    "gpt-5.6-terra": 3,
+    "gpt-6-astra": 2,
+    "kimi-k3": 0,
+    "qwen3.8-max": 0
+  },
+  "rows_by_source_batch": {
+    "pilot_v008_six_areas_low": 27
+  },
+  "schema_version": 1,
+  "source_files_sha256": {
+    "data/augmentation/pilot_v008_six_areas_low/prompts.csv": "f6dd73abff28e7f8190d9e0661dcc8da8476a0b2fb4be62003edf3b4dcae5c32",
+    "data/augmentation/pilot_v008_six_areas_low/samples.csv": "770869f971ce0e85caa001cb8135c418191d28df92e0bc155421346c98e8d1d3"
+  },
+  "surrogate_rows": 0,
+  "v008_planned_unique_cells": 2160
+}
