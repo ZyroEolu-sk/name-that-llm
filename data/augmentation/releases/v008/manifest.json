@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 1096,
+  "accepted_rows": 1439,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,21 +20,21 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "d4cd09083b53b318e038a0847330ef282aa18ca40d25fb6970414c1417ea8c61",
-  "exported_utc": "2026-11-16T16:11:53.785701+00:00",
+  "content_digest": "8f60d0a4d9afce372202d7554e5bd070de332768f76079577beeef875550cd23",
+  "exported_utc": "2026-11-16T16:27:01.438122+00:00",
   "files_sha256": {
     "AGENTS.md": "008916d87f56a2d7efc5ebe1cfab73e2ef6a674bddbe13e414772afaf76c8319",
     "README.md": "dd12c8a46d4aee469e4afd7407f3b17600ecc354ecd2881350f29851e31ace78",
-    "coverage.csv": "a3a0822c01c06434b73aa3dcb13d451f934acc6c7b138166bf6174a9298687bb",
+    "coverage.csv": "41a646fc396ee7db480b806034ae935f89f571cc7901977e3b1c1be55f5879f2",
     "load_data.py": "0530067d50a47a95fefc2e7b1197bcd6479b17bcdb20a7511634563711176400",
     "prompts.csv": "08170b202db444be5b2b46c36b96ff795d219d76c7e4c4fd72a15641f3077709",
-    "provenance.jsonl": "16675d8b834099a07adf73208d5c157d1f6676496c64ca5d78784fbe27591a38",
-    "samples.csv": "1dc9936fd4186e12140c986b4e4ce05c5fb82470893bfea91a73d27f31c808ba"
+    "provenance.jsonl": "a5b476b3e02b00aef03df0f1de815a5cc4801ccbcb9004685869a02b242a701d",
+    "samples.csv": "5cb24b5bce6431ee17d5aac357b8386d0377fe6b34078f4865e52de9a5c09caa"
   },
   "frozen_evaluation_snapshot": false,
   "identity_statuses": {
-    "experimental_configured_model": 463,
-    "provider_metadata_verified": 633
+    "experimental_configured_model": 608,
+    "provider_metadata_verified": 831
   },
   "identity_warning": "UI/platform/configured identities remain experimental; Poe bots require explicit opt-in in loader",
   "official_domains": [
@@ -52,11 +52,11 @@
   "raw_cli_rollouts_included": false,
   "release_id": "v008",
   "rows_by_model": {
-    "claude-fable-5": 127,
-    "claude-opus-4-6": 123,
-    "claude-opus-4-8": 131,
-    "claude-opus-5": 123,
-    "claude-sonnet-5": 129,
+    "claude-fable-5": 166,
+    "claude-opus-4-6": 161,
+    "claude-opus-4-8": 172,
+    "claude-opus-5": 163,
+    "claude-sonnet-5": 169,
     "gemini-3.1-pro-preview": 0,
     "gemini-3.6-flash": 0,
     "gemini-3.7-flash": 0,
@@ -64,20 +64,20 @@
     "glm-5.3": 0,
     "glm-5.3-flash": 0,
     "gpt-5.5": 0,
-    "gpt-5.6-luna": 122,
-    "gpt-5.6-sol": 122,
-    "gpt-5.6-terra": 116,
-    "gpt-6-astra": 103,
+    "gpt-5.6-luna": 162,
+    "gpt-5.6-sol": 160,
+    "gpt-5.6-terra": 151,
+    "gpt-6-astra": 135,
     "kimi-k3": 0,
     "qwen3.8-max": 0
   },
   "rows_by_source_batch": {
-    "pilot_v008_six_areas_low": 1096
+    "pilot_v008_six_areas_low": 1439
   },
   "schema_version": 1,
   "source_files_sha256": {
     "data/augmentation/pilot_v008_six_areas_low/prompts.csv": "f6dd73abff28e7f8190d9e0661dcc8da8476a0b2fb4be62003edf3b4dcae5c32",
-    "data/augmentation/pilot_v008_six_areas_low/samples.csv": "e054cfd4545d848b93a692e15688f767ab4f47c3b8c5dd99039e045c9fbb0dcc"
+    "data/augmentation/pilot_v008_six_areas_low/samples.csv": "cb3a86cc25dec94345706bc46d515287cfc18bec66bc4c711df213c3b60f869a"
   },
   "surrogate_rows": 0,
   "v008_planned_unique_cells": 2160
