@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 5473,
+  "accepted_rows": 5492,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,22 +20,22 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "ff4c8453a1a90cb17404504eb706a94b71aa8443b99de932fede013ea6394d7e",
-  "exported_utc": "2026-11-17T14:21:04.926636+00:00",
+  "content_digest": "bad31f8f21e3d92b7010157532691c07da7f475c0ab794be29a6b5e14eac4265",
+  "exported_utc": "2026-11-17T14:36:54.994231+00:00",
   "files_sha256": {
     "AGENTS.md": "a31cde2ecbce9473d9e664f7b5c1df0af90e484a91f943b362c5f0b402a575d7",
     "README.md": "a6ca0dba2c86827974db28c33312c3e74a01ec7da9c413291ab767a936418b14",
-    "coverage.csv": "0cdaa926a7fab2d2c7a3134edc5c2cbb6c686b6e2b763dbbda207e10ff23cdcf",
+    "coverage.csv": "5b9a338ebb05343df695daf1676a77fbcf3e902e5217e761862af50d31e64e67",
     "load_data.py": "94c80bc2f3a4e6b33897fb8c18d973003761499242bfba33f2fff95e44f17659",
     "prompts.csv": "c2fb3ccbbe2fe9f9c181516af8d38759a1c3e0c1aa0c90553d24b79c538cf7c7",
-    "provenance.jsonl": "753af2849387336464503f8ed3c1727f7ee05bda653a38d29c9a93e06a6bebfc",
-    "samples.csv": "4288fdcca92382cee61af7ae5e7fd348d5180be5314d395ad53fee0d9c194901"
+    "provenance.jsonl": "c3312e8a687836f945cbcbec107caae1ff4f063d8c4bffcc3140640faf017c36",
+    "samples.csv": "edda353ff91059c437140c9a629653f898579b90f63d285e0e4698d50c9466b5"
   },
   "frozen_evaluation_snapshot": false,
   "identity_statuses": {
     "experimental_configured_model": 1920,
     "experimental_platform_selected_bot": 219,
-    "experimental_platform_selected_model": 170,
+    "experimental_platform_selected_model": 189,
     "experimental_ui_selected_model": 764,
     "provider_metadata_verified": 2400
   },
@@ -62,7 +62,7 @@
     "claude-sonnet-5": 480,
     "gemini-3.1-pro-preview": 208,
     "gemini-3.6-flash": 240,
-    "gemini-3.7-flash": 171,
+    "gemini-3.7-flash": 190,
     "gemini-3.8-flash": 234,
     "glm-5.3": 7,
     "glm-5.3-flash": 223,
@@ -76,14 +76,14 @@
   },
   "rows_by_source_batch": {
     "pilot_v006_poe": 219,
-    "pilot_v006_six_areas": 3094,
+    "pilot_v006_six_areas": 3113,
     "pilot_v007_six_areas_low": 2160
   },
   "schema_version": 1,
   "source_files_sha256": {
     "data/augmentation/pilot_v006_poe/samples.csv": "b288cc5f1f0fc64ccae4def82407738de3b3d43c669f0a9322d2eb3ae417b16f",
     "data/augmentation/pilot_v006_six_areas/prompts.csv": "c091e593c5d0e9bbb0bba064645198aec13ad9c84afa5e6d32717aa80e7e1e60",
-    "data/augmentation/pilot_v006_six_areas/samples.csv": "0157a7bf570e9b671a705c6d38aca7672eb04c48b68032994ddc07fc3fa3a767",
+    "data/augmentation/pilot_v006_six_areas/samples.csv": "8926a030cb71a9cb3429c22ccc69e9d1f56c8a6668bbb7c588f34674df6cf1f2",
     "data/augmentation/pilot_v007_six_areas_low/prompts.csv": "71bcd20704b6384f8e3e1c19e9f50af00b9db62a8d164fac119cb0714f470357",
     "data/augmentation/pilot_v007_six_areas_low/samples.csv": "8a9b5289084620b31337ca5b0d58c6947be079b1c7cd34a8d8dacbd08172768e"
   },
