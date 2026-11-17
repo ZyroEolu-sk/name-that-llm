@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 2634,
+  "accepted_rows": 2970,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,7 +20,7 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "8695d30d476f9eb1c5fc50585d95924d68ccdbad20c49006f3c2ebc527c2ab2e",
+  "content_digest": "3defb4a357c8f49657addc8c38cf212dd1b01f9e7b5069b31198fcd2b133a66b",
   "discussion_url": "https://www.kaggle.com/competitions/name-that-llm/discussion/749455",
   "excluded_dev_groups": [
     "p008",
@@ -80,21 +80,21 @@
     "p139",
     "p140"
   ],
-  "exported_utc": "2026-11-17T14:36:20.274204+00:00",
+  "exported_utc": "2026-11-17T14:52:09.918012+00:00",
   "files_sha256": {
     "AGENTS.md": "ae9c71c28420615f8f54175f29c17ee694468e8e1f6aee0da286dbc32d484057",
     "README.md": "db46759795347d48902dee5d794fd0eaae47dde3e6bdfba3ea960486f01b17df",
-    "coverage.csv": "fd4aed15259d3ee35a1ac2fd156fe296cd7c52c2813f5656bb3dbeffb978e5a4",
+    "coverage.csv": "1cf60c3276251936321d666b4de282248db6de8fc6478ee2dbcdf56728d5f4b5",
     "load_data.py": "17454602dd4b14a51e841e04dd3a321063639337fef213b457ef3dd7cc3754ba",
     "prompts.csv": "1be3dfca9333be264c62836139f4b9162cfd788c4f6a05505780d77a07e2464b",
-    "provenance.jsonl": "c29b2228a3a69062494fa6d08e16ba591f865512f715f3dec976925133da6d47",
-    "samples.csv": "fe31abeb119d4245680d69a5c0e033b12d8b45bc1dc09ee1c5998e36128ddc52"
+    "provenance.jsonl": "3b79c9537fe93c7bffe6ee111bf83ca458140c50d2483fbb46045b438cb8e599",
+    "samples.csv": "02bced39c9cc2417515e72fc226ec93e124aeb0cf09ea55643ab57845aed96de"
   },
   "frozen_evaluation_snapshot": false,
   "global_reconstruction_protocol_used": false,
   "identity_statuses": {
     "experimental_configured_model": 686,
-    "provider_metadata_verified": 1948
+    "provider_metadata_verified": 2284
   },
   "identity_warning": "UI/platform/configured identities remain experimental; Poe bots require explicit opt-in in loader",
   "official_domains": [
@@ -116,9 +116,9 @@
   "release_id": "v009",
   "rows_by_model": {
     "claude-fable-5": 161,
-    "claude-opus-4-6": 494,
-    "claude-opus-4-8": 552,
-    "claude-opus-5": 519,
+    "claude-opus-4-6": 599,
+    "claude-opus-4-8": 673,
+    "claude-opus-5": 629,
     "claude-sonnet-5": 222,
     "gemini-3.1-pro-preview": 0,
     "gemini-3.6-flash": 0,
@@ -135,12 +135,12 @@
     "qwen3.8-max": 0
   },
   "rows_by_source_batch": {
-    "pilot_v009_reconstructed_fit_low": 2634
+    "pilot_v009_reconstructed_fit_low": 2970
   },
   "schema_version": 1,
   "source_files_sha256": {
     "data/augmentation/pilot_v009_reconstructed_fit_low/prompts.csv": "ef692f449b97013fe9a0dca0f7d0715e0cfa7cc3f2d766271cee14a002b5ea8e",
-    "data/augmentation/pilot_v009_reconstructed_fit_low/samples.csv": "cdaa70acbdd3e963fbe5afcb46bd2143a2bdb1076083d9c7c6286a4c6c4fd469"
+    "data/augmentation/pilot_v009_reconstructed_fit_low/samples.csv": "7c5e11541808f76fc6e5dcd386d9f026ca4466e0491ef619ec54f2cc94c9375c"
   },
   "source_fit_groups": [
     "p000",
