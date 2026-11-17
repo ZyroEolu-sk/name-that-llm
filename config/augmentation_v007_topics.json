@@ -1,0 +1,74 @@
+{
+  "philosophy": [
+    ["ship_of_theseus_artifacts", "Discuss whether replacing every part of an old musical instrument changes which instrument it is, and explain one difficulty with your answer."],
+    ["omission_and_action", "Discuss whether allowing a preventable harm is morally different from causing the same harm, using a simple hypothetical example."],
+    ["epistemic_disagreement", "Discuss how discovering that an equally informed person disagrees with you should affect confidence in your belief."],
+    ["promise_obligations", "Discuss why making a promise might create an obligation even when breaking it would have no harmful consequences."],
+    ["vagueness_sorites", "Explain how removing grains from a heap creates a philosophical puzzle about vague concepts."],
+    ["scientific_realism", "Discuss whether the success of a scientific theory gives us reason to believe that its unobservable entities really exist."],
+    ["animal_moral_status", "Discuss which capacities could make a nonhuman animal's interests morally significant, distinguishing moral importance from human similarity."],
+    ["privacy_and_autonomy", "Discuss why privacy might matter to personal autonomy even when a person has done nothing wrong."],
+    ["meaning_without_permanence", "Discuss whether a worthwhile human activity must leave a lasting trace to contribute meaning to a life."],
+    ["intentions_and_double_effect", "Discuss whether intending a harmful outcome differs morally from foreseeing it as a side effect of pursuing a beneficial outcome."]
+  ],
+  "physics": [
+    ["angular_momentum", "Explain why a spinning skater rotates faster after pulling their arms inward, accounting for energy as well as angular momentum."],
+    ["doppler_effect", "Explain why the pitch heard by a stationary listener changes as a sound source passes, distinguishing frequency from the speed of sound."],
+    ["brownian_motion", "Explain why a small particle suspended in a liquid moves irregularly even when no large-scale current is visible."],
+    ["surface_tension", "Explain how surface tension can support a small insect on water without requiring the water surface to be a solid film."],
+    ["resonance_damping", "Explain why repeated small pushes can build a large oscillation and how damping changes the eventual response."],
+    ["photoelectric_effect", "Explain why increasing light intensity cannot always eject electrons from a metal whereas increasing its frequency can."],
+    ["blackbody_radiation", "Explain why heating an object changes both the amount and the characteristic wavelengths of the radiation it emits."],
+    ["tidal_forces", "Explain how differences in gravitational pull across an extended body create tidal effects even when the whole body is falling freely."],
+    ["gyroscopic_precession", "Explain qualitatively why a rapidly spinning top can respond to gravity by turning its axis sideways instead of immediately falling over."],
+    ["evaporative_cooling", "Explain how evaporation cools a liquid and why humid air can reduce the effectiveness of this process."]
+  ],
+  "mathematics": [
+    ["cantor_diagonal", "Explain the main idea of a diagonal argument showing that not every infinite collection can be put in a list indexed by the positive integers."],
+    ["modular_arithmetic", "Explain how modular arithmetic treats different integers as equivalent, using a clock example and one calculation."],
+    ["triangle_inequality", "Explain the geometric meaning of the triangle inequality and when equality can occur."],
+    ["mathematical_induction", "Explain why a base case and an inductive step together prove a statement for every positive integer, and why neither part suffices alone."],
+    ["correlation_not_transitive", "Explain why correlations between two pairs of variables do not by themselves determine the correlation of the remaining pair."],
+    ["convexity_jensen", "Explain geometrically why averaging inputs to a convex function can give a smaller value than averaging the corresponding outputs."],
+    ["bijective_counting", "Explain how a one-to-one correspondence can show that two finite sets have the same size without counting their elements separately."],
+    ["noncommutative_operations", "Explain why changing the order of two operations can change the result, using a concrete example of rotations."],
+    ["law_large_numbers", "Explain what the law of large numbers says about an average of repeated independent trials, and why it does not promise that recent bad luck will be compensated."],
+    ["derivative_local_approximation", "Explain how a derivative provides a local linear approximation to a function and why the approximation can deteriorate farther from the chosen point."]
+  ],
+  "biology": [
+    ["osmosis", "Explain why water can move across a selectively permeable membrane when dissolved substances have different concentrations on the two sides."],
+    ["horizontal_gene_transfer", "Explain how a bacterium can acquire a useful gene from another organism without inheriting it from a parent."],
+    ["enzyme_specificity", "Explain how an enzyme can favor particular chemical reactions without being consumed, and why its activity depends on its surroundings."],
+    ["sexual_selection", "Explain how a trait that makes survival harder can nevertheless spread because of its effect on reproductive success."],
+    ["keystone_species", "Explain why removing a species with a small population can sometimes cause disproportionately large changes in an ecosystem."],
+    ["allopatric_speciation", "Explain how geographic separation can contribute to the formation of new species without guaranteeing that speciation will occur."],
+    ["countercurrent_exchange", "Explain how flows moving in opposite directions can improve the exchange of heat or substances in an animal's body."],
+    ["seed_dormancy", "Explain how delayed germination can help a plant lineage survive in an unpredictable environment."],
+    ["alternative_splicing", "Explain how a single gene can contribute to more than one protein product through differences in RNA processing."],
+    ["quorum_sensing", "Explain how bacteria can coordinate changes in behavior by releasing and detecting chemical signals related to population density."]
+  ],
+  "computing": [
+    ["database_transactions", "Explain why a database transaction groups several changes into one unit, using a transfer between two balances as an example."],
+    ["idempotent_requests", "Explain why making an operation idempotent helps a network client retry after losing a response, and identify a limitation of this approach."],
+    ["deadlock", "Explain how two processes can each wait forever for a resource held by the other, and describe one general way to prevent this pattern."],
+    ["bloom_filters", "Explain how a Bloom filter can answer membership queries using little memory while allowing false positives but, under its usual assumptions, no false negatives."],
+    ["eventual_consistency", "Explain what eventual consistency promises about replicated data and what a user might observe before replicas agree."],
+    ["type_systems", "Explain how static type checking can prevent some programming mistakes before execution while leaving other mistakes undetected."],
+    ["lossless_compression", "Explain how lossless compression exploits patterns and why no such compressor can make every possible input shorter."],
+    ["compiler_optimization", "Explain why a compiler may rearrange or remove operations while still needing to preserve a program's specified observable behavior."],
+    ["backpressure", "Explain how backpressure helps a system cope when a producer supplies work faster than a consumer can process it."],
+    ["digital_signatures", "Explain how a digital signature supports verification of a message's origin and integrity without keeping the message secret."]
+  ],
+  "creative": [
+    ["lighthouse_inventory", "Write a scene in which a new lighthouse keeper inventories the supplies and finds an item labeled with tomorrow's date. Ground the scene in concrete sensory details."],
+    ["borrowed_umbrella", "Write a scene in which a person tries to return a borrowed umbrella and discovers that every neighbor remembers a different owner."],
+    ["radio_repair", "Write a scene in which a radio repairer recognizes their own childhood voice in a broadcast from a broken receiver."],
+    ["river_ferry", "Write a scene in which a ferry operator makes the final crossing before a bridge opens and a regular passenger asks to take the long way."],
+    ["tailors_pocket", "Write a scene in which a tailor repairing a coat finds a small object that changes how they understand its quiet owner."],
+    ["desert_post_office", "Write a scene in which the clerk of a remote post office receives a letter addressed to a landmark that vanished long ago."],
+    ["observatory_visitor", "Write a scene in which an observatory caretaker meets a visitor who is interested in the dark spaces between the stars."],
+    ["swimming_pool_echo", "Write a scene in which two former friends meet at an empty public swimming pool on the day it is scheduled for demolition."],
+    ["potters_crack", "Write a scene in which a potter notices a deliberate-looking crack in every bowl from a firing and hesitates before opening the final package."],
+    ["island_library", "Write a scene in which an island librarian receives a returned book containing annotations in the handwriting of someone who never learned to read."]
+  ]
+}

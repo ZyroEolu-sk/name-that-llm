@@ -1,0 +1,27 @@
+{
+  "titulo": "NTL 18-Model Clean External Training Candidates",
+  "autor": "liuyihuileo",
+  "url": "https://www.kaggle.com/datasets/liuyihuileo/ntl-external-training-candidates-18",
+  "estado": "aprobado para conservar; entrenamiento no solicitado",
+  "guardado_utc": "2026-11-17T18:43:43.029465+00:00",
+  "entrenamiento_iniciado": false,
+  "contenido": "Corpus externo filtrado derivado de Open Pool y subconjunto equilibrado de 20.000 frases con sus artículos originales.",
+  "notas": [
+    "Las 20.000 frases no son generaciones independientes nuevas.",
+    "Revisar solapamiento por texto y prompt antes de cualquier experimento.",
+    "No incorporado al entrenamiento ni a evaluaciones existentes."
+  ],
+  "archivos_sha256": {
+    "README.md": "b37be8ed121a6a893d1bb33a80571784219ff176dc3157fcabb1b3d89f7c3978",
+    "audit.json": "04934de8741c69260b932e9a4fba5c9744cbff7264729bf9fbe903115f6ce2ed",
+    "balanced_20k_articles.parquet": "4365f3b675d4d654588dcfe3966e91c0faca83bb596d81d9d18998e1a8918e19",
+    "balanced_20k_audit.json": "cb4e12bda3bb10149392bee73755e820a498952370c7d51e3f1ef69724a41152",
+    "balanced_20k_counts.csv": "fda5b8645740e2c25a9159aa9abca6df89798a11891357a6dc69660678b4f3a9",
+    "balanced_20k_sentences.parquet": "5e86c68ed89bd9f6931c7d0e7120d71c4c8f1156fb742b56e6707e296cf116e1",
+    "counts_by_model.csv": "6286b49f0436e95f81f1c339e8d8b111ce6ea041ef654fb4883d1517a53f2cb7",
+    "counts_by_source_model.csv": "4d116b12f0696f9a1430e0f384f460b60c8da3b49532a402f335d0b8e9745a3d",
+    "dataset-metadata.json": "4f0d6db2372bdf86f6a57a31696829dfd263a3b365c1d1d31e69700d40a3fcd8",
+    "sources_per_model.csv": "cdde3dfebc39e731f6e2c86444469e1324aa5f3b9d9f62ff3fe8a5565fd264ca",
+    "train_external.parquet": "fc27950662c6d1f049ed9c2bd543d9394c4ab270a57c7d343077814061c45af3"
+  }
+}

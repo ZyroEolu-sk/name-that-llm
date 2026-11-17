@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-07",
+  "question": "Can learned local text filters feed a Transformer to represent writing style?",
+  "findings": [
+    {
+      "architecture": "Character n-gram CNN",
+      "mechanism": "Local convolution activations over character n-grams, aggregated for authorship classification.",
+      "source": "https://aclanthology.org/E17-2106/",
+      "limit": "Authorship results on human short texts do not establish attribution quality for the competition LLMs."
+    },
+    {
+      "architecture": "Interpretable text CNN filters",
+      "mechanism": "Inspect high-activation n-grams; a filter can respond to several n-gram classes.",
+      "source": "https://arxiv.org/abs/1809.08037",
+      "limit": "High activation is not automatically a pure or causal style feature."
+    },
+    {
+      "architecture": "Syntax-augmented CNN",
+      "mechanism": "Parallel content and syntax-path representations feed convolutional encoders.",
+      "source": "https://aclanthology.org/D18-1294/"
+    },
+    {
+      "architecture": "StyleDistance",
+      "mechanism": "RoBERTa contrastively trained using style-controlled examples; masked mean pooling gives 768-dimensional vectors.",
+      "sources": [
+        "https://aclanthology.org/2025.naacl-long.436/",
+        "https://huggingface.co/StyleDistance/styledistance"
+      ],
+      "limit": "A style objective does not guarantee separating all content information or distinguishing these 18 LLMs."
+    },
+    {
+      "architecture": "LUAR",
+      "mechanism": "Learned authorship representations aggregate text representations.",
+      "source": "https://aclanthology.org/2021.emnlp-main.70/",
+      "limit": "Cross-domain transfer varies."
+    },
+    {
+      "architecture": "ConvBERT",
+      "mechanism": "Mixed span-based dynamic convolution and self-attention for local and global context.",
+      "source": "https://arxiv.org/abs/2008.02496",
+      "limit": "Our sequential CNN-to-Transformer classifier is a different architecture."
+    },
+    {
+      "architecture": "CANINE",
+      "mechanism": "Downsampling and deep Transformer stack for character-level encoding.",
+      "source": "https://aclanthology.org/2022.tacl-1.5/",
+      "limit": "A precedent for local-to-global text encoding, not an authorship benchmark for our data."
+    }
+  ],
+  "chosen_experiment": {
+    "notebook": "notebooks/conv_transformer.ipynb",
+    "design": "Frozen Qwen token table -> learned projection -> multi-width 1D filters -> activation sequence + positions -> Transformer -> masked pooling -> author head.",
+    "control": "Same convolutional front end, positions, summary token, pooling and common initialization; attention replaced by identity.",
+    "comparison": "Three paired seeds; grouped fit/dev/previously observed holdout; no synthetic training rows.",
+    "interpretation": "Transformer input consists of per-position filter activations, not the filter weight tensors. Learned filters can encode content as well as style."
+  },
+  "public_style_models_cached_for_future_experiments": "reports/style_encoder_models.json"
+}

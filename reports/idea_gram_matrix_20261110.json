@@ -1,0 +1,14 @@
+{
+  "status": "idea_recorded_not_implemented",
+  "updated_utc": "2026-11-10T09:29:56.389689+00:00",
+  "file": "ideas-name-that-llm.html",
+  "section": 28,
+  "title": "GRAM MATRIX para representar la estilometría",
+  "source": "https://arxiv.org/html/1508.06576v2",
+  "proposal": "Masked channel-wise normalized Gram of projected contextual token embeddings, upper triangle plus mean pooling; compare diagonal-only, full Gram, centered covariance and parameter-matched head.",
+  "no_training_launched": true,
+  "previous_sha256": "a33fb908df5e4a470a965399dfd8790cd11cb4f9dfecd8d6c2ae2181132ad802",
+  "current_sha256": "5b71e0ff25b187ca154108a56103701315bb8350d58622fc8755fc2c39cd4905",
+  "backup": "outputs/notebook_backups/ideas_before_gram_matrix_20261110.html",
+  "cloud_page_updated": false
+}

@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0038,Ideas históricas,CNN + Transformer,Control propio de la fuente,20.8641975308642,22.96296296296296,2.098765432098762,0.185185185185185,3.950617283950618,540 originales; arquitectura histórica,nan,outputs/conv_transformer/20261107T175412242812Z/comparison.json

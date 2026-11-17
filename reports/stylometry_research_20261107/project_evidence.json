@@ -1,0 +1,228 @@
+{
+  "date": "2026-11-07",
+  "scope": "Existing six idea experiments; no retraining; no new augmentation included.",
+  "comparisons": [
+    {
+      "key": "cnn",
+      "label": "CNN / promedio",
+      "notebook": "notebooks/cnn_embeddings.ipynb",
+      "control": "Promedio de tokens",
+      "variant": "CNN",
+      "seeds": 1,
+      "protocol": "holdout540",
+      "control_ba": 0.2759259259259259,
+      "variant_ba": 0.2351851851851852,
+      "delta": -0.040740740740740716,
+      "interval": [
+        -0.07592592592592592,
+        -0.007361111111111359
+      ],
+      "comparison_path": "outputs/cnn_embeddings/20261107T145644557390Z/comparison.json",
+      "comparison_sha256": "674663d758051d6b83b4b4f9df6eee2c1ba3233818ee38e3cfb2ae048204397d",
+      "per_class_path": "outputs/cnn_embeddings/20261107T145644557390Z/per_class_recall.csv",
+      "improved_classes": 8,
+      "worsened_classes": 8,
+      "best_class": {
+        "model": "glm-5.3-flash",
+        "support": 30,
+        "recall_mean": 0.0333333333333333,
+        "recall_cnn": 0.4,
+        "delta": 0.3666666666666667
+      },
+      "worst_class": {
+        "model": "claude-opus-5",
+        "support": 30,
+        "recall_mean": 0.9,
+        "recall_cnn": 0.2333333333333333,
+        "delta": -0.6666666666666667
+      },
+      "notebook_sha256": "2712f121846abacb8114d561ff126c4a6df08bcc035d8266bc7d2630384f04b7"
+    },
+    {
+      "key": "style",
+      "label": "Estilometría + TF-IDF",
+      "notebook": "notebooks/stylometry_tfidf.ipynb",
+      "control": "TF-IDF",
+      "variant": "TF-IDF + estilo",
+      "seeds": 1,
+      "protocol": "holdout540",
+      "control_ba": 0.2796296296296296,
+      "variant_ba": 0.3111111111111111,
+      "delta": 0.0314814814814815,
+      "interval": [
+        0.0,
+        0.06481481481481481
+      ],
+      "comparison_path": "outputs/stylometry_tfidf/20261107T171128139203Z/comparison.json",
+      "comparison_sha256": "d160793bb9a01ac724ae72ceef96060f51b5ca68a99da7026a6dbf9aabeeab20",
+      "per_class_path": "outputs/stylometry_tfidf/20261107T171128139203Z/per_class_recall.csv",
+      "improved_classes": 8,
+      "worsened_classes": 5,
+      "best_class": {
+        "model": "claude-sonnet-5",
+        "support": 30,
+        "recall_tfidf": 0.2333333333333333,
+        "recall_style_only": 0.2666666666666666,
+        "recall_tfidf_style": 0.4333333333333333,
+        "delta": 0.2
+      },
+      "worst_class": {
+        "model": "gpt-5.5",
+        "support": 30,
+        "recall_tfidf": 0.2666666666666666,
+        "recall_style_only": 0.3666666666666666,
+        "recall_tfidf_style": 0.2,
+        "delta": -0.0666666666666666
+      },
+      "notebook_sha256": "6f77e216b771377aa702c17f27ae84f3dac2611955e89282317fa03892a9d6ae"
+    },
+    {
+      "key": "triplet",
+      "label": "Tripletas / CE",
+      "notebook": "notebooks/siamese_hard_negatives.ipynb",
+      "control": "CE",
+      "variant": "CE + tripletas",
+      "seeds": 3,
+      "protocol": "holdout540",
+      "control_ba": 0.23395061728395064,
+      "variant_ba": 0.2376543209876543,
+      "delta": 0.0037037037037036535,
+      "interval": [
+        -0.009876543209876545,
+        0.01666666666666667
+      ],
+      "comparison_path": "outputs/siamese_hard_negatives/20261107T172601035327Z/comparison.json",
+      "comparison_sha256": "16fd0c48438272be0eabfc0eb8c8cbb1dcaef7e59cb861b69adf9f06465f7e9d",
+      "per_class_path": "outputs/siamese_hard_negatives/20261107T172601035327Z/per_class_recall.csv",
+      "improved_classes": 5,
+      "worsened_classes": 11,
+      "best_class": {
+        "model": "gemini-3.7-flash",
+        "support_per_seed": 30,
+        "recall_ce": 0.3,
+        "recall_triplet": 0.4888888888888889,
+        "delta": 0.1888888888888889
+      },
+      "worst_class": {
+        "model": "kimi-k3",
+        "support_per_seed": 30,
+        "recall_ce": 0.2222222222222222,
+        "recall_triplet": 0.1222222222222222,
+        "delta": -0.1
+      },
+      "notebook_sha256": "bde0719a151632336c2b347a4adf3f0dabef544e920bea732877f91fdee74fe6"
+    },
+    {
+      "key": "conv",
+      "label": "CNN + Transformer",
+      "notebook": "notebooks/conv_transformer.ipynb",
+      "control": "CNN alineada",
+      "variant": "CNN + Transformer",
+      "seeds": 3,
+      "protocol": "holdout540",
+      "control_ba": 0.208641975308642,
+      "variant_ba": 0.22962962962962963,
+      "delta": 0.02098765432098762,
+      "interval": [
+        0.0018518518518518504,
+        0.03950617283950618
+      ],
+      "comparison_path": "outputs/conv_transformer/20261107T175412242812Z/comparison.json",
+      "comparison_sha256": "9389901d1dd3b6ef68eace3d42ac2efbd5d7d164b003eb462130300597e0802b",
+      "per_class_path": "outputs/conv_transformer/20261107T175412242812Z/per_class_recall.csv",
+      "improved_classes": 12,
+      "worsened_classes": 6,
+      "best_class": {
+        "model": "claude-opus-4-6",
+        "support_per_seed": 30,
+        "recall_cnn": 0.1222222222222222,
+        "recall_cnn_transformer": 0.3888888888888888,
+        "delta": 0.2666666666666666
+      },
+      "worst_class": {
+        "model": "glm-5.3",
+        "support_per_seed": 30,
+        "recall_cnn": 0.2333333333333333,
+        "recall_cnn_transformer": 0.0444444444444444,
+        "delta": -0.1888888888888888
+      },
+      "notebook_sha256": "0c9a565bde15187cc848bc9dbdd7678058905c6fe296f85752f7dfde2bda7021"
+    },
+    {
+      "key": "memory",
+      "label": "StyleDistance / RoBERTa",
+      "notebook": "notebooks/style_memory.ipynb",
+      "control": "RoBERTa + lineal",
+      "variant": "StyleDistance + lineal",
+      "seeds": null,
+      "protocol": "nested2699",
+      "control_ba": 0.3300422570221228,
+      "variant_ba": 0.30228436490181454,
+      "delta": -0.02775789212030827,
+      "interval": [
+        -0.0451627009662724,
+        -0.0095937111608253
+      ],
+      "comparison_path": "outputs/style_memory/20261107T203556921818Z/comparison.json",
+      "comparison_sha256": "544c804a4030aa9fdbc03f00ae8f84f3c773dfdceaaf7bbc7a2c702bfc50e400",
+      "per_class_path": "outputs/style_memory/20261107T203556921818Z/per_class_recall.csv",
+      "improved_classes": 7,
+      "worsened_classes": 11,
+      "best_class": {
+        "model": "claude-opus-4-8",
+        "support": 150,
+        "recall_roberta_linear": 0.14,
+        "recall_roberta_prototype": 0.12,
+        "recall_style_linear": 0.26,
+        "recall_style_prototype": 0.1066666666666666,
+        "delta": 0.12
+      },
+      "worst_class": {
+        "model": "gpt-6-astra",
+        "support": 150,
+        "recall_roberta_linear": 0.7,
+        "recall_roberta_prototype": 0.1,
+        "recall_style_linear": 0.4866666666666667,
+        "recall_style_prototype": 0.0866666666666666,
+        "delta": -0.2133333333333332
+      },
+      "notebook_sha256": "85884e027847c5d25ef0979625f29caff1a2b745a9f06dd1edb7099e597d7734"
+    },
+    {
+      "key": "subspace",
+      "label": "Subespacio de prompt",
+      "notebook": "notebooks/prompt_subspace.ipynb",
+      "control": "RoBERTa + lineal",
+      "variant": "Proyección elegida",
+      "seeds": null,
+      "protocol": "nested2699",
+      "control_ba": 0.3300422570221228,
+      "variant_ba": 0.32818791946308723,
+      "delta": -0.0018543375590355793,
+      "interval": [
+        -0.010762117822520506,
+        0.007037037037037036
+      ],
+      "comparison_path": "outputs/prompt_subspace/20261107T204109691238Z/comparison.json",
+      "comparison_sha256": "8814a5ba563336162b1eafa01e9926d2895a3e12932c5d84b15a349f42256d1c",
+      "per_class_path": "outputs/prompt_subspace/20261107T204109691238Z/per_class_recall.csv",
+      "improved_classes": 8,
+      "worsened_classes": 8,
+      "best_class": {
+        "model": "kimi-k3",
+        "support": 150,
+        "recall_control": 0.3733333333333333,
+        "recall_projected": 0.4133333333333333,
+        "delta": 0.0399999999999999
+      },
+      "worst_class": {
+        "model": "claude-opus-4-6",
+        "support": 150,
+        "recall_control": 0.3933333333333333,
+        "recall_projected": 0.3466666666666667,
+        "delta": -0.0466666666666666
+      },
+      "notebook_sha256": "78fa976600fc85e35aed9eaf807c62a0a1e71d67a2b896067591e6969a161c93"
+    }
+  ]
+}

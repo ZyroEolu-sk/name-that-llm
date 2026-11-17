@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0040,Ideas históricas,Subespacio de prompt,Control propio de la fuente,33.00422570221228,32.818791946308714,-0.1854337559035579,-1.0762117822520507,0.7037037037037036,2.699 originales; 5 folds anidados,nan,outputs/prompt_subspace/20261107T204109691238Z/comparison.json

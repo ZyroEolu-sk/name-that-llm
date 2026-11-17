@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "selection_sha256": "4c2d4acaba54adc3052671fb6bd37e97bd162fbc40203b4459f404f151de2294",
+  "protocol_sha256": "64c0b30fcb250bd7fc8f11048dafbb39fb1a6b4e01c7237f51ee5cbd08308255",
+  "prediction_sha256": "3814659a057395f12209c02233d867dc877b35e7319bbdd4d4ebdc0c039001df",
+  "summary": [
+    {
+      "model": "adaboost",
+      "accuracy": 0.1925925925925926,
+      "balanced_accuracy": 0.19259259259259257,
+      "macro_f1": 0.18120988620193956,
+      "log_loss": 2.8878854345592324,
+      "correct": 104,
+      "delta_ba_pp": -17.037037037037038,
+      "ci_low_pp": -21.296296296296294,
+      "ci_high_pp": -12.777777777777777
+    },
+    {
+      "model": "catboost",
+      "accuracy": 0.32037037037037036,
+      "balanced_accuracy": 0.3203703703703703,
+      "macro_f1": 0.308100798361568,
+      "log_loss": 2.053794552078328,
+      "correct": 173,
+      "delta_ba_pp": -4.259259259259263,
+      "ci_low_pp": -7.962962962962955,
+      "ci_high_pp": -0.3703703703703709
+    },
+    {
+      "model": "lightgbm",
+      "accuracy": 0.3111111111111111,
+      "balanced_accuracy": 0.3111111111111111,
+      "macro_f1": 0.30562005532847336,
+      "log_loss": 2.386071920434518,
+      "correct": 168,
+      "delta_ba_pp": -5.185185185185182,
+      "ci_low_pp": -8.888888888888886,
+      "ci_high_pp": -1.2962962962962954
+    },
+    {
+      "model": "logistic",
+      "accuracy": 0.362962962962963,
+      "balanced_accuracy": 0.36296296296296293,
+      "macro_f1": 0.3614766685909723,
+      "log_loss": 2.2811242406051884,
+      "correct": 196,
+      "delta_ba_pp": 0.0,
+      "ci_low_pp": 0.0,
+      "ci_high_pp": 0.0
+    },
+    {
+      "model": "xgboost",
+      "accuracy": 0.29074074074074074,
+      "balanced_accuracy": 0.29074074074074074,
+      "macro_f1": 0.28182884669842984,
+      "log_loss": 2.284110353692189,
+      "correct": 157,
+      "delta_ba_pp": -7.222222222222219,
+      "ci_low_pp": -11.111111111111116,
+      "ci_high_pp": -2.962962962962956
+    },
+    {
+      "model": "pair_specialists",
+      "accuracy": 0.35185185185185186,
+      "balanced_accuracy": 0.35185185185185186,
+      "macro_f1": 0.35057728868078925,
+      "log_loss": 2.3157563738324285,
+      "correct": 190,
+      "delta_ba_pp": -1.1111111111111072,
+      "ci_low_pp": -2.4074074074074083,
+      "ci_high_pp": 0.18518518518518268
+    }
+  ],
+  "audit": {
+    "passed": true,
+    "rows": 540,
+    "models": 6,
+    "ids_labels_metrics_hashes_verified": true,
+    "scope": "CPU classification results independently recalculated; upstream supervised encoder and historical development reused"
+  }
+}

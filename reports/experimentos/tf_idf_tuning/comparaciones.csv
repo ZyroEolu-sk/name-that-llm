@@ -1,0 +1,2 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+TF-IDF tuning,Ajustar C y peso de palabras,Control propio de la fuente,30.70594084016902,31.00372856077554,0.2977877206065127,,,OOF incluye fold de selección; no confirmación independiente,nan,notebooks/artifacts/tfidf_tuning/run/metrics.json

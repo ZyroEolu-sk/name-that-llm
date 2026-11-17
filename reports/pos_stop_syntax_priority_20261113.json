@@ -1,0 +1,13 @@
+{
+  "status": "stopped_by_user",
+  "reason": "User requested stopping POS and prioritizing syntax with deeper head and dropout 0.25",
+  "checkpoint_step": 1980,
+  "selected_step": 900,
+  "best_development_ba": 0.2546296296296296,
+  "optimizer_and_rng_preserved": true,
+  "heldout_evaluated": false,
+  "cancelled_unstarted": [
+    "pos_only"
+  ],
+  "updated_utc": "2026-11-13T09:22:40.264570+00:00"
+}

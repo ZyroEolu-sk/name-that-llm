@@ -23,17 +23,48 @@ def text_hash(text):
     return hashlib.sha256(normalized.encode()).hexdigest()
 
 
-def make_prompts():
-    topics = json.loads((ROOT / "config/prompt_topics.json").read_text())
+# Versioned prompt plans. "v1" is the historical plan (seven topics, including
+# earth science); "v2" is the batch prepared on 2026-10-23 with six topics and no
+# earth-science prompts. Each plan keeps its own prefix so IDs never collide.
+PROMPT_PLANS = {
+    "v1": {"topics_file": "config/prompt_topics.json", "prefix": "aug_v1",
+           "prompts_file": "data/augmentation/prompts.csv"},
+    "v2": {"topics_file": "config/prompt_topics_v2.json", "prefix": "aug_v2",
+           "prompts_file": "data/augmentation/prompts_v2.csv"},
+}
+
+PROMPT_SUFFIX = ("Write one self-contained paragraph in English of approximately {words} words. "
+                 "Return only the paragraph, without a title or introductory remarks.")
+
+
+def _topics_path(plan, root):
+    # Fixture roots (tests) usually lack config/; fall back to the project's plan.
+    candidate = Path(root) / plan["topics_file"]
+    return candidate if candidate.is_file() else ROOT / plan["topics_file"]
+
+
+def make_prompts(version="v1", root=ROOT):
+    plan = PROMPT_PLANS[version]
+    topics = json.loads(_topics_path(plan, root).read_text())
     lengths = [50, 75, 100, 150, 200] * 10 + [125]
     random.Random(42).shuffle(lengths)
     assert len(topics) == len(lengths) == 51
     return pd.DataFrame([
-        {"prompt_id": f"aug_v1_{i:03d}", "topic": topic,
+        {"prompt_id": f"{plan['prefix']}_{i:03d}", "topic": topic,
          "target_words": words,
-         "prompt": f"{task} Write one self-contained paragraph in English of approximately {words} words. Return only the paragraph, without a title or introductory remarks."}
+         "prompt": f"{task} " + PROMPT_SUFFIX.format(words=words)}
         for i, ((topic, task), words) in enumerate(zip(topics, lengths), 1)
     ])
+
+
+def all_prompt_lookup(root=ROOT):
+    """prompt_id -> exact prompt text across every versioned plan whose topics exist."""
+    lookup = {}
+    for version, plan in PROMPT_PLANS.items():
+        if _topics_path(plan, root).is_file():
+            frame = make_prompts(version, root)
+            lookup.update(zip(frame.prompt_id, frame.prompt))
+    return lookup
 
 
 def read_jsonl(path):
@@ -80,14 +111,18 @@ def refresh(root=ROOT, incoming=None):
     assert train.id.is_unique and train.notna().all().all()
     labels = sorted(train.model.unique())
     originals = train.groupby("model").size().reindex(labels)
-    prompts = make_prompts()
-    prompt_lookup = dict(zip(prompts.prompt_id, prompts.prompt))
-    assert set(prompts.prompt_id).isdisjoint(train.prompt_id)
+    prompts = make_prompts("v1")
+    prompt_lookup = all_prompt_lookup(root)
+    assert set(prompt_lookup).isdisjoint(train.prompt_id)
     storage = root / "data/augmentation"
     reports = root / "reports/registry"
     storage.mkdir(parents=True, exist_ok=True)
     reports.mkdir(parents=True, exist_ok=True)
     prompts.to_csv(storage / "prompts.csv", index=False)
+    # Later plans are written to their own files; the historical v1 file is unchanged.
+    for version, plan in PROMPT_PLANS.items():
+        if version != "v1" and _topics_path(plan, root).is_file():
+            make_prompts(version, root).to_csv(root / plan["prompts_file"], index=False)
     accepted_path = storage / "accepted.jsonl"
     hashes = {text_hash(t) for t in pd.concat([train.text, test.text])}
     pairs, ids = set(), set(train.id) | set(test.id)

@@ -1,0 +1,2 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+Fusión,Qwen + TF-IDF distorsionado,Control propio de la fuente,47.40740740740741,47.77777777777777,0.3703703703703653,-0.7407407407407408,1.4814814814814816,540 originales,No mejora respecto a la fusión con TF-IDF sin distorsión,outputs/research_20261108/fusion/comparison.json

@@ -1,0 +1,28 @@
+{
+  "estado": "aprobado_y_guardado",
+  "url": "https://www.kaggle.com/code/asteriospanoras/0-702-which-llms-look-alike-error-map-and-ideas",
+  "copia_revision": "research/20261117/resource_review/error_map",
+  "sha256": "2963ba41d2043e9500f6d5e41ba260b62cea05d58e836f1f6644e3c967d8ae7d",
+  "notas": [
+    "Análisis TFIDF+SVC con5folds por prompt, separado de pipeline público0.702 del título. No presenta análisis de errores del ensemble0.702.",
+    "Autor comunica34% modelo exacto,70% familia,65% top3; especialista binario entre top2 baja aproximadamente34→32%. Resultados no reproducidos; notebook descargado sin outputs.",
+    "Simula agrupaciones incompletas/contaminadas: centrado con2 textos pierde4–6pp; asignación con18 gana~10pp pero con25% intrusos desaparece ganancia. Solo clasificador/protocolo autor, no diagnóstico confirmado del test.",
+    "Curva truncado por caracteres puede motivar comprobar cobertura real de tokens; no demuestra mismo efecto en Qwen ni descarta señales más allá de TFIDF.",
+    "Texto del autor exagera imposibilidad de separar modelos por texto y universaliza umbral0.01 LB; no adoptar esas conclusiones generales.",
+    "Solo lectura; no ejecutar pipeline adjunto ni reutilizar código sin revisar licencias."
+  ],
+  "prioridad": "alta",
+  "valoracion_usuario": "sí, consérvalo, es muy importante",
+  "carpeta": "recursos_concurso/11_mapa_errores_llm",
+  "guardado_utc": "2026-11-17T19:51:05.007907+00:00",
+  "ejecutado": false,
+  "licencia_codigo": "pendiente de verificar antes de reutilizar",
+  "autor": "Asterios Panoras (asteriospanoras)",
+  "comprobaciones_estado": "Propuestas registradas, no ejecutadas ni incorporadas automáticamente a campañas.",
+  "archivos_sha256": {
+    "0-702-which-llms-look-alike-error-map-and-ideas.ipynb": "2963ba41d2043e9500f6d5e41ba260b62cea05d58e836f1f6644e3c967d8ae7d",
+    "revision.json": "397ea97470575d0895b0a921d175be01993249eaad44f8725df5cb10fc10bfec",
+    "kernel-metadata.json": "aff647bc3a9782108d834ef95d77bcf716bbcbdbfb26631d28616ed64ccdbe17",
+    "hallazgos_y_comprobaciones.csv": "bb377305cd0ab8446045985680a4bed86dcf652c6c3b63693680af1208de7bc9"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "updated_utc": "2026-11-09T13:18:18.882158+00:00",
+  "file": "ideas-name-that-llm.html",
+  "previous_sha256": "8225086ee2886446a816fb8b02bc99edf9daee2f9a74dcf98dea14bb652661a8",
+  "current_sha256": "33c55c499ab681f88cb69e2bdecd291105ed7226c2829707b8f2b9b6dcdfc0a4",
+  "added_sections": [
+    24,
+    25,
+    26
+  ],
+  "fragment_mix_status": "idea_only_no_samples_created",
+  "evaluation": "Fold-local construction with all source prompt groups; official-original validation; repeat/crop controls; fixed optimizer budget.",
+  "existing_sections_preserved": true
+}

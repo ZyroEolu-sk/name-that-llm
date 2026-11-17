@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0043,Representaciones,distortion,Control propio de la fuente,31.039398458861537,34.79927914491673,3.759880686055184,2.5179737957135218,5.018530947054437,2 particiones × 5 folds anidados,nan,outputs/research_20261108/distortion/comparison.json

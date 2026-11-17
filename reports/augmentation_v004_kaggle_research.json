@@ -1,0 +1,85 @@
+{
+  "retrieved_utc": "2026-11-06T21:53:00Z",
+  "sources": [
+    {
+      "url": "https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool",
+      "version_documented": "v13, 2026-11-05",
+      "rows": 212623,
+      "per_model": {
+        "claude-fable-5": 12792,
+        "claude-opus-4-6": 9782,
+        "claude-opus-4-8": 10862,
+        "claude-opus-5": 8316,
+        "claude-sonnet-5": 11635,
+        "gemini-3.1-pro-preview": 9834,
+        "gemini-3.6-flash": 17543,
+        "gemini-3.7-flash": 3541,
+        "gemini-3.8-flash": 22508,
+        "glm-5.3": 11891,
+        "glm-5.3-flash": 12214,
+        "gpt-5.5": 12442,
+        "gpt-5.6-luna": 16752,
+        "gpt-5.6-sol": 13508,
+        "gpt-5.6-terra": 14201,
+        "gpt-6-astra": 10505,
+        "kimi-k3": 9731,
+        "qwen3.8-max": 4566
+      },
+      "license": "CC BY-SA 4.0",
+      "author_claims": [
+        "No official train copies or train-prompt answers in main pool",
+        "Provenance and proxy indicators retained",
+        "Gemini 3.7 main pool uses documented Vertex AI routes; unverified routes separated"
+      ],
+      "findings": {
+        "typography_matched_sampling_delta_balanced_accuracy": 0.0263,
+        "author_paired_prompt_ci": [
+          0.0119,
+          0.0393
+        ],
+        "limitation": "Authors experiments with Qwen3-1.7B, not results of our 14B classifier; the two-answer-per-prompt interval includes zero."
+      },
+      "downloaded_for_audit": [
+        "dataset-metadata.json",
+        "per_model.csv",
+        "sources.csv",
+        "dataq4_paired.csv"
+      ],
+      "main_corpus_used_in_current_experiment": false
+    },
+    {
+      "url": "https://www.kaggle.com/code/nishantdahal/two-stage-lora-part-two",
+      "relationship": "Original architecture and adapters of our latest submitted Qwen members",
+      "findings": [
+        "Qwen3-14B truncated to 27 layers, rank16 alpha32, 8-depth readout",
+        "More clean external data helped this authors recipe; direct mixing in stage two did not help their trials",
+        "EOS id 151643 required; tokenizer configs on Kaggle can differ"
+      ],
+      "notebook_saved": "outputs/augmentation_v004/research/two_stage/"
+    },
+    {
+      "url": "https://www.kaggle.com/code/lucasboesen/name-that-llm-train-lora24-s7",
+      "relationship": "Public trainable implementation of same-prompt triplets, plain and centered heads",
+      "adaptation": "Our script uses the 14B 27-layer metadata from our current member, not its 8B trunk."
+    },
+    {
+      "url": "https://www.kaggle.com/code/alexchilton/name-that-llm-0-669-all-public-what-failed",
+      "relationship": "Recent public ensemble and failed experiment record",
+      "findings": [
+        "Authors report 0.669 public leaderboard score, independently not reproduced here",
+        "Their nested offline CV overstated hidden-test performance",
+        "More backbones and forced one-author-per-topic assignments often hurt"
+      ],
+      "notebook_saved": "outputs/augmentation_v004/research/public_analysis/"
+    }
+  ],
+  "current_experiment": "Only our pilot_v004 synthetic data is added, to isolate its incremental effect. No fresh leaderboard submission.",
+  "gpu_quota_observed": {
+    "time_used_seconds": 23167.991,
+    "total_allowed_seconds": 21600,
+    "reserved_seconds": 0,
+    "refresh_utc": "2026-11-07T00:00:00Z",
+    "pay_to_scale": false
+  },
+  "next_data_experiment": "Audit source groups and duplicates before adding a balanced Open Pool subset; keep proxies and generation routes explicit. Prefer a separate sequential pretraining comparison."
+}

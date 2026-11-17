@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "research/20261117/generative_authors/core.py": "665a42e22dd627b761a1dd056288c34add15b44ecb28b7d49f180f2f8689238c",
+    "research/20261117/generative_authors/prepare.py": "8321caafc78d96971d48695b9605b584f5c9327ae16c89e2931b194631813d44",
+    "research/20261117/generative_authors/execute.py": "58f506d6f958bafb62c5648686f558b11da6f022d81fb3e02cf5af12622cdde8",
+    "research/20261117/generative_authors/check.py": "956939b0b32bdfdb56d41699dd3dccbc09937619afc004c0032cff0b590f0b40",
+    "research/20261117/generative_authors/build.py": "d0c49f8a49e89b3c7887f3c0a2b884b03993b33dab0deb478e35874c8c7f94d1",
+    "notebooks/convergencia/qwen_generativo_por_autor.ipynb": "906df1860024860726e8d060fee2fcb57b18b47bea2ed21a9079f686411e20a9"
+  }
+}

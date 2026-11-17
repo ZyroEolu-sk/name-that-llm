@@ -1,0 +1,254 @@
+{
+  "philosophy": [
+    [
+      "forgiveness_without_excuse",
+      "Discuss whether forgiving a wrong requires judging it less seriously, using an ordinary interpersonal example."
+    ],
+    [
+      "moral_aggregation",
+      "Discuss whether many small benefits to different people can justify imposing a serious burden on one person."
+    ],
+    [
+      "epistemic_circularity",
+      "Discuss the difficulty of defending the reliability of reasoning without already relying on reasoning."
+    ],
+    [
+      "authenticity_and_change",
+      "Discuss whether deliberately changing your personality can be an authentic choice."
+    ],
+    [
+      "rights_and_waiver",
+      "Discuss why some rights can be voluntarily waived while others might remain binding despite consent."
+    ],
+    [
+      "historical_injustice",
+      "Discuss whether people who did not commit a historical injustice can nevertheless have duties to repair its continuing effects."
+    ],
+    [
+      "counterfactual_causation",
+      "Discuss how asking what would have happened otherwise can help identify a cause, and explain one limitation."
+    ],
+    [
+      "friendship_partiality",
+      "Discuss whether giving special priority to a friend conflicts with treating people as moral equals."
+    ],
+    [
+      "conceptual_engineering",
+      "Discuss whether improving a familiar concept can be more useful than trying to discover its single correct definition."
+    ],
+    [
+      "rational_hope",
+      "Discuss whether it can be rational to hope for an outcome that you reasonably believe is unlikely."
+    ]
+  ],
+  "physics": [
+    [
+      "capillary_rise",
+      "Explain why water can rise in a narrow tube against gravity and why the final height depends on the tube."
+    ],
+    [
+      "coriolis_deflection",
+      "Explain why motion looks deflected in a rotating reference frame and why this does not require a new interaction between objects."
+    ],
+    [
+      "magnetic_hysteresis",
+      "Explain why the magnetization of a material can depend on its earlier exposure to magnetic fields."
+    ],
+    [
+      "standing_wave_nodes",
+      "Explain how a vibrating string can have points that remain still while nearby points oscillate strongly."
+    ],
+    [
+      "thermal_expansion_gaps",
+      "Explain why a bridge needs room to expand when heated and how constrained expansion can create stress."
+    ],
+    [
+      "polarization_filters",
+      "Explain why rotating one of two polarizing filters changes the amount of transmitted light."
+    ],
+    [
+      "terminal_fall_speed",
+      "Explain why a falling object can approach a constant speed even though gravity continues to act."
+    ],
+    [
+      "bernoulli_pressure",
+      "Explain how pressure and speed are related along a streamline in an ideal steady flow, including the assumptions that limit this explanation."
+    ],
+    [
+      "latent_heat_transition",
+      "Explain why supplying energy to a melting solid need not immediately raise its temperature."
+    ],
+    [
+      "quantum_uncertainty",
+      "Explain why quantum uncertainty about position and momentum is more than ordinary inaccuracy in measuring instruments."
+    ]
+  ],
+  "mathematics": [
+    [
+      "inclusion_exclusion",
+      "Explain how inclusion and exclusion corrects double counting when finding the size of a union of overlapping sets."
+    ],
+    [
+      "fixed_point_interval",
+      "Explain why a continuous function that maps a closed interval into itself must have a fixed point."
+    ],
+    [
+      "prime_factor_uniqueness",
+      "Explain what unique prime factorization says and why allowing the factors in different orders does not contradict uniqueness."
+    ],
+    [
+      "simpson_reversal",
+      "Explain how an association can reverse when two groups of data are combined, using a simple hypothetical comparison."
+    ],
+    [
+      "rank_nullity",
+      "Explain how the dimension of a linear map’s kernel relates to the number of independent output directions."
+    ],
+    [
+      "countable_rationals",
+      "Explain how the rational numbers can be listed despite there being infinitely many between any two distinct rational numbers."
+    ],
+    [
+      "invariant_puzzle",
+      "Explain how a quantity preserved by every allowed move can prove that a puzzle position is unreachable."
+    ],
+    [
+      "bayesian_odds",
+      "Explain how likelihood ratios update prior odds and why the same evidence need not give everyone the same posterior probability."
+    ],
+    [
+      "compactness_cover",
+      "Explain the idea of a finite subcover and how it distinguishes a closed bounded interval from an open interval."
+    ],
+    [
+      "random_walk_return",
+      "Explain why the expected position of a symmetric random walk can remain zero while its typical distance from the origin grows."
+    ]
+  ],
+  "biology": [
+    [
+      "mycorrhizal_exchange",
+      "Explain how a plant and a mycorrhizal fungus exchange resources and why the benefits depend on environmental conditions."
+    ],
+    [
+      "bottleneck_diversity",
+      "Explain how a temporary population bottleneck can leave lasting effects on genetic diversity after population size recovers."
+    ],
+    [
+      "action_potential_threshold",
+      "Explain how an excitable cell produces an action potential after its membrane potential crosses a threshold."
+    ],
+    [
+      "stomatal_tradeoff",
+      "Explain why opening leaf stomata helps carbon uptake but can create a water-loss problem."
+    ],
+    [
+      "maternal_effects",
+      "Explain how a mother’s environment can influence her offspring without requiring a change in their DNA sequence."
+    ],
+    [
+      "endosymbiotic_origin",
+      "Explain how features of mitochondria support an origin involving a formerly independent organism."
+    ],
+    [
+      "kin_selection",
+      "Explain how helping relatives can sometimes increase the spread of inherited traits even when helping is personally costly."
+    ],
+    [
+      "negative_frequency_selection",
+      "Explain how being rare can give a biological variant a selective advantage that declines as it becomes common."
+    ],
+    [
+      "wound_healing_phases",
+      "Explain how inflammation, tissue formation and remodeling contribute different functions during wound healing."
+    ],
+    [
+      "metapopulation_rescue",
+      "Explain how movement between habitat patches can help a species persist despite local population extinctions."
+    ]
+  ],
+  "computing": [
+    [
+      "write_ahead_logging",
+      "Explain how writing a log before changing stored data helps a database recover after a crash."
+    ],
+    [
+      "consistent_hashing",
+      "Explain how consistent hashing can reduce data movement when a distributed storage system gains or loses a server."
+    ],
+    [
+      "optimistic_concurrency",
+      "Explain how optimistic concurrency control detects conflicting updates and why an operation may need to be retried."
+    ],
+    [
+      "content_addressing",
+      "Explain how naming stored objects by a hash of their contents supports deduplication and integrity checks."
+    ],
+    [
+      "tail_call_elimination",
+      "Explain how a tail call can sometimes reuse the current stack frame and why this differs from general recursion."
+    ],
+    [
+      "snapshot_isolation",
+      "Explain how snapshot isolation lets a transaction read a stable view while still allowing some anomalies between concurrent transactions."
+    ],
+    [
+      "bounded_model_checking",
+      "Explain how exploring executions up to a fixed bound can find software bugs and why passing the check is not a general proof of correctness."
+    ],
+    [
+      "merkle_trees",
+      "Explain how a Merkle tree makes it possible to verify that one item belongs to a large collection without sending every item."
+    ],
+    [
+      "capability_security",
+      "Explain how possessing an unforgeable capability can authorize access to a resource and how delegation works in this approach."
+    ],
+    [
+      "vector_clocks",
+      "Explain how vector clocks help distinguish causal ordering from concurrent events in a distributed system."
+    ]
+  ],
+  "creative": [
+    [
+      "station_lost_glove",
+      "Write a scene in which a station attendant opens the lost-property cupboard and finds every missing glove arranged in pairs except their own."
+    ],
+    [
+      "glasshouse_rain",
+      "Write a scene in which a gardener hears rain inside a locked glasshouse during a cloudless afternoon."
+    ],
+    [
+      "bookbinder_margin",
+      "Write a scene in which a bookbinder repairing an atlas discovers a penciled route through the town where they grew up."
+    ],
+    [
+      "mountain_bell",
+      "Write a scene in which a mountain village prepares to ring a bell that has remained silent for a generation."
+    ],
+    [
+      "laundrette_note",
+      "Write a scene in which two strangers at a late-night laundrette realize they have found opposite halves of the same handwritten note."
+    ],
+    [
+      "harbor_lantern",
+      "Write a scene in which a harbor worker must decide whether to extinguish a lantern that an absent sailor once asked them to keep lit."
+    ],
+    [
+      "violin_case",
+      "Write a scene in which a retired musician opens a borrowed violin case and finds something that makes performing suddenly difficult."
+    ],
+    [
+      "cinema_ticket",
+      "Write a scene in which a cinema cashier receives a ticket for a screening that will not happen for another twenty years."
+    ],
+    [
+      "snowed_in_archive",
+      "Write a scene in which two archivists snowed into their workplace discover that they remember the same photograph differently."
+    ],
+    [
+      "repair_cafe_cup",
+      "Write a scene in which a volunteer at a repair cafe tries to mend a chipped cup while its owner explains why the missing piece matters."
+    ]
+  ]
+}

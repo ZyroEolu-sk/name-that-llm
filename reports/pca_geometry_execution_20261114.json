@@ -1,0 +1,110 @@
+{
+  "status_at_write": {
+    "phase": "extracting",
+    "pid": 5479,
+    "utc": "2026-11-14T10:22:08.901054+00:00",
+    "completed": 901,
+    "total": 2699,
+    "elapsed_seconds": 100.48043683000014
+  },
+  "live_state": "outputs/pca_geometry_v1/state.json",
+  "notebook": "notebooks/convergencia/pca_angulos_fc.ipynb",
+  "campaign": "outputs/pca_geometry_v1",
+  "authorized": "User requested all PCA/angle/FC ideas and derived ideas",
+  "planned_families": 24,
+  "planned_trials": 62,
+  "fc_fits": 20,
+  "neighbor_configurations": 42,
+  "seed": 44,
+  "automatic_extra_seeds": false,
+  "frozen_encoder": "outputs/ideas_convergence_v1/originals/control_seed44/selected.pt",
+  "encoder_training": false,
+  "layers": [
+    19,
+    20,
+    21,
+    22
+  ],
+  "splits": {
+    "fit": 1727,
+    "dev": 432,
+    "holdout": 540
+  },
+  "checks": {
+    "cpu_checks": {
+      "passed": true,
+      "exact_svd": true,
+      "scipy_angles": true,
+      "sign_invariance": true,
+      "subspace_rotation_invariance": true,
+      "zero_rank": true
+    },
+    "implementation_checks": {
+      "passed": true,
+      "exact_geometry": true,
+      "same_prompt_excluded": true,
+      "deterministic_checkpoint_resume": true,
+      "fc_backward_update": true,
+      "fit_only_preprocessing": true,
+      "feature_sign_invariance": true
+    },
+    "gpu_preflight": {
+      "passed": true,
+      "real_gpu": true,
+      "texts": 4,
+      "frozen_encoder": true,
+      "final_layer_verified": true,
+      "exact_cpu_svd_verified": true,
+      "allocated_peak_gib": 0.6164660453796387
+    },
+    "pipeline": {
+      "passed": true,
+      "families": 24,
+      "trials": 62,
+      "all_feature_routes": true,
+      "development_selection": true,
+      "holdout_alignment": true,
+      "paired_intervals": true,
+      "scope": "Synthetic orchestration; does not replace real training or holdout results."
+    }
+  },
+  "implementation_sha256": "86967c11ab64f9d05bd69abf0b5986ba44b72839a07891a6d25091af82a6d198",
+  "notes": [
+    "PCA and scalers use fit only; per-text PCA uses its own tokens.",
+    "Angular reference features exclude all same-prompt fit responses.",
+    "Historical holdout and reused development: exploratory, not independent confirmation.",
+    "Twenty small CPU FC heads; no new ModernBERT finetuning.",
+    "FP32 exact PCA, BF16 frozen encoder; fixed Qwen blend only."
+  ],
+  "status": "complete",
+  "completed_state": {
+    "phase": "complete",
+    "pid": 5479,
+    "utc": "2026-11-14T10:28:25.418820+00:00",
+    "families": 24,
+    "total_trials": 62
+  },
+  "final_audit": {
+    "passed": true,
+    "families": 24,
+    "trials": 62,
+    "fc_fits": 20,
+    "neighbor_configurations": 42,
+    "all_predictions_aligned": true,
+    "holdout_metrics_recomputed": true,
+    "checkpoint_and_code_unchanged": true,
+    "general_reader_rows": 48,
+    "max_probability_sum_error": 2.762293433988816e-07,
+    "max_ensemble_ce_difference_after_float64_renormalization": 5.743101993971322e-09,
+    "probability_warning": "Mixed float32/float64 roundoff only; normalized recomputation leaves every prediction unchanged.",
+    "stop_reasons": {
+      "closed_form": 42,
+      "development_plateau": 20
+    }
+  },
+  "results": "outputs/pca_geometry_v1/results.json",
+  "angular_diagnostics": "outputs/pca_geometry_v1/angular_diagnostics.json",
+  "best_observed_individual": "last4_pca_neighbors",
+  "qwen_accuracy": 0.5,
+  "conclusion": "Small exploratory individual gains; no mixture beats Qwen alone. No automatic extra seeds."
+}

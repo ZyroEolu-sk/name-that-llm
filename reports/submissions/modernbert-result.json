@@ -1,0 +1,100 @@
+{
+  "competition": "name-that-llm",
+  "submission_id": 57536261,
+  "submitted_at_utc": "2026-10-22T19:32:15.617000Z",
+  "status": "pending",
+  "public_score": null,
+  "kernel": "shengkaizhu/name-that-llm-modernbert-weights-inference",
+  "kernel_version": 1,
+  "kernel_url": "https://www.kaggle.com/code/shengkaizhu/name-that-llm-modernbert-weights-inference",
+  "weights_dataset": "shengkaizhu/name-that-llm-modernbert-weights",
+  "weights_dataset_version": 1,
+  "training_kernel": "shengkaizhu/name-that-llm-modernbert-retry",
+  "training_kernel_version": 1,
+  "model_id": "answerdotai/ModernBERT-large",
+  "revision": "45bb4654a4d5aaff24dd11d4781fa46d39bf8c13",
+  "fine_tuning_performed": true,
+  "fine_tuning_type": "full",
+  "training_rows": 2699,
+  "epochs": 5,
+  "gpu": "Tesla T4",
+  "selected_candidate": "blend",
+  "neural_weight": 0.75,
+  "validation": "Fold 0 selects epochs and blend; fold 1 checks fixed recipe. Both grouped by prompt_id.",
+  "validation_comparison": [
+    {
+      "candidate": "tfidf",
+      "neural_weight": 0.0,
+      "fold0": 0.29259259259259257,
+      "fold1": 0.2981481481481481,
+      "mean_balanced_accuracy": 0.29537037037037034,
+      "selected": false
+    },
+    {
+      "candidate": "modernbert",
+      "neural_weight": 1.0,
+      "fold0": 0.3333333333333333,
+      "fold1": 0.3685185185185186,
+      "mean_balanced_accuracy": 0.350925925925926,
+      "selected": false
+    },
+    {
+      "candidate": "blend",
+      "neural_weight": 0.75,
+      "fold0": 0.37592592592592594,
+      "fold1": 0.4129629629629629,
+      "mean_balanced_accuracy": 0.39444444444444443,
+      "selected": true
+    }
+  ],
+  "weights_sha256": "2e4f8cd2aed2e0bda4604ca1f0ac3f98988427c7d9870504179d47ac1474c0b6",
+  "input_sha256": {
+    "train.csv": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+    "test.csv": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57"
+  },
+  "notebook": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+  "notebook_sha256": "e6e4d8c6e8a064833c73a4a5ab07a3665ffe08ad671ad9b820f64518a5dae1ce",
+  "training_notebook": "notebooks/modernbert_large.ipynb",
+  "training_source_sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be",
+  "saved_inference_manifest": {
+    "rows": 3,
+    "selected_candidate": "blend",
+    "neural_weight": 0.75,
+    "fine_tuning_in_training": "full",
+    "fine_tuning_during_inference": false,
+    "weights_sha256": "2e4f8cd2aed2e0bda4604ca1f0ac3f98988427c7d9870504179d47ac1474c0b6",
+    "recipe_sha256": "0cc14e6db34c4bdc159b02f9313c81434556ac2e28dc87481e5b2e926c0dd01f",
+    "training_metrics_sha256": "63b6697dc08c9e7c2b93c29339bffcd657711dc5c119b5c2db67143d98874e21",
+    "test_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
+    "submission_sha256": "0d135ca201e2944ed92156883d063d23f9c80f867c446d63600b97103487735a",
+    "sample_predictions_reproduced": true,
+    "device": "Tesla T4",
+    "versions": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.16.1",
+      "scikit-learn": "1.6.1",
+      "pandas": "2.3.3",
+      "numpy": "2.1.3",
+      "pyarrow": "23.0.1"
+    }
+  },
+  "local_reload_verification": {
+    "device": "cpu",
+    "purpose": "Reload verification on 3 sample rows; training used Kaggle GPU.",
+    "predictions_reproduced": true,
+    "max_absolute_neural_logit_difference": 0.13062715530395508,
+    "max_absolute_blend_score_difference": 0.029673541816774368,
+    "neural_scores_within_strict_tolerance": false,
+    "blend_scores_within_strict_tolerance": true,
+    "note": "CPU FP32 and a newer Transformers version; numeric equivalence is not assumed. Kaggle inference separately checks the original GPU recipe.",
+    "rtol": 0.003,
+    "atol": 0.03,
+    "torch": "2.10.0+cu128",
+    "transformers": "5.19.0"
+  },
+  "validation_artifacts_verified": true,
+  "folds_reproduced_with_scikit_learn": "1.6.1",
+  "previous_best_public_score": 0.302,
+  "bert_mini_public_score": 0.269,
+  "remaining_submissions_after_submit": 3
+}

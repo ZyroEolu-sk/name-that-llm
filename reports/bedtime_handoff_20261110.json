@@ -1,0 +1,87 @@
+{
+  "saved_utc": "2026-11-10T21:33:55.823640+00:00",
+  "reason": "User going to sleep; preserve progress and keep authorized queue running",
+  "training": {
+    "status": "training",
+    "condition": "originals",
+    "arm": "conv_transformer",
+    "seed": 44,
+    "step": 1820,
+    "best_development_ba": 0.33564814814814814,
+    "plateau": {
+      "anchor": 0.33564814814814814,
+      "bad": 4,
+      "reductions": 0
+    },
+    "completed": 19,
+    "total": 45,
+    "pid": 74899,
+    "updated_utc": "2026-11-10T21:33:50.065041+00:00",
+    "maximum_steps": 12000
+  },
+  "queue": {
+    "status": "executing_notebook",
+    "job": {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "prepared"
+    },
+    "number": 20,
+    "local_jobs": 31,
+    "pid": 69344,
+    "updated_utc": "2026-11-10T21:16:13.149982+00:00"
+  },
+  "remote": {
+    "42": {
+      "kernel": "shengkaizhu/ntl-convergence-originals-seed-42-v1",
+      "status": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\nshengkaizhu/ntl-convergence-originals-seed-42-v1 has status \"KernelWorkerStatus.CANCEL_ACKNOWLEDGED\"",
+      "returncode": 0
+    },
+    "43": {
+      "kernel": "shengkaizhu/ntl-convergence-originals-seed-43-v1",
+      "status": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\nshengkaizhu/ntl-convergence-originals-seed-43-v1 has status \"KernelWorkerStatus.RUNNING\"",
+      "returncode": 0
+    },
+    "updated_utc": "2026-11-10T21:33:28.900253+00:00"
+  },
+  "notifications": {
+    "seen": [
+      "augmentation_5512/control_seed42",
+      "augmentation_5512/style_seed42",
+      "augmentation_5512/memory_seed42",
+      "augmentation_5512/triplet_seed42",
+      "augmentation_5512/cnn_seed42",
+      "augmentation_5512/conv_transformer_seed42",
+      "augmentation_5512/subspace_seed42",
+      "augmentation_5512/control_seed43",
+      "augmentation_5512/style_seed43",
+      "augmentation_5512/memory_seed43",
+      "augmentation_5512/triplet_seed43",
+      "augmentation_5512/cnn_seed43",
+      "augmentation_5512/conv_transformer_seed43",
+      "augmentation_5512/subspace_seed43",
+      "originals/control_seed44",
+      "originals/style_seed44",
+      "originals/memory_seed44",
+      "originals/triplet_seed44",
+      "originals/cnn_seed44"
+    ],
+    "status": "monitoring",
+    "baseline_reason": "Dos ajustes ya comunicados antes de pedir avisos.",
+    "pid": 30717,
+    "updated_utc": "2026-11-10T21:33:47.331015+00:00",
+    "completed": 19,
+    "total": 45
+  },
+  "campaign_total": 45,
+  "checkpoint": "outputs/ideas_convergence_v1/originals/conv_transformer_seed44/resume.pt",
+  "checkpoint_step": 1800,
+  "checkpoint_has_model_optimizer_rng": true,
+  "policy": "Stop each fit on development plateau; do not add repeats with paired mean gain below 1 pp; retain controls and started fits",
+  "resume": "Inspect real processes and locks before launch. If dispatcher absent: /home/sheng/venvs/ml/bin/python -u research/20261110/convergence/execute_queue.py. Do not rerun preparation build.py. Existing checkpoints resume automatically.",
+  "priority_trials": "All three complete; see outputs/priority_word_perturbations_v1/comparisons.json",
+  "kaggle_notes": "Live progress: kaggle kernels logs --follow OWNER/SLUG. Remote time cap may leave partial runs; preserve available outputs, do not repeat completed models. See convergence_remote_live_completed_20261110.json. OAuth was refreshed; no credentials recorded here."
+}

@@ -1,0 +1,72 @@
+{
+  "batch_id": "codex_v002",
+  "label_status": "experimental_configured_model",
+  "status": "generated_and_validated",
+  "started_at": "2026-10-23T22:09:24.412459+00:00",
+  "finished_at": "2026-10-23T22:14:59.188859+00:00",
+  "codex_version": "codex-cli 0.164.0",
+  "model_identity_evidence": "Exact model ID on `codex exec -m`; Codex rollout records the configured model (thread_settings, turn_context) and server item IDs (msg_/rs_), but no server-returned model name. Not verified by provider metadata.",
+  "unavailable_models": {
+    "gpt-5.5": "Codex CLI 0.164.0 with a ChatGPT account returns 400: model not supported"
+  },
+  "per_model": {
+    "gpt-5.6-luna": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "accepted": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "configured_models_seen": [
+        "gpt-5.6-luna"
+      ],
+      "word_count_min": 47,
+      "word_count_max": 216
+    },
+    "gpt-5.6-sol": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "accepted": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "configured_models_seen": [
+        "gpt-5.6-sol"
+      ],
+      "word_count_min": 48,
+      "word_count_max": 221
+    },
+    "gpt-5.6-terra": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "accepted": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "configured_models_seen": [
+        "gpt-5.6-terra"
+      ],
+      "word_count_min": 46,
+      "word_count_max": 217
+    },
+    "gpt-6-astra": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "accepted": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "configured_models_seen": [
+        "gpt-6-astra"
+      ],
+      "word_count_min": 48,
+      "word_count_max": 218
+    }
+  },
+  "totals": {
+    "requested": 200,
+    "accepted": 200,
+    "quarantined": 0
+  },
+  "not_done": [
+    "not ingested into data/augmentation/accepted.jsonl",
+    "all_data.csv not rebuilt",
+    "no Kaggle submission"
+  ]
+}

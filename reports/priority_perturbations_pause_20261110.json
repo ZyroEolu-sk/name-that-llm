@@ -1,0 +1,19 @@
+{
+  "paused_job": {
+    "condition": "originals",
+    "arm": "triplet",
+    "seed": 44,
+    "host": "local",
+    "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+    "status": "prepared"
+  },
+  "previous_dispatcher_pid": 67731,
+  "previous_training_pid": 67742,
+  "last_reported_step": 1100,
+  "checkpoint": "outputs/ideas_convergence_v1/originals/triplet_seed44/resume.pt",
+  "reason": "Priorizar permutación y omisión de palabras a petición del usuario.",
+  "resume_after_priority": true,
+  "checkpoint_step": 1080,
+  "checkpoint_epoch": 18,
+  "checkpoint_verified_optimizer_and_rng": true
+}

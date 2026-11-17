@@ -1,0 +1,16 @@
+{
+  "batch_id": "claude_code_v002",
+  "batch_dir": "data/generated/claude_code_v002",
+  "topics_file": "config/prompt_topics_v2.json",
+  "prompts_file": "data/augmentation/prompts_v2.csv",
+  "prompt_prefix": "aug_v2",
+  "excluded_topics": ["earth"],
+  "length_cycle": [50, 75, 100, 150, 200],
+  "length_repetitions": 10,
+  "extra_lengths": [125],
+  "shuffle_seed": 42,
+  "shared_prompts": 50,
+  "extra_prompt_models": ["claude-fable-5"],
+  "requested_models": ["claude-opus-4-6", "claude-opus-4-8", "claude-opus-5", "claude-sonnet-5", "claude-fable-5"],
+  "interface": "claude-code-cli"
+}

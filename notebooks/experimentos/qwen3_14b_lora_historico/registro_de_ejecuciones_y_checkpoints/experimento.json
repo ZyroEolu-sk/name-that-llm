@@ -1,0 +1,14 @@
+{
+  "baseline": "qwen3_14b_lora_historico",
+  "baseline_label": "Qwen3-14B LoRA histórico (27 bloques)",
+  "family": "Registro de ejecuciones y checkpoints",
+  "status": "Detalle de ejecución; no implica resultado final",
+  "controls": [],
+  "results": 0,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 11,
+  "original_implementations": [],
+  "implementation_note": "No se ha localizado en esta ficha una implementación exacta independiente; se enlazan las fuentes verificables del resultado. No se inventa una receta ni se atribuye un entrenamiento propio a una auditoría externa.",
+  "sources": []
+}

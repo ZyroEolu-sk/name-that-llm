@@ -1,0 +1,21 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "Ensemble ModernBERT sin augmentation",
+  "status": "Resultados registrados",
+  "controls": [
+    "uniform",
+    "Control propio de la fuente"
+  ],
+  "results": 3,
+  "comparisons": 2,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/validacion_ideas_augmentation.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/ensemble_sin_augmentation_results.json"
+  ]
+}

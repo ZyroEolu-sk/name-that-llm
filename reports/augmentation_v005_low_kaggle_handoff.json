@@ -1,0 +1,19 @@
+{
+  "phase": "remote_complete",
+  "updated_utc": "2026-11-07T12:17:45.785062+00:00",
+  "kernel": "shengkaizhu/ntl-qwen14b-augmentation-v005-low",
+  "private_dataset": "shengkaizhu/ntl-private-augmentation-v005-low-inputs",
+  "kernel_directory": "notebooks/kaggle/augmentation_v005_low",
+  "input_directory": "outputs/augmentation_v005_low/kaggle_input",
+  "payload_sha256": "da022c1a67321afbc251d6ff612b4472583ae7b6d0031d3043d9361e7aa4fd16",
+  "cohort": {
+    "original_fit_rows": 2159,
+    "validation_rows": 540,
+    "extra_fit_rows": 654,
+    "excluded_rows": 146
+  },
+  "proxy_rows": 0,
+  "comparison_limit": "Versus v004, both reasoning and response realizations change, and 46 surrogate training targets are removed. This does not identify reasoning as the sole cause.",
+  "url": "https://www.kaggle.com/code/shengkaizhu/ntl-qwen14b-augmentation-v005-low-reasoning",
+  "results_directory": "outputs/augmentation_v005_low/kaggle_results"
+}

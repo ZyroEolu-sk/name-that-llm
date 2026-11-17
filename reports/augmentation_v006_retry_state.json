@@ -1,0 +1,475 @@
+{
+  "routes": {
+    "pilot_v006_six_areas:claude-fable-5": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "claude-fable-5",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:claude-opus-4-6": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "claude-opus-4-6",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:claude-opus-4-8": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "claude-opus-4-8",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:claude-opus-5": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "claude-opus-5",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:claude-sonnet-5": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "claude-sonnet-5",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:gemini-3.1-pro-preview": {
+      "attempts": 48,
+      "failure_streak": 1,
+      "model": "gemini-3.1-pro-preview",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 208,
+      "target": 240,
+      "category": "rate_limit_backoff",
+      "failure_fingerprint": "e10ddd08a39fd90dc7e0515f3233ed3712917ef38136f823f5eb8dad4e8e5808",
+      "next_attempt_utc": "2026-11-16T14:30:39.544000+00:00",
+      "status": "inspect_pending",
+      "launched_utc": "2026-11-16T14:30:48.834467+00:00",
+      "accepted_at_launch": 208,
+      "next_format_retry_utc": "2026-11-16T16:30:48.834467+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_gemini-3.1-pro-preview_20261116T143048834467Z.log",
+      "pid": 33941,
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T14:35:11.214353+00:00",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "pending_ids": [
+        "gemini-3.1-pro-preview__aug_v6_210"
+      ],
+      "reason": "Timed out; request remains pending. Inspect the browser before any retry.",
+      "reviewed_pending_skipped": [
+        "gemini-3.1-pro-preview__aug_v6_164"
+      ]
+    },
+    "pilot_v006_six_areas:gemini-3.6-flash": {
+      "attempts": 21,
+      "failure_streak": 2,
+      "model": "gemini-3.6-flash",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "category": "rate_limit_backoff",
+      "failure_fingerprint": "a6db17e3a98836c38befdf89170988e335724811ee0f1dce790acd7bb60b5887",
+      "next_attempt_utc": "2026-11-14T00:11:38.947246+00:00",
+      "status": "complete",
+      "launched_utc": "2026-11-13T22:11:38.947246+00:00",
+      "accepted_at_launch": 239,
+      "next_format_retry_utc": "2026-11-14T00:11:38.947246+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_gemini-3.6-flash_20261113T221138947246Z.log",
+      "pid": 136487,
+      "exit_code": 0,
+      "finished_utc": "2026-11-13T22:12:41.531912+00:00"
+    },
+    "pilot_v006_six_areas:gemini-3.7-flash": {
+      "attempts": 9,
+      "failure_streak": 1,
+      "model": "gemini-3.7-flash",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 190,
+      "target": 240,
+      "category": "capacity_backoff",
+      "failure_fingerprint": "d0f4e88f7e335a775e35b6b3e94efb068a96783051f8c3fb633701c6ca7d3796",
+      "next_attempt_utc": "2026-11-17T14:47:20.460000+00:00",
+      "status": "inspect_pending",
+      "launched_utc": "2026-11-17T14:47:25.250650+00:00",
+      "accepted_at_launch": 190,
+      "next_format_retry_utc": "2026-11-17T16:47:25.250650+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_gemini-3.7-flash_20261117T144725250650Z.log",
+      "pid": 74017,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T14:57:08.809742+00:00",
+      "pending_ids": [
+        "gemini-3.7-flash__aug_v6_216"
+      ],
+      "reviewed_pending_skipped": [
+        "gemini-3.7-flash__aug_v6_101"
+      ],
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      }
+    },
+    "pilot_v006_six_areas:gemini-3.8-flash": {
+      "attempts": 24,
+      "failure_streak": 7,
+      "model": "gemini-3.8-flash",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 234,
+      "target": 240,
+      "category": "capacity_backoff",
+      "failure_fingerprint": "bafcbfc805b10186fa748f303e2ad8d7266dac836bfecbde3e0ddbea2a13ebe5",
+      "next_attempt_utc": "2026-11-16T13:18:08.202000+00:00",
+      "status": "inspect_pending",
+      "launched_utc": "2026-11-16T13:18:11.562202+00:00",
+      "accepted_at_launch": 234,
+      "next_format_retry_utc": "2026-11-16T15:18:11.562202+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_gemini-3.8-flash_20261116T131811562202Z.log",
+      "pid": 29461,
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T13:22:33.875177+00:00",
+      "reason": "error Model isn't available right now. Please wait a minute and try again.",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "pending_ids": [
+        "gemini-3.8-flash__aug_v6_003"
+      ],
+      "reviewed_pending_skipped": [
+        "gemini-3.8-flash__aug_v6_063"
+      ]
+    },
+    "pilot_v006_six_areas:glm-5.3": {
+      "attempts": 5,
+      "failure_streak": 0,
+      "model": "glm-5.3",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 7,
+      "target": 240,
+      "category": "capacity_backoff",
+      "failure_fingerprint": "4e2ee658e07e62f1f83d0c0d3672104a7aac057ca13c2b9d1d5b764a72261200",
+      "next_attempt_utc": "2026-11-16T11:13:47.351000+00:00",
+      "status": "inspect_pending",
+      "launched_utc": "2026-11-16T11:17:12.506126+00:00",
+      "accepted_at_launch": 7,
+      "next_format_retry_utc": "2026-11-16T11:49:12.506126+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_glm-5.3_20261116T111712506126Z.log",
+      "pid": 14870,
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T11:17:28.229767+00:00",
+      "pending_ids": [
+        "glm-5.3__aug_v6_009"
+      ],
+      "reviewed_pending_skipped": [
+        "glm-5.3__aug_v6_008"
+      ],
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      }
+    },
+    "pilot_v006_six_areas:glm-5.3-flash": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "glm-5.3-flash",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 223,
+      "target": 240,
+      "status": "inspect_pending",
+      "pending_ids": [
+        "glm-5.3-flash__aug_v6_225"
+      ],
+      "reviewed_pending_skipped": [
+        "glm-5.3-flash__aug_v6_007"
+      ]
+    },
+    "pilot_v006_six_areas:gpt-5.5": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "gpt-5.5",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 0,
+      "target": 240,
+      "category": "access_change_required",
+      "status": "access_change_required",
+      "reason": [
+        "turn_not_completed",
+        "agent_messages_0",
+        "missing_response_id",
+        "word_count_out_of_range"
+      ],
+      "reviewed_pending_skipped": [],
+      "pending_ids": [
+        "gpt-5.5__aug_v6_001"
+      ]
+    },
+    "pilot_v006_six_areas:gpt-5.6-luna": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "gpt-5.6-luna",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:gpt-5.6-sol": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "gpt-5.6-sol",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:gpt-5.6-terra": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "gpt-5.6-terra",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:gpt-6-astra": {
+      "attempts": 0,
+      "failure_streak": 0,
+      "model": "gpt-6-astra",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 240,
+      "target": 240,
+      "status": "complete"
+    },
+    "pilot_v006_six_areas:kimi-k3": {
+      "attempts": 134,
+      "failure_streak": 133,
+      "model": "kimi-k3",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 0,
+      "target": 240,
+      "category": "capacity_backoff",
+      "failure_fingerprint": "98ff7200e3ba22181a78b0a0dbf21fb4f949fbf7a9a22484ee8cec2b806658d2",
+      "next_attempt_utc": "2026-11-17T21:34:03.742000+00:00",
+      "status": "waiting",
+      "launched_utc": "2026-11-17T21:18:54.324857+00:00",
+      "accepted_at_launch": 0,
+      "next_format_retry_utc": "2026-11-17T23:18:54.324857+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_kimi-k3_20261117T211854324857Z.log",
+      "pid": 180907,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T21:19:09.880494+00:00",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "pending_ids": [
+        "kimi-k3__aug_v6_001"
+      ],
+      "reviewed_pending_skipped": []
+    },
+    "pilot_v006_six_areas:qwen3.8-max": {
+      "attempts": 14,
+      "failure_streak": 0,
+      "model": "qwen3.8-max",
+      "collection": "pilot_v006_six_areas",
+      "accepted_unique": 70,
+      "target": 240,
+      "category": "capacity_backoff",
+      "failure_fingerprint": "c73f20215b64ccd822eabe98789f27f4e9aad855bc2ae9f91520fbac2354071d",
+      "next_attempt_utc": "2026-11-17T14:09:39.954000+00:00",
+      "status": "inspect_pending",
+      "launched_utc": "2026-11-17T14:09:46.245792+00:00",
+      "accepted_at_launch": 64,
+      "next_format_retry_utc": "2026-11-17T16:09:46.245792+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_six_areas_qwen3.8-max_20261117T140946245792Z.log",
+      "pid": 30229,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T14:21:10.419086+00:00",
+      "reason": "ambiguous_multiple_response_candidates",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "pending_ids": [
+        "qwen3.8-max__aug_v6_077"
+      ],
+      "reviewed_pending_skipped": []
+    },
+    "pilot_v006_poe:gpt-5.5": {
+      "attempts": 5,
+      "failure_streak": 5,
+      "model": "gpt-5.5",
+      "collection": "pilot_v006_poe",
+      "accepted_unique": 0,
+      "target": 240,
+      "category": "quota_wait",
+      "failure_fingerprint": "14064904632a01cc5b1b2fae3323d0ebcf0613f0cb7fce1cb5f057b3890056f8",
+      "next_attempt_utc": "2026-11-18T13:50:12.214000+00:00",
+      "status": "waiting",
+      "launched_utc": "2026-11-17T13:49:32.483927+00:00",
+      "accepted_at_launch": 0,
+      "next_format_retry_utc": "2026-11-17T14:21:32.483927+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_poe_gpt-5.5_20261117T134932483927Z.log",
+      "pid": 2526,
+      "exit_code": 0,
+      "finished_utc": "2026-11-16T10:40:40.932555+00:00",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "reviewed_pending_skipped": []
+    },
+    "pilot_v006_poe:kimi-k3": {
+      "attempts": 5,
+      "failure_streak": 5,
+      "model": "kimi-k3",
+      "collection": "pilot_v006_poe",
+      "accepted_unique": 0,
+      "target": 240,
+      "category": "quota_wait",
+      "failure_fingerprint": "07cdbaa174cfd9c76f10aeacbc4bd267d79bddf8ad6b1b84ac08279e2d147450",
+      "next_attempt_utc": "2026-11-18T13:51:12.710000+00:00",
+      "status": "waiting",
+      "launched_utc": "2026-11-17T13:50:29.260045+00:00",
+      "accepted_at_launch": 0,
+      "next_format_retry_utc": "2026-11-17T14:22:29.260045+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_poe_kimi-k3_20261117T135029260045Z.log",
+      "pid": 4256,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T13:51:18.662379+00:00",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "reviewed_pending_skipped": []
+    },
+    "pilot_v006_poe:glm-5.3": {
+      "attempts": 2,
+      "failure_streak": 2,
+      "model": "glm-5.3",
+      "collection": "pilot_v006_poe",
+      "accepted_unique": 7,
+      "target": 240,
+      "status": "waiting",
+      "category": "quota_wait",
+      "failure_fingerprint": "73830cf87ccba9d1f2693bc4e8dbe56f16d41d0fa0aeccb3a2ed408fa4a5ecd3",
+      "next_attempt_utc": "2026-11-18T13:51:13.312000+00:00",
+      "launched_utc": "2026-11-17T13:50:29.260045+00:00",
+      "accepted_at_launch": 7,
+      "next_format_retry_utc": "2026-11-17T13:54:29.260045+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_poe_glm-5.3_20261117T135029260045Z.log",
+      "pid": 4262,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T13:51:18.662429+00:00",
+      "pending_ids": [
+        "glm-5.3__aug_v6_009"
+      ],
+      "reviewed_pending_skipped": [],
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      }
+    },
+    "pilot_v006_poe:glm-5.3-flash": {
+      "attempts": 6,
+      "failure_streak": 2,
+      "model": "glm-5.3-flash",
+      "collection": "pilot_v006_poe",
+      "accepted_unique": 223,
+      "target": 240,
+      "category": "quota_wait",
+      "failure_fingerprint": "e9e9a7698e366a1e35ddf476a4420fdc071c4cbc4cfd9879a2373ac7e82911c9",
+      "next_attempt_utc": "2026-11-18T13:55:29.185000+00:00",
+      "status": "waiting",
+      "launched_utc": "2026-11-17T13:55:20.721066+00:00",
+      "accepted_at_launch": 223,
+      "next_format_retry_utc": "2026-11-17T14:59:20.721066+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_poe_glm-5.3-flash_20261117T135520721066Z.log",
+      "pid": 11024,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T13:55:37.126916+00:00",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "reviewed_pending_skipped": []
+    },
+    "pilot_v006_poe:gemini-3.7-flash": {
+      "attempts": 5,
+      "failure_streak": 0,
+      "model": "gemini-3.7-flash",
+      "collection": "pilot_v006_poe",
+      "accepted_unique": 190,
+      "target": 240,
+      "category": "quota_wait",
+      "failure_fingerprint": "a48684baa3f8c4202229d468659458fa665ceeb9e79d23bb0102cba9b200657e",
+      "next_attempt_utc": "2026-11-18T13:51:45.714000+00:00",
+      "status": "waiting",
+      "launched_utc": "2026-11-17T13:50:29.260045+00:00",
+      "accepted_at_launch": 129,
+      "next_format_retry_utc": "2026-11-17T14:22:29.260045+00:00",
+      "log": "outputs/augmentation_v006_retries/pilot_v006_poe_gemini-3.7-flash_20261117T135029260045Z.log",
+      "pid": 4269,
+      "exit_code": 0,
+      "finished_utc": "2026-11-17T13:51:51.107655+00:00",
+      "scheduling_policy": {
+        "priority_models": [
+          "kimi-k3",
+          "qwen3.8-max"
+        ],
+        "priority_capacity_max_seconds": 900
+      },
+      "reviewed_pending_skipped": []
+    }
+  },
+  "authorization": "User requested persistent attempts and alternative means.",
+  "started_or_resumed_utc": "2026-11-17T13:50:29.180164+00:00",
+  "updated_utc": "2026-11-17T21:32:19.519256+00:00",
+  "running_children": 0,
+  "stop_requested": false,
+  "new_accepted": 3332,
+  "pid": 4220
+}

@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-17T21:20:04.939690+00:00",
+  "familias_comparaciones": 38,
+  "comparaciones": 232,
+  "seguimientos": 4,
+  "filas_indice": 42,
+  "fuente": "reports/classification_results_20261117/comparaciones_completas.csv",
+  "fuente_sha256": "8e4015705777bfeb133eb6c2a6aa0f829e7470b65b83c73be813768b9bf8c12e",
+  "scope": "Índice de navegación; no reevalúa modelos ni convierte comparaciones en ensayos independientes."
+}

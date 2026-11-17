@@ -1,0 +1,17 @@
+{
+  "id": 752280,
+  "title": "How were the passages generated (API vs. chat apps/agents), and when?",
+  "author": "codex rybaka",
+  "post_date": "2026-10-24 07:54:41.945000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/752280",
+  "links": [],
+  "content_sha256": "999d01f082c95384855d7b82f4c27ed08a9278bfeb6001cc60d68c0610411fee",
+  "content_html": "<p>Hi, could you clarify how the passages were generated?</p>\n<p>Were all passages (train and test) generated through the providers’ APIs, or were some produced in consumer chat apps or agent products?\nRoughly when were they generated? This matters because some providers started watermarking text in autumn 2026.</p>",
+  "comments": [
+    {
+      "author": "Amr Yasser",
+      "date": "2026-11-05 17:51:02.070000",
+      "content_html": "<p>Could the organizers clarify whether the official training and hidden-test passages were collected through the same API/channel and generation settings (reasoning level, temperature, system prompt, and paragraph-length instructions)? It would also help to know the approximate collection dates and whether model labels were checked against the returned/served model version, particularly for Gemini 3.7 versus 3.8 routing. These details would help us evaluate the provenance and distribution of external training data. Thank you!</p>"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "baseline": "tfidf_svm",
+  "baseline_label": "TF-IDF + SVM",
+  "family": "Ideas históricas: style",
+  "status": "Resultados registrados",
+  "controls": [
+    "TF-IDF",
+    "Control propio de la fuente"
+  ],
+  "results": 2,
+  "comparisons": 1,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "outputs/notebook_backups/ideas_before_common_modernbert_20261109.zip"
+  ],
+  "implementation_note": "Implementación histórica dentro del ZIP: notebooks/stylometry_tfidf.ipynb. La versión archivada posterior con el mismo nombre usa ModernBERT y no corresponde a esta ejecución.",
+  "sources": [
+    "outputs/stylometry_tfidf/20261107T171128139203Z/comparison.json"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": 749629,
+  "title": "18-model wide response additional corpus",
+  "author": "Oleg Zholobov",
+  "post_date": "2026-10-15 16:27:34.561000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/749629",
+  "links": [
+    "https://www.kaggle.com/code/olegzholobov/name-that-llm-seaborn-nlp-explorer",
+    "https://www.kaggle.com/code/olegzholobov/name-that-llm-wide-data-overview",
+    "https://www.kaggle.com/datasets/olegzholobov/name-that-llm-response-corpus"
+  ],
+  "content_sha256": "a827edcdb7bc6e455524ecd3d7f513db4c1b298edbe1ac3a3be78bae2a21b606",
+  "content_html": "<p>I collected an external response corpus for <strong>Name That LLM</strong>, organized as:</p>\n<p><code>id</code> · <code>prompt</code> · <strong>18 model-name columns</strong></p>\n<p><a href=\"https://www.kaggle.com/datasets/olegzholobov/name-that-llm-response-corpus\" target=\"_blank\"><strong>Dataset</strong></a> · <a href=\"https://www.kaggle.com/code/olegzholobov/name-that-llm-wide-data-overview\" target=\"_blank\"><strong>Overview notebook</strong></a> · <a href=\"https://www.kaggle.com/code/olegzholobov/name-that-llm-seaborn-nlp-explorer\" target=\"_blank\"><strong>Seaborn NLP explorer</strong></a></p>\n<table>\n<thead>\n<tr>\n<th>External view</th>\n<th>Unique responses</th>\n<th>Wide rows</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Full corpus</td>\n<td><strong>135,171</strong></td>\n<td>70,980</td>\n</tr>\n<tr>\n<td>40–250-word candidates</td>\n<td><strong>24,015</strong></td>\n<td>13,642</td>\n</tr>\n</tbody>\n</table>\n<p><strong>1,902 prompt groups have answers from all 18 models.</strong> Source URLs, model-label evidence and quality flags are preserved. The latest additions include Artificial Analysis, Novigens, APIFlow, JetBrains and RISE releases.</p>\n<p><strong>Overlap check:</strong> no exact or normalized matches with 2,699 original training answers, and no complete original answer found inside a longer external response. Candidate-based similarity checks also found no matches at 90%; this does not rule out every paraphrase.</p>\n<p>The notebooks keep original and external data separate. Original data loads through the competition attachment; missing prompt wording remains null. The NLP notebook has nine charts covering length, vocabulary, punctuation and prompt coverage.</p>\n<p><strong>Start with</strong> <code>external_short_wide.parquet</code>. Full data includes code, categorical and multimodal answers. A separate Luna quarantine has weaker labels and is excluded from default analysis.</p>\n<p>For validation, group by prompt and keep duplicate responses together. Shared prompts may have different system/history settings. Source licenses vary; see provenance and README.</p>",
+  "comments": [
+    {
+      "author": "HZM",
+      "date": "2026-10-16 07:18:41.063000",
+      "content_html": "<p>may i know where and how you grab so valuable data, it is helpful</p>"
+    },
+    {
+      "author": "HALX2158",
+      "date": "2026-10-18 06:30:17.527000",
+      "content_html": "<p>Thanks for putting this together, the provenance columns made it easy to keep only licensed rows. One thing others may want to know: in our tests the formatting gap (line breaks, Markdown, length) made the corpus hurt CV when added to training, even after flattening. Per-model numbers are in <a href=\"https://www.kaggle.com/code/mizuno0522/model-fingerprints-punctuation-external-data\" target=\"_blank\">https://www.kaggle.com/code/mizuno0522/model-fingerprints-punctuation-external-data</a></p>\n<p>Maybe a \"single-paragraph, 40-250 words\" view would help people use it.</p>"
+    }
+  ]
+}

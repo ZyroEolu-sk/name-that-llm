@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "scope": "CPU small encoder, not a full pretrained-model fit",
+  "checks": [
+    "shared initialization",
+    "padding invariance all arms",
+    "uniform attention equals mean",
+    "last-layer mixture equals control",
+    "parent edges affect group predictions",
+    "dilated CNN short/full inputs",
+    "R-Drop reduces to CE without dropout",
+    "finite gradients in all arms"
+  ]
+}

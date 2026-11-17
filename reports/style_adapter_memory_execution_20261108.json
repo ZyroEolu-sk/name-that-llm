@@ -1,0 +1,60 @@
+{
+  "updated_utc": "2026-11-09T13:19:35.719069+00:00",
+  "phase": "submitted",
+  "train_kernel": "shengkaizhu/ntl-qwen-linguistic-branch-and-memory-training-v1",
+  "train_version": 1,
+  "inference_kernel": "shengkaizhu/ntl-qwen-linguistic-memory-offline-inference-v1",
+  "inference_version": 1,
+  "submission_ref": 58165376,
+  "authorization": "User requested this document, implementation and competition submission; Kaggle explicitly permitted.",
+  "implementation": "Frozen own Qwen-LoRA, joint trainable linguistic encoder and class-slot memory/head, originals only.",
+  "local_checks": "6 unit tests passed; real POS extraction and one toy training epoch passed; no real accuracy claim from smoke.",
+  "remote_status": "KERNELWORKERSTATUS.RUNNING",
+  "local_monitor_stopped_for_cloud_handoff": false,
+  "cloud_kernel": "shengkaizhu/ntl-qwen-style-memory-cloud-submission-v1",
+  "cloud_version": 1,
+  "cloud_code_sha256": "d85cca4716898180b6a655afea8c0e09fdb96d1e40d1fff3730922570657168a",
+  "cloud_submission_state": "rejected_v1_no_submission_created",
+  "cloud_submission_error": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission",
+  "selected": "linguistic",
+  "validation": {
+    "per_seed_ba": [
+      0.46851851851851856,
+      0.4574074074074074,
+      0.4722222222222222
+    ],
+    "mean_seed_ba": 0.4660493827160494,
+    "ensemble_ba": 0.4722222222222222,
+    "delta_vs_control": -0.0030864197530863224,
+    "paired_prompt_bootstrap_95": [
+      -0.01112654320987654,
+      0.004938271604938274
+    ]
+  },
+  "inference_push": "accepted",
+  "inference_code_sha256": "92a11ddae657f31e5004b007d4710dd26c5652aa933b1ad53b78da31778d6216",
+  "submission_state": "accepted",
+  "submission_message": "Experimental linguistic-memory-v1 20261108: frozen Qwen14B-LoRA + linguistic branch; 3 head seeds, inner-dev selection; component holdout mean BA 0.466049. Offline inference. Separate from historical full ensemble; no leaderboard improvement claim.",
+  "submission_file_sha256": "786d84e4f2b1336b3d74433ad13f72a579d7b037ce69378d70e2927de62cef83",
+  "cloud_handoff_history": [
+    {
+      "version": 1,
+      "status": "error",
+      "submission_accepted": false,
+      "error": "400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission"
+    },
+    {
+      "version": 2,
+      "status": "complete",
+      "sample_preview_only": true,
+      "submission_accepted": false
+    }
+  ],
+  "actual_submission_kernel": "shengkaizhu/ntl-qwen-linguistic-memory-offline-inference-v1",
+  "competition_result": {
+    "ref": 58165376,
+    "status": "COMPLETE",
+    "public_balanced_accuracy": 0.448,
+    "checked_date": "2026-11-09"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: seis ideas",
+  "status": "Resultados registrados",
+  "controls": [
+    "CNN+atención+POS/sintaxis"
+  ],
+  "results": 7,
+  "comparisons": 7,
+  "details": 14,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/seis_ideas_ensemble_qwen.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_qwen_complement_v1/summary.csv",
+    "outputs/ideas_qwen_complement_v1/ideas/attention_pool_seed44/complete.json",
+    "outputs/ideas_qwen_complement_v1/ideas/control_seed44/complete.json",
+    "outputs/ideas_qwen_complement_v1/ideas/dilated_cnn_seed44/complete.json",
+    "outputs/ideas_qwen_complement_v1/ideas/label_dropout_seed44/complete.json",
+    "outputs/ideas_qwen_complement_v1/ideas/layer_mix_seed44/complete.json",
+    "outputs/ideas_qwen_complement_v1/ideas/rdrop_seed44/complete.json",
+    "outputs/ideas_qwen_complement_v1/ideas/syntax_groups_seed44/complete.json"
+  ]
+}

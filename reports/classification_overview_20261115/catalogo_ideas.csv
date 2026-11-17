@@ -1,0 +1,57 @@
+﻿id,idea,estado,aportacion,fuente
+1,Idea de partida,Propuesta,DNA-GPT / continuaciones: sin ablación propia completa de esta receta.,ideas-name-that-llm.html#seccion-1
+2,Otras vías para aprovechar las continuaciones,Propuesta,Variantes de uso de continuaciones; ninguna ganancia aislada demostrada.,ideas-name-that-llm.html#seccion-2
+3,Decisiones donde hay libertad,Propuesta,Elegir puntos de corte con libertad de continuación; sin ensayo controlado.,ideas-name-that-llm.html#seccion-3
+4,Fragmentos distintivos frente a fragmentos genéricos,Propuesta,Ponderar fragmentos distintivos frente a genéricos; sin ensayo controlado.,ideas-name-that-llm.html#seccion-4
+5,Modelos de continuación por autor,Parcial / pendiente,Adaptador generativo por autor: componente likelihood heredado en Reliable; falta ablación propia independiente de esta propuesta.,ideas-name-that-llm.html#seccion-5
+6,Referencia local común,Propuesta,Sorpresa y continuaciones con referencias locales; sin ganancia propia medida.,ideas-name-that-llm.html#seccion-6
+7,Especialistas para confusiones concretas,Propuesta,Especialistas de confusiones: falta evaluar su aportación y errores hacia terceras clases.,ideas-name-that-llm.html#seccion-7
+8,Imitación del prefijo como señal,Propuesta,Medir imitación del prefijo mediante intervenciones; pendiente.,ideas-name-that-llm.html#seccion-8
+9,Contraejemplos para eliminar atajos,Propuesta,Contraejemplos contra atajos: pendiente de generación y comparación controlada.,ideas-name-that-llm.html#seccion-9
+10,Prioridades de experimentación,Metodología,Prioridades; no es una arquitectura independiente ni una ganancia medible.,ideas-name-that-llm.html#seccion-10
+11,Datos adicionales con contenido controlado,Parcial,"Aumento de respuestas completas probado. Aumento por continuaciones bajo prefijo común, pendiente. Qwen v005 low: +1,30 pp; cambia el lote además del razonamiento.",ideas-name-that-llm.html#seccion-11
+12,Siamesa con negativos difíciles,Probada,"Triplet con ModernBERT originales hasta meseta: +0,19 pp, media emparejada de 3 semillas; sin mejora convincente.",ideas-name-that-llm.html#seccion-12
+13,Compatibilidad con cada generador como variable adicional,Propuesta,Vector de compatibilidad con continuaciones de distintos generadores: pendiente.,ideas-name-that-llm.html#seccion-13
+14,Destilar la señal en un modelo barato,Propuesta,Destilar compatibilidad/generación a un clasificador: pendiente.,ideas-name-that-llm.html#seccion-14
+15,Separar el estilo del prefijo y del continuador,Propuesta,Factorizar autor del prefijo y autor de continuación: pendiente.,ideas-name-that-llm.html#seccion-15
+16,Piloto recomendado,Propuesta,"Piloto de 480 continuaciones: propuesta concreta, no resultado ejecutado.",ideas-name-that-llm.html#seccion-16
+17,Validación y procedencia,Metodología,"Partición por prompt y procedencia; requisito para interpretar las métricas, no una mejora aislada.",ideas-name-that-llm.html#seccion-17
+18,Características de sintaxis y léxico,Probada en variantes,"Estilometría + TF-IDF histórico +3,15 pp; rama explícita ModernBERT originales hasta meseta -2,16 pp. No trasladar una ganancia entre arquitecturas.",ideas-name-that-llm.html#seccion-18
+19,Representación gramatical del texto,Parcial,POS como entrada tiene ajuste detenido sin reserva. Las ramas gramaticales posteriores no aíslan esa prueba.,ideas-name-that-llm.html#seccion-19
+20,Prioridad para las nuevas variables,Metodología,"Selección de variables lingüísticas; sus aportaciones están en las ablaciones, no en este apartado por sí solo.",ideas-name-that-llm.html#seccion-20
+21,Evaluación de las características,Metodología,Normalización/selección solo fit; no representa un modelo adicional.,ideas-name-that-llm.html#seccion-21
+22,Transferencia secuencial y puente de dominio,Propuesta,Secuencia sintéticos → puente de dominio → oficiales no comparada íntegramente en nuestros experimentos.,ideas-name-that-llm.html#seccion-22
+23,CNN sobre embeddings para capturar estilo,Probada,"CNN sobre embeddings ModernBERT: +2,28 pp originales, +1,23 pp con augmentation5512; medias de 3 semillas hasta meseta.",ideas-name-that-llm.html#seccion-23
+24,Aumento mediante fragmentos del mismo modelo,Probada / extensión pendiente,"163.970 recombinaciones: +2,04 pp en piloto de presupuesto emparejado. Extensión al ensemble Reliable aún sin ejecutar.",ideas-name-that-llm.html#seccion-24
+25,Transformer con rama lingüística entrenable y memoria,Probada,"Qwen congelado: rama lingüística -0,31 pp y memoria -0,80 pp, medias de 3 semillas; no mejora demostrada.",ideas-name-that-llm.html#seccion-25
+26,Cómo decidir qué ideas continuar,Metodología,Regla de elegibilidad +1 pp para considerar repeticiones; no implica repetición automática.,ideas-name-that-llm.html#seccion-26
+27,Focal Categorical Cross Entropy para ejemplos difíciles,Propuesta,"Focal loss: registrada, no implementada ni evaluada.",ideas-name-that-llm.html#seccion-27
+28,GRAM MATRIX para representar la estilometría,Propuesta / relacionada,Gram completa con proyección entrenable pendiente. PCA/covarianzas evaluadas no equivalen a esta campaña.,ideas-name-that-llm.html#seccion-28
+29,Texto original junto con etiquetas gramaticales POS,Parcial detenido,"Texto + POS: checkpoint1980, mejor desarrollo25,46%; sin reserva. POS-only cancelado.",ideas-name-that-llm.html#seccion-29
+30,Sintaxis jerárquica sumada a texto + POS,Parcial,"Sintaxis cabeza profunda manual: parcial, sin comparación completa. Grupos explícitos posteriores: -3,15 pp individual, +0,56 pp frente al ensemble con control, pero -1,11 pp frente a Qwen solo.",ideas-name-that-llm.html#seccion-30
+31,Seis pruebas para complementar el ensemble de Qwen,Probada,"Seis variantes ModernBERT: ninguna mezcla fija supera Qwen histórico solo (50%). Ver las siete filas, control incluido.",ideas-name-that-llm.html#seccion-31
+32,"PCA, ángulos y cabezas FC",Probada,PCA/ángulos/FC: 24 familias ModernBERT y 41 Qwen; resultados y controles por familia en la tabla detallada. Sin ganador universal.,ideas-name-that-llm.html#seccion-32
+33,"Ensemble público 0,684: capas, tema, estilo y combinación",Referencia externa,"Notebook público 0,684/0,687 inspeccionado, no reproducido íntegramente por nosotros. Su título no demuestra la ganancia de cada pieza.",ideas-name-that-llm.html#seccion-33
+34,"Boosting: AdaBoost, XGBoost, LightGBM y CatBoost",Referencia externa / pendiente,CatBoost/LightGBM/XGBoost y AdaBoost: sin ablación propia completa; no confundir con boosting neuronal.,ideas-name-that-llm.html#seccion-34
+35,Boosting neuronal: cada modelo corrige el ensemble anterior,Probada,"Boosting de cabezas ModernBERT congelado: +0,56 pp frente a base y +0,19 pp frente a promedio; intervalos incluyen cero.",ideas-name-that-llm.html#seccion-35
+36,Boosting con modelos grandes ajustados mediante LoRA,Probada,"Boosting con LLM LoRA completos: +2,41 pp frente a base, IC95[0,37;4,26]; +0,74 pp frente a promedio, IC95[-1,48;2,78].",ideas-name-that-llm.html#seccion-36
+E1,Qwen: lectura lineal ocho capas,Probada,"41,85% reserva; +4,63 pp frente a lineal última capa. Cambian cantidad y selección de capas.",outputs/pca_qwen_lora_v1/layer_comparisons.json
+E2,Qwen: capas individuales y retirada de una capa,Probada,"Ninguna capa individual supera ocho capas. Sin capa20:42,04%, +0,19 pp; no mejora convincente.",outputs/qwen_followup_v1/cpu/results.json
+E3,Qwen: mezcla aprendida de capas,Probada,"40,00%; -1,85 pp frente a lineal ocho capas.",outputs/qwen_followup_v1/cpu/results.json
+E4,Qwen: dropout de capas,Probada,"37,59%; -4,26 pp frente a lineal ocho capas.",outputs/qwen_followup_v1/cpu/results.json
+E5,Qwen: cuello de botella supervisado,Probada,"34,81%; -7,04 pp frente a lineal ocho capas.",outputs/qwen_followup_v1/cpu/results.json
+E6,Qwen: PCA separado por capa,Probada,"PCA32:-7,41 pp frente a conjunto32; PCA128:-9,26 pp frente a conjunto128.",outputs/qwen_followup_v1/cpu/results.json
+E7,Qwen: RepE y direcciones contrastivas,Probada,"RepE31,11% frente a dirección media31,48% y ocho capas41,85%; adaptación supervisada por prompt.",outputs/qwen_followup_v1/cpu/results.json
+E8,Qwen LoRA: pooling aprendido,Probada,"38,70% frente a35,19%: +3,52 pp (19 aciertos); IC95[-0,56;7,59].",outputs/qwen_followup_gpu_v1/attention_pool/results.json
+E9,Qwen LoRA: CNN + atención,Probada,"34,07%; -1,11 pp frente a base; log-loss peor.",outputs/qwen_followup_gpu_v1/cnn_attention/results.json
+E10,Qwen LoRA: R-Drop,Probada,"36,30%; +1,11 pp, IC95[-1,48;3,70]; mejora log-loss frente a base.",outputs/qwen_followup_gpu_v1/rdrop/results.json
+E11,Perturbar palabras / frases,Probada,"ModernBERT: permutar palabras+1,85 pp; frases+1,48 pp; omisión-1,11 pp; intervalos incluyen cero.",outputs/priority_word_perturbations_v1/resumen.csv
+E12,Embeddings distorsionados y estabilidad,Probada,"Distortion +3,76 pp; stability +0,35 pp en protocolo propio anidado; fusión con Qwen +0,37 pp.",reports/comparison_all_20261110/ideas_base_vs_variante.csv
+E13,Más datos y Kimi ×2,Probada histórica,"Más datos vs augmentation previo+0,37 pp; Kimi×2 vs mismos datos-3,15 pp. Kimi×2 retirado.",reports/comparison_all_20261110/ideas_base_vs_variante.csv
+E14,CNN + sintaxis / alcance de ajuste,Manual pendiente,"Campañas separadas sin ejecutar completas: full, last4 y head-only; no inferir efecto de resultados de otras arquitecturas.",reports/syntax_deep_execution_20261113.json
+E15,"Pooling + R-Drop, mezcla50/50",Probada exploratoria,"40,00% (216/540); +1,30 pp y7 aciertos frente a pooling; IC95[-0,74;3,15].",outputs/qwen_ensemble_complement_v1/results.json
+E16,Pooling añadido a Qwen histórico80/20,Probada exploratoria,"50,00%→50,19%: solo1 acierto más; IC95[-1,67;2,04]. No es Reliable completo.",outputs/qwen_ensemble_complement_v1/results.json
+E17,R-Drop añadido a Qwen histórico80/20,Probada exploratoria,"50,00%→48,52%:8 aciertos menos; no promover esta mezcla.",outputs/qwen_ensemble_complement_v1/results.json
+E18,Boosting + pooling + R-Drop80/10/10,Probada exploratoria,"37,59%→38,89%:7 aciertos más; intervalo toca cero.",outputs/qwen_ensemble_complement_v1/results.json
+E19,Umbrales por autor,Probada exploratoria,Ajustados solo en desarrollo con6 folds por prompt: pooling209→212; R-Drop196→204; mezcla50/50 sin cambios. IC incluyen cero.,outputs/qwen_thresholds_v1/results.json
+E20,Explicabilidad CAM / IG,Aplazada,CAM y gradiente×activación finitos; IG falló en4 casos. No es una mejora clasificatoria. Reparación aplazada por el usuario.,reports/qwen_followup_interpretation_issue_20261115.json

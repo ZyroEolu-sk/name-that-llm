@@ -1,0 +1,9 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0452,outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json,/,28.51851851851852,Ver campo y fuente: desarrollo o reserva según artefacto,44,1800,development_plateau,28.51851851851852,,
+D0453,outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json,best_development_ba,31.944444444444443,Desarrollo: selección de checkpoint; no reserva,44,1800,development_plateau,,,
+D0454,outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json,/,28.7037037037037,Ver campo y fuente: desarrollo o reserva según artefacto,44,3480,development_plateau,28.703703703703702,,
+D0455,outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json,best_development_ba,31.25,Desarrollo: selección de checkpoint; no reserva,44,3480,development_plateau,,,
+D0456,outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json,/,30.74074074074074,Ver campo y fuente: desarrollo o reserva según artefacto,44,2700,development_plateau,30.74074074074074,,
+D0457,outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json,best_development_ba,33.7962962962963,Desarrollo: selección de checkpoint; no reserva,44,2700,development_plateau,,,
+D0458,outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json,/,28.148148148148145,Ver campo y fuente: desarrollo o reserva según artefacto,44,1020,development_plateau,28.14814814814815,,
+D0459,outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json,best_development_ba,33.101851851851855,Desarrollo: selección de checkpoint; no reserva,44,1020,development_plateau,,,

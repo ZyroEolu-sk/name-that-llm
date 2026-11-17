@@ -1,0 +1,17 @@
+{
+  "mathjax": {
+    "version": "3.2.2",
+    "expressions": 67,
+    "display": 22,
+    "errors": [],
+    "overflows": []
+  },
+  "standalone_html_network_dependencies": 0,
+  "pdf_sha256": "7f9f63de38ec3de636ad12a4a10398d637327501a48732bfc74f0905318e296b",
+  "html_sha256": "0869b786f93c35c425cba9717b827617d3d6a4e29f8f41d9828da23bce684b20",
+  "files": {
+    "pdf": "estilometria.pdf",
+    "html": "estilometria.html",
+    "source_html": "estilometria_source.html"
+  }
+}

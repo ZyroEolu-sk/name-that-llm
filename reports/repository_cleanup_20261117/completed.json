@@ -1,0 +1,39 @@
+{
+  "completed_utc": "2026-11-17T20:18:41.723025+00:00",
+  "moves": [
+    [
+      "notebooks/artifacts",
+      "outputs/notebook_artifacts",
+      true
+    ],
+    [
+      "docs/research_20261108",
+      "docs/estilometria",
+      true
+    ],
+    [
+      "research/20261117/resource_review",
+      "recursos_concurso/revision",
+      true
+    ],
+    [
+      "estado del arte.md",
+      "docs/referencias/estado_del_arte.md",
+      false
+    ]
+  ],
+  "duplicate_copies_replaced_by_links": 51,
+  "duplicate_bytes_removed": 3745307,
+  "cache_files_removed": 40,
+  "cache_bytes_removed": 1077970,
+  "protected_files_verified": 519,
+  "artifact_files_verified": 104,
+  "protected_sources_unchanged": true,
+  "checkpoints_deleted": 0,
+  "git_remote_changed": false,
+  "compatibility_aliases": [
+    "notebooks/artifacts",
+    "docs/research_20261108",
+    "research/20261117/resource_review"
+  ]
+}

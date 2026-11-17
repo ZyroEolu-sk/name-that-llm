@@ -1,0 +1,68 @@
+{
+  "titulo": "Name That LLM Open Pool",
+  "autor": "crtproduction",
+  "url": "https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool",
+  "estado": "aprobado para conservar; pendiente de revisión completa antes de entrenamiento",
+  "guardado_utc": "2026-11-17T19:10:13.911182+00:00",
+  "filas_verificadas": 226191,
+  "modelos_verificados": 18,
+  "fuentes_verificadas": 65,
+  "licencia_declarada": "CC BY-SA 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "atribucion": "crtproduction — Name That LLM Open Pool. Conservar atribuciones individuales de sources.csv, source_protocol.csv y source_dataset/source_license por fila. Archivos originales sin modificar; ficha local añadida.",
+  "flags_del_autor_verificados": {
+    "flag_train_prompt_regen": {
+      "False": 226191
+    },
+    "flag_kb_proxy": {
+      "False": 139155,
+      "True": 87036
+    },
+    "flag_kb_proxy_after_ruling": {
+      "False": 205964,
+      "True": 20227
+    }
+  },
+  "notas": [
+    "El recurso02 selecciona parte de Open Pool y otros recursos guardados son fuentes del corpus: deduplicar antes de combinar; no sumar sus tamaños como ejemplos distintos.",
+    "match_weight y style_score usan información de todo el train oficial según la ficha. Recalcular dentro de FIT para evaluaciones propias; no usar desarrollo/reserva al ajustar filtros o pesos.",
+    "flag_train_prompt_regen=False en todas las filas es anotación del autor, no una garantía independiente de ausencia de similitud temática o contaminación.",
+    "gemini37_unverified.parquet conserva filas excluidas por dudas de ruta; no concatenarlo automáticamente al archivo principal.",
+    "87036 filas están marcadas como Kaggle Benchmarks proxy y20227 como posteriores al aviso del servicio. Revisar condiciones aplicables antes de usar esas filas; la conservación no autoriza entrenamiento.",
+    "CC BY-SA4.0 declarada no exige compartir el premio. La revisión completa de las fuentes y proveedores sigue pendiente."
+  ],
+  "entrenamiento_iniciado": false,
+  "archivos_sha256": {
+    "dataq4_paired.csv": "7d73f34cdf2300ebfccb788ae9140afd8680adf6eaedca4fc9bc5582fb9c81c4",
+    "dataq4_runs.csv": "fac0d980eace9c1b736d36052d497ca8ff6a2dfe639ba8accb98fa42e5444d3f",
+    "dataq_results.csv": "cba6468e26df0a47993ff396fb5411d9b15b644dc7757135e710c5bdeb9f538f",
+    "dataset-metadata.json": "bd29fd133d8f7c0039fd985cb14bdab3420abc5b58f3d23d83ce641ef8509369",
+    "fidelity_by_label.csv": "2ec79bcd4656cea70bf13cb25d962bb4f00baf95d82d3ff1704f6d2be93ec7d0",
+    "fidelity_by_reasoning.csv": "f8966d63dc586f922ca549834bd4a248b8d80e1d4c813f35c2e4c2442cd9d8de",
+    "fidelity_by_source.csv": "d192f1f4a5fba44e8edc77945c91eb669a1c2d52c954158e352a775b819dbc68",
+    "fig1_clean_vs_raw.png": "e8afd771969ea26c11c555e3e896630e5ede8771042515ceb2f0614f9229d34e",
+    "fig2_label_gain.png": "5c9a7fe2ca88f9e3f3a1c4bd01ce2293d31252fc7cfef196a934ff5e917e5e92",
+    "fig3_style_gap.png": "bd25928c71107e3f39f66828dc8c688df570e51e6f4a3de70f423dc2a6860078",
+    "fig4_round2.png": "0f5bf78f1eba46798068a70ec5cb2509dfad95b3c3f5bfa3a4f86c7bc8482507",
+    "fig5_v11_overview.png": "97a3ca63f86e7f30647441dce6eb3e6f60d912b546cd55989d702f88c2ece664",
+    "gemini37_unverified.parquet": "8b338f9412d5db01686f021bf254834edc0d4b4bc7488db347c281ac45640b53",
+    "ntl_open_pool.parquet": "5a3dc82288328abedf49b7dd5e866e5c69eb922f9d6008e6fd78cf5153c12332",
+    "panel_gaps.csv": "c3cbfb2c3fe916f265acb3a8054af8afe8fac88bfcd642a62e5008f7d350f873",
+    "per_model.csv": "5d75f4789dcd64a3c719b207cd8d2dfd50ebda4d67debe2de05f3269caf0f3a0",
+    "prompts.parquet": "e4646c25025955489f5773bca001fba2bd8768b451cc7080e4035953f80aa165",
+    "removal_summary.csv": "87ee9aed7dd6c6267c1567e88280956a59c361cac8fcc99e50a8d8d3312d8b97",
+    "removed_rows.csv": "6a02241e4e8366f14e9311e31cf4fc23c72ab360948f721a07951ff7a3f6f092",
+    "source_protocol.csv": "32192060a3a1368a52fdd27e350c68b896fe6da27474f64a219546370f377191",
+    "sources.csv": "caa9841a183316ba0290a2e16ec427f6e4e5c4b1840bcd15186d58bef723cc87",
+    "style_gap.csv": "434f1e9a7001d4365b73f6b8cc34915db4d78020631b95995bd206eb61e09f5a",
+    "typography_match.csv": "6aae9db2cbf8027dd8e2ddf1b22c00a955a111989cfaab8239ce8adb1c452815",
+    "v11_append_log.csv": "606db6d76989cc1458876dc6e4ebbb43198d002f18c7ba8b8f9f4d478a7821dd",
+    "v12_append_log.csv": "8dfa460d468cd409c6b5642e2e73991d046144517614ea3f02a8ec536b061707",
+    "v13_append_by_source.csv": "60258ab9033cb122fe2df1b2daec2e7ecd1bcfc731a17d9f50e624d3f91b74b6",
+    "v13_append_log.csv": "3669a9064f16f8ee613661438d9f1c7b2ccc0c2c29dc38f979e1f4851a5f8f6a",
+    "v14_append_by_source.csv": "1025fafc29b1c02a509baf7ea376aeda58d957538b21689c50401b42199ad999",
+    "v14_append_log.csv": "490f5a5d4ffd15f74344884264a0da3e97606ceee2c280473e9d66c603b7803d",
+    "v15_append_by_source.csv": "412ca731733002a4d4790543ee3409b6ab871e8ad2e9430ff330eed484bc1a6f",
+    "v15_append_log.csv": "fd4e507f4c21c7a352018689dcc4238d0a4f5180edcc345c7afcefd95f619adf"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "title": "Estilometría y atribución de modelos de lenguaje",
+  "date": "2026-11-07",
+  "validation": {
+    "pdf_pages": 27,
+    "reference_entries": 45,
+    "references_with_pdf_hyperlinks": 45,
+    "document_sections": 19,
+    "display_equations": 22,
+    "math_parse_errors": 0,
+    "internal_links_valid": true,
+    "standalone_html_scripts": 0,
+    "all_six_notebooks_and_metric_sources_unchanged": true,
+    "bibtex_entries_and_braces_checked": true,
+    "numerical_examples": "Geometry and autograd examples checked; not an authorship evaluation."
+  },
+  "files": {
+    "build_evidence.py": {
+      "bytes": 3988,
+      "sha256": "dd321ab86a61e6caa6edac93ef2a0155bf5f779bb36278b141072ff848b7bd0b"
+    },
+    "build_report.py": {
+      "bytes": 81240,
+      "sha256": "fbda96466740bea61eb7041b06fe200d98d23a9683ecabe50f3a7bdf88a4b5e6"
+    },
+    "effects.png": {
+      "bytes": 114004,
+      "sha256": "242e259e5745a9c7c835c33adce799822f28180e6d76b66391efe5efeeaad209"
+    },
+    "effects.svg": {
+      "bytes": 68490,
+      "sha256": "ee02d97dfe9475b5223ce0468624d2124f7ee633f73a4bf5af043310013e3dcb"
+    },
+    "estilometria.html": {
+      "bytes": 641437,
+      "sha256": "0869b786f93c35c425cba9717b827617d3d6a4e29f8f41d9828da23bce684b20"
+    },
+    "estilometria.pdf": {
+      "bytes": 641771,
+      "sha256": "7f9f63de38ec3de636ad12a4a10398d637327501a48732bfc74f0905318e296b"
+    },
+    "estilometria_source.html": {
+      "bytes": 160736,
+      "sha256": "7f35fb814f72d519b490a09432ec9a08177bbc57833b38cf39f683b46cc23c26"
+    },
+    "evidence.json": {
+      "bytes": 41358,
+      "sha256": "fc01d4cc8073498669c8b9ce97cb2b24d1eed23ee291e2b75c5ba20cae98470f"
+    },
+    "geometry_checks.json": {
+      "bytes": 711,
+      "sha256": "f8816cc288337a541135e60088e5e2aa0d323d4054d1c18cf39d6ec9930ea687"
+    },
+    "preview_cover.png": {
+      "bytes": 181432,
+      "sha256": "66172cd47302c24b9fd7abea70d7baf3aa94c17830a9f3faa68a05fa13af536d"
+    },
+    "preview_results.png": {
+      "bytes": 171392,
+      "sha256": "a9036df3e126d360f1095e32d5901432a3a373327f4442755a1c2b345ef4a52d"
+    },
+    "preview_scoring.png": {
+      "bytes": 199808,
+      "sha256": "c91b236fb03060d9acea3230c380831deaa41add2dbdd7c23615d83530be4582"
+    },
+    "project_evidence.json": {
+      "bytes": 8220,
+      "sha256": "b72965cb858dbecf385d6f8a5f2cad1815b7a09d8eeba329a4f2b8f47bad50cb"
+    },
+    "references.bib": {
+      "bytes": 16774,
+      "sha256": "f0ad65f6da5d9cc0b38db6b33613b7bfbf9bbdce6b67e76d074296dc96bdecc0"
+    },
+    "references.json": {
+      "bytes": 30165,
+      "sha256": "a63c611e2cf01c831d155abb84a167d6cfd31c78153a315fdb184a8108bb18f8"
+    },
+    "render_report.py": {
+      "bytes": 3228,
+      "sha256": "c93b957c089165909fdc731bafce0e1aba10d1322ecd4afbbb843ee383e89392"
+    },
+    "render_validation.json": {
+      "bytes": 469,
+      "sha256": "9a875862ccbc275b9f7b1efd48f7d20646dc186a1f3251ed3e9767241f22a6d7"
+    },
+    "validation.json": {
+      "bytes": 433,
+      "sha256": "393b6a7b8a3fd5b76b063495866ddd770dee1b6d0bab7c917c8ed889baa67211"
+    }
+  }
+}

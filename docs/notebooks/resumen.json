@@ -1,0 +1,26 @@
+{
+  "generado_utc": "2026-11-17T21:21:13.234692+00:00",
+  "notebooks_de_trabajo": 23,
+  "archivados": 54,
+  "copias_retiradas_con_respaldo": 5,
+  "por_grupo": {
+    "Análisis y auditorías": 4,
+    "Baselines": 4,
+    "Convergencia y pilotos": 9,
+    "Generales": 1,
+    "Kaggle": 5
+  },
+  "archivos_ipynb_fisicos_en_workspace": 236,
+  "archivos_ipynb_por_tipo": {
+    "Investigación o copia pública": 2,
+    "Ejecución, despliegue o archivo": 67,
+    "Respaldo": 1,
+    "Trabajo": 23,
+    "Consulta de experimentos por baseline": 79,
+    "Archivo histórico": 54,
+    "Recurso externo o revisión": 10
+  },
+  "contenidos_ipynb_exactos_distintos": 194,
+  "alcance": "Archivos de consulta, entrenamiento e inferencia, no ensayos independientes. Copias ZIP excluidas del censo físico.",
+  "cuadernos_resultados_por_baseline": 79
+}

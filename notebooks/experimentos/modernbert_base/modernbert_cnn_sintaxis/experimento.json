@@ -1,0 +1,20 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: CNN + sintaxis",
+  "status": "Resultados registrados",
+  "controls": [
+    "Sintaxis profunda sin CNN"
+  ],
+  "results": 1,
+  "comparisons": 0,
+  "details": 2,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/cnn_atencion_sintaxis.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/syntax_cnn_v1/hybrid_head/syntax_seed44/complete.json"
+  ]
+}

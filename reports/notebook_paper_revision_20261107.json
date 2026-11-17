@@ -1,0 +1,700 @@
+{
+  "created_at_utc": "2026-11-07T20:53:51.907344+00:00",
+  "scope": "Only the six implemented idea notebooks retain the paper-style documentation. Fourteen other notebooks were restored byte-for-byte from the exact local pre-edit archive following user clarification.",
+  "archive": "reports/notebook_paper_originals_20261107.zip",
+  "archive_sha256": "1335963d698138cbe86d42fe2b8bcb69fa771c67e5e15fb96b4b965e7952dc18",
+  "notebooks": [
+    {
+      "path": "notebooks/artifacts/modernbert/gpu_probe/gpu_probe.ipynb",
+      "before_sha256": "924eb2c9952d3118b81b65fdd2201b4fb1b188cb2f79b4dbbb44d4671bae4fe4",
+      "backup_member": "notebooks/artifacts/modernbert/gpu_probe/gpu_probe.ipynb",
+      "role": "gpu",
+      "after_sha256": "a87275cea34c4c19dbcb8cb849f8e237f217b1db0142052cd8c9bbf73fa8858e",
+      "code_and_outputs_sha256": "fa9f2cfaa2eca69327caf1288595f85b0ca832ff9916045cba07cd26c1080f14",
+      "code_cells": 1,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 0,
+      "markdown_cells_after": 9,
+      "equation_blocks": 1,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/modernbert/gpu_probe/output/gpu_info.json",
+          "sha256": "ee71118408f376468ecc5beb5aebc4234a7eb17b99ea28bd2b198fe77166c72d"
+        }
+      ],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "924eb2c9952d3118b81b65fdd2201b4fb1b188cb2f79b4dbbb44d4671bae4fe4"
+    },
+    {
+      "path": "notebooks/artifacts/modernbert/kaggle_inference_from_kernel/modernbert_submission.ipynb",
+      "before_sha256": "74a53fa0eec755b615fa7a9100fe2d4c9e2061d88bff71e0413a53986d56f48d",
+      "backup_member": "notebooks/artifacts/modernbert/kaggle_inference_from_kernel/modernbert_submission.ipynb",
+      "role": "modern_submission_history",
+      "after_sha256": "7c4cf6b4cb5c78521c68dce8ce9a89692411fd70904b66f60efbc15d655bd754",
+      "code_and_outputs_sha256": "415f8f83b62bb46fa963bdcad68771e3c49db0a75b1fe62d3bb0e1d10936e077",
+      "code_cells": 2,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 1,
+      "markdown_cells_after": 11,
+      "equation_blocks": 1,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/modernbert/run_retry_v1/metrics.json",
+          "sha256": "63b6697dc08c9e7c2b93c29339bffcd657711dc5c119b5c2db67143d98874e21"
+        }
+      ],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "74a53fa0eec755b615fa7a9100fe2d4c9e2061d88bff71e0413a53986d56f48d"
+    },
+    {
+      "path": "notebooks/artifacts/modernbert/kaggle_train/modernbert_large.ipynb",
+      "before_sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be",
+      "backup_member": "notebooks/artifacts/modernbert/kaggle_train/modernbert_large.ipynb",
+      "role": "modern_unfinished",
+      "after_sha256": "32ab4967e856447cfdd8877df70db0ffb676537bddff3f392fc72efda82be5f7",
+      "code_and_outputs_sha256": "aa21832ebe3313e3f05352bd778c2bd13e7cee59e7c44f058cc7e90bc538c705",
+      "code_cells": 6,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 6,
+      "markdown_cells_after": 20,
+      "equation_blocks": 3,
+      "cited_project_evidence": [],
+      "numbered_equations": 3,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be"
+    },
+    {
+      "path": "notebooks/artifacts/modernbert/kaggle_train_retry/modernbert_large.ipynb",
+      "before_sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be",
+      "backup_member": "notebooks/artifacts/modernbert/kaggle_train_retry/modernbert_large.ipynb",
+      "role": "modern_retry",
+      "after_sha256": "c9e1c20bc080f74d0e821bd3084d3f4ddcf62b602c8267de65d99a456a58b2ad",
+      "code_and_outputs_sha256": "aa21832ebe3313e3f05352bd778c2bd13e7cee59e7c44f058cc7e90bc538c705",
+      "code_cells": 6,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 6,
+      "markdown_cells_after": 20,
+      "equation_blocks": 3,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/modernbert/run_retry_v1/metrics.json",
+          "sha256": "63b6697dc08c9e7c2b93c29339bffcd657711dc5c119b5c2db67143d98874e21"
+        }
+      ],
+      "numbered_equations": 3,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be"
+    },
+    {
+      "path": "notebooks/benchmark.ipynb",
+      "before_sha256": "713682e9e1716406ade4bbcf07435dc6b09a4fdbc69454ae9506828ae178015f",
+      "backup_member": "notebooks/benchmark.ipynb",
+      "role": "benchmark",
+      "after_sha256": "89edb4d7d59c0098e952148de64b0d58ac5553fb3d892681cc8c692d88b2b85b",
+      "code_and_outputs_sha256": "048093374d8613fc6f2d47abe3fcdb3cdcdf51d2346e73b221a84f1e8e419e84",
+      "code_cells": 9,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 9,
+      "markdown_cells_before": 7,
+      "markdown_cells_after": 24,
+      "equation_blocks": 3,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/benchmark/metrics.json",
+          "sha256": "447d336d947b48ea337642065697a76d9611aaa7f571a7a19ea5f663faaac972"
+        }
+      ],
+      "numbered_equations": 3,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "713682e9e1716406ade4bbcf07435dc6b09a4fdbc69454ae9506828ae178015f"
+    },
+    {
+      "path": "notebooks/bert_lora.ipynb",
+      "before_sha256": "c58b8852c666b89ea610be5c83aa094f1b89f03b412606bc9e00bfcd82f3ea7a",
+      "backup_member": "notebooks/bert_lora.ipynb",
+      "role": "bert",
+      "after_sha256": "6e8f009988df7751db36bfb428e001d3bc67aa0d3875789ed0f7cbae887ab241",
+      "code_and_outputs_sha256": "dee9ffe7e2798061187986db51014527b9f346df9d6b8e5e45dd9b78cf09aa51",
+      "code_cells": 9,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 8,
+      "markdown_cells_before": 7,
+      "markdown_cells_after": 24,
+      "equation_blocks": 3,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/bert_lora/full/metrics.json",
+          "sha256": "07d3f177dbfd43e38495b04d3bbe7c7f78e1b31dc29b9c7520a7acd366ab5b2f"
+        },
+        {
+          "path": "reports/submissions/bert-mini-result.json",
+          "sha256": "9cdabb909529dfbf6af8f86771ec8ec83fc9d8581e7169fe6cd00e7d335f88f4"
+        }
+      ],
+      "numbered_equations": 3,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "c58b8852c666b89ea610be5c83aa094f1b89f03b412606bc9e00bfcd82f3ea7a"
+    },
+    {
+      "path": "notebooks/cnn_embeddings.ipynb",
+      "before_sha256": "e359cb1e2754ebe8df65c38f5938bdfb99935b4a358f6abe3a11bcbe24dec200",
+      "backup_member": "notebooks/cnn_embeddings.ipynb",
+      "role": "cnn",
+      "after_sha256": "2712f121846abacb8114d561ff126c4a6df08bcc035d8266bc7d2630384f04b7",
+      "code_and_outputs_sha256": "c3c31d287a8a0545ba03eb2ea303babdc8797909579a7bed04e2d74888087b14",
+      "code_cells": 10,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 10,
+      "markdown_cells_before": 12,
+      "markdown_cells_after": 30,
+      "equation_blocks": 4,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/cnn_embeddings/20261107T145644557390Z/comparison.json",
+          "sha256": "674663d758051d6b83b4b4f9df6eee2c1ba3233818ee38e3cfb2ae048204397d"
+        },
+        {
+          "path": "outputs/cnn_embeddings/20261107T145644557390Z/per_class_recall.csv",
+          "sha256": "61ba23a2a8db0609bb1851d38fbcf976f3b8891e5f156b9760bf65cec27bab91"
+        }
+      ],
+      "numbered_equations": 4,
+      "current_state": "paper_documentation_retained",
+      "current_sha256": "2712f121846abacb8114d561ff126c4a6df08bcc035d8266bc7d2630384f04b7"
+    },
+    {
+      "path": "notebooks/conv_transformer.ipynb",
+      "before_sha256": "cdbdf0c062652c359007de2fbf5df96a3a31449e0db594557b6e8b29a5dd8c6d",
+      "backup_member": "notebooks/conv_transformer.ipynb",
+      "role": "conv",
+      "after_sha256": "0c9a565bde15187cc848bc9dbdd7678058905c6fe296f85752f7dfde2bda7021",
+      "code_and_outputs_sha256": "abd8e27406bed97a493e2d81328bdd8e875850d3c77e14214929af4d1ab453ff",
+      "code_cells": 11,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 11,
+      "markdown_cells_before": 13,
+      "markdown_cells_after": 32,
+      "equation_blocks": 6,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/conv_transformer/20261107T175412242812Z/comparison.json",
+          "sha256": "9389901d1dd3b6ef68eace3d42ac2efbd5d7d164b003eb462130300597e0802b"
+        },
+        {
+          "path": "outputs/conv_transformer/20261107T175412242812Z/per_class_recall.csv",
+          "sha256": "dd26a7207fe3db9e736ea0eb363a35babb87aa656beddc0af189b49de78463c5"
+        }
+      ],
+      "numbered_equations": 6,
+      "current_state": "paper_documentation_retained",
+      "current_sha256": "0c9a565bde15187cc848bc9dbdd7678058905c6fe296f85752f7dfde2bda7021"
+    },
+    {
+      "path": "notebooks/eda.ipynb",
+      "before_sha256": "4d3ff852af98fe40cca8fd9fc37add2833e16451bb688e316cb3c12055432730",
+      "backup_member": "notebooks/eda.ipynb",
+      "role": "eda",
+      "after_sha256": "01cb69b36f5769f8231759a206c2df8e923ea14f6855e5d10f8e56d2b1504888",
+      "code_and_outputs_sha256": "ae5954d81fc20405b5da822b53fcdd7e881f3369579e7ccd392cb9f1ae8f35ee",
+      "code_cells": 12,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 12,
+      "markdown_cells_before": 8,
+      "markdown_cells_after": 28,
+      "equation_blocks": 2,
+      "cited_project_evidence": [],
+      "numbered_equations": 2,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "4d3ff852af98fe40cca8fd9fc37add2833e16451bb688e316cb3c12055432730"
+    },
+    {
+      "path": "notebooks/kaggle/baseline.ipynb",
+      "before_sha256": "bbf73f82e274ea9fad19683eab24a8c4e61f4fb94d852b00f49a9e6afc1159bb",
+      "backup_member": "notebooks/kaggle/baseline.ipynb",
+      "role": "baseline_submission",
+      "after_sha256": "905b89f6bb514215141ab58749b91f8c0c1aaabe27ecd8284a39d431f251c5de",
+      "code_and_outputs_sha256": "9ce6428679ba44784c4ca1b5547528d6a74aa994f34ce08591d81e7567bfc091",
+      "code_cells": 2,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 1,
+      "markdown_cells_after": 11,
+      "equation_blocks": 1,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/benchmark/metrics.json",
+          "sha256": "447d336d947b48ea337642065697a76d9611aaa7f571a7a19ea5f663faaac972"
+        },
+        {
+          "path": "reports/submissions/benchmark-result.json",
+          "sha256": "a607d60890dba849835ec3a487873079aa60daa6ba631b118eece3717c256688"
+        }
+      ],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "bbf73f82e274ea9fad19683eab24a8c4e61f4fb94d852b00f49a9e6afc1159bb"
+    },
+    {
+      "path": "notebooks/kaggle/bert/bert_submission.ipynb",
+      "before_sha256": "7908bc41f1c4bc6b3d34a54b415a56e81df5027328c2c69d45a460e60e58dc41",
+      "backup_member": "notebooks/kaggle/bert/bert_submission.ipynb",
+      "role": "bert_submission",
+      "after_sha256": "d8fbd90c08abfb7ca5f8a6ec434649d6550fe9561a3619cf77290f900f957975",
+      "code_and_outputs_sha256": "ff56f92df4545220c4691abcb9dab3c48a25a3a28471d219896156969f7b7145",
+      "code_cells": 3,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 1,
+      "markdown_cells_after": 12,
+      "equation_blocks": 1,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/bert_lora/full/metrics.json",
+          "sha256": "07d3f177dbfd43e38495b04d3bbe7c7f78e1b31dc29b9c7520a7acd366ab5b2f"
+        },
+        {
+          "path": "reports/submissions/bert-mini-result.json",
+          "sha256": "9cdabb909529dfbf6af8f86771ec8ec83fc9d8581e7169fe6cd00e7d335f88f4"
+        }
+      ],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "7908bc41f1c4bc6b3d34a54b415a56e81df5027328c2c69d45a460e60e58dc41"
+    },
+    {
+      "path": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+      "before_sha256": "e6e4d8c6e8a064833c73a4a5ab07a3665ffe08ad671ad9b820f64518a5dae1ce",
+      "backup_member": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+      "role": "modern_submission",
+      "after_sha256": "3de3b0aedf84b88b2ec1985d71bd41a60d9b9e7ae4e09f3aba57a307461a8bbb",
+      "code_and_outputs_sha256": "cdb34daa339b30b7e5d7c66417cb02a0eb7d7ad244207b190ce51ccee0af9266",
+      "code_cells": 2,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 1,
+      "markdown_cells_after": 11,
+      "equation_blocks": 1,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/modernbert/run_retry_v1/metrics.json",
+          "sha256": "63b6697dc08c9e7c2b93c29339bffcd657711dc5c119b5c2db67143d98874e21"
+        }
+      ],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "e6e4d8c6e8a064833c73a4a5ab07a3665ffe08ad671ad9b820f64518a5dae1ce"
+    },
+    {
+      "path": "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+      "before_sha256": "e3935bbd186c6dccd1021b6b5550342abed50dc7aa13ab8be2bc35428565ecd6",
+      "backup_member": "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+      "role": "tuned_submission",
+      "after_sha256": "5be7af2811d622e96dc960b55ad308cb2d40ec27a158bf91f383082d2e54db52",
+      "code_and_outputs_sha256": "8f6a5e35ca8d66fb2e13523e1e5f14d9671ba9e5d0b06ae4215b2ba55b719f18",
+      "code_cells": 3,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 3,
+      "markdown_cells_before": 1,
+      "markdown_cells_after": 12,
+      "equation_blocks": 1,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/tfidf_tuning/run/metrics.json",
+          "sha256": "be7e05ac8a6434680398053914e0cacbf4d48c88261c488c26693ed7ff63a8bb"
+        }
+      ],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "e3935bbd186c6dccd1021b6b5550342abed50dc7aa13ab8be2bc35428565ecd6"
+    },
+    {
+      "path": "notebooks/modernbert_large.ipynb",
+      "before_sha256": "7d4a49c61f6022f9c150ef6a2f7bd3e580aa158c0ab523df46e645ff85d6c55f",
+      "backup_member": "notebooks/modernbert_large.ipynb",
+      "role": "modern",
+      "after_sha256": "680952da0b043696aa58829dafffe950dd0cd9ca96d9152cdd7fd1da8d4a4700",
+      "code_and_outputs_sha256": "aa21832ebe3313e3f05352bd778c2bd13e7cee59e7c44f058cc7e90bc538c705",
+      "code_cells": 6,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 0,
+      "markdown_cells_before": 7,
+      "markdown_cells_after": 21,
+      "equation_blocks": 3,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/modernbert/run_retry_v1/metrics.json",
+          "sha256": "63b6697dc08c9e7c2b93c29339bffcd657711dc5c119b5c2db67143d98874e21"
+        }
+      ],
+      "numbered_equations": 3,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "7d4a49c61f6022f9c150ef6a2f7bd3e580aa158c0ab523df46e645ff85d6c55f"
+    },
+    {
+      "path": "notebooks/prompt_reconstruction.ipynb",
+      "before_sha256": "713f43c064f2b71f755e9d5123eb51577915ad05ba67381773c76f7ba519d0ce",
+      "backup_member": "notebooks/prompt_reconstruction.ipynb",
+      "role": "reconstruction",
+      "after_sha256": "0ace0309c48659d361482d17ecc964f570a90ff3420a21f9f213ad6e9c40f261",
+      "code_and_outputs_sha256": "a447bfad758b83f9684658b6e2b9d79692b0916e6b8a100c8691ba06a6983bc7",
+      "code_cells": 6,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 6,
+      "markdown_cells_before": 10,
+      "markdown_cells_after": 24,
+      "equation_blocks": 1,
+      "cited_project_evidence": [],
+      "numbered_equations": 1,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "713f43c064f2b71f755e9d5123eb51577915ad05ba67381773c76f7ba519d0ce"
+    },
+    {
+      "path": "notebooks/prompt_subspace.ipynb",
+      "before_sha256": "ef5155879255cfa42497765362bcf840d54580bb0843abcfce3e3382b190b64f",
+      "backup_member": "notebooks/prompt_subspace.ipynb",
+      "role": "subspace",
+      "after_sha256": "78fa976600fc85e35aed9eaf807c62a0a1e71d67a2b896067591e6969a161c93",
+      "code_and_outputs_sha256": "cc46c7fae8d1a19b914a8bd6c3f90774198faa0615dcb007dd4f0c4db6273dd4",
+      "code_cells": 7,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 7,
+      "markdown_cells_before": 8,
+      "markdown_cells_after": 23,
+      "equation_blocks": 4,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/prompt_subspace/20261107T204109691238Z/comparison.json",
+          "sha256": "8814a5ba563336162b1eafa01e9926d2895a3e12932c5d84b15a349f42256d1c"
+        },
+        {
+          "path": "outputs/prompt_subspace/20261107T204109691238Z/per_class_recall.csv",
+          "sha256": "ed3cf2f134a60ccd07bc0093eca3758b8000cd2e6c5bc8aa8ceb076f6ef379d9"
+        }
+      ],
+      "numbered_equations": 4,
+      "current_state": "paper_documentation_retained",
+      "current_sha256": "78fa976600fc85e35aed9eaf807c62a0a1e71d67a2b896067591e6969a161c93"
+    },
+    {
+      "path": "notebooks/siamese_hard_negatives.ipynb",
+      "before_sha256": "7c2b56cfcbb32f6aeaa37bfea62a8f6996dd377ed7985f2ab3e40fa512661d9b",
+      "backup_member": "notebooks/siamese_hard_negatives.ipynb",
+      "role": "triplet",
+      "after_sha256": "bde0719a151632336c2b347a4adf3f0dabef544e920bea732877f91fdee74fe6",
+      "code_and_outputs_sha256": "5fb03b1467bd295eb401c8163a377889f89b44ed0e5cc9b54a79be8255591375",
+      "code_cells": 9,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 9,
+      "markdown_cells_before": 11,
+      "markdown_cells_after": 28,
+      "equation_blocks": 5,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/siamese_hard_negatives/20261107T172601035327Z/comparison.json",
+          "sha256": "16fd0c48438272be0eabfc0eb8c8cbb1dcaef7e59cb861b69adf9f06465f7e9d"
+        },
+        {
+          "path": "outputs/siamese_hard_negatives/20261107T172601035327Z/per_class_recall.csv",
+          "sha256": "db88ed504aaf7d0c85017085b249bdd81ebe75d452f38afb8d5a9da286cbc85e"
+        }
+      ],
+      "numbered_equations": 5,
+      "current_state": "paper_documentation_retained",
+      "current_sha256": "bde0719a151632336c2b347a4adf3f0dabef544e920bea732877f91fdee74fe6"
+    },
+    {
+      "path": "notebooks/style_memory.ipynb",
+      "before_sha256": "af48d17861956eda9a1762531c464775c2fb6dc94c270478ef69a594f88c13ca",
+      "backup_member": "notebooks/style_memory.ipynb",
+      "role": "memory",
+      "after_sha256": "85884e027847c5d25ef0979625f29caff1a2b745a9f06dd1edb7099e597d7734",
+      "code_and_outputs_sha256": "22d3b697a949e1951b9d7aa7065bb0ff3466e66037ab116116331fc90736b1f4",
+      "code_cells": 8,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 8,
+      "markdown_cells_before": 11,
+      "markdown_cells_after": 27,
+      "equation_blocks": 4,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/style_memory/20261107T203556921818Z/comparison.json",
+          "sha256": "544c804a4030aa9fdbc03f00ae8f84f3c773dfdceaaf7bbc7a2c702bfc50e400"
+        },
+        {
+          "path": "outputs/style_memory/20261107T203556921818Z/per_class_recall.csv",
+          "sha256": "51095fe2d6da1dd54bee1aa461fd449338e9539b5b9402c9466d213b4d35768a"
+        }
+      ],
+      "numbered_equations": 4,
+      "current_state": "paper_documentation_retained",
+      "current_sha256": "85884e027847c5d25ef0979625f29caff1a2b745a9f06dd1edb7099e597d7734"
+    },
+    {
+      "path": "notebooks/stylometry_tfidf.ipynb",
+      "before_sha256": "2b91bb88c257a0d5144d17ab6fc2c112da7312a457517ebd937414bb53d1f1f8",
+      "backup_member": "notebooks/stylometry_tfidf.ipynb",
+      "role": "style_tfidf",
+      "after_sha256": "6f77e216b771377aa702c17f27ae84f3dac2611955e89282317fa03892a9d6ae",
+      "code_and_outputs_sha256": "c7aaa6c630d4f9c3e0ff1269856f13f9d174a928fa87e89cf7f809348d7d6ca0",
+      "code_cells": 8,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 8,
+      "markdown_cells_before": 10,
+      "markdown_cells_after": 26,
+      "equation_blocks": 5,
+      "cited_project_evidence": [
+        {
+          "path": "outputs/stylometry_tfidf/20261107T171128139203Z/comparison.json",
+          "sha256": "d160793bb9a01ac724ae72ceef96060f51b5ca68a99da7026a6dbf9aabeeab20"
+        },
+        {
+          "path": "outputs/stylometry_tfidf/20261107T171128139203Z/per_class_recall.csv",
+          "sha256": "89a6a1408c0dca8e512b3c2de5a57607b058e65318c408f7a9eaa0c80d63ea0f"
+        }
+      ],
+      "numbered_equations": 5,
+      "current_state": "paper_documentation_retained",
+      "current_sha256": "6f77e216b771377aa702c17f27ae84f3dac2611955e89282317fa03892a9d6ae"
+    },
+    {
+      "path": "notebooks/tfidf_tuning.ipynb",
+      "before_sha256": "e2f7efe0eb19970f1af7aad85d2383e71bcabccfd55409509805a6a1fc9b4ac4",
+      "backup_member": "notebooks/tfidf_tuning.ipynb",
+      "role": "tuning",
+      "after_sha256": "b56967bdda365ea66e155ec642e17ad3fe13302d5c142386c73724079c9deae5",
+      "code_and_outputs_sha256": "112a9361470a51369c74a655bed55a7cda0db9b2c4abd59faccad4ca71e4201a",
+      "code_cells": 4,
+      "code_cells_preserved": true,
+      "outputs_preserved": true,
+      "executed_code_cells": 4,
+      "markdown_cells_before": 4,
+      "markdown_cells_after": 16,
+      "equation_blocks": 3,
+      "cited_project_evidence": [
+        {
+          "path": "notebooks/artifacts/tfidf_tuning/run/metrics.json",
+          "sha256": "be7e05ac8a6434680398053914e0cacbf4d48c88261c488c26693ed7ff63a8bb"
+        }
+      ],
+      "numbered_equations": 3,
+      "current_state": "restored_exact_pre_revision",
+      "current_sha256": "e2f7efe0eb19970f1af7aad85d2383e71bcabccfd55409509805a6a1fc9b4ac4"
+    }
+  ],
+  "status": "scope_corrected_verified",
+  "completed_at_utc": "2026-11-07T21:07:49.430981+00:00",
+  "method": "Tailored abstracts, hypotheses, equations, protocols, implementation guides, attributed result readings and limits. All original executable cells including metadata/outputs/IDs unchanged.",
+  "training_reexecuted": false,
+  "external_api_generations": 0,
+  "notebook_count": 6,
+  "validation": {
+    "active_notebooks": 6,
+    "restored_notebooks": 14,
+    "active_code_cells_preserved": 53,
+    "active_numbered_equations": 28,
+    "format_and_syntax": "Validated after scope correction.",
+    "restoration": "Fourteen files exactly equal to archived pre-edit bytes.",
+    "browser_math_rendering": {
+      "notebooks": 6,
+      "parse_errors": 0,
+      "scope": "Retained notebooks unchanged from the previously verified browser renders."
+    }
+  },
+  "initial_revision_summary": {
+    "notebook_count": 20,
+    "status": "verified",
+    "validation": {
+      "format": "nbformat valid for every notebook",
+      "python": "AST valid for every preserved code cell",
+      "integrity": "Entire original code-cell dictionaries and notebook metadata exactly preserved against ZIP",
+      "links": "All new local references and section anchors resolve",
+      "new_local_links_checked": 209,
+      "math": "55 numbered display equations; paired delimiters and balanced braces verified; HTML export contains MathJax",
+      "html_exports": 20,
+      "html_preview_directory": "/tmp/ntl-paper-preview",
+      "training_executed": false,
+      "browser_math_rendering": {
+        "renderer": "MathJax 2.7.7",
+        "notebooks": 20,
+        "parse_errors": 0,
+        "details": [
+          {
+            "path": "notebooks/artifacts/modernbert/gpu_probe/gpu_probe.ipynb",
+            "version": "2.7.7",
+            "math": 3,
+            "errors": []
+          },
+          {
+            "path": "notebooks/artifacts/modernbert/kaggle_inference_from_kernel/modernbert_submission.ipynb",
+            "version": "2.7.7",
+            "math": 21,
+            "errors": []
+          },
+          {
+            "path": "notebooks/artifacts/modernbert/kaggle_train/modernbert_large.ipynb",
+            "version": "2.7.7",
+            "math": 35,
+            "errors": []
+          },
+          {
+            "path": "notebooks/artifacts/modernbert/kaggle_train_retry/modernbert_large.ipynb",
+            "version": "2.7.7",
+            "math": 35,
+            "errors": []
+          },
+          {
+            "path": "notebooks/benchmark.ipynb",
+            "version": "2.7.7",
+            "math": 42,
+            "errors": []
+          },
+          {
+            "path": "notebooks/bert_lora.ipynb",
+            "version": "2.7.7",
+            "math": 32,
+            "errors": []
+          },
+          {
+            "path": "notebooks/cnn_embeddings.ipynb",
+            "version": "2.7.7",
+            "math": 39,
+            "errors": []
+          },
+          {
+            "path": "notebooks/conv_transformer.ipynb",
+            "version": "2.7.7",
+            "math": 40,
+            "errors": []
+          },
+          {
+            "path": "notebooks/eda.ipynb",
+            "version": "2.7.7",
+            "math": 22,
+            "errors": []
+          },
+          {
+            "path": "notebooks/kaggle/baseline.ipynb",
+            "version": "2.7.7",
+            "math": 28,
+            "errors": []
+          },
+          {
+            "path": "notebooks/kaggle/bert/bert_submission.ipynb",
+            "version": "2.7.7",
+            "math": 18,
+            "errors": []
+          },
+          {
+            "path": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+            "version": "2.7.7",
+            "math": 21,
+            "errors": []
+          },
+          {
+            "path": "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+            "version": "2.7.7",
+            "math": 28,
+            "errors": []
+          },
+          {
+            "path": "notebooks/modernbert_large.ipynb",
+            "version": "2.7.7",
+            "math": 35,
+            "errors": []
+          },
+          {
+            "path": "notebooks/prompt_reconstruction.ipynb",
+            "version": "2.7.7",
+            "math": 25,
+            "errors": []
+          },
+          {
+            "path": "notebooks/prompt_subspace.ipynb",
+            "version": "2.7.7",
+            "math": 37,
+            "errors": []
+          },
+          {
+            "path": "notebooks/siamese_hard_negatives.ipynb",
+            "version": "2.7.7",
+            "math": 42,
+            "errors": []
+          },
+          {
+            "path": "notebooks/style_memory.ipynb",
+            "version": "2.7.7",
+            "math": 36,
+            "errors": []
+          },
+          {
+            "path": "notebooks/stylometry_tfidf.ipynb",
+            "version": "2.7.7",
+            "math": 45,
+            "errors": []
+          },
+          {
+            "path": "notebooks/tfidf_tuning.ipynb",
+            "version": "2.7.7",
+            "math": 40,
+            "errors": []
+          }
+        ],
+        "screenshots": "/tmp/ntl-paper-preview/"
+      }
+    }
+  },
+  "active_documented_notebooks": [
+    "notebooks/cnn_embeddings.ipynb",
+    "notebooks/conv_transformer.ipynb",
+    "notebooks/prompt_subspace.ipynb",
+    "notebooks/siamese_hard_negatives.ipynb",
+    "notebooks/style_memory.ipynb",
+    "notebooks/stylometry_tfidf.ipynb"
+  ],
+  "scope_correction": {
+    "at_utc": "2026-11-07T21:56:27.283925+00:00",
+    "reason": "User meant only notebooks implementing our ideas; EDA, older baselines, deployment and historical artifact copies were outside the intended scope.",
+    "restored_notebooks": [
+      "notebooks/artifacts/modernbert/gpu_probe/gpu_probe.ipynb",
+      "notebooks/artifacts/modernbert/kaggle_inference_from_kernel/modernbert_submission.ipynb",
+      "notebooks/artifacts/modernbert/kaggle_train/modernbert_large.ipynb",
+      "notebooks/artifacts/modernbert/kaggle_train_retry/modernbert_large.ipynb",
+      "notebooks/benchmark.ipynb",
+      "notebooks/bert_lora.ipynb",
+      "notebooks/eda.ipynb",
+      "notebooks/kaggle/baseline.ipynb",
+      "notebooks/kaggle/bert/bert_submission.ipynb",
+      "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+      "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+      "notebooks/modernbert_large.ipynb",
+      "notebooks/prompt_reconstruction.ipynb",
+      "notebooks/tfidf_tuning.ipynb"
+    ],
+    "restoration_verified": "Exact original bytes and SHA-256 checked for all 14; all code-cell dictionaries preserved for all 20."
+  }
+}

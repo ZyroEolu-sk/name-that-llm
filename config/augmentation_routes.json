@@ -1,0 +1,10 @@
+{
+  "genspark": {
+    "allowed_models": [
+      "gemini-3.7-flash",
+      "kimi-k3",
+      "glm-5.3"
+    ],
+    "basis": "User explicitly authorized Kimi-K3 and GLM-5.3 after Gemini 3.7 Flash completed 55 valid samples. Use free quota only; no plan purchases."
+  }
+}

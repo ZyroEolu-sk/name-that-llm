@@ -1,0 +1,24 @@
+[
+  {
+    "repo": "FacebookAI/roberta-base",
+    "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "local_dir": "outputs/style_encoders/models/FacebookAI__roberta-base",
+    "sha256": {
+      "model.safetensors": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+      "config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+      "tokenizer.json": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce"
+    }
+  },
+  {
+    "repo": "StyleDistance/styledistance",
+    "revision": "b7df5f0b0480773c097ba3121d83ca32b71015ca",
+    "local_dir": "outputs/style_encoders/models/StyleDistance__styledistance",
+    "sha256": {
+      "model.safetensors": "6cd0908217a8110f068a1502f7e7157303bffbf965427f4a0b88a48b1b6544b1",
+      "config.json": "b7bcc672f41211775356b1bb7b614453b91edc8425f58eb4ba2c71d6d8b1875a",
+      "tokenizer.json": "6e6a06a662f8bce9823abd4c2cda07dcb7e07a84153a2ed190b8d901516b3162",
+      "tokenizer_config.json": "56f306b23b9233c94016f1b0b8aea3bc120676b378f70933908c9e62ab2daa36"
+    }
+  }
+]

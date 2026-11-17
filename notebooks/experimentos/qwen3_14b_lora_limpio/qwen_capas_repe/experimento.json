@@ -1,0 +1,50 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Qwen: capas / RepE",
+  "status": "Resultados registrados",
+  "controls": [
+    "control_eight_linear",
+    "contrast_mean_linear",
+    "shared_pca_128_linear",
+    "shared_pca_32_linear"
+  ],
+  "results": 27,
+  "comparisons": 27,
+  "details": 27,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/qwen_capas_contrastes_interpretacion.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/qwen_followup_v1/cpu/results.json",
+    "outputs/qwen_followup_v1/cpu/trials/contrast_mean_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/control_eight_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_12_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_16_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_20_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_24_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_2_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_4_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_6_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_8_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/layer_dropout/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/learned_layer_mix/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/repe_contrast_pca_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/separate_pca_128_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/separate_pca_32_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/shared_pca_128_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/shared_pca_144_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/shared_pca_32_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/supervised_bottleneck/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_12_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_16_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_20_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_24_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_2_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_4_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_6_linear/complete.json",
+    "outputs/qwen_followup_v1/cpu/trials/without_8_linear/complete.json"
+  ]
+}

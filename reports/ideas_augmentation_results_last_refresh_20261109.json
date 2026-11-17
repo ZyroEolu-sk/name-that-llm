@@ -1,0 +1,14 @@
+{
+  "updated_utc": "2026-11-09T18:55:06.022608+00:00",
+  "run_id": "20261109_augmentation_v1",
+  "notebook_sha256": {
+    "notebooks/cnn_embeddings.ipynb": "850ead8ec67c6c58bf42f052ce0405b5bf6a32cfe93be97b7c4ebd53f7f9c8d9",
+    "notebooks/stylometry_tfidf.ipynb": "66841b2495c8822e7473799f77f345e81cc701f6d06093495646bb92a0adf208",
+    "notebooks/siamese_hard_negatives.ipynb": "73f7a28d449500f6f0a644b05d1b733b2796653072018f70a312b6f4f4cc497c",
+    "notebooks/conv_transformer.ipynb": "2561713a082172dc9345da22bc395363cb0c2a842d961c2bd8caa443f05e7337",
+    "notebooks/style_memory.ipynb": "03c2a6ae20a2f42edce89b9a63d6a23d364da1ab5318c580fbbc53cd6a4c76e3",
+    "notebooks/prompt_subspace.ipynb": "6ab262a43a052eb6d9c9f48c00d5f12c2da07df1abf653f290ffacf8fb2db354"
+  },
+  "status": "complete",
+  "source": "shared real augmentation outputs; training code unchanged"
+}

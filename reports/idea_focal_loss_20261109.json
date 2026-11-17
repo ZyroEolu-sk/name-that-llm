@@ -1,0 +1,12 @@
+{
+  "status": "idea_recorded_not_implemented",
+  "updated_utc": "2026-11-09T21:46:55.831303+00:00",
+  "file": "ideas-name-that-llm.html",
+  "section": 27,
+  "source": "https://arxiv.org/abs/1708.02002",
+  "previous_sha256": "33c55c499ab681f88cb69e2bdecd291105ed7226c2829707b8f2b9b6dcdfc0a4",
+  "current_sha256": "a33fb908df5e4a470a965399dfd8790cd11cb4f9dfecd8d6c2ae2181132ad802",
+  "backup": "outputs/notebook_backups/ideas_before_focal_20261109.html",
+  "existing_sections_preserved": true,
+  "cloud_page_updated": false
+}

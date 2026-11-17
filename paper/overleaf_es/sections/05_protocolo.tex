@@ -1,0 +1,54 @@
+\section{Protocolo de evaluación}
+\subsection{Selección y presupuesto}
+El desarrollo se utiliza para seleccionar checkpoints y configuraciones;
+en las campañas geométricas, las selecciones se fijan antes de calcular
+las métricas de reserva. Se conserva la distinción entre ajustes con
+presupuesto fijo, ajustes detenidos por meseta y ajustes que alcanzan el
+tope sin converger. En concreto, el nuevo ajuste de Qwen se limita a 600
+pasos; su cierre quedó registrado como presupuesto máximo alcanzado sin
+meseta. La finalización técnica no implica convergencia.
+
+Las comparaciones emplean los mismos datos y controles compatibles dentro
+de cada campaña. No se equiparan sin más presupuestos de pasos con costes
+computacionales, ni se mezclan las medias entre semillas con el rendimiento
+de un ensemble. Los análisis geométricos y el piloto secuencial utilizan
+la semilla 44; las inicializaciones de miembros sucesivos del ensemble no
+constituyen repeticiones independientes del experimento completo.
+
+\subsection{Métricas e incertidumbre}
+La métrica principal es la exactitud balanceada (\emph{balanced accuracy}),
+coincidente con la definida por el concurso:
+\begin{equation}
+ \BA=\frac{1}{C}\sum_{c=1}^{C}
+ \frac{\sum_i\mathbf{1}[y_i=c\ \land\ \widehat{y}_i=c]}
+      {\sum_i\mathbf{1}[y_i=c]}.
+\end{equation}
+Se informa también exactitud global. Ambas coinciden en la reserva local
+porque contiene el mismo número de ejemplos por clase; esta equivalencia
+no debe suponerse en otros conjuntos.
+
+Para comparar dos sistemas se calcula la diferencia sobre los mismos
+ejemplos. En los análisis geométricos se obtiene un intervalo del 95\%
+mediante 3\,000 remuestreos bootstrap emparejados de prompts completos.
+Así se conserva la agrupación de respuestas a una misma instrucción.
+La unidad de remuestreo es una decisión de nuestro protocolo, coherente con
+la necesidad de adecuar el análisis estadístico a la evaluación
+\citep{dror2018hitchhiker}. Estos intervalos no incorporan toda la variación
+entre entrenamientos ni corrigen automáticamente la multiplicidad de
+comparaciones.
+
+\subsection{Alcance de la evidencia}
+La reserva histórica se ha consultado durante la exploración y ha influido,
+entre otras decisiones, en qué variantes recibían repeticiones adicionales.
+Fijar una selección antes de evaluar una campaña concreta no convierte
+esa reserva reutilizada en una evaluación independiente de todo el proceso.
+Por tanto, los resultados deben interpretarse como evidencia exploratoria.
+
+La mejora individual de un componente se distingue de su efecto al
+combinarlo con otros. Un resultado local tampoco equivale a una puntuación
+del test oculto. La comparación final deberá identificar los controles,
+el número de semillas, el presupuesto y la incertidumbre de cada
+experimento, y conservar el registro completo de las variantes evaluadas.
+Las pruebas de integridad, exposición de ejemplos y alineación de
+predicciones respaldan la trazabilidad del procedimiento, pero no
+sustituyen una confirmación con datos independientes.

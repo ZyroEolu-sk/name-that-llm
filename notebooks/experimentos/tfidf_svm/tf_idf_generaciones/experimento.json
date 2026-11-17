@@ -1,0 +1,25 @@
+{
+  "baseline": "tfidf_svm",
+  "baseline_label": "TF-IDF + SVM",
+  "family": "TF-IDF + generaciones",
+  "status": "Resultados registrados",
+  "controls": [
+    "TF-IDF inicial · mismo OOF histórico",
+    "Control propio de la fuente"
+  ],
+  "results": 5,
+  "comparisons": 5,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/baselines/benchmark.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/combined_v002_augmentation/metrics.json",
+    "outputs/improved_classes_v002_augmentation/metrics.json",
+    "outputs/claude_code_v002_augmentation/metrics.json",
+    "outputs/astra_augmentation/metrics.json",
+    "outputs/codex_v002_augmentation/metrics.json"
+  ]
+}

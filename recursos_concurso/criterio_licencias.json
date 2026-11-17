@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-11-17T18:52:22.857468+00:00",
+  "user_instruction": "si son licencias incompatibles a que literalmente mi compañero y yo nos quedemos con el dinero del concurso, no lo quiero",
+  "scope": "Selección de recursos externos revisados y futuros para el concurso; no modifica procesos ni experimentos históricos.",
+  "reject": [
+    "Prohibición de uso comercial o uso restringido a investigación sin permiso aplicable al concurso",
+    "Obligación de pagar regalías o ceder una parte del premio por usar el recurso",
+    "Condiciones incompatibles con participar, cobrar el premio o cumplir las obligaciones de la solución ganadora"
+  ],
+  "unclear": "Pendiente y excluido de integración en entrenamiento o entrega hasta aclarar derechos; no afirmar incompatibilidad sin evidencia.",
+  "cc_by_and_by_sa": "Permiten uso comercial y no exigen repartir el premio con el autor. Cumplir atribución, avisos y, cuando corresponda, ShareAlike en adaptaciones distribuidas. Esto no certifica derechos de terceros ni condiciones de proveedores.",
+  "current_resources": {
+    "01_read_the_fingerprints": "Pendiente: licencia del notebook y dependencias sin verificar.",
+    "02_external_training_candidates": "CC BY-SA 4.0 declarada compatible con conservar el premio; elegibilidad completa pendiente de cadena de fuentes y obligaciones aplicables.",
+    "03_vertex_gemini_proxy_gpt": "CC BY 4.0 declarada compatible con conservar el premio; elegibilidad completa pendiente de condiciones de proveedores aplicables a las generaciones."
+  },
+  "competition_rules": "Las secciones 2.5 y 2.8 exigen licencia y entrega de código/documentación de solución ganadora. La excepción para datos/modelos de terceros no elimina sus condiciones de uso.",
+  "evidence": "licencias_revision_20261117.json",
+  "sources": [
+    "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+    "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en",
+    "https://www.kaggle.com/competitions/name-that-llm/rules"
+  ],
+  "implementation": "Registro de criterio de selección; no es un filtro automático añadido a pipelines."
+}

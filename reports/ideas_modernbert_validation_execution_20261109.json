@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "notebook": "notebooks/validacion_ideas_modernbert.ipynb",
+  "output": "outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1",
+  "pid": 39827,
+  "training_runs": 21,
+  "authorization": "User explicitly requested training a control and ideas, validation set, accuracy comparison; notebook format requested.",
+  "core_sha256": "2475985aa7f739aaf2ed1bbe2a8c9c498c39299737303956f8af19a59ed7fdb0",
+  "updated_utc": "2026-11-09T17:17:12.910850+00:00",
+  "active_cell": 48,
+  "active_code": "## Alcance cient\u00edfico",
+  "last_completed_cell": 47
+}

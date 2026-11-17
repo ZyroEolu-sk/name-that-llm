@@ -1,0 +1,45 @@
+{
+  "status": "pushed",
+  "directory": "data/augmentation/releases/v005_low",
+  "archive": "outputs/shared/name-that-llm-augmentation-v005-low.zip",
+  "archive_bytes": 706708,
+  "archive_sha256": "56dc2979036e58b28a3dbea21cff75bc481e6a8deac54eedc3270c23b474011a",
+  "files": [
+    "AGENTS.md",
+    "README.md",
+    "active_samples.csv",
+    "coverage.csv",
+    "evaluation_samples.csv",
+    "load_data.py",
+    "manifest.json",
+    "prompts.csv",
+    "provenance.jsonl",
+    "requirements.txt"
+  ],
+  "validation": {
+    "package_hashes_verified": true,
+    "active_rows": 812,
+    "evaluation_rows": 800,
+    "evaluation_split": [
+      2159,
+      540,
+      654,
+      146
+    ],
+    "active_split": [
+      2159,
+      540,
+      665,
+      147
+    ]
+  },
+  "push_performed": true,
+  "documentation_complete": true,
+  "pushed_utc": "2026-11-07T13:13:54.602668+00:00",
+  "repository": "git@github.com:ZyroEolu-sk/name-that-llm.git",
+  "branch": "main",
+  "commit": "1404696b34b894e50e761815be8beea58ae67060",
+  "url": "https://github.com/ZyroEolu-sk/name-that-llm/tree/main/data/augmentation/releases/v005_low",
+  "working_clone": "/tmp/ntl-augmentation-publish-v005",
+  "remote_head_verified": true
+}

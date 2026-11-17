@@ -1,0 +1,11 @@
+{
+  "scope": "Historical six idea notebooks, read-only during this study",
+  "sha256": {
+    "notebooks/cnn_embeddings.ipynb": "2712f121846abacb8114d561ff126c4a6df08bcc035d8266bc7d2630384f04b7",
+    "notebooks/stylometry_tfidf.ipynb": "6f77e216b771377aa702c17f27ae84f3dac2611955e89282317fa03892a9d6ae",
+    "notebooks/siamese_hard_negatives.ipynb": "bde0719a151632336c2b347a4adf3f0dabef544e920bea732877f91fdee74fe6",
+    "notebooks/conv_transformer.ipynb": "0c9a565bde15187cc848bc9dbdd7678058905c6fe296f85752f7dfde2bda7021",
+    "notebooks/style_memory.ipynb": "85884e027847c5d25ef0979625f29caff1a2b745a9f06dd1edb7099e597d7734",
+    "notebooks/prompt_subspace.ipynb": "78fa976600fc85e35aed9eaf807c62a0a1e71d67a2b896067591e6969a161c93"
+  }
+}

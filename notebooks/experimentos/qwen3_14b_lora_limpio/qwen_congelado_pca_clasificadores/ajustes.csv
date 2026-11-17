@@ -1,0 +1,12 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0460,outputs/remaining_classical_v1/selection.json,candidates/logistic_0.1/development,37.73148148148148,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0461,outputs/remaining_classical_v1/selection.json,candidates/logistic_1.0/development,35.64814814814815,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0462,outputs/remaining_classical_v1/selection.json,candidates/logistic_10.0/development,35.648148148148145,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0463,outputs/remaining_classical_v1/selection.json,candidates/adaboost_100/development,12.037037037037036,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0464,outputs/remaining_classical_v1/selection.json,candidates/lightgbm_100/development,30.787037037037035,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0465,outputs/remaining_classical_v1/selection.json,candidates/xgboost_100/development,27.77777777777778,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0466,outputs/remaining_classical_v1/selection.json,candidates/catboost_100/development,25.694444444444443,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0467,outputs/remaining_classical_v1/selection.json,candidates/adaboost_400/development,14.351851851851851,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0468,outputs/remaining_classical_v1/selection.json,candidates/lightgbm_400/development,31.01851851851852,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0469,outputs/remaining_classical_v1/selection.json,candidates/xgboost_400/development,29.166666666666668,Desarrollo: configuración candidata; no reserva,,,complete,,,
+D0470,outputs/remaining_classical_v1/selection.json,candidates/catboost_400/development,30.78703703703704,Desarrollo: configuración candidata; no reserva,,,complete,,,

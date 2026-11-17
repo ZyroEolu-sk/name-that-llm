@@ -1,0 +1,901 @@
+{
+  "sources": [
+    {
+      "ref": "crtproduction/name-that-llm-open-pool",
+      "file": "data/external/research_20261107/crtproduction__name-that-llm-open-pool/ntl_open_pool.parquet",
+      "rows": 212623,
+      "per_model": {
+        "gemini-3.8-flash": 22508,
+        "gemini-3.6-flash": 17543,
+        "gpt-5.6-luna": 16752,
+        "gpt-5.6-terra": 14201,
+        "gpt-5.6-sol": 13508,
+        "claude-fable-5": 12792,
+        "gpt-5.5": 12442,
+        "glm-5.3-flash": 12214,
+        "glm-5.3": 11891,
+        "claude-sonnet-5": 11635,
+        "claude-opus-4-8": 10862,
+        "gpt-6-astra": 10505,
+        "gemini-3.1-pro-preview": 9834,
+        "claude-opus-4-6": 9782,
+        "kimi-k3": 9731,
+        "claude-opus-5": 8316,
+        "qwen3.8-max": 4566,
+        "gemini-3.7-flash": 3541
+      },
+      "distinct_models": 18,
+      "length_40_250_rows": 209275,
+      "single_paragraph_rows": 212623,
+      "normalized_unique_texts": 212623,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 209275,
+      "exclusions": {
+        "flag_train_prompt_regen": 0,
+        "flag_near_train_prompt": 0,
+        "flag_gemini37_routing_risk": 0
+      },
+      "licenses_declared_in_metadata": [
+        {
+          "name": "CC-BY-SA-4.0"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_group",
+        "source_dataset",
+        "source_file",
+        "source_license",
+        "n_sources",
+        "max_sim_train_prompt",
+        "flag_near_train_prompt",
+        "flag_train_prompt_regen",
+        "prompt_canon",
+        "prompt_evidence"
+      ],
+      "source_license_counts": {
+        "Attribution 4.0 International (CC BY 4.0)": 162101,
+        "CC-BY-SA-4.0": 28974,
+        "CC BY 4.0 (stated in the dataset README; Kaggle licence field unset)": 17507,
+        "CC0-1.0": 4041
+      },
+      "prompt_group_field": "prompt_canon",
+      "prompt_groups": 34900,
+      "groups_with_all_18_labels": 714,
+      "groups_with_all_five_claude_labels": 4993
+    },
+    {
+      "ref": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "file": "data/external/research_20261107/prvsiyan__prvsiyans-extended-name-that-llm-dataset/passages_clean.csv",
+      "rows": 5070,
+      "per_model": {
+        "claude-opus-4-6": 296,
+        "claude-opus-4-8": 296,
+        "claude-opus-5": 296,
+        "claude-sonnet-5": 296,
+        "gemini-3.1-pro-preview": 296,
+        "gemini-3.6-flash": 296,
+        "gemini-3.8-flash": 296,
+        "gpt-5.5": 296,
+        "gpt-5.6-luna": 296,
+        "gpt-5.6-sol": 296,
+        "gpt-5.6-terra": 296,
+        "gpt-6-astra": 296,
+        "claude-fable-5": 253,
+        "gemini-3.7-flash": 253,
+        "glm-5.3": 253,
+        "glm-5.3-flash": 253,
+        "kimi-k3": 253,
+        "qwen3.8-max": 253
+      },
+      "distinct_models": 18,
+      "length_40_250_rows": 5070,
+      "single_paragraph_rows": 4998,
+      "normalized_unique_texts": 5070,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 4780,
+      "exclusions": {
+        "explicit_train_regen_rows": 252
+      },
+      "licenses_declared_in_metadata": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_id",
+        "prompt_sent",
+        "provider_route",
+        "served_model_id",
+        "served_provider",
+        "reasoning_setting",
+        "finish_reason",
+        "finish_reason_norm",
+        "reasoning_tokens",
+        "source_prompt_id"
+      ],
+      "split_counts": {
+        "new": 4158,
+        "proxy_v1": 516,
+        "train_regen": 252,
+        "new2": 144
+      },
+      "provider_route_counts": {
+        "anthropic": 1265,
+        "kaggle_proxy": 1254,
+        "openrouter": 1054,
+        "openai": 750,
+        "google": 747
+      },
+      "reasoning_protocol_counts": {
+        "api_default: no reasoning_effort sent (GPT-5.x / 6 default effort medium)": 750,
+        "api_default: no thinking_config sent (Gemini 3 default thinking)": 747,
+        "proxy_default: nothing sent (Kaggle @default slug / provider default thinking)": 738,
+        "not sent (provider default thinking: Gemini and gpt-5.x/6 think by default, Claude Sonnet 5 / Opus 4.x do not, Opus 5 adaptive)": 516,
+        "provider_default: no reasoning params sent; provider pinned to z-ai (order+only, allow_fallbacks=false)": 506,
+        "api_default: no `thinking` param sent -> documented effective setting for claude-fable-5: adaptive thinking (model default, effort high)": 253,
+        "api_default: no `thinking` param sent -> documented effective setting for claude-opus-4-6: no thinking (model default)": 253,
+        "api_default: no `thinking` param sent -> documented effective setting for claude-opus-4-8: no thinking (model default)": 253,
+        "api_default: no `thinking` param sent -> documented effective setting for claude-opus-5: adaptive thinking (model default, effort high)": 253,
+        "api_default: no `thinking` param sent -> documented effective setting for claude-sonnet-5: adaptive thinking (model default, effort high)": 253,
+        "provider_default: no reasoning params sent; provider pinned to alibaba (order+only, allow_fallbacks=false)": 253,
+        "provider_default: no reasoning params sent; provider pinned to moonshotai (order+only, allow_fallbacks=false)": 231,
+        "provider_default: no reasoning params sent; provider pinned to google-ai-studio (order+only, allow_fallbacks=false)": 42,
+        "variant: sent {\"reasoning\": {\"enabled\": false}}; provider pinned to alibaba (order+only, allow_fallbacks=false)": 22
+      },
+      "reasoning_tokens_by_model": {
+        "claude-fable-5": {
+          "reported": 253,
+          "positive": 248,
+          "median": 34.0
+        },
+        "claude-opus-4-6": {
+          "reported": 0,
+          "positive": 0,
+          "median": null
+        },
+        "claude-opus-4-8": {
+          "reported": 253,
+          "positive": 0,
+          "median": 0.0
+        },
+        "claude-opus-5": {
+          "reported": 296,
+          "positive": 296,
+          "median": 112.0
+        },
+        "claude-sonnet-5": {
+          "reported": 253,
+          "positive": 4,
+          "median": 0.0
+        },
+        "gemini-3.1-pro-preview": {
+          "reported": 296,
+          "positive": 296,
+          "median": 3125.5
+        },
+        "gemini-3.6-flash": {
+          "reported": 296,
+          "positive": 296,
+          "median": 2427.0
+        },
+        "gemini-3.7-flash": {
+          "reported": 253,
+          "positive": 253,
+          "median": 1712.0
+        },
+        "gemini-3.8-flash": {
+          "reported": 296,
+          "positive": 296,
+          "median": 2245.5
+        },
+        "glm-5.3": {
+          "reported": 253,
+          "positive": 253,
+          "median": 1500.0
+        },
+        "glm-5.3-flash": {
+          "reported": 253,
+          "positive": 253,
+          "median": 1605.0
+        },
+        "gpt-5.5": {
+          "reported": 296,
+          "positive": 296,
+          "median": 64.5
+        },
+        "gpt-5.6-luna": {
+          "reported": 296,
+          "positive": 296,
+          "median": 477.5
+        },
+        "gpt-5.6-sol": {
+          "reported": 296,
+          "positive": 296,
+          "median": 374.5
+        },
+        "gpt-5.6-terra": {
+          "reported": 272,
+          "positive": 233,
+          "median": 288.0
+        },
+        "gpt-6-astra": {
+          "reported": 291,
+          "positive": 282,
+          "median": 152.0
+        },
+        "kimi-k3": {
+          "reported": 253,
+          "positive": 231,
+          "median": 1469.0
+        },
+        "qwen3.8-max": {
+          "reported": 253,
+          "positive": 253,
+          "median": 1975.0
+        }
+      },
+      "served_model_field": "served_model_id",
+      "served_label_compatible_rows": 5070,
+      "served_label_missing_rows": 0,
+      "served_label_mismatch_rows": 0,
+      "prompt_group_field": "prompt_id",
+      "prompt_groups": 296,
+      "groups_with_all_18_labels": 253,
+      "groups_with_all_five_claude_labels": 253
+    },
+    {
+      "ref": "enaimaan/ntl-openai-generated-responses",
+      "file": "data/external/research_20261107/enaimaan__ntl-openai-generated-responses/train.parquet",
+      "rows": 9719,
+      "per_model": {
+        "gpt-6-astra": 2704,
+        "gpt-5.6-luna": 2341,
+        "gpt-5.6-sol": 2338,
+        "gpt-5.6-terra": 2336
+      },
+      "distinct_models": 4,
+      "length_40_250_rows": 9438,
+      "single_paragraph_rows": 9694,
+      "normalized_unique_texts": 9719,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 9415,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "other"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_group",
+        "prompt_hash",
+        "prompt_sources"
+      ],
+      "response_license_counts": {
+        "not independently established": 9719
+      },
+      "prompt_group_field": "cv_group",
+      "prompt_groups": 2739,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 0
+    },
+    {
+      "ref": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "file": "data/external/research_20261107/danielandresmiranda__ntl-openrouter-glm-kimi/ntl_openrouter_glm_kimi.csv",
+      "rows": 1516,
+      "per_model": {
+        "glm-5.3": 600,
+        "glm-5.3-flash": 600,
+        "kimi-k3": 316
+      },
+      "distinct_models": 3,
+      "length_40_250_rows": 1436,
+      "single_paragraph_rows": 1516,
+      "normalized_unique_texts": 1516,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 1436,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_id",
+        "reasoning",
+        "reasoning_tokens",
+        "openrouter_model",
+        "served_by",
+        "finish_reason"
+      ],
+      "reasoning_counts": {
+        "effort=minimal": 1200,
+        "disabled": 316
+      },
+      "reasoning_tokens_by_model": {
+        "glm-5.3": {
+          "reported": 600,
+          "positive": 332,
+          "median": 1.0
+        },
+        "glm-5.3-flash": {
+          "reported": 600,
+          "positive": 589,
+          "median": 8.0
+        },
+        "kimi-k3": {
+          "reported": 316,
+          "positive": 23,
+          "median": 0.0
+        }
+      },
+      "served_model_field": "openrouter_model",
+      "served_label_compatible_rows": 1516,
+      "served_label_missing_rows": 0,
+      "served_label_mismatch_rows": 0,
+      "prompt_group_field": "prompt_id",
+      "prompt_groups": 600,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 0
+    },
+    {
+      "ref": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "file": "data/external/research_20261107/zakirkhanaleemi__name-that-llm-benchmarks-proxy-generations/ntl_proxy_generations.csv",
+      "rows": 834,
+      "per_model": {
+        "gemini-3.1-pro-preview": 186,
+        "gpt-6-astra": 133,
+        "gemini-3.6-flash": 111,
+        "gemini-3.8-flash": 107,
+        "gpt-5.5": 81,
+        "gpt-5.6-luna": 79,
+        "gpt-5.6-sol": 73,
+        "gpt-5.6-terra": 64
+      },
+      "distinct_models": 8,
+      "length_40_250_rows": 816,
+      "single_paragraph_rows": 833,
+      "normalized_unique_texts": 834,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 815,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_id",
+        "setting",
+        "finish_reason"
+      ],
+      "setting_counts": {
+        "rlow_t1": 747,
+        "rlow_t0": 80,
+        "default": 3,
+        "t1": 3,
+        "t1_rlow": 1
+      },
+      "prompt_group_field": "prompt_id",
+      "prompt_groups": 213,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 0
+    },
+    {
+      "ref": "kilupy/ntl-claude-family-passages",
+      "file": "data/external/research_20261107/kilupy__ntl-claude-family-passages/ntl_claude_family_passages.parquet",
+      "rows": 16642,
+      "per_model": {
+        "claude-sonnet-5": 3338,
+        "claude-opus-4-6": 3338,
+        "claude-opus-4-8": 3338,
+        "claude-fable-5": 3334,
+        "claude-opus-5": 3294
+      },
+      "distinct_models": 5,
+      "length_40_250_rows": 16509,
+      "single_paragraph_rows": 16008,
+      "normalized_unique_texts": 16642,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 15876,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "unknown"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_id",
+        "prompt",
+        "think_tokens"
+      ],
+      "think_tokens_by_model": {
+        "claude-fable-5": {
+          "reported": 3334,
+          "positive": 3326,
+          "median": 28.0
+        },
+        "claude-opus-4-6": {
+          "reported": 3338,
+          "positive": 0,
+          "median": 0.0
+        },
+        "claude-opus-4-8": {
+          "reported": 3338,
+          "positive": 0,
+          "median": 0.0
+        },
+        "claude-opus-5": {
+          "reported": 3294,
+          "positive": 3293,
+          "median": 156.0
+        },
+        "claude-sonnet-5": {
+          "reported": 3338,
+          "positive": 0,
+          "median": 0.0
+        }
+      },
+      "prompt_group_field": "prompt_id",
+      "prompt_groups": 3338,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 3292
+    },
+    {
+      "ref": "kilupy/ntl-18-model-corpus",
+      "file": "data/external/research_20261107/kilupy__ntl-18-model-corpus/ntl_18model_passages.parquet",
+      "rows": 20503,
+      "per_model": {
+        "claude-sonnet-5": 3338,
+        "claude-opus-4-6": 3338,
+        "claude-opus-4-8": 3338,
+        "claude-fable-5": 3334,
+        "claude-opus-5": 3255,
+        "gpt-5.5": 300,
+        "gpt-5.6-luna": 300,
+        "gpt-5.6-sol": 300,
+        "gpt-5.6-terra": 300,
+        "gpt-6-astra": 300,
+        "gemini-3.1-pro-preview": 300,
+        "gemini-3.6-flash": 300,
+        "gemini-3.7-flash": 300,
+        "gemini-3.8-flash": 300,
+        "glm-5.3": 300,
+        "glm-5.3-flash": 300,
+        "kimi-k3": 300,
+        "qwen3.8-max": 300
+      },
+      "distinct_models": 18,
+      "length_40_250_rows": 20409,
+      "single_paragraph_rows": 19851,
+      "normalized_unique_texts": 20503,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 19758,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "unknown"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_id",
+        "prompt",
+        "think_tokens"
+      ],
+      "think_tokens_by_model": {
+        "claude-fable-5": {
+          "reported": 3334,
+          "positive": 3326,
+          "median": 28.0
+        },
+        "claude-opus-4-6": {
+          "reported": 3338,
+          "positive": 0,
+          "median": 0.0
+        },
+        "claude-opus-4-8": {
+          "reported": 3338,
+          "positive": 0,
+          "median": 0.0
+        },
+        "claude-opus-5": {
+          "reported": 3255,
+          "positive": 3254,
+          "median": 154.0
+        },
+        "claude-sonnet-5": {
+          "reported": 3338,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gemini-3.1-pro-preview": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gemini-3.6-flash": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gemini-3.7-flash": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gemini-3.8-flash": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "glm-5.3": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "glm-5.3-flash": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gpt-5.5": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gpt-5.6-luna": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gpt-5.6-sol": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gpt-5.6-terra": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "gpt-6-astra": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "kimi-k3": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        },
+        "qwen3.8-max": {
+          "reported": 300,
+          "positive": 0,
+          "median": 0.0
+        }
+      },
+      "prompt_group_field": "prompt_id",
+      "prompt_groups": 3638,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 3253
+    },
+    {
+      "ref": "zeminglii/ntl-own-exact-route-generations",
+      "file": "data/external/research_20261107/zeminglii__ntl-own-exact-route-generations/passages.csv",
+      "rows": 2162,
+      "per_model": {
+        "gemini-3.8-flash": 416,
+        "gemini-3.7-flash": 319,
+        "glm-5.3": 268,
+        "glm-5.3-flash": 264,
+        "gemini-3.6-flash": 229,
+        "gpt-6-astra": 108,
+        "claude-opus-4-8": 103,
+        "gpt-5.6-luna": 102,
+        "claude-sonnet-5": 79,
+        "claude-opus-4-6": 58,
+        "gpt-5.6-sol": 50,
+        "gpt-5.6-terra": 45,
+        "gpt-5.5": 37,
+        "claude-opus-5": 32,
+        "gemini-3.1-pro-preview": 32,
+        "claude-fable-5": 10,
+        "kimi-k3": 10
+      },
+      "distinct_models": 17,
+      "length_40_250_rows": 2117,
+      "single_paragraph_rows": 2158,
+      "normalized_unique_texts": 2162,
+      "internal_duplicate_rows": 0,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 2114,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ],
+      "provenance_columns": [
+        "prompt_canon",
+        "route",
+        "provider",
+        "model_seen",
+        "finish_reason"
+      ],
+      "route_counts": {
+        "kaggle_proxy": 1291,
+        "openrouter": 871
+      },
+      "served_model_field": "model_seen",
+      "served_label_compatible_rows": 2162,
+      "served_label_missing_rows": 0,
+      "served_label_mismatch_rows": 0,
+      "prompt_group_field": "prompt_canon",
+      "prompt_groups": 1441,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 0
+    },
+    {
+      "ref": "olegzholobov/name-that-llm-response-corpus",
+      "file": "data/external/research_20261107/olegzholobov__name-that-llm-response-corpus/external_short_wide.parquet",
+      "rows": 24025,
+      "per_model": {
+        "claude-opus-4-6": 4911,
+        "gpt-5.6-sol": 3395,
+        "gpt-5.6-luna": 2285,
+        "kimi-k3": 1689,
+        "gpt-5.6-terra": 1544,
+        "claude-opus-4-8": 1428,
+        "claude-fable-5": 1148,
+        "gemini-3.1-pro-preview": 1141,
+        "claude-sonnet-5": 1133,
+        "gpt-5.5": 1111,
+        "glm-5.3-flash": 1056,
+        "claude-opus-5": 828,
+        "qwen3.8-max": 799,
+        "gpt-6-astra": 723,
+        "glm-5.3": 603,
+        "gemini-3.6-flash": 83,
+        "gemini-3.7-flash": 77,
+        "gemini-3.8-flash": 71
+      },
+      "distinct_models": 18,
+      "length_40_250_rows": 24025,
+      "single_paragraph_rows": 1391,
+      "normalized_unique_texts": 24015,
+      "internal_duplicate_rows": 10,
+      "normalized_exact_official_overlap_rows": 0,
+      "normalized_exact_holdout_overlap_rows": 0,
+      "normalized_exact_own_active_overlap_rows": 0,
+      "basic_format_and_explicit_flag_eligible_rows": 1391,
+      "exclusions": {},
+      "licenses_declared_in_metadata": [
+        {
+          "name": "other"
+        }
+      ],
+      "provenance_columns": [
+        "prompt"
+      ],
+      "prompt_group_field": "id",
+      "prompt_groups": 13642,
+      "groups_with_all_18_labels": 0,
+      "groups_with_all_five_claude_labels": 165
+    }
+  ],
+  "source_count": 9,
+  "unique_normalized_texts_across_sources": 254089,
+  "texts_with_conflicting_author_labels": 0,
+  "cross_source_overlap": [
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "shared_normalized_texts": 679
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "enaimaan/ntl-openai-generated-responses",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "shared_normalized_texts": 1482
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "shared_normalized_texts": 724
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "kilupy/ntl-claude-family-passages",
+      "shared_normalized_texts": 14148
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "kilupy/ntl-18-model-corpus",
+      "shared_normalized_texts": 17507
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 2000
+    },
+    {
+      "source_a": "crtproduction/name-that-llm-open-pool",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "enaimaan/ntl-openai-generated-responses",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "kilupy/ntl-claude-family-passages",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "kilupy/ntl-18-model-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "enaimaan/ntl-openai-generated-responses",
+      "source_b": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "enaimaan/ntl-openai-generated-responses",
+      "source_b": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "enaimaan/ntl-openai-generated-responses",
+      "source_b": "kilupy/ntl-claude-family-passages",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "enaimaan/ntl-openai-generated-responses",
+      "source_b": "kilupy/ntl-18-model-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "enaimaan/ntl-openai-generated-responses",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "enaimaan/ntl-openai-generated-responses",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "source_b": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "source_b": "kilupy/ntl-claude-family-passages",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "source_b": "kilupy/ntl-18-model-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "source_b": "kilupy/ntl-claude-family-passages",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "source_b": "kilupy/ntl-18-model-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "kilupy/ntl-claude-family-passages",
+      "source_b": "kilupy/ntl-18-model-corpus",
+      "shared_normalized_texts": 16603
+    },
+    {
+      "source_a": "kilupy/ntl-claude-family-passages",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "kilupy/ntl-claude-family-passages",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "kilupy/ntl-18-model-corpus",
+      "source_b": "zeminglii/ntl-own-exact-route-generations",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "kilupy/ntl-18-model-corpus",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    },
+    {
+      "source_a": "zeminglii/ntl-own-exact-route-generations",
+      "source_b": "olegzholobov/name-that-llm-response-corpus",
+      "shared_normalized_texts": 0
+    }
+  ],
+  "limitations": [
+    "Basic eligibility is a format/explicit-flag screen, not acceptance for training.",
+    "Exact-overlap checks do not establish absence of paraphrase or shared-prompt leakage.",
+    "Source model and generation claims are not independently verified server records.",
+    "Open Pool aggregates other releases: never sum their row counts or merge without deduplication.",
+    "Open Pool match_weight uses official training text; recompute from fit prompts only for holdout experiments."
+  ],
+  "used_in_current_experiment": false
+}

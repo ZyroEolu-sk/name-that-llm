@@ -1,0 +1,7 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0013,outputs/ideas_convergence_v1/all_splices/control_seed42/complete.json,/,29.444444444444446,Ver campo y fuente: desarrollo o reserva según artefacto,42,4980,development_plateau,29.444444444444446,,
+D0014,outputs/ideas_convergence_v1/all_splices/control_seed42/complete.json,best_development_ba,31.944444444444443,Desarrollo: selección de checkpoint; no reserva,42,4980,development_plateau,,,
+D0015,outputs/ideas_convergence_v1/all_splices/control_seed43/complete.json,/,29.629629629629626,Ver campo y fuente: desarrollo o reserva según artefacto,43,3900,development_plateau,29.629629629629626,,
+D0016,outputs/ideas_convergence_v1/all_splices/control_seed43/complete.json,best_development_ba,31.944444444444443,Desarrollo: selección de checkpoint; no reserva,43,3900,development_plateau,,,
+D0017,outputs/ideas_convergence_v1/all_splices/control_seed44/complete.json,/,27.59259259259259,Ver campo y fuente: desarrollo o reserva según artefacto,44,540,development_plateau,27.59259259259259,,
+D0018,outputs/ideas_convergence_v1/all_splices/control_seed44/complete.json,best_development_ba,30.787037037037035,Desarrollo: selección de checkpoint; no reserva,44,540,development_plateau,,,

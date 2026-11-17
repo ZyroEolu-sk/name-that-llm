@@ -1,0 +1,12 @@
+{
+  "reviewed_utc": "2026-11-08T19:34:33.866757+00:00",
+  "model": "qwen3.8-max",
+  "id": "qwen3.8-max__aug_v6_004",
+  "decision": "Keep completed ambiguous comparison rejected. Continue only other, never-submitted planned prompts.",
+  "replay_authorized": false,
+  "protected_artifacts_sha256": {
+    "/home/sheng/proyectos/name-that-llm/data/augmentation/pilot_v006_six_areas/responses/qwen3.8-max__aug_v6_004.json": "9a59de931634ed7f08505d6751cb67e1affebf030acf1cc9f66329c3b9e63027",
+    "/home/sheng/proyectos/name-that-llm/data/augmentation/pilot_v006_six_areas/requests/qwen3.8-max__aug_v6_004.json": "47191eec98fc129d8f70182a6735dd491ae948f6f6cf6c63e73fd2572924b503",
+    "/home/sheng/proyectos/name-that-llm/data/augmentation/pilot_v006_six_areas/raw/qwen3.8-max__aug_v6_004.json": "9a59de931634ed7f08505d6751cb67e1affebf030acf1cc9f66329c3b9e63027"
+  }
+}

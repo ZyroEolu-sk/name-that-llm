@@ -1,0 +1,2 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+Mezclas: presupuesto emparejado,163.970 recombinaciones,Control propio de la fuente,29.07407407407407,31.11111111111111,2.037037037037037,,,540 originales; una semilla; 5.179 pasos,Intervalo completo en comparison.json,outputs/experiments/splice_originals_v001/comparison.json

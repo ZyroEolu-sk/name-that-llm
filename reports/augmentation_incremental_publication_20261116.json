@@ -1,0 +1,42 @@
+{
+  "pid": 27643,
+  "utc": "2026-11-16T12:48:03.068084+00:00",
+  "interval_seconds": 900,
+  "authorization": "mientras el data augmentation sigue, intenta ir pusheandolos",
+  "repository": "git@github.com:ZyroEolu-sk/name-that-llm.git",
+  "branch": "main",
+  "path": "data/augmentation/releases/v006_v007",
+  "initial_commit": "016a44d43682a55b3f161c98bc5dbc97b9e5748f",
+  "initial_rows": 5419,
+  "log": "outputs/shared/augmentation_publisher/watch.log",
+  "stop_file": "outputs/shared/augmentation_publisher/STOP",
+  "process_scope": "Local background publisher; does not survive computer shutdown automatically",
+  "initial_publication": {
+    "accepted_rows": 5419,
+    "added_rows": 5419,
+    "branch": "main",
+    "commit": "016a44d43682a55b3f161c98bc5dbc97b9e5748f",
+    "path": "data/augmentation/releases/v006_v007",
+    "remote_head": "016a44d43682a55b3f161c98bc5dbc97b9e5748f",
+    "remote_verified": true,
+    "repository": "git@github.com:ZyroEolu-sk/name-that-llm.git",
+    "rows_by_source_batch": {
+      "pilot_v006_poe": 218,
+      "pilot_v006_six_areas": 3041,
+      "pilot_v007_six_areas_low": 2160
+    },
+    "snapshot": "/home/sheng/proyectos/name-that-llm/outputs/shared/augmentation_publisher/snapshots/20261116T124004133873Z",
+    "status": "pushed",
+    "url": "https://github.com/ZyroEolu-sk/name-that-llm/tree/main/data/augmentation/releases/v006_v007",
+    "utc": "2026-11-16T12:47:19.402978+00:00"
+  },
+  "tests": {
+    "concurrent_collaborator_commit_preserved": true,
+    "incremental_publish_verified": true,
+    "initial_publish_verified": true,
+    "local_bare_remote_only": true,
+    "no_op_creates_no_commit": true,
+    "passed": true,
+    "row_removal_refused": true
+  }
+}

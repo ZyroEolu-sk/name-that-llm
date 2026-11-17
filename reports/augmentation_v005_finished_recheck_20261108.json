@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-11-08T18:46:07.324296+00:00",
+  "kaggle_status": "COMPLETE",
+  "baseline": 0.462962962962963,
+  "augmented": 0.4759259259259259,
+  "delta": 0.012962962962962898,
+  "interval": [
+    -0.020370370370370372,
+    0.0462962962962963
+  ],
+  "predictions_recomputed": true,
+  "validation_rows": 540,
+  "validation_prompts": 30,
+  "downloaded_metrics_equal_saved": true,
+  "scope": "One prompt-group holdout and one seed, freshly trained Qwen3-14B 27-layer QLoRA component, not full ensemble or leaderboard."
+}

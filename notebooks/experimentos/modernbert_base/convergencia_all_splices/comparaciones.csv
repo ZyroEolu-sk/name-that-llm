@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0061,Convergencia all_splices,control,"control, mismas semillas",28.888888888888886,28.888888888888886,0.0,,,"Reserva histórica540, exploratoria",Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.,reports/comparison_all_20261110/convergencia_por_semilla.csv

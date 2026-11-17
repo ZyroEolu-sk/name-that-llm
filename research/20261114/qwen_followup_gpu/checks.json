@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "masked_heads": true,
+  "rdrop_gradients": true,
+  "contrast_prompt_invariance": true,
+  "contrast_svd_agreement": true,
+  "cam_reconstruction": true,
+  "ig_analytic": true,
+  "cpu_resume_exact": true
+}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "test_encoder": "tiny CPU encoder with 22 blocks, not pretrained ModernBERT",
+  "identical_initial_weights_and_logits": true,
+  "frozen_weights_unchanged_after_step": true,
+  "pos_syntax_gradients_cross_frozen_encoder": true,
+  "train_eval_modes_correct": true,
+  "counts": {
+    "last4": {
+      "trainable": 929765,
+      "frozen": 259728,
+      "trainable_encoder": 53792
+    },
+    "head_only": {
+      "trainable": 875973,
+      "frozen": 313520,
+      "trainable_encoder": 0
+    },
+    "full": {
+      "trainable": 1189493,
+      "frozen": 0,
+      "trainable_encoder": 313520
+    }
+  }
+}

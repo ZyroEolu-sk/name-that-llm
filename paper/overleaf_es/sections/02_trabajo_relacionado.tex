@@ -1,0 +1,73 @@
+\section{Trabajo relacionado}
+\subsection{Estilometría y atribución de autoría}
+La revisión de \citet{stamatatos2009survey} organiza los métodos de atribución
+en torno a las representaciones del texto y los procedimientos de
+clasificación, y examina sus condiciones de evaluación. Los rasgos léxicos,
+de caracteres y sintácticos constituyen antecedentes directos de los
+descriptores explícitos considerados en este trabajo. Su interés es
+metodológico: permiten convertir propiedades de la escritura en variables
+medibles, sin asumir que todas ellas sean independientes del tema.
+
+Dentro de las representaciones de caracteres,
+\citet{sapkota2015character} estudian distintas categorías de n-gramas y su
+utilidad para atribución. Este antecedente justifica analizar qué patrones
+aportan señal, en lugar de tratar todos los n-gramas como equivalentes.
+Asimismo, \citet{zhang2018syntax} proponen codificar recorridos en árboles
+sintácticos mediante representaciones alineadas con las palabras. Nuestro
+uso de categorías gramaticales y ancestros de constituyentes se relaciona con
+esta línea, aunque no reproduce su codificación completa ni permite trasladar
+directamente sus resultados a textos generados por LLM.
+
+\subsection{Representaciones de estilo y dependencia del contenido}
+\citet{rivera2021universal} estudian la transferencia de representaciones de
+autoría entre dominios y muestran que su generalidad depende de las
+condiciones de entrenamiento. \citet{wegmann2022author} examinan de forma
+específica la confusión entre contenido y estilo: resolver una tarea de
+verificación de autoría no garantiza aprender una representación de estilo
+independiente del contenido. Más recientemente,
+\citet{patel2025styledistance} utilizan ejemplos sintéticos con variaciones
+de estilo controladas para entrenar representaciones que reduzcan esta
+dependencia.
+
+Estos trabajos motivan el uso de particiones por prompt y controles que
+permitan estudiar señales complementarias. En nuestro caso, separar prompts
+evita que respuestas a una misma instrucción aparezcan a ambos lados de una
+partición. No implica, sin embargo, que los temas sean completamente disjuntos
+ni demuestra que las representaciones resultantes codifiquen exclusivamente
+estilo.
+
+\subsection{Detección y atribución de textos generados}
+SemEval-2024 Task~8 incluye la identificación de la fuente concreta de un
+texto como subtarea diferenciada de la detección binaria
+\citep{wang2024semeval}. Nuestro problema es de conjunto cerrado: todos los
+ejemplos pertenecen a uno de los 18 generadores candidatos, sin una clase
+adicional para textos humanos o modelos desconocidos.
+
+Un antecedente especialmente cercano es el de
+\citet{skurla2026interpretable}, que combinan representaciones contextuales,
+señales de predictibilidad y 26 características estilométricas en detección y
+atribución. En la versión publicada, la aportación adicional de la
+estilometría es pequeña y queda dentro de la variación entre semillas cuando
+se incluyen las probabilidades basadas en predictibilidad. Este resultado
+motiva comprobar la complementariedad de nuestros descriptores, sin presentar
+la combinación de texto y estilometría como una idea inédita. No permite
+anticipar su efecto sobre nuestro conjunto de 18 clases.
+
+\subsection{Arquitecturas y adaptación eficiente}
+Las convoluciones constituyen una técnica establecida para extraer patrones
+locales en clasificación de textos \citep{kim2014cnn}. Aquí se estudian sobre
+estados contextuales y se comparan con controles que comparten el modelo
+base. ModernBERT aporta un codificador bidireccional moderno
+\citep{warner2024modernbert}; Qwen3 proporciona la familia de modelos causales
+utilizada en otra línea del proyecto \citep{yang2025qwen3}.
+LoRA introduce actualizaciones de bajo rango sobre pesos congelados
+\citep{hu2022lora}, mientras que QLoRA permite realizar esta adaptación sobre
+una base cuantizada \citep{dettmers2023qlora}.
+
+Por último, el ajuste secuencial de funciones correctoras se relaciona con
+la construcción aditiva de modelos estudiada por
+\citet{friedman2001greedy}. Nuestro piloto optimiza directamente la entropía
+cruzada de la suma de logits con los componentes anteriores congelados; no
+utiliza árboles ni ajusta explícitamente un regresor a pseudorresiduos.
+Estas referencias describen antecedentes metodológicos, no evidencia de
+que las variantes del proyecto mejoren la atribución.

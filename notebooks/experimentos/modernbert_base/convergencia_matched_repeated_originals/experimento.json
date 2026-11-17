@@ -1,0 +1,27 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "Convergencia: matched_repeated_originals",
+  "status": "Resultados registrados",
+  "controls": [
+    "control · semilla 44",
+    "control · semilla 42",
+    "control · media de las mismas semillas 42,43,44",
+    "control · semilla 43",
+    "control, mismas semillas"
+  ],
+  "results": 4,
+  "comparisons": 1,
+  "details": 6,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/modelo_base.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_convergence_v1/matched_repeated_originals/control_seed44/complete.json",
+    "outputs/ideas_convergence_v1/matched_repeated_originals/control_seed42/complete.json",
+    "outputs/ideas_convergence_v1/matched_repeated_originals/control_seed43/complete.json",
+    "reports/comparison_all_20261110/convergencia_por_semilla.csv"
+  ]
+}

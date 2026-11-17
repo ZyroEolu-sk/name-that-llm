@@ -1,0 +1,13 @@
+{
+  "batch_id": "codex_v002",
+  "batch_dir": "data/generated/codex_v002",
+  "topics_file": "config/prompt_topics_v2.json",
+  "prompts_file": "data/augmentation/prompts_v2.csv",
+  "prompt_prefix": "aug_v2",
+  "excluded_topics": ["earth"],
+  "shared_prompts": 50,
+  "extra_prompt_models": [],
+  "requested_models": ["gpt-5.6-luna", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra"],
+  "unavailable_models": {"gpt-5.5": "Codex CLI 0.164.0 with a ChatGPT account returns 400: model not supported"},
+  "interface": "codex-cli"
+}

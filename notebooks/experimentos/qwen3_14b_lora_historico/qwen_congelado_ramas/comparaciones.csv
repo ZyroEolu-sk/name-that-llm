@@ -1,0 +1,3 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0046,Qwen congelado + ramas,linguistic,Control propio de la fuente,46.913580246913575,46.60493827160494,-0.3086419753086322,-1.112654320987654,0.4938271604938274,540 originales; desarrollo interno no independiente,nan,outputs/style_adapter_memory_20261108/training_results/comparison.json
+C0047,Qwen congelado + ramas,memory,Control propio de la fuente,46.913580246913575,46.11111111111111,-0.8024691358024638,-1.7283950617283952,0.1234567901234569,540 originales; desarrollo interno no independiente,nan,outputs/style_adapter_memory_20261108/training_results/comparison.json

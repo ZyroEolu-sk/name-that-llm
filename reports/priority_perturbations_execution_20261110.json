@@ -1,0 +1,116 @@
+{
+  "utc": "2026-11-10T19:04:37.409202+00:00",
+  "status": "complete",
+  "control": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+  "initial_weights_match_control": true,
+  "trainable_parameters": 149115282,
+  "frozen_parameters": 0,
+  "priority_fits": 3,
+  "seed": 44,
+  "automatic_extra_seeds": false,
+  "local_queue_paused": false,
+  "resume_after_priority": true,
+  "sources_sha256": {
+    "notebooks/convergencia/permutacion_palabras.ipynb": "4bef7c3df0c013d703ce43c71c81be17cd521983f8a06393f204f24038b6e879",
+    "notebooks/convergencia/omision_palabras.ipynb": "caf4d9fc08faf2d27bdf3d13839a9b5cc94efc0dbe3aaebe7fc0d0655d4a85f4",
+    "data/experiments/word_perturbations_v001/manifest.json": "2e3d25dd09c93e6d305579c7ab6e56ef3ff084c958e8d47885599f256e6bcec3"
+  },
+  "additional_trial": "sentence_permutation",
+  "user_clarification": "Preferred complete sentences, also authorized retaining word permutation",
+  "resume_condition": "All three comparison.json files exist",
+  "word_selected": 863,
+  "sentence_changed": 856,
+  "results": [
+    {
+      "condition": "word_permutation",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.2777777777777778,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.2777777777777778,
+      "delta_accuracy_pp": 1.8518518518518545,
+      "paired_prompt_95_interval_pp": [
+        -2.037037037037037,
+        5.740740740740741
+      ],
+      "stop_reason": "development_plateau",
+      "control_steps": 3180,
+      "variant_steps": 3300,
+      "control_selected_step": 1260,
+      "variant_selected_step": 1860,
+      "next_seed_eligible": true,
+      "scope": "One seed; 540 untouched historical originals; exploratory, no leaderboard score; same recipe with own development stopping",
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/priority_word_perturbations_v1/word_permutation/control_seed44/complete.json"
+    },
+    {
+      "condition": "word_omission",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.24814814814814815,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.24814814814814815,
+      "delta_accuracy_pp": -1.1111111111111098,
+      "paired_prompt_95_interval_pp": [
+        -4.444444444444445,
+        2.2222222222222223
+      ],
+      "stop_reason": "development_plateau",
+      "control_steps": 3180,
+      "variant_steps": 3000,
+      "control_selected_step": 1260,
+      "variant_selected_step": 1080,
+      "next_seed_eligible": false,
+      "scope": "One seed; 540 untouched historical originals; exploratory, no leaderboard score; same recipe with own development stopping",
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/priority_word_perturbations_v1/word_omission/control_seed44/complete.json"
+    },
+    {
+      "condition": "sentence_permutation",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.2740740740740741,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.27407407407407414,
+      "delta_accuracy_pp": 1.4814814814814836,
+      "paired_prompt_95_interval_pp": [
+        -2.037037037037037,
+        4.814814814814816
+      ],
+      "stop_reason": "development_plateau",
+      "control_steps": 3180,
+      "variant_steps": 3660,
+      "control_selected_step": 1260,
+      "variant_selected_step": 2220,
+      "next_seed_eligible": true,
+      "scope": "One seed; 540 untouched historical originals; exploratory, no leaderboard score; same recipe with own development stopping",
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/priority_word_perturbations_v1/sentence_permutation/control_seed44/complete.json"
+    }
+  ],
+  "local_queue_resume_requested": true,
+  "no_additional_seeds_started": true,
+  "executed_notebook_sha256": {
+    "permutacion_palabras": "248f2833f818319f24bff02e63d7a07f84ca2fa5c9eaad6259f2fa124dab8f18",
+    "omision_palabras": "5f0dce987f1a252d423412eb2f226de83112ec8f1c5ffaeec05235018c412a19",
+    "permutacion_frases": "bb024d7ed75200ddbc9a1b3fe2fe4ef65f1b08f30a93ed5e71e7363faf97ae3a"
+  },
+  "local_queue_resume_verified": {
+    "status": "training",
+    "condition": "originals",
+    "arm": "triplet",
+    "seed": 44,
+    "step": 1160,
+    "best_development_ba": 0.26157407407407407,
+    "plateau": {
+      "anchor": 0.26157407407407407,
+      "bad": 3,
+      "reductions": 1
+    },
+    "completed": 17,
+    "total": 45,
+    "pid": 72738,
+    "updated_utc": "2026-11-10T20:31:36.586637+00:00",
+    "maximum_steps": 12000
+  }
+}

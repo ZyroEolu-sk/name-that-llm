@@ -1,0 +1,28 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "Perturbaciones de palabras",
+  "status": "Resultados registrados",
+  "controls": [
+    "Permutación parcial de palabras — base",
+    "Permutación de frases completas — base",
+    "Omisión parcial de palabras — base",
+    "Control propio de la fuente"
+  ],
+  "results": 6,
+  "comparisons": 3,
+  "details": 6,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/comparacion_permutacion_omision.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/priority_word_perturbations_v1/word_permutation/comparison.json",
+    "outputs/priority_word_perturbations_v1/sentence_permutation/comparison.json",
+    "outputs/priority_word_perturbations_v1/word_omission/comparison.json",
+    "outputs/priority_word_perturbations_v1/sentence_permutation/control_seed44/complete.json",
+    "outputs/priority_word_perturbations_v1/word_omission/control_seed44/complete.json",
+    "outputs/priority_word_perturbations_v1/word_permutation/control_seed44/complete.json"
+  ]
+}

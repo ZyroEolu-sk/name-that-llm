@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-11-07T11:38:43.624565+00:00",
+  "scope": "700 synthetic rows actually used in the completed paired experiment",
+  "gpt_observed_effort": "high",
+  "gpt_rows_checked": 230,
+  "gpt_rows_by_actual_generator": {
+    "gpt-5.6-luna": 62,
+    "gpt-5.6-sol": 62,
+    "gpt-5.6-terra": 60,
+    "gpt-6-astra": 46
+  },
+  "gpt_evidence": "Copied rollout JSONL, turn_context.payload.effort; all 230 fit rows checked.",
+  "incorrect_summary_metadata": "generation_parameters.model_reasoning_effort says config default (medium in ~/.codex/config.toml); this is hardcoded in tools/generate_codex_batch.py and contradicts observed high.",
+  "claude_effort": "230 fitted rows record cli_default and effort null; effective budget not established.",
+  "gemini_saved_selector_text_counts": {
+    "gemini-3.1-pro-preview": {
+      "High": 6,
+      "High\nLow\nMedium\nHigh": 14,
+      "Low\nLow\nMedium\nHigh": 21
+    },
+    "gemini-3.6-flash": {
+      "Medium": 3,
+      "Low\nMinimal\nLow\nMedium\nHigh": 14,
+      "Low": 4,
+      "Medium\nMinimal\nLow\nMedium\nHigh": 23
+    },
+    "gemini-3.8-flash": {
+      "Low\nLow\nMedium\nHigh": 14,
+      "Medium\nLow\nMedium\nHigh": 27
+    }
+  },
+  "gemini_limitation": "Some selector captures include the selected value plus the full option list. Treat those as ambiguous; do not assert a consistently low level or interpret the menu entries as multiple levels used on one call.",
+  "original_corpus_reasoning_settings": "Not established from available official description or local metadata.",
+  "causal_conclusion": "Reasoning is a plausible confound, not an identified cause. Existing experiment also differs in topics, proxies and source interfaces.",
+  "controlled_test": "Match model, exact prompts, lengths, interface, sample count and classifier initialization/training/validation. Vary only explicit supported reasoning level. Exclude GPT-5.5 surrogate targets."
+}

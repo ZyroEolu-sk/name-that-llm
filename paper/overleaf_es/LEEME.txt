@@ -1,0 +1,38 @@
+BORRADOR PARA OVERLEAF — VERSIÓN ACADÉMICA EN ESPAÑOL
+Autores: Shengkai Zhu y Kaihao Wang
+
+COPIAR Y PEGAR
+1. Crear un proyecto vacío en Overleaf.
+2. Sustituir TODO el contenido de main.tex por el contenido de este main.tex.
+3. Recompilar. El documento incluye la bibliografía; NO necesita otro archivo.
+4. Si Overleaf conserva interrogaciones de una versión anterior, usar
+   Recompile from scratch (Recompilar desde cero).
+
+CONTENIDO
+Título y autores, marcador de resumen, introducción, estado del arte,
+marcador [Aquí van los métodos] y nueve referencias numeradas.
+El estado del arte incluye una tabla resumida de las cinco familias de
+características, adaptada de la Tabla 1 de Stamatatos (2009).
+Todo el artículo a una columna, letra de 11 puntos y márgenes de 3 cm.
+Separación de 4 puntos entre párrafos, conservando la sangría.
+Formato genérico de artículo; no se atribuye a un congreso.
+No describe los métodos propios ni presenta resultados del proyecto.
+
+REFERENCIAS
+La bibliografía está al final de main.tex, dentro de thebibliography.
+Citar con \citep{clave}; añadir entradas con \bibitem{clave}.
+references.bib es una copia opcional para una futura plantilla con BibTeX.
+Cambiar references.bib NO cambia esta versión autocontenida: editar main.tex.
+El interrogante dentro del título original de Wegmann et al. es parte
+del título del artículo citado; no es una referencia sin resolver.
+
+ARCHIVOS
+main.tex: único archivo necesario para copiar a Overleaf.
+main.pdf: vista previa compilada.
+references.bib: copia de las nueve referencias en formato BibTeX.
+Los archivos de sections/ son borradores anteriores, no se utilizan.
+La versión previa se conserva en una carpeta hermana version_anterior_*.
+
+PENDIENTE
+Afiliaciones, correos y destino del artículo.
+Resumen, contribuciones, métodos y resultados cuando se fije su contenido.

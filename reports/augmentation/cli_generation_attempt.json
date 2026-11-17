@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-10-23T21:51:32.144179+00:00",
+  "generated_count": 0,
+  "excluded_topics": [
+    "earth"
+  ],
+  "attempts": [
+    {
+      "client": "Claude Code",
+      "requested_model": "claude-sonnet-5",
+      "reported_model": null,
+      "status": "timeout",
+      "timeout_seconds": 45,
+      "exit_code": 124,
+      "text_received": false,
+      "auth_status": "logged_in"
+    },
+    {
+      "client": "Codex CLI",
+      "requested_model": "gpt-6-astra",
+      "reported_model": null,
+      "status": "initialization_failed",
+      "error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "retry_with_temporary_sqlite_and_log_dirs": "same_error",
+      "text_received": false
+    }
+  ],
+  "network_checks": {
+    "api.anthropic.com": "Temporary failure in name resolution",
+    "chatgpt.com": "Temporary failure in name resolution"
+  },
+  "identity_policy": "Client names are not model labels. Record exact requested and provider-reported model separately. Do not infer model identity from generated text or substitute versions. Unverified output must not enter labeled training data.",
+  "dataset_modified": false
+}

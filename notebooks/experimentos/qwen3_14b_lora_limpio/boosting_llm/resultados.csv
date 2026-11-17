@@ -1,0 +1,5 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0138,Boosting LLM,boost_selected,Ensemble / combinación,Reserva histórica · 540 textos,37.592592592592595,base_qwen14,35.18518518518518,2.407407407407412,,,1.8452464524667416,,,,,outputs/llm_boosting_v1/results.json,holdout/boost_selected
+R0150,Boosting LLM,independent_same_count,Ensemble / combinación,Reserva histórica · 540 textos,36.85185185185185,base_qwen14,35.18518518518518,1.6666666666666643,,,1.8682152521191795,,,,,outputs/llm_boosting_v1/results.json,holdout/independent_same_count
+R0151,Boosting LLM,independent_selected,Ensemble / combinación,Reserva histórica · 540 textos,36.85185185185185,base_qwen14,35.18518518518518,1.6666666666666643,,,1.8682152521191795,,,,,outputs/llm_boosting_v1/results.json,holdout/independent_selected
+R0166,Boosting LLM,base_qwen14,Modelo / configuración individual,Reserva histórica · 540 textos,35.18518518518518,base_qwen14,35.18518518518518,0.0,,,1.887411736025075,,,,,outputs/llm_boosting_v1/results.json,holdout/base_qwen14

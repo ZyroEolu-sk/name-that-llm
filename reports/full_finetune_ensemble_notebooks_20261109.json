@@ -1,0 +1,9 @@
+{
+  "request": "All work in notebooks",
+  "training_notebook": "notebooks/research_20261109/full_finetune_weighted_ensemble.ipynb",
+  "inference_notebook": "notebooks/research_20261109/full_finetune_weighted_ensemble_inference.ipynb",
+  "training_remote_v1_format": "script launched before notebook request; exact implementation reproduced visibly in training notebook",
+  "inference_remote_format": "notebook",
+  "core_code_byte_identical": true,
+  "notebook_execution_counts": "Unexecuted locally; remote results imported with explicit provenance after completion"
+}

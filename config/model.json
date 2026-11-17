@@ -1,0 +1,29 @@
+{
+  "word": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "sublinear_tf": true,
+    "max_features": 80000
+  },
+  "char": {
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 3,
+    "sublinear_tf": true,
+    "max_features": 120000,
+    "lowercase": false
+  },
+  "classifier": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "dual": "auto",
+    "random_state": 42,
+    "max_iter": 5000
+  }
+}

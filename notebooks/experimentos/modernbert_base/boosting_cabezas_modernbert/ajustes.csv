@@ -1,0 +1,9 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0233,outputs/neural_boosting_v1/boost_01/complete.json,dev,32.63888888888889,Ver campo y fuente: desarrollo o reserva según artefacto,45,,development_plateau,32.63888888888889,,2.925865431854379
+D0234,outputs/neural_boosting_v1/boost_02/complete.json,dev,33.101851851851855,Ver campo y fuente: desarrollo o reserva según artefacto,46,,development_plateau,33.101851851851855,,2.8542624619523798
+D0235,outputs/neural_boosting_v1/boost_03/complete.json,dev,33.101851851851855,Ver campo y fuente: desarrollo o reserva según artefacto,47,,development_plateau,33.101851851851855,,2.888776820547067
+D0236,outputs/neural_boosting_v1/boost_04/complete.json,dev,33.101851851851855,Ver campo y fuente: desarrollo o reserva según artefacto,48,,development_plateau,33.101851851851855,,2.8863434741342613
+D0237,outputs/neural_boosting_v1/independent_01/complete.json,dev,32.63888888888889,Ver campo y fuente: desarrollo o reserva según artefacto,45,,development_plateau,32.63888888888889,,2.3982312863749087
+D0238,outputs/neural_boosting_v1/independent_02/complete.json,dev,28.703703703703702,Ver campo y fuente: desarrollo o reserva según artefacto,46,,development_plateau,28.703703703703702,,2.0860977677252883
+D0239,outputs/neural_boosting_v1/independent_03/complete.json,dev,31.944444444444443,Ver campo y fuente: desarrollo o reserva según artefacto,47,,development_plateau,31.944444444444443,,2.632698444612788
+D0240,outputs/neural_boosting_v1/independent_04/complete.json,dev,28.240740740740737,Ver campo y fuente: desarrollo o reserva según artefacto,48,,development_plateau,28.240740740740737,,2.236706143273329

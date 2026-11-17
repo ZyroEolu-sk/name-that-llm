@@ -1,0 +1,28 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: Augmentation 2.837 (25%)",
+  "status": "Resultados registrados",
+  "controls": [
+    "Modelo base — ensemble de semillas",
+    "Modelo base",
+    "Control propio de la fuente"
+  ],
+  "results": 14,
+  "comparisons": 6,
+  "details": 7,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/validacion_ideas_augmentation.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed42/complete.json"
+  ]
+}

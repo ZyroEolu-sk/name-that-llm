@@ -1,0 +1,161 @@
+{
+  "date": "2026-11-07",
+  "purpose": "New experiment and separately testable follow-up ideas; unimplemented hypotheses are not results.",
+  "ideas": [
+    {
+      "id": "frozen_style_memory",
+      "status": "evaluated_no_gain",
+      "priority": 1,
+      "notebook": "notebooks/style_memory.ipynb",
+      "hypothesis": "A frozen encoder pretrained for style transfers better to LLM attribution than a generic encoder; several prototypes can represent heterogeneous author outputs.",
+      "design": "Two encoders, each with the same linear head grid and prototype grid; five outer prompt-group folds with inner dev.",
+      "control": "RoBERTa-base + linear head; principal variant StyleDistance + same head family. Prototype arms are secondary.",
+      "sources": [
+        "https://aclanthology.org/2025.naacl-long.436/",
+        "https://huggingface.co/StyleDistance/styledistance"
+      ],
+      "limits": [
+        "Distributed coordinates are not individually labelled style features.",
+        "Pretrained checkpoints differ in training history, so this is a transfer comparison, not an isolated causal ablation of the style loss.",
+        "Frozen representation calculation may see all texts, but centering, clustering and classifiers fit only on the corresponding training partition.",
+        "No synthetic training rows.",
+        "All official data have historical research exposure; OOF does not create an untouched external test."
+      ],
+      "run": "outputs/style_memory/20261107T203556921818Z",
+      "comparison": {
+        "roberta_linear_oof_balanced_accuracy": 0.3300422570221228,
+        "style_linear_oof_balanced_accuracy": 0.30228436490181454,
+        "delta": -0.02775789212030827,
+        "paired_prompt_bootstrap_95_interval": [
+          -0.0451627009662724,
+          -0.0095937111608253
+        ],
+        "fixed": 336,
+        "broken": 411,
+        "improved_classes": 7,
+        "worsened_classes": 11,
+        "scope": "Five outer prompt-group folds, inner selection; pooled OOF on 2699 official rows; not directly comparable to previous one-holdout scores."
+      },
+      "secondary_scores": [
+        {
+          "model": "roberta_linear",
+          "pooled_oof_balanced_accuracy": "0.3300422570221228"
+        },
+        {
+          "model": "roberta_prototype",
+          "pooled_oof_balanced_accuracy": "0.13001988565746955"
+        },
+        {
+          "model": "style_linear",
+          "pooled_oof_balanced_accuracy": "0.30228436490181454"
+        },
+        {
+          "model": "style_prototype",
+          "pooled_oof_balanced_accuracy": "0.15447178722346508"
+        }
+      ],
+      "verification": "All saved heads/prototypes reproduce OOF predictions; grouped partitions and inner selection checked independently."
+    },
+    {
+      "id": "prompt_nuisance_projection",
+      "status": "evaluated",
+      "priority": 2,
+      "origin": "Project proposal using the approximately crossed author by prompt training design.",
+      "hypothesis": "Prompt means expose shared content directions which can be attenuated while preserving author differences.",
+      "design": "Fit two-way additive author and prompt effects jointly by least squares on each training split. Take SVD of centered prompt effects and map centered normalized embeddings to normalize(z - rho U_k U_k^T z). Choose rank, strength and classifier C on inner development, including rho=0; refit on outer train.",
+      "control": "The same embeddings, centering and classifier with rho=0; include rho=0 in the grid.",
+      "inference": "A single text is projected with stored training parameters; no test labels, other test responses or prompt matching are required.",
+      "risks": [
+        "Directions may carry both useful author style and content.",
+        "Joint author/prompt least squares accounts for the unequal author composition of the prompt with a missing response.",
+        "Low-rank content is an approximation, not evidence that content and style are orthogonal."
+      ],
+      "gate": "Evaluate author balanced accuracy plus prompt predictability only within properly separated inner data; report both improvement and degradation per author.",
+      "notebook": "notebooks/prompt_subspace.ipynb",
+      "run": "outputs/prompt_subspace/20261107T204109691238Z",
+      "comparison": {
+        "control_oof_balanced_accuracy": 0.3300422570221228,
+        "projected_oof_balanced_accuracy": 0.32818791946308723,
+        "delta": -0.0018543375590355793,
+        "paired_prompt_bootstrap_95_interval": [
+          -0.010762117822520506,
+          0.007037037037037036
+        ],
+        "improved_classes": 8,
+        "worsened_classes": 8,
+        "nonzero_projection_folds": 4,
+        "scope": "Five outer prompt-group folds with inner selection, all 2699 official rows. Historical research data, not untouched external test."
+      },
+      "interpretation": "No clear improvement in this protocol",
+      "verification": "All outer saved transformations reproduce OOF predictions; grouped partitions and inner selection checked independently.",
+      "notebook_sha256": "ef5155879255cfa42497765362bcf840d54580bb0843abcfce3e3382b190b64f",
+      "final_choices": {
+        "control": {
+          "rank": 0,
+          "strength": 0.0,
+          "c": 1.0
+        },
+        "projected": {
+          "rank": 0,
+          "strength": 0.0,
+          "c": 1.0
+        }
+      },
+      "final_export_note": "Both final recipes select no projection under their predeclared mode/tie rule; OOF projected variants remain distinct in four folds."
+    },
+    {
+      "id": "prompt_adversary",
+      "status": "unimplemented_hypothesis",
+      "priority": 4,
+      "hypothesis": "A representation can preserve author discrimination while making training-prompt identity harder to predict.",
+      "design": "A shared small encoder feeds an author head and a prompt head through gradient reversal; adapt DANN to known training prompt IDs.",
+      "control": "Identical encoder, author loss, batches and seed with adversarial weight zero. Choose weight on inner development.",
+      "source": "https://www.jmlr.org/papers/v17/15-239.html",
+      "limits": [
+        "Adaptation proposed here, not a result reported for this competition.",
+        "Removing known prompt identity may fail to generalize to unseen prompts.",
+        "Adversary chance performance alone does not prove content independence."
+      ]
+    },
+    {
+      "id": "delexicalized_channel",
+      "status": "unimplemented_hypothesis",
+      "priority": 3,
+      "hypothesis": "Replacing selected content words with grammatical categories preserves recurring construction patterns and reduces dependence on subject vocabulary.",
+      "design": "Combine full-text and delexicalized channels; fit any frequency thresholds on training only. Keep punctuation and function words and use locally available POS tags.",
+      "control": "Same classifier and tuning protocol with full text alone, plus delexicalized-only diagnostic.",
+      "source": "https://aclanthology.org/W17-4907/",
+      "limits": [
+        "Human-authorship precedent, not proof for these LLMs.",
+        "POS taggers make errors on equations and code.",
+        "Masking can destroy useful genuine author preferences."
+      ]
+    },
+    {
+      "id": "shared_character_lm_author_heads",
+      "status": "unimplemented_hypothesis",
+      "priority": 5,
+      "hypothesis": "Different authors favor different character continuations even when a common recurrent backbone models general language.",
+      "design": "Train one small character GRU with 18 author-specific next-character heads. Predict by length-normalized likelihood of the observed text, with training-only calibration.",
+      "control": "A discriminative author head over the same backbone and comparable budget; optional character n-gram model.",
+      "source": "https://arxiv.org/abs/1506.04891",
+      "limits": [
+        "Historical human-author experiment, not established on the 18 competition classes.",
+        "Potentially dominated by vocabulary or perplexity calibration.",
+        "Does not call APIs or generate extra text at inference."
+      ]
+    },
+    {
+      "id": "confusion_specialists",
+      "status": "previously_proposed_unimplemented",
+      "priority": 6,
+      "hypothesis": "Targeted specialists can distinguish consistently confused author pairs.",
+      "design": "Choose pairs and gate thresholds exclusively from inner development predictions. Evaluate the full 18-class output, including induced errors on third classes.",
+      "control": "Original classifier, same outer folds.",
+      "limits": [
+        "A pairwise gain need not improve the multiclass classifier.",
+        "Pair selection on outer results would leak evaluation."
+      ]
+    }
+  ]
+}

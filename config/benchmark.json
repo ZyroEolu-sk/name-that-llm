@@ -1,0 +1,15 @@
+{
+  "experiment": "tfidf_astra_v001",
+  "data_dir": "data/original",
+  "extra_path": "data/generated/astra_v001/train_extra_astra_experimental.csv",
+  "model_config": "config/model.json",
+  "validation": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "random_state": 42
+  }
+}

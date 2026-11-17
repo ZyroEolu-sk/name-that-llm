@@ -1,0 +1,1847 @@
+{
+  "status": "complete",
+  "notebooks": [
+    {
+      "path": "notebooks/convergencia/avisos_finalizacion.ipynb",
+      "before_sha256": "8258f262021aebd5b5f11d89184d7e6e9f866af8a2e81b7ca8eaa8c89c8e5153",
+      "after_sha256": "3598fd665c371839d7d38ab44b4820f4cf893880134609fb8b58395f4686392a",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "observer",
+          "before_lines": 94,
+          "parts": 4,
+          "after_max_lines": 70
+        }
+      ],
+      "before_code_cells": 1,
+      "after_code_cells": 4,
+      "before_max_cell_lines": 94,
+      "after_max_cell_lines": 70
+    },
+    {
+      "path": "notebooks/convergencia/cnn_atencion_sintaxis.ipynb",
+      "before_sha256": "ca7f86e2fe57cdcf31590c90d6f8aef612b54a32491914c2329a9eeaab84f709",
+      "after_sha256": "0c664d91a527c3f48397e691c0a51400d1e0ca36fa9a6c54ad9c2c4a870252c5",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "core",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "engine",
+          "before_lines": 308,
+          "parts": 9,
+          "after_max_lines": 377
+        },
+        {
+          "id": "hybrid",
+          "before_lines": 287,
+          "parts": 11,
+          "after_max_lines": 100
+        },
+        {
+          "id": "preflight",
+          "before_lines": 19,
+          "parts": 1,
+          "after_max_lines": 25
+        },
+        {
+          "id": "train",
+          "before_lines": 13,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "results",
+          "before_lines": 15,
+          "parts": 1,
+          "after_max_lines": 42
+        }
+      ],
+      "before_code_cells": 6,
+      "after_code_cells": 39,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 377
+    },
+    {
+      "path": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "before_sha256": "8dd4965ef8cbf733459841faae8126498ff6882fd2a0814d9e1f3427ad8d77fa",
+      "after_sha256": "3a96e3ff57ef36ab432677c26e89f6e481ddc5d1af84fa4a7082a35cc6dd429f",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "eb4f49ab",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "57ed78cd",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "1f571568",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "4d2f7123",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "06da53bf",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "e060b60e",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "2278679f",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/cnn_sintaxis_comparacion_capas.ipynb",
+      "before_sha256": "014010cadf598d00469c3422c5308b572de9c5bc2c121fc6fac882822ca9d759",
+      "after_sha256": "1b246b132fd32c67c6cc3d5b8426295518b4b23004b23260c909a93a70d384a4",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "core",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "engine",
+          "before_lines": 311,
+          "parts": 9,
+          "after_max_lines": 393
+        },
+        {
+          "id": "hybrid",
+          "before_lines": 420,
+          "parts": 18,
+          "after_max_lines": 100
+        },
+        {
+          "id": "preflight",
+          "before_lines": 19,
+          "parts": 1,
+          "after_max_lines": 25
+        },
+        {
+          "id": "train",
+          "before_lines": 13,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "results",
+          "before_lines": 15,
+          "parts": 1,
+          "after_max_lines": 44
+        }
+      ],
+      "before_code_cells": 6,
+      "after_code_cells": 46,
+      "before_max_cell_lines": 420,
+      "after_max_cell_lines": 393
+    },
+    {
+      "path": "notebooks/convergencia/comparacion_permutacion_omision.ipynb",
+      "before_sha256": "043a00a37051c7c612544403c1af220f460932c77c03db5c6dc684b6eb8cbb09",
+      "after_sha256": "55e4ca29e2d7c87b66db97548490657e00e9e2aa7744af89ca7315e4263787ef",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "results",
+          "before_lines": 44,
+          "parts": 1,
+          "after_max_lines": 86
+        }
+      ],
+      "before_code_cells": 1,
+      "after_code_cells": 1,
+      "before_max_cell_lines": 44,
+      "after_max_cell_lines": 86
+    },
+    {
+      "path": "notebooks/convergencia/conv_transformer.ipynb",
+      "before_sha256": "72c15bee02cd8204d0d3c977586629d371ac8d82d2dc5d023f6088c048e26423",
+      "after_sha256": "d452098f4ed2a25779a526a7eee43997faf3167c5ce6dcfec4fdf714591c6f8f",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "b81028c9",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "a93b0b71",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "f65f3be4",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "0f88c594",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "80956612",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "1858e537",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "70a28f86",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/mezclas_originales.ipynb",
+      "before_sha256": "5d55a7558ada8bbaeb40d2978463fd361838e1c3cdccfb111a68d2dbaa17c72e",
+      "after_sha256": "3662eaa3740fb629b9831ee59da3475cec4435244e857f63aa0f322edcf556fa",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "41d690ab",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "d4c0ff9f",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "08dc0283",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "ca024b31",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "splice-dtype-repair",
+          "before_lines": 141,
+          "parts": 3,
+          "after_max_lines": 373
+        },
+        {
+          "id": "e0067af2",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 24
+        },
+        {
+          "id": "2d935a0d",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "ab6839b8",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 8,
+      "after_code_cells": 33,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 373
+    },
+    {
+      "path": "notebooks/convergencia/modelo_base.ipynb",
+      "before_sha256": "315d105a6ba425d32716633d14c544094b3838296bd6526a336bb872f5b18ce3",
+      "after_sha256": "211bd126dc9da66ef59bde875e430e98268b1826fa32cf432d845886256c410b",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "4f61a9a7",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "a2202c03",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "2c1624a5",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "e9a55ed3",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "b7e5414c",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "7243fc87",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "c312492f",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/omision_palabras.ipynb",
+      "before_sha256": "5f0dce987f1a252d423412eb2f226de83112ec8f1c5ffaeec05235018c412a19",
+      "after_sha256": "a2604216e73dbec35e1c71fb41b88064d282fa799b6ebd0ff2a2ea0ac9514076",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "model-and-sampler",
+          "before_lines": 361,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "training-engine",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "snapshot",
+          "before_lines": 100,
+          "parts": 3,
+          "after_max_lines": 98
+        },
+        {
+          "id": "paired-evaluation",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 61
+        },
+        {
+          "id": "execute",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        }
+      ],
+      "before_code_cells": 5,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 361,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/originales_recuperados.ipynb",
+      "before_sha256": "3e7406eab4de9ada7dae5e7b7c15d6913a96a67142cbc516c70360b1775289d9",
+      "after_sha256": "db36be798f9a8a3ad3583456d39d3dc11266ab454f5f5fc26a3769e8703bce56",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "eb4f49ab",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "57ed78cd",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "1f571568",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "4d2f7123",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "restore-primary-cuda-rng",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 8
+        },
+        {
+          "id": "06da53bf",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 9
+        },
+        {
+          "id": "e060b60e",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "2278679f",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 8,
+      "after_code_cells": 31,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/permutacion_frases.ipynb",
+      "before_sha256": "bb024d7ed75200ddbc9a1b3fe2fe4ef65f1b08f30a93ed5e71e7363faf97ae3a",
+      "after_sha256": "49eca5a4fa6c156458251269e6d3e29b5b6909be7684b2507b3444b6fe7cddca",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "model-and-sampler",
+          "before_lines": 361,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "training-engine",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "snapshot",
+          "before_lines": 102,
+          "parts": 3,
+          "after_max_lines": 136
+        },
+        {
+          "id": "paired-evaluation",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 61
+        },
+        {
+          "id": "execute",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        }
+      ],
+      "before_code_cells": 5,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 361,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/permutacion_palabras.ipynb",
+      "before_sha256": "248f2833f818319f24bff02e63d7a07f84ca2fa5c9eaad6259f2fa124dab8f18",
+      "after_sha256": "47f849bea3c24eade037aa397e4d765f0f67a26c88e8a250678440e5881b4c8d",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "model-and-sampler",
+          "before_lines": 361,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "training-engine",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "snapshot",
+          "before_lines": 100,
+          "parts": 3,
+          "after_max_lines": 98
+        },
+        {
+          "id": "paired-evaluation",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 61
+        },
+        {
+          "id": "execute",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        }
+      ],
+      "before_code_cells": 5,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 361,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/politica_repeticiones.ipynb",
+      "before_sha256": "047b8d5ce51602dc38fea2d2454712e38042a973d6822cbcbe38389b8a32feb8",
+      "after_sha256": "60dd9a9c9aa7d48369f53d3d308659645fa6b251b6f3fe23cbf029787af28392",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "policy",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 137
+        },
+        {
+          "id": "apply",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 4
+        }
+      ],
+      "before_code_cells": 2,
+      "after_code_cells": 2,
+      "before_max_cell_lines": 83,
+      "after_max_cell_lines": 137
+    },
+    {
+      "path": "notebooks/convergencia/prompt_subspace.ipynb",
+      "before_sha256": "08ee8f3e71d5782095a32d8c9fac884592b237654c77b1c346bb4cf88e117d33",
+      "after_sha256": "d0d14115e5d04ba93d02fea991f57bf0cb94767f3af90d04c34addc4ba7d0ef1",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "1202f301",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "783c6635",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "30a3e052",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "713a796c",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "129374a2",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "5b0b988b",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "31744ad2",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb",
+      "before_sha256": "7fb0a5629ea1494e98074396a5197cfd5dcd7f0eb3857d0f6efc8e7350d3358d",
+      "after_sha256": "f287fa8aeb34ba3857b73c7eb07510dddbb7c0ba9b64a49c64af9e8bc2b02e58",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "core",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "engine",
+          "before_lines": 306,
+          "parts": 9,
+          "after_max_lines": 367
+        },
+        {
+          "id": "hybrid",
+          "before_lines": 597,
+          "parts": 22,
+          "after_max_lines": 126
+        },
+        {
+          "id": "preflight",
+          "before_lines": 19,
+          "parts": 1,
+          "after_max_lines": 25
+        },
+        {
+          "id": "train",
+          "before_lines": 13,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "results",
+          "before_lines": 7,
+          "parts": 1,
+          "after_max_lines": 19
+        }
+      ],
+      "before_code_cells": 6,
+      "after_code_cells": 50,
+      "before_max_cell_lines": 597,
+      "after_max_cell_lines": 367
+    },
+    {
+      "path": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "before_sha256": "9f2386b0fd966eee81a9ae6b8b28c2b9a0169ec97a20bf7f1774a5ba71592f1b",
+      "after_sha256": "04f4353fcfb5c9d09a6e03b298285d374385252785430b5b1651f8b17286fe08",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "47ddf3c1",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "16bd5fc7",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "ad19e98c",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "11fc8843",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "8388b5cd",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "fe791045",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "72ff1f2d",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/sintaxis_jerarquica.ipynb",
+      "before_sha256": "f95b78e4389e1e3b3a4bfc2b881a7e59ffb70fdf3198c4bf4f18547f3556c7f7",
+      "after_sha256": "83a84a5da78a4639e7c1c60c4471438079dd95a98df9b5f01423c7b156e6d30d",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "syntax-features",
+          "before_lines": 196,
+          "parts": 4,
+          "after_max_lines": 296
+        },
+        {
+          "id": "extract",
+          "before_lines": 3,
+          "parts": 1,
+          "after_max_lines": 3
+        },
+        {
+          "id": "common-core",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "engine",
+          "before_lines": 307,
+          "parts": 9,
+          "after_max_lines": 373
+        },
+        {
+          "id": "syntax-extension",
+          "before_lines": 240,
+          "parts": 11,
+          "after_max_lines": 106
+        },
+        {
+          "id": "preflight",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 11
+        },
+        {
+          "id": "train",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "results",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 8
+        }
+      ],
+      "before_code_cells": 8,
+      "after_code_cells": 44,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 373
+    },
+    {
+      "path": "notebooks/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb",
+      "before_sha256": "9e919604abd08b3611ed539fb87c5a1341d943c48222559462ac6e8e8a5de3b4",
+      "after_sha256": "ef590235acc24c9c6214506df8cf4f74af969a3ff2f9a6b69c53badcdccd68a1",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "features",
+          "before_lines": 196,
+          "parts": 4,
+          "after_max_lines": 296
+        },
+        {
+          "id": "prepare-features",
+          "before_lines": 5,
+          "parts": 1,
+          "after_max_lines": 5
+        },
+        {
+          "id": "core",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "engine",
+          "before_lines": 308,
+          "parts": 9,
+          "after_max_lines": 377
+        },
+        {
+          "id": "deep-model",
+          "before_lines": 210,
+          "parts": 10,
+          "after_max_lines": 96
+        },
+        {
+          "id": "preflight",
+          "before_lines": 10,
+          "parts": 1,
+          "after_max_lines": 16
+        },
+        {
+          "id": "train",
+          "before_lines": 34,
+          "parts": 1,
+          "after_max_lines": 85
+        },
+        {
+          "id": "results",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 15
+        }
+      ],
+      "before_code_cells": 8,
+      "after_code_cells": 43,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 377
+    },
+    {
+      "path": "notebooks/convergencia/style_memory.ipynb",
+      "before_sha256": "fdfea065526fa873f31bb711220e688f0e27ac253db603e62e35ceb901e231a0",
+      "after_sha256": "2748a08ab0c9a0e4cc6ab5903f78f621e26f5d94d682c6e08452ccd591cf4604",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "355fed16",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "9c6071e2",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "8ef914b6",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "09800640",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "ec6e172a",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "9b363930",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "f38216de",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "before_sha256": "fe22f6766d3a0e6680bfcccd303e78bb71c6a0b22cdd68e9744721565c863ec4",
+      "after_sha256": "ce63119c8bb99e06564f047a4910bf9a86230da62bb37a48d4eb6deda00ee693",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "e8e71524",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 21
+        },
+        {
+          "id": "c03ac0f1",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "e4511402",
+          "before_lines": 303,
+          "parts": 9,
+          "after_max_lines": 356
+        },
+        {
+          "id": "23f616d4",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 17
+        },
+        {
+          "id": "e8aa0b8f",
+          "before_lines": 9,
+          "parts": 1,
+          "after_max_lines": 22
+        },
+        {
+          "id": "343f683c",
+          "before_lines": 1,
+          "parts": 1,
+          "after_max_lines": 1
+        },
+        {
+          "id": "dffc35b9",
+          "before_lines": 11,
+          "parts": 1,
+          "after_max_lines": 13
+        }
+      ],
+      "before_code_cells": 7,
+      "after_code_cells": 30,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 356
+    },
+    {
+      "path": "notebooks/convergencia/texto_y_etiquetas_pos.ipynb",
+      "before_sha256": "666f09380e738a91d2484d7a2ad8bc81e9fd62584b7ef6874580c9fd6dc9cda9",
+      "after_sha256": "b3cb24d4ba333296fd0976b51f946fc2ca131a94bdc2d5e94b8a321752bd8827",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "common-core",
+          "before_lines": 359,
+          "parts": 16,
+          "after_max_lines": 140
+        },
+        {
+          "id": "training-engine",
+          "before_lines": 306,
+          "parts": 9,
+          "after_max_lines": 373
+        },
+        {
+          "id": "pos-extension",
+          "before_lines": 254,
+          "parts": 9,
+          "after_max_lines": 103
+        },
+        {
+          "id": "preflight",
+          "before_lines": 6,
+          "parts": 1,
+          "after_max_lines": 11
+        },
+        {
+          "id": "run",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "results",
+          "before_lines": 8,
+          "parts": 1,
+          "after_max_lines": 30
+        }
+      ],
+      "before_code_cells": 6,
+      "after_code_cells": 37,
+      "before_max_cell_lines": 359,
+      "after_max_cell_lines": 373
+    },
+    {
+      "path": "notebooks/cnn_embeddings.ipynb",
+      "before_sha256": "24200746ae6eb11cdd802e4d37d4f90ae5041276888b4f33bece6b935e16e064",
+      "after_sha256": "65cb1c80829062b937832c33128e7d97545a0449df9eb0fb64a5e0a69b7e5ca6",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "8043d1cf",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "0e03c0d9",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 121
+        },
+        {
+          "id": "c1bd97bf",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 122
+        },
+        {
+          "id": "04027805",
+          "before_lines": 86,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "ac2bf4fa",
+          "before_lines": 67,
+          "parts": 1,
+          "after_max_lines": 112
+        },
+        {
+          "id": "c8cbe741",
+          "before_lines": 69,
+          "parts": 1,
+          "after_max_lines": 189
+        },
+        {
+          "id": "5e28c295",
+          "before_lines": 65,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "5c2a54e5",
+          "before_lines": 14,
+          "parts": 1,
+          "after_max_lines": 30
+        },
+        {
+          "id": "13c3a874",
+          "before_lines": 32,
+          "parts": 1,
+          "after_max_lines": 75
+        },
+        {
+          "id": "0fb2991a",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "2374f90c",
+          "before_lines": 130,
+          "parts": 1,
+          "after_max_lines": 351
+        },
+        {
+          "id": "4c954aaa",
+          "before_lines": 129,
+          "parts": 1,
+          "after_max_lines": 254
+        },
+        {
+          "id": "ffb6dfbd",
+          "before_lines": 88,
+          "parts": 1,
+          "after_max_lines": 259
+        },
+        {
+          "id": "6fe63afb",
+          "before_lines": 20,
+          "parts": 1,
+          "after_max_lines": 39
+        },
+        {
+          "id": "8185dae7",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 6
+        },
+        {
+          "id": "a6ba742b",
+          "before_lines": 71,
+          "parts": 1,
+          "after_max_lines": 196
+        },
+        {
+          "id": "c41ede47",
+          "before_lines": 54,
+          "parts": 1,
+          "after_max_lines": 173
+        },
+        {
+          "id": "0f7d8fe5",
+          "before_lines": 18,
+          "parts": 1,
+          "after_max_lines": 47
+        }
+      ],
+      "before_code_cells": 18,
+      "after_code_cells": 18,
+      "before_max_cell_lines": 130,
+      "after_max_cell_lines": 351
+    },
+    {
+      "path": "notebooks/stylometry_tfidf.ipynb",
+      "before_sha256": "6bd13404a0ba92e326b9c81c71c0e89e962ee00faaea0536dfd261063cfb7e42",
+      "after_sha256": "8ab633d33f98dbc17e0e5103e7fa63758af51180e041ca404e69de8f209cceaf",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "effd42b7",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "0e03c0d9",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 121
+        },
+        {
+          "id": "c1bd97bf",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 122
+        },
+        {
+          "id": "04027805",
+          "before_lines": 86,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "ac2bf4fa",
+          "before_lines": 67,
+          "parts": 1,
+          "after_max_lines": 112
+        },
+        {
+          "id": "c8cbe741",
+          "before_lines": 69,
+          "parts": 1,
+          "after_max_lines": 189
+        },
+        {
+          "id": "5e28c295",
+          "before_lines": 65,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "5c2a54e5",
+          "before_lines": 14,
+          "parts": 1,
+          "after_max_lines": 30
+        },
+        {
+          "id": "13c3a874",
+          "before_lines": 32,
+          "parts": 1,
+          "after_max_lines": 75
+        },
+        {
+          "id": "dc3e4231",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "2069fa69",
+          "before_lines": 130,
+          "parts": 1,
+          "after_max_lines": 351
+        },
+        {
+          "id": "f6aa19fb",
+          "before_lines": 129,
+          "parts": 1,
+          "after_max_lines": 254
+        },
+        {
+          "id": "8de22176",
+          "before_lines": 88,
+          "parts": 1,
+          "after_max_lines": 259
+        },
+        {
+          "id": "3e1d92b7",
+          "before_lines": 20,
+          "parts": 1,
+          "after_max_lines": 39
+        },
+        {
+          "id": "d7bb3b45",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 6
+        },
+        {
+          "id": "795b217d",
+          "before_lines": 71,
+          "parts": 1,
+          "after_max_lines": 196
+        },
+        {
+          "id": "d9254ab3",
+          "before_lines": 54,
+          "parts": 1,
+          "after_max_lines": 173
+        },
+        {
+          "id": "017b75bf",
+          "before_lines": 18,
+          "parts": 1,
+          "after_max_lines": 47
+        }
+      ],
+      "before_code_cells": 18,
+      "after_code_cells": 18,
+      "before_max_cell_lines": 130,
+      "after_max_cell_lines": 351
+    },
+    {
+      "path": "notebooks/siamese_hard_negatives.ipynb",
+      "before_sha256": "9dec32eb458f5ecab9126ef85dc93532d9a705c672d881707af81bb493208be5",
+      "after_sha256": "4086a430460a4e31ae877b439b14e1599051c03e406909bcfc9f089a3adc08d9",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "535ee2cb",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "0e03c0d9",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 121
+        },
+        {
+          "id": "c1bd97bf",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 122
+        },
+        {
+          "id": "04027805",
+          "before_lines": 86,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "ac2bf4fa",
+          "before_lines": 67,
+          "parts": 1,
+          "after_max_lines": 112
+        },
+        {
+          "id": "c8cbe741",
+          "before_lines": 69,
+          "parts": 1,
+          "after_max_lines": 189
+        },
+        {
+          "id": "5e28c295",
+          "before_lines": 65,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "5c2a54e5",
+          "before_lines": 14,
+          "parts": 1,
+          "after_max_lines": 30
+        },
+        {
+          "id": "13c3a874",
+          "before_lines": 32,
+          "parts": 1,
+          "after_max_lines": 75
+        },
+        {
+          "id": "f4efb23c",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "1f5bb7a1",
+          "before_lines": 130,
+          "parts": 1,
+          "after_max_lines": 351
+        },
+        {
+          "id": "5cdb63cc",
+          "before_lines": 129,
+          "parts": 1,
+          "after_max_lines": 254
+        },
+        {
+          "id": "205b8979",
+          "before_lines": 88,
+          "parts": 1,
+          "after_max_lines": 259
+        },
+        {
+          "id": "57d1ff5a",
+          "before_lines": 20,
+          "parts": 1,
+          "after_max_lines": 39
+        },
+        {
+          "id": "ed693594",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 6
+        },
+        {
+          "id": "818f897e",
+          "before_lines": 71,
+          "parts": 1,
+          "after_max_lines": 196
+        },
+        {
+          "id": "835b1da6",
+          "before_lines": 54,
+          "parts": 1,
+          "after_max_lines": 173
+        },
+        {
+          "id": "60206ba2",
+          "before_lines": 18,
+          "parts": 1,
+          "after_max_lines": 47
+        }
+      ],
+      "before_code_cells": 18,
+      "after_code_cells": 18,
+      "before_max_cell_lines": 130,
+      "after_max_cell_lines": 351
+    },
+    {
+      "path": "notebooks/conv_transformer.ipynb",
+      "before_sha256": "32774067aaa30cea1f1eb6f718b7b7d3bd71432556f82f46c5f280bea2830d4b",
+      "after_sha256": "6e9849f1650d90e880ebc48c3de6febc1dadf5205f4963b3ba303a10e9e89369",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "7ea33b2a",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "0e03c0d9",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 121
+        },
+        {
+          "id": "c1bd97bf",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 122
+        },
+        {
+          "id": "04027805",
+          "before_lines": 86,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "ac2bf4fa",
+          "before_lines": 67,
+          "parts": 1,
+          "after_max_lines": 112
+        },
+        {
+          "id": "c8cbe741",
+          "before_lines": 69,
+          "parts": 1,
+          "after_max_lines": 189
+        },
+        {
+          "id": "5e28c295",
+          "before_lines": 65,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "5c2a54e5",
+          "before_lines": 14,
+          "parts": 1,
+          "after_max_lines": 30
+        },
+        {
+          "id": "13c3a874",
+          "before_lines": 32,
+          "parts": 1,
+          "after_max_lines": 75
+        },
+        {
+          "id": "c5e328b1",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "6231dc64",
+          "before_lines": 130,
+          "parts": 1,
+          "after_max_lines": 351
+        },
+        {
+          "id": "4bf72349",
+          "before_lines": 129,
+          "parts": 1,
+          "after_max_lines": 254
+        },
+        {
+          "id": "47290689",
+          "before_lines": 88,
+          "parts": 1,
+          "after_max_lines": 259
+        },
+        {
+          "id": "37df3f8f",
+          "before_lines": 20,
+          "parts": 1,
+          "after_max_lines": 39
+        },
+        {
+          "id": "dda9a2df",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 6
+        },
+        {
+          "id": "0822052b",
+          "before_lines": 71,
+          "parts": 1,
+          "after_max_lines": 196
+        },
+        {
+          "id": "b17eaa13",
+          "before_lines": 54,
+          "parts": 1,
+          "after_max_lines": 173
+        },
+        {
+          "id": "2f7ad33c",
+          "before_lines": 18,
+          "parts": 1,
+          "after_max_lines": 47
+        }
+      ],
+      "before_code_cells": 18,
+      "after_code_cells": 18,
+      "before_max_cell_lines": 130,
+      "after_max_cell_lines": 351
+    },
+    {
+      "path": "notebooks/style_memory.ipynb",
+      "before_sha256": "f65f8cda212139b493e0076258e880c7fe56a34e6fcdb8469bb5d33db3fdf633",
+      "after_sha256": "54303dd782a9047d7d232d06fe6689da2789313aaf5d5c79e712c5dcb7793cc0",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "a9b708e4",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "0e03c0d9",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 121
+        },
+        {
+          "id": "c1bd97bf",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 122
+        },
+        {
+          "id": "04027805",
+          "before_lines": 86,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "ac2bf4fa",
+          "before_lines": 67,
+          "parts": 1,
+          "after_max_lines": 112
+        },
+        {
+          "id": "c8cbe741",
+          "before_lines": 69,
+          "parts": 1,
+          "after_max_lines": 189
+        },
+        {
+          "id": "5e28c295",
+          "before_lines": 65,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "5c2a54e5",
+          "before_lines": 14,
+          "parts": 1,
+          "after_max_lines": 30
+        },
+        {
+          "id": "13c3a874",
+          "before_lines": 32,
+          "parts": 1,
+          "after_max_lines": 75
+        },
+        {
+          "id": "6853c53b",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "17c9794d",
+          "before_lines": 130,
+          "parts": 1,
+          "after_max_lines": 351
+        },
+        {
+          "id": "b7cd6abf",
+          "before_lines": 129,
+          "parts": 1,
+          "after_max_lines": 254
+        },
+        {
+          "id": "bbd70355",
+          "before_lines": 88,
+          "parts": 1,
+          "after_max_lines": 259
+        },
+        {
+          "id": "7598f09f",
+          "before_lines": 20,
+          "parts": 1,
+          "after_max_lines": 39
+        },
+        {
+          "id": "68512b87",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 6
+        },
+        {
+          "id": "5847cc59",
+          "before_lines": 71,
+          "parts": 1,
+          "after_max_lines": 196
+        },
+        {
+          "id": "5401576e",
+          "before_lines": 54,
+          "parts": 1,
+          "after_max_lines": 173
+        },
+        {
+          "id": "ac2b84ad",
+          "before_lines": 18,
+          "parts": 1,
+          "after_max_lines": 47
+        }
+      ],
+      "before_code_cells": 18,
+      "after_code_cells": 18,
+      "before_max_cell_lines": 130,
+      "after_max_cell_lines": 351
+    },
+    {
+      "path": "notebooks/prompt_subspace.ipynb",
+      "before_sha256": "25fc9bbdd65f75ac80936d8bf978ee1210ed194ee3a80d849aea0826729fb34e",
+      "after_sha256": "fdd296c3f273b6c22690e1a6469a26ee505d1c377f2ac0964bcb95b4b34bc63e",
+      "ast_equal": true,
+      "every_cell_compiles": true,
+      "outputs_equal": true,
+      "metadata_preserved": true,
+      "cells": [
+        {
+          "id": "f01044be",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 4
+        },
+        {
+          "id": "0e03c0d9",
+          "before_lines": 83,
+          "parts": 1,
+          "after_max_lines": 121
+        },
+        {
+          "id": "c1bd97bf",
+          "before_lines": 43,
+          "parts": 1,
+          "after_max_lines": 122
+        },
+        {
+          "id": "04027805",
+          "before_lines": 86,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "ac2bf4fa",
+          "before_lines": 67,
+          "parts": 1,
+          "after_max_lines": 112
+        },
+        {
+          "id": "c8cbe741",
+          "before_lines": 69,
+          "parts": 1,
+          "after_max_lines": 189
+        },
+        {
+          "id": "5e28c295",
+          "before_lines": 65,
+          "parts": 1,
+          "after_max_lines": 168
+        },
+        {
+          "id": "5c2a54e5",
+          "before_lines": 14,
+          "parts": 1,
+          "after_max_lines": 30
+        },
+        {
+          "id": "13c3a874",
+          "before_lines": 32,
+          "parts": 1,
+          "after_max_lines": 75
+        },
+        {
+          "id": "836ca8e5",
+          "before_lines": 2,
+          "parts": 1,
+          "after_max_lines": 2
+        },
+        {
+          "id": "2b262bb1",
+          "before_lines": 130,
+          "parts": 1,
+          "after_max_lines": 351
+        },
+        {
+          "id": "48f4332e",
+          "before_lines": 129,
+          "parts": 1,
+          "after_max_lines": 254
+        },
+        {
+          "id": "f2515557",
+          "before_lines": 88,
+          "parts": 1,
+          "after_max_lines": 259
+        },
+        {
+          "id": "04f313ab",
+          "before_lines": 20,
+          "parts": 1,
+          "after_max_lines": 39
+        },
+        {
+          "id": "21615f45",
+          "before_lines": 4,
+          "parts": 1,
+          "after_max_lines": 6
+        },
+        {
+          "id": "e27f04de",
+          "before_lines": 71,
+          "parts": 1,
+          "after_max_lines": 196
+        },
+        {
+          "id": "92cb7b8f",
+          "before_lines": 54,
+          "parts": 1,
+          "after_max_lines": 173
+        },
+        {
+          "id": "79e0a1d8",
+          "before_lines": 18,
+          "parts": 1,
+          "after_max_lines": 47
+        }
+      ],
+      "before_code_cells": 18,
+      "after_code_cells": 18,
+      "before_max_cell_lines": 130,
+      "after_max_cell_lines": 351
+    }
+  ],
+  "backup": "research/20261113/notebook_organization/originals.zip",
+  "training_launched": false,
+  "training_process_untouched": true,
+  "formatter": "black 26.10.1",
+  "scope": "Six original idea notebooks and all 21 convergence notebooks; no EDA, Kaggle submissions or exported results",
+  "references": [
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Procesamiento de Lenguaje Natural (NLP)/transformers_mas_completo/Transformers.ipynb",
+      "sha256": "25d3bd88ff430d2250205f50171711f000527129a44532d9edd8a9f03a82a8d8"
+    },
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Visión por computador/VIT/VIT.ipynb",
+      "sha256": "7e5a309226a21126faa7592bc0f2825e9875be27d1771cfb18dd2053fb8bda06"
+    },
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Visión por computador/siamese/siamese_RS.ipynb",
+      "sha256": "7c57dc7cc4a55996fc447407cb52ba4ca52b4ad27a8e5639f560f10be78af1fa"
+    },
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Procesamiento de Lenguaje Natural (NLP)/transformers_mas_completo/Modelos simples NLP de clasificacion.ipynb",
+      "sha256": "e5d9fe210683a05fc75773f8ee6e03594342e95ca5bb7eefda0e2a0d032ca339"
+    }
+  ],
+  "reference_style": "Explanatory markdown beside each responsibility; readable operations; separate architecture, training and evaluation cells.",
+  "compatibility": [
+    "Historical constructors load original cells only after verifying identical ordered AST.",
+    "Parser-only executor selects all pieces of each original cell.",
+    "Training/result/preflight execution cells retain original IDs."
+  ],
+  "hash_note": "Historical protocol/code hashes refer to archived original source bytes; they have not been rewritten.",
+  "numerical_check": "research/20261113/notebook_organization/numerical_check.json",
+  "numerical_check_status": "passed",
+  "index": "notebooks/indice.ipynb",
+  "consumers_updated": [
+    "research/20261113/ideas_ensemble/build.py",
+    "research/20261113/finetune_scope/build.py",
+    "research/20261113/syntax_labels/execute_features.py"
+  ],
+  "consumer_backup": "research/20261113/notebook_organization/original_consumers.zip",
+  "live_processes_observed": {
+    "training_pid": 82243,
+    "training_arm": "rdrop",
+    "training_step": 1280,
+    "augmentation_supervisor_pid": 51480
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "encoder": "tiny fake encoder on CPU, not ModernBERT",
+  "checked": [
+    "shared initialization",
+    "CNN initialization",
+    "zero-feature controls",
+    "disabled CNN control",
+    "short input",
+    "384-token prefix",
+    "padding invariance",
+    "finite gradients in all four arms"
+  ],
+  "gpu_training_started": false
+}

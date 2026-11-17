@@ -1,0 +1,18 @@
+{
+  "baseline": "tfidf_svm",
+  "baseline_label": "TF-IDF + SVM",
+  "family": "Target60",
+  "status": "Resultados registrados",
+  "controls": [],
+  "results": 1,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "research/20261109/reliable_splice/reference_target60_features.py"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/reliable_augmentation_v1/reference/reliable_ensemble/base/svc/svc_report.json"
+  ]
+}

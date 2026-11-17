@@ -1,0 +1,85 @@
+{
+  "updated_utc": "2026-11-07T11:23:58.893611+00:00",
+  "kernel": "shengkaizhu/ntl-qwen14b-augmentation-v004-paired",
+  "kernel_version": 3,
+  "remote_status": "COMPLETE",
+  "comparison": {
+    "baseline": 0.46111111111111114,
+    "augmented": 0.44999999999999996,
+    "delta": -0.011111111111111183,
+    "fixed": 48,
+    "broken": 54,
+    "paired_prompt_bootstrap_95_interval": [
+      -0.04814814814814815,
+      0.025925925925925925
+    ],
+    "scope": "One prompt-group holdout and one seed, freshly trained Qwen3-14B 27-layer QLoRA component, not full ensemble or leaderboard.",
+    "uncertainty": "Bootstrap conditional on the two trained models; does not include training randomness or test shift."
+  },
+  "verification": {
+    "recomputed_scores_from_saved_logits": true,
+    "validation_ids_matched": 540,
+    "same_initialization_script_base_precision": true,
+    "successful_optimizer_updates_per_arm": 300,
+    "correct_baseline": 249,
+    "correct_augmented": 243
+  },
+  "evaluated_cohort": {
+    "original_fit": 2159,
+    "validation": 540,
+    "extra_fit": 700,
+    "excluded_by_source_group": 156,
+    "evaluated_samples": 856,
+    "snapshot": "outputs/augmentation_v004/kaggle_v3_results/samples_evaluated.csv",
+    "snapshot_sha256": "321d75bec2613dab36349bc13b2063547e77b9204176c968ff4c18b6e0296947"
+  },
+  "generation_followup": {
+    "current_accepted_rows": 868,
+    "added_since_evaluation": 12,
+    "new_by_model": {
+      "gemini-3.1-pro-preview": 4,
+      "gemini-3.8-flash": 4,
+      "glm-5.3-flash": 3,
+      "gemini-3.6-flash": 1
+    },
+    "new_ids": [
+      "pilot_v004_gemini-3.1-pro-preview__aug_v4_053__as_gemini-3.1-pro-preview",
+      "pilot_v004_gemini-3.1-pro-preview__aug_v4_054__as_gemini-3.1-pro-preview",
+      "pilot_v004_gemini-3.1-pro-preview__aug_v4_055__as_gemini-3.1-pro-preview",
+      "pilot_v004_gemini-3.1-pro-preview__aug_v4_056__as_gemini-3.1-pro-preview",
+      "pilot_v004_gemini-3.6-flash__aug_v4_056__as_gemini-3.6-flash",
+      "pilot_v004_gemini-3.8-flash__aug_v4_052__as_gemini-3.8-flash",
+      "pilot_v004_gemini-3.8-flash__aug_v4_054__as_gemini-3.8-flash",
+      "pilot_v004_gemini-3.8-flash__aug_v4_055__as_gemini-3.8-flash",
+      "pilot_v004_gemini-3.8-flash__aug_v4_056__as_gemini-3.8-flash",
+      "pilot_v004_glm-5.3-flash__aug_v4_040__as_glm-5.3-flash",
+      "pilot_v004_glm-5.3-flash__aug_v4_042__as_glm-5.3-flash",
+      "pilot_v004_glm-5.3-flash__aug_v4_043__as_glm-5.3-flash"
+    ],
+    "pending_requests": [],
+    "models_below_50": {
+      "glm-5.3": 9,
+      "kimi-k3": 3,
+      "qwen3.8-max": 24
+    },
+    "new_rows_in_completed_evaluation": false,
+    "blocking_evidence": {
+      "qwen3.8-max": "qwen_daily_model_limit",
+      "kimi-k3": "Too many people are chatting with Kimi",
+      "glm-5.3": "Official site at capacity; Genspark free quota unavailable"
+    }
+  },
+  "taxonomy_audit": {
+    "official_overview": "https://www.kaggle.com/competitions/name-that-llm/overview/abstract",
+    "official_areas": [
+      "philosophy",
+      "physics",
+      "mathematics",
+      "biology",
+      "computer science",
+      "creative prose"
+    ],
+    "historical_plan": "50 variants of five train-derived subjects plus six prompts, one per official area; not eleven official areas and not balanced coverage of the six areas.",
+    "instructions": "AGENTS.md"
+  }
+}

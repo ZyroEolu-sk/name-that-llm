@@ -1,0 +1,19 @@
+{
+  "checked_utc": "2026-11-10T21:01:25.252129+00:00",
+  "status": "continued",
+  "local_queue_pid": 69344,
+  "local_completed": 18,
+  "local_current": "originals/cnn_seed44",
+  "campaign_total": 45,
+  "kaggle_access": "restored by refreshing existing OAuth credential",
+  "kaggle_status": {
+    "42": "RUNNING",
+    "43": "RUNNING"
+  },
+  "credential_values_saved": false,
+  "cause": "Cached token expired at 20:31 UTC; installed SDK checks expiry against now minus 30 minutes, so refresh was delayed. Explicit SDK refresh succeeded.",
+  "notification_monitor": "active",
+  "small_gain_policy_pp": 1,
+  "no_duplicate_training_launched": true,
+  "priority_trials": "three completed; original queue resumed"
+}

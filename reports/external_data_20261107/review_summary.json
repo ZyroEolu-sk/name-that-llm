@@ -1,0 +1,77 @@
+{
+  "reviewed_utc": "2026-11-07T12:34:54.157392+00:00",
+  "discussion_topics_indexed": 107,
+  "discussion_topics_read": 12,
+  "public_corpora_downloaded_and_audited": 9,
+  "distinct_normalized_texts": 254089,
+  "normalized_exact_official_overlap_rows": 0,
+  "conflicting_author_texts": 0,
+  "sources_not_in_current_experiment": true,
+  "findings": [
+    {
+      "source": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "priority": "Small balanced review candidate with served-model fields",
+      "rows_in_clean_file": 5070,
+      "explicit_train_regen_rows": 252,
+      "derivatives_of_our_heldout_prompts": 90,
+      "review_candidate": "data/external/research_20261107/review_candidate_prvsiyan_six_areas.csv",
+      "review_candidate_rows": 1080
+    },
+    {
+      "source": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "priority": "Target GLM/Kimi shortages; explicit reasoning protocols",
+      "rows": 1516,
+      "reasoning": "GLM minimal, Kimi requested disabled; 23 of 316 Kimi calls still report reasoning tokens.",
+      "discussion": "https://www.kaggle.com/competitions/name-that-llm/discussion/751871"
+    },
+    {
+      "source": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "priority": "Explicit low settings, including 81 GPT-5.5-labeled passages through the exact proxy slug",
+      "rows": 834,
+      "limitation": "Proxy slug is not independent served-version verification."
+    },
+    {
+      "source": "crtproduction/name-that-llm-open-pool",
+      "priority": "Broad pretraining pool with per-source audit; aggregate overlaps other candidates",
+      "rows": 212623,
+      "kimi_rows": 9731,
+      "glm53_rows": 11891,
+      "qwen_rows": 4566,
+      "gpt55_rows": 12442,
+      "limitation": "Deduplicate across sources and recompute match_weight using official fit prompts only."
+    },
+    {
+      "source": "enaimaan/ntl-openai-generated-responses",
+      "priority": "Documented none/low reasoning alternative for four GPT models",
+      "rows": 9719,
+      "limitation": "No GPT-5.5 coverage; author marks response license review unfinished."
+    },
+    {
+      "source": "kilupy/ntl-claude-family-passages",
+      "priority": "Paired Claude-only analysis",
+      "rows": 16642,
+      "limitation": "3250+ complete five-Claude panels, not every prompt complete. Large overlap with Open Pool and kilupy 18-model corpus. README declares CC BY 4.0 while metadata says unknown."
+    },
+    {
+      "source": "kilupy/ntl-18-model-corpus",
+      "rows": 20503,
+      "limitation": "Claude and other-13 blocks use different prompts; not 18 answers per shared prompt across blocks."
+    },
+    {
+      "source": "zeminglii/ntl-own-exact-route-generations",
+      "rows": 2162,
+      "priority": "Documented routes for rare labels; most rows already in Open Pool"
+    },
+    {
+      "source": "olegzholobov/name-that-llm-response-corpus",
+      "short_candidates": 24025,
+      "single_paragraph_length_eligible": 1391,
+      "priority": "Secondary benchmark-source corpus; substantial format/domain filtering needed"
+    },
+    {
+      "source": "maniceet/name-that-llm-openrouter-openai-generations",
+      "availability": "Public webpage readable, dataset API returns 403; not downloaded or claimed usable."
+    }
+  ],
+  "next_comparison_candidate": "Use the 1080-row six-area candidate separately after the frozen low-reasoning comparison. Do not change current inputs."
+}

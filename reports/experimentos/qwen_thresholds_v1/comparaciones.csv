@@ -1,0 +1,5 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+Umbrales,base + umbrales,base,35.18518518518518,35.18518518518518,0.0,0.0,0.0,"Reserva histórica540, exploratoria",Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo,outputs/qwen_thresholds_v1/results.json
+Umbrales,attention_pool + umbrales,attention_pool,38.7037037037037,39.25925925925926,0.5555555555555591,-0.92592592592593,2.2222222222222197,"Reserva histórica540, exploratoria",Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo,outputs/qwen_thresholds_v1/results.json
+Umbrales,rdrop + umbrales,rdrop,36.2962962962963,37.77777777777778,1.481481481481478,-0.18518518518518268,3.1481481481481497,"Reserva histórica540, exploratoria",Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo,outputs/qwen_thresholds_v1/results.json
+Umbrales,pool_rdrop_50_50 + umbrales,pool_rdrop_50_50,40.0,40.0,0.0,0.0,0.0,"Reserva histórica540, exploratoria",Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo,outputs/qwen_thresholds_v1/results.json

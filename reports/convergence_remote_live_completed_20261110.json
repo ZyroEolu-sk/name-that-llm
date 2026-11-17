@@ -1,0 +1,182 @@
+{
+  "evidence": "Reported in Kaggle live logs; prediction files not yet downloaded/verified",
+  "records": [
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 42,
+      "accuracy": 0.2851851851851852,
+      "balanced_accuracy": 0.2851851851851852,
+      "correct": 154,
+      "rows": 540,
+      "best_development_ba": 0.29398148148148145,
+      "selected_step": 480,
+      "optimizer_steps": 2400,
+      "stop_reason": "development_plateau",
+      "rows_seen": 69080,
+      "elapsed_seconds": 8658.363832691,
+      "environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "protocol_sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3",
+      "checkpoint_sha256": "8a25fb18ed1a92efdaa1a79b610d9e777fed8b440553ff065f2056fd562593a7",
+      "heldout_sha256": "34023113bf784acb4eab878ab78477e2d537041784c61fe796eb8e937d252964",
+      "scope": "Historical original holdout; exploratory; checkpoint selected only on development"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 42,
+      "accuracy": 0.27037037037037037,
+      "balanced_accuracy": 0.27037037037037037,
+      "correct": 146,
+      "rows": 540,
+      "best_development_ba": 0.29398148148148145,
+      "selected_step": 1140,
+      "optimizer_steps": 2580,
+      "stop_reason": "development_plateau",
+      "rows_seen": 74261,
+      "elapsed_seconds": 9315.360970386999,
+      "environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "protocol_sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3",
+      "checkpoint_sha256": "45cd25e0446bef55431545a2200c7fb6692659d56d53d24aefeaf6beef710a77",
+      "heldout_sha256": "2c74d5a37f592370a6a7bf9129986496d5e19ce244ba1484e59cd55f4a85a516",
+      "scope": "Historical original holdout; exploratory; checkpoint selected only on development"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 42,
+      "accuracy": 0.28888888888888886,
+      "balanced_accuracy": 0.28888888888888886,
+      "correct": 156,
+      "rows": 540,
+      "best_development_ba": 0.29861111111111116,
+      "selected_step": 660,
+      "optimizer_steps": 2580,
+      "stop_reason": "development_plateau",
+      "rows_seen": 74261,
+      "elapsed_seconds": 9321.032598105001,
+      "environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "protocol_sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3",
+      "checkpoint_sha256": "165528919472896824bb2bfd9fd7ad054ca47fcd95b5a0822bdcd69e83e10013",
+      "heldout_sha256": "1d91bd677daf97655a5055fdd04db48631eb5de40d0c584d37244af7291bee20",
+      "scope": "Historical original holdout; exploratory; checkpoint selected only on development"
+    },
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 43,
+      "accuracy": 0.2722222222222222,
+      "balanced_accuracy": 0.27222222222222225,
+      "correct": 147,
+      "rows": 540,
+      "best_development_ba": 0.28472222222222227,
+      "selected_step": 960,
+      "optimizer_steps": 2880,
+      "stop_reason": "development_plateau",
+      "rows_seen": 82896,
+      "elapsed_seconds": 10478.370728003,
+      "environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "protocol_sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3",
+      "checkpoint_sha256": "f5d929c1a7bc078ca3333bec2c4617d76a5bddd3be00ca6aae5c5ce1ec203b87",
+      "heldout_sha256": "cfe2bf19276523dbf3eac5d5ee04dc6cb958f01276de67d0638c162f40d00fd2",
+      "scope": "Historical original holdout; exploratory; checkpoint selected only on development"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 43,
+      "accuracy": 0.2351851851851852,
+      "balanced_accuracy": 0.2351851851851852,
+      "correct": 127,
+      "rows": 540,
+      "best_development_ba": 0.275462962962963,
+      "selected_step": 600,
+      "optimizer_steps": 2520,
+      "stop_reason": "development_plateau",
+      "rows_seen": 72534,
+      "elapsed_seconds": 9168.423884239,
+      "environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "protocol_sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3",
+      "checkpoint_sha256": "9f8ba7eee6304c2a456a101679a149929ec67eeacb0045cafbc52eb02e59c911",
+      "heldout_sha256": "31d86f07dd55197e3b88ce0246429bac35a46b69cb973b17a00985fdfea1d69b",
+      "scope": "Historical original holdout; exploratory; checkpoint selected only on development"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 43,
+      "accuracy": 0.24814814814814815,
+      "balanced_accuracy": 0.24814814814814812,
+      "correct": 134,
+      "rows": 540,
+      "best_development_ba": 0.27546296296296297,
+      "selected_step": 900,
+      "optimizer_steps": 2820,
+      "stop_reason": "development_plateau",
+      "rows_seen": 81169,
+      "elapsed_seconds": 10284.307776402002,
+      "environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "protocol_sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3",
+      "checkpoint_sha256": "d816ec4a315374e18268ccb8d3a8a28177be3fcbc9f5b44a28a0107088af00d8",
+      "heldout_sha256": "d88cc4126606d5a16460f93804320f2a149ee6242b6eeb2958ae280c7e27b5e0",
+      "scope": "Historical original holdout; exploratory; checkpoint selected only on development"
+    }
+  ],
+  "live_command": "kaggle kernels logs --follow OWNER/SLUG (bounded timeout)",
+  "latest_reported_steps": {
+    "42": {
+      "arm": "triplet",
+      "step": 3000
+    },
+    "43": {
+      "arm": "triplet",
+      "step": 2220
+    }
+  },
+  "step_seconds_approx": 3.6,
+  "partial_output_download_files": 0,
+  "risk": "Seven sequential fits at this speed exceed requested 43200-second sessions. Preserve/import completed artifacts if sessions end before all fits finish. Current dispatcher only imports COMPLETE, not partial ERROR outputs. Do not restart whole notebooks or discard completed models.",
+  "source": "Own live session logs; read-only probe, no remote execution changed"
+}

@@ -1,0 +1,2 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0075,Target60,SVC solamente,Modelo / configuración individual,540 originales; corpus externo filtrado,47.22222222222222,,,,,,,,,,resultado; No es validación del ensemble completo,outputs/reliable_augmentation_v1/reference/reliable_ensemble/base/svc/svc_report.json,Inventario histórico: reports/comparison_all_20261110/todos_los_resultados.csv

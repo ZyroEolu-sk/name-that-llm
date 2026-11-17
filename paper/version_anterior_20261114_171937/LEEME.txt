@@ -1,0 +1,54 @@
+BORRADOR PARA OVERLEAF — 14 de noviembre de 2026
+Autores: Shengkai Zhu y Kaihao Wang
+Idioma: español
+
+IMPORTACIÓN
+1. En Overleaf: New Project > Upload Project.
+2. Subir el ZIP name_that_llm_overleaf_es.zip.
+3. Elegir main.tex como documento principal.
+4. Compilar con pdfLaTeX (la bibliografía BibTeX se procesa automáticamente).
+También se puede compilar con XeLaTeX. No necesita shell escape.
+La plantilla article es deliberadamente genérica; se podrá adaptar a una revista
+o congreso cuando se decida el destino.
+
+CONTENIDO
+main.tex: título, autores, resumen provisional, introducción y estado del arte.
+TODO el texto del documento está seguido en main.tex para copiar y pegar.
+Copiar main.tex y references.bib en dos archivos con esos nombres en Overleaf.
+Los fragmentos de sections/ son material preliminar de trabajo, NO se incluyen
+en el documento principal ni en el ZIP de esta versión. Se conservaron aparte.
+references.bib: 17 referencias, con enlaces y DOI cuando procede.
+evidence_manifest.json: correspondencia entre afirmaciones técnicas y fuentes locales.
+validation.json: comprobaciones del paquete.
+
+EL TEXTO QUE YA TENÍAIS
+Se ha usado como base conceptual para trabajo relacionado y estilometría.
+“Microsoft Word - survey.doc” no es el título bibliográfico: la referencia es
+Stamatatos (2009), A Survey of Modern Authorship Attribution Methods.
+Los 129 rasgos existentes no incluyen todas las familias propuestas en ese texto:
+se han distinguido los rasgos implementados de n-gramas generales y sintaxis.
+POS y árboles de constituyentes tienen implementaciones posteriores propias.
+Las ablaciones por familias, un control solo de rasgos bajo este protocolo y
+la evaluación de eficiencia no se presentan como resultados completados.
+Skurla et al. (2026) se cita por su versión publicada en ACL Anthology,
+que matiza la ganancia de estilometría respecto a la variación entre semillas.
+
+DECISIONES EDITORIALES PENDIENTES
+- Completar afiliaciones, correos y, si procede, ORCID.
+- Decidir revista/congreso y adaptar extensión y plantilla.
+- Cerrar qué campañas forman el núcleo del artículo; el borrador ofrece un
+  marco amplio que se puede reducir a una pregunta central.
+- Añadir resultados y discusión a partir de artefactos verificados.
+- Revisar el resumen al incorporar resultados cuantitativos.
+- Completar el apéndice técnico con hiperparámetros, costes y disponibilidad
+  de artefactos de las campañas que finalmente se incluyan.
+- La reserva histórica fue reutilizada y no es el test oculto.
+- No se ha enviado ni publicado el manuscrito en Overleaf o en otra plataforma.
+
+REFERENCIAS
+Las citas autor-año se generan con natbib y references.bib.
+Usar \citet{clave} para “Autor (año)” y \citep{clave} para “(Autor, año)”.
+Las fuentes locales documentan lo realizado; las referencias científicas
+documentan antecedentes. Los informes de arXiv se identifican como tales.
+Las páginas de Kaggle sin texto recuperable se contrastaron con las capturas
+oficiales guardadas el 13 de noviembre y con los datos/protocolos locales.

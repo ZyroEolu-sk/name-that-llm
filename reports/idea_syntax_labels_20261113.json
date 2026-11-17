@@ -1,0 +1,19 @@
+{
+  "status": "prepared",
+  "new_fits": [
+    "syntax",
+    "syntax_shuffled"
+  ],
+  "seed": 44,
+  "device": "GPU",
+  "baseline": "outputs/pos_labels_v1/pos_labels/text_pos_seed44",
+  "notebook": "notebooks/convergencia/sintaxis_jerarquica.ipynb",
+  "hashes": {
+    "core_sha256": "182cf76cb0f18d703fa2d264673b2738c2aa215122b04b381ed7ce968f37eaf3",
+    "engine_sha256": "6f76a5e2285b6d2b042e677d8db7923e0e66b185190fc1bd43a755df057a5f27",
+    "features_sha256": "689c2ac46b20e764f22c026d56cb257cd442b440d988f7b7bee0cdbc1d58b164",
+    "pos_model_sha256": "88b4bbed89392760d888b1d0b61e5fb8a0c08f4d01876e8c1fd74a2b64af4f3f",
+    "pos_extension_sha256": "da6c6c69eb54e05e5165a407dfe941ccb9ed8d95c5d48db45dff04232694507d",
+    "extension_sha256": "8901847b66576b61836cb30795ff44f73535f0c017c15d41e56b04e25e221de6"
+  }
+}

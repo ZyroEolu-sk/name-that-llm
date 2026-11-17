@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0036,Ideas históricas,Estilometría + TF-IDF,Control propio de la fuente,27.962962962962962,31.11111111111111,3.1481481481481497,0.0,6.481481481481481,540 originales; arquitectura histórica,nan,outputs/stylometry_tfidf/20261107T171128139203Z/comparison.json

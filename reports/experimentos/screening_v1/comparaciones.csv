@@ -1,0 +1,2 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+Alcance CNN+sintaxis,last4,full,30.000000000000004,33.7037037037037,3.703703703703698,-0.18518518518518526,7.962962962962964,Reserva histórica 540; exploratoria,,outputs/screening_v1/scope_comparison.json

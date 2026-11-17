@@ -1,0 +1,32 @@
+{
+  "scope": "Introducción y estado del arte; métodos y resumen pendientes",
+  "self_contained_tex": true,
+  "references": 9,
+  "all_citations_resolved": true,
+  "no_own_methods_described": true,
+  "compiled_with": "Tectonic 0.17.0 (XeLaTeX)",
+  "pdf_pages": 5,
+  "first_page_visually_reviewed": true,
+  "warning": "inputenc is ignored by Unicode engines; harmless",
+  "files": {
+    "main.tex": "d63e6074c5ee89a5f00064a618f5f9564a8cbd5a1b368a3c0d966218c64e258f",
+    "main.pdf": "ca49f2a9ca520f0b176523b8d34d5efd201b2f5cb4f886a6a535884e3056c30e",
+    "references.bib": "6a3fe269a610ceda084bc8c5ef923c2c7dc078ab05346ae1d5e1de2bd287ae34"
+  },
+  "layout": {
+    "abstract": "one column",
+    "body": "one column",
+    "references": "one column",
+    "font_pt": 11,
+    "margin_cm": 3,
+    "paragraph_skip_pt": 4,
+    "paragraph_indent_retained": true
+  },
+  "taxonomy_table": {
+    "source": "Stamatatos (2009), Table 1; image supplied by user",
+    "families": 5,
+    "status": "adapted summary in related work, not implemented methods",
+    "visually_reviewed": true,
+    "page": 3
+  }
+}

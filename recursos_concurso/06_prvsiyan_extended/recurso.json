@@ -1,0 +1,71 @@
+{
+  "titulo": "prvsiyan's Extended Name That LLM Dataset",
+  "autor": "prvsiyan",
+  "url": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+  "estado": "aprobado para conservar; no integrado en entrenamiento",
+  "guardado_utc": "2026-11-17T19:05:49.409362+00:00",
+  "conteos_verificados": {
+    "passages.csv": {
+      "filas": 15226,
+      "splits": {
+        "new": 5400,
+        "new_kimi_nothink": 300,
+        "proxy_v1": 720,
+        "pilot_range": 170,
+        "new2": 4210,
+        "train_regen": 2700,
+        "train_regen_w1": 1726
+      },
+      "modelos": 18
+    },
+    "passages_clean.csv": {
+      "filas": 5070,
+      "splits": {
+        "new": 4158,
+        "proxy_v1": 516,
+        "new2": 144,
+        "train_regen": 252
+      }
+    },
+    "prompts.csv": {
+      "filas": 945,
+      "splits": {
+        "new": 300,
+        "train_regen": 150,
+        "proxy_v1": 60,
+        "new2": 300,
+        "train_regen_w1": 135
+      }
+    }
+  },
+  "licencia_declarada": "CC BY 4.0 para las generaciones; los prompts reconstruidos conservan CC BY-SA 4.0 según autor",
+  "atribucion": "prvsiyan (2026), prvsiyan’s Extended Name That LLM Dataset, Kaggle. Prompts reconstruidos: pjmathematician/ntl-train-prompts-reconstructed, CC BY-SA 4.0. Archivos originales preservados; ficha local añadida.",
+  "derechos_pendientes": "Condiciones de proveedores y procedencia; la licencia declarada no exige compartir el premio, pero no certifica todos los derechos de terceros.",
+  "notas": [
+    "passages_clean.csv es un subconjunto de passages.csv: no sumarlos.",
+    "passages_clean.csv contiene 252 filas train_regen; clean no significa independiente de los prompts oficiales.",
+    "train_regen y train_regen_w1 responden a reconstrucciones de prompts oficiales. Filtrar por source_prompt_id según partición oficial; excluir derivados de desarrollo/reserva. No separar únicamente por prompt_id propio.",
+    "prompts.csv tiene 945 registros, incluyendo 135 de train_regen_w1; el encabezado de la ficha anuncia 810 y no incorpora ese añadido. No son necesariamente 945 prompts únicos semánticos.",
+    "Parte está en Open Pool/recurso02; comprobar solapamientos antes de combinar.",
+    "Las filas proxy requieren revisar las condiciones aplicables y avisos de Kaggle; conservación no equivale a aprobación para entrenamiento."
+  ],
+  "entrenamiento_iniciado": false,
+  "archivos_sha256": {
+    "CHANGELOG.md": "ea0eff794ba67baccab9d72da32f349bf622a444f87662a8218458a75388e0ae",
+    "README.md": "e3a0ea8699926cbb7d1bf97f36f24458c7c01c39b00c9d23c7bbbe53e00d8f57",
+    "blocks.csv": "57089b5a8afef5c64e81068eb282c059e40b7acfbdc9971fc27fe0f8eab8cd2a",
+    "column_dictionary.csv": "6f674b47f8ed6980bcd150b5846d1a761ecc7b6924c32e43f9214856b75bd1c1",
+    "cover_1200x675.png": "3ff2643183a5b2542f26b210471d18e17053e2c099e262ab10bad9569e2aebcc",
+    "dataset-metadata.json": "f68b722295331b3d29019f96f7c6c51e4434e4601e74862399494d45ff3e79ef",
+    "label_summary.csv": "933a4a62574cb7dcaee42bac6e29602fb217851138619fb00511374a9423a336",
+    "make_cover.py": "076e281f9b5df0378e13136ddda197ec28ffe73453eb4c62eef0c61a8bdaa946",
+    "passages.csv": "09bc4f4e3c09f32dacee2093666327a4ffb4ae080c5a017c4c0a8c04df43ebe9",
+    "passages_clean.csv": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+    "prompts.csv": "bc2da4cd8558a54e1dff57454a0e00eff8467a806fdc3e4ffb2970e65596404e",
+    "provenance.jsonl": "2ded1ace6050d10544b4988f2ff4a2c237175b78a120f06bc89364c5736a7319",
+    "provenance_summary.json": "a3d76b7edeb8e35ac89c754ec4bab935df668b1a6da6549075b3835be2e59f4d",
+    "starter_notebook.ipynb": "035fe8244b293618a0b20ac643d46ef22917ddf681f6a987cdba514cd43299af",
+    "train_vs_dataset_stats.csv": "4e94fc70cd5675968dd6a40f2f6aa30d19e58652440be0e93b10441d2a3b67a8",
+    "w1_filter_scores.csv": "c1f0c6e9567d2a353220c9b524f322169ebce12ee58d576175e615971c9b0700"
+  }
+}

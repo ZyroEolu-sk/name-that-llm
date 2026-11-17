@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-17T19:59:43.735006+00:00",
+  "kernel": "shengkaizhu/ntl-public-0702-reproduction",
+  "local_source_sha256": "f480228d2e7d119599305090264223f6948b40141d1be261cd5c6cb55677b863",
+  "matches_saved_upstream_v30": true,
+  "private": true,
+  "internet": false,
+  "remote_execution_tested": false,
+  "source_dependencies": {
+    "datasets": 26,
+    "kernels": 9,
+    "models": 9
+  },
+  "license_status": "still_unresolved",
+  "q14_declared_license": [
+    {
+      "name": "other"
+    }
+  ],
+  "q14_description": "",
+  "current_competition_submission": "No 0.702 reproduction found in current submission list; 0.687 reproduction complete, ref58395433.",
+  "submission_action_taken": false,
+  "pending_question": "User asked whether to permit private experimental submission despite unverified prize eligibility. No reply inferred from elapsed time."
+}

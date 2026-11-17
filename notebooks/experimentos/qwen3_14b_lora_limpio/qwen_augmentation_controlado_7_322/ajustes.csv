@@ -1,0 +1,4 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0001,outputs/augmentation_effect_v1/balanced/encoder/complete.json,best_development_ba,36.57407407407407,Desarrollo: selección de checkpoint; no reserva,,240,max_budget_not_converged,,,
+D0002,outputs/augmentation_effect_v1/control/encoder/complete.json,best_development_ba,38.88888888888889,Desarrollo: selección de checkpoint; no reserva,,240,max_budget_not_converged,,,
+D0003,outputs/augmentation_effect_v1/natural/encoder/complete.json,best_development_ba,36.342592592592595,Desarrollo: selección de checkpoint; no reserva,,300,max_budget_not_converged,,,

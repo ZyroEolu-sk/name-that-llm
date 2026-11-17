@@ -1,0 +1,25 @@
+{
+  "baseline": "qwen3_14b_lora_historico",
+  "baseline_label": "Qwen3-14B LoRA histórico (27 bloques)",
+  "family": "Qwen QLoRA v005 low",
+  "status": "Resultados registrados",
+  "controls": [
+    "baseline",
+    "Control propio de la fuente"
+  ],
+  "results": 2,
+  "comparisons": 1,
+  "details": 4,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/kaggle/augmentation_v005_low/run_experiment.py"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/augmentation_v005_low/kaggle_results/comparison.json",
+    "outputs/augmentation_v005_low/kaggle_results/ntl_augmentation_project/outputs/augmentation_v005_low/qwen14b_paired/augmented/complete.json",
+    "outputs/augmentation_v005_low/kaggle_results/ntl_augmentation_project/outputs/augmentation_v005_low/qwen14b_paired/baseline/complete.json",
+    "outputs/augmentation_v005_low/recheck_20261108/ntl_augmentation_project/outputs/augmentation_v005_low/qwen14b_paired/augmented/complete.json",
+    "outputs/augmentation_v005_low/recheck_20261108/ntl_augmentation_project/outputs/augmentation_v005_low/qwen14b_paired/baseline/complete.json"
+  ]
+}

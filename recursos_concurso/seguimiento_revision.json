@@ -1,0 +1,458 @@
+{
+  "recursos": {
+    "01_read_the_fingerprints": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/01_read_the_fingerprints",
+      "nota": "Conservar no equivale a aprobación completa para entrenamiento o envío."
+    },
+    "02_external_training_candidates": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/02_external_training_candidates",
+      "nota": "Conservar no equivale a aprobación completa para entrenamiento o envío."
+    },
+    "03_vertex_gemini_proxy_gpt": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/03_vertex_gemini_proxy_gpt",
+      "nota": "Conservar no equivale a aprobación completa para entrenamiento o envío."
+    },
+    "04_openrouter_harvest": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/04_openrouter_harvest",
+      "nota": "Conservar no equivale a aprobación completa para entrenamiento o envío."
+    },
+    "05_all_public_what_failed": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/05_all_public_what_failed",
+      "nota": "Conservar no equivale a aprobación completa para entrenamiento o envío."
+    },
+    "06_prvsiyan_extended": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/06_prvsiyan_extended",
+      "nota": "Conservar no equivale a aprobación completa para entrenamiento o envío."
+    },
+    "zbigniewkirchner/ntl-qwen3-8b-lora-claude-head": {
+      "estado": "descartado_por_usuario",
+      "motivo": "No le interesa el especialista Claude; explicado su significado. No volver a proponer sin motivo nuevo."
+    },
+    "crtproduction/name-that-llm-open-pool": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool",
+      "nota": "Corpus completo distinto del subconjunto02; solapamientos. Licencia declarada CC BY-SA4.0; cadena de proveedores pendiente.",
+      "carpeta": "recursos_concurso/07_open_pool"
+    },
+    "07_open_pool": {
+      "estado": "aprobado_y_guardado",
+      "carpeta": "recursos_concurso/07_open_pool",
+      "referencia": "crtproduction/name-that-llm-open-pool"
+    },
+    "pjmathematician/ultrabert-380m-ntl": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/datasets/pjmathematician/ultrabert-380m-ntl",
+      "licencia_declarada": "Apache-2.0",
+      "interes": "Clasificador de380M parámetros ya entrenado en cinco folds por prompt; autor comunica BA OOF0.408. No es score Kaggle ni comparación directa con nuestra reserva.",
+      "pesos_descargados": false,
+      "motivo": "Usuario pidió pasar de este recurso; no descargar pesos."
+    },
+    "elliotthankinson/ntl-tells-v4": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/datasets/elliotthankinson/ntl-tells-v4",
+      "licencia_declarada": "CC BY4.0; términos de proveedores pendientes",
+      "cifras_declaradas": {
+        "raw": 8515,
+        "filtered": 5962,
+        "pass": 4834,
+        "prompts": 1080
+      },
+      "contenido_completo_descargado": true,
+      "notas": [
+        "README y metadata consultados; modelos y conteos no verificados directamente en parquet.",
+        "17 etiquetas en raw, sin Qwen; Fable y Gemini3.7 quedan con cero filas tras filtro final según README.",
+        "GLM-Flash incluye generación local cuantizada; no equivale necesariamente a la API del concurso.",
+        "Filtro usa train oficial y según nota final v3pool cuando hay cobertura suficiente; revisar código y recalcular fit-only antes de validar.",
+        "Open Pool guardado referencia ntl-exact-gens-v3 del mismo autor, no este v4; eso no demuestra ausencia de textos duplicados.",
+        "Incluye rutas Kaggle proxy: revisar condiciones antes de entrenamiento."
+      ],
+      "carpeta": "recursos_concurso/08_tells_v4",
+      "conteos_verificados": {
+        "prompts_v4.parquet": {
+          "filas": 1080
+        },
+        "tells_v4_all.parquet": {
+          "filas": 8515,
+          "modelos": 17,
+          "por_modelo": {
+            "claude-sonnet-5": 1200,
+            "gpt-5.6-luna": 1200,
+            "glm-5.3-flash": 1080,
+            "kimi-k3": 1080,
+            "glm-5.3": 1080,
+            "gpt-5.5": 768,
+            "gpt-5.6-terra": 438,
+            "claude-fable-5": 340,
+            "gemini-3.7-flash": 300,
+            "claude-opus-5": 262,
+            "gpt-6-astra": 120,
+            "claude-opus-4-8": 120,
+            "gemini-3.1-pro-preview": 120,
+            "gpt-5.6-sol": 120,
+            "gemini-3.6-flash": 120,
+            "gemini-3.8-flash": 120,
+            "claude-opus-4-6": 47
+          }
+        },
+        "tells_v4_filtered.parquet": {
+          "filas": 5962,
+          "modelos": 17,
+          "por_modelo": {
+            "gpt-5.6-luna": 1078,
+            "kimi-k3": 843,
+            "gpt-5.5": 716,
+            "glm-5.3-flash": 675,
+            "glm-5.3": 637,
+            "gpt-5.6-terra": 420,
+            "claude-sonnet-5": 350,
+            "gemini-3.7-flash": 271,
+            "claude-fable-5": 232,
+            "claude-opus-5": 166,
+            "gemini-3.1-pro-preview": 109,
+            "gpt-6-astra": 106,
+            "gpt-5.6-sol": 105,
+            "gemini-3.6-flash": 105,
+            "gemini-3.8-flash": 103,
+            "claude-opus-4-8": 37,
+            "claude-opus-4-6": 9
+          }
+        },
+        "tells_v4_pass.parquet": {
+          "filas": 4834,
+          "modelos": 11,
+          "por_modelo": {
+            "gpt-5.6-luna": 1078,
+            "kimi-k3": 843,
+            "gpt-5.5": 716,
+            "glm-5.3-flash": 675,
+            "glm-5.3": 637,
+            "gpt-5.6-terra": 354,
+            "claude-sonnet-5": 209,
+            "claude-opus-5": 166,
+            "gpt-6-astra": 106,
+            "gpt-5.6-sol": 41,
+            "claude-opus-4-6": 9
+          }
+        }
+      }
+    },
+    "nakagawaren0805/nllm-glm-logits-train": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/datasets/nakagawaren0805/nllm-glm-logits-train",
+      "licencia_declarada": "CC0-1.0",
+      "contenido_completo_descargado": false,
+      "interes": "Logprob, entropía y rank para primeros160 tokens de2699 textos oficiales, bajo GLM5.3 y GLM5.3Flash. También CSV de características agregadas.",
+      "notas": [
+        "Cifras y protocolo declarados por autor; archivos listados, datos no verificados todavía.",
+        "No son probabilidades de las18 clases ni textos nuevos.",
+        "Los ranks comienzan en1 según ficha; comprobar compatibilidad con código que usa rank0.",
+        "Notebook de extracción referenciado devolvió403 en consulta; no reproducibilidad confirmada.",
+        "Necesario mismo protocolo en test; no elimina coste de inferencia futura.",
+        "CC0 declarada no impone reparto del premio; no sustituye revisión de términos de datos originales y modelos."
+      ],
+      "motivo": "Usuario pidió pasar al siguiente recurso."
+    },
+    "borisettinger/name-that-llm-tokenizers": {
+      "estado": "no_priorizado_por_revision",
+      "motivo": "Tokenizadores de GLM4.6/KimiK2/Qwen3 y o200k; no garantiza equivalencia con autores exactos del concurso. No presentado al usuario."
+    },
+    "suyuchuan/name-that-llm-train-style-features-csv": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/datasets/suyuchuan/name-that-llm-train-style-features-csv",
+      "licencia_declarada": "CC BY-SA4.0",
+      "filas_verificadas": 2699,
+      "rasgos_verificados": 26,
+      "notas": [
+        "Tabla derivada del train oficial, incluye id/prompt_id/text/model y26rasgos. No aporta textos nuevos.",
+        "No se adjunta extractor en el listado del dataset: solo CSV; localizar implementación para reproducir exactamente en test.",
+        "No hay mejora demostrada en la ficha; valor como referencia/comparación de rasgos.",
+        "Contiene textos oficiales: conservar restricciones de acceso del concurso."
+      ],
+      "copia_revision": "research/20261117/resource_review/style_features",
+      "motivo": "Usuario no encuentra suficiente interés."
+    },
+    "nishantdahal/two-stage-lora-part-two": {
+      "estado": "conclusiones_anotadas",
+      "url": "https://www.kaggle.com/code/nishantdahal/two-stage-lora-part-two",
+      "copia_revision": "research/20261117/resource_review/two_stage_part_two",
+      "interes": "Entrenamiento en dos etapas: corpus externo primero, oficiales después. Resultados por miembro, corrección de token EOS, experimentos negativos.",
+      "resultados_autor": {
+        "public_lb_anterior": 0.592,
+        "public_lb_actual": 0.62,
+        "cv_qwen14_pool_anterior": 0.569,
+        "cv_qwen14_pool_nuevo": 0.611
+      },
+      "limitaciones": [
+        "Resultados atribuidos al autor, no reproducidos aquí; el salto global cambia corpus, miembros y corrige tokenizer, no aísla efecto de dos etapas.",
+        "Notebook de inferencia con explicación; no presentar como código completo de entrenamiento.",
+        "Pesos/pool asociados declaran CC BY-SA4.0; licencias del código y cadena de terceros pendientes antes de ejecución.",
+        "Pool entregado de75783textos no es el mismo pool83827 del entrenamiento Qwen14; este último incluye filtro adicional de similitud."
+      ],
+      "ejecutado": false,
+      "notas": "recursos_concurso/conclusiones_practicas_20261117.md"
+    },
+    "discussion/753177": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/753177",
+      "tipo": "discusion_metodologica",
+      "titulo": "Mejorar un miembro no garantiza mejorar el ensemble",
+      "fuente_guardada": "research/20261117/resource_review/validation_discussion/topic.json",
+      "notas": [
+        "Autora comunica Qwen2.5 OOF0.569→0.605 pero ensemble LB0.651→0.647 al sustituir el miembro. Diversidad, pesos y variabilidad son hipótesis; no explicación causal demostrada.",
+        "GoPain: validación con2 respuestas/prompt, Pearson0.91 en primeros10 envíos; siguiente5 -0.22; total15 0.79. El resumen0.91 sobre15 era incorrecto/incompleto.",
+        "No inferir número real de respuestas por prompt oculto; diagnóstico de sensibilidad para pipelines dependientes del grupo.",
+        "Lectura metodológica; no autoriza reutilización de código o pesos con licencias desconocidas."
+      ],
+      "carpeta": "recursos_concurso/09_validacion_ensemble"
+    },
+    "discussion/754657": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/754657",
+      "tipo": "estudio_rendimiento_entrenamiento",
+      "fuente_guardada": "research/20261117/resource_review/tpu_training/topic.json",
+      "interes": "Qwen3-8B truncado24capas, LoRA r16, ocho lecturas, TPU v5e8 bf16; autor mide12.5k tokens padded/s y14.2x respecto2T4fp16.",
+      "limitaciones": [
+        "Medición del autor, no benchmark nuestro; no extrapolar sin prueba a Qwen14 o GPU local.",
+        "7h→0.5h es estimación a partir del rendimiento, no ejecución completa acreditada en este hilo.",
+        "Autor reporta cola23h; disponibilidad/cuota actual de nuestra cuenta no verificada.",
+        "BF16 evita ese desbordamiento de rango fp16, no todos los NaN ni errores numéricos.",
+        "Requiere adaptar entrenamiento a torch_xla, formas fijas y comprobar equivalencia de checkpoints e inferencia.",
+        "El script principal se ofrece bajo petición pero no está enlazado; hay notebook relacionado de agrupación por longitud. No contactar al autor ni copiar código sin autorización/licencia."
+      ],
+      "notebook_relacionado": "https://www.kaggle.com/code/locdunhat/how-many-sequence-buckets-for-tpu-training",
+      "motivo": "Usuario pidió siguiente recurso."
+    },
+    "discussion/756088": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/756088",
+      "tipo": "comparaciones_de_componentes",
+      "fuente_guardada": "research/20261117/resource_review/discussions_next/756088.json",
+      "interes": "Compara retirar miembros de dos ensembles; diferencia entre versión publicada más reciente y versión puntuada.",
+      "notas": [
+        "Qwen14: retirada -0.020 en baseA y -0.010 en baseB, pero la segunda intervención incluye Gaussian head.",
+        "SVC: retirada -0.011 enA y -0.001 enB; utilidad condicionada al resto del ensemble.",
+        "ATLAS: -0.009 enA y +0.001 enB al retirarlo; pesos10% y20%, comparaciones no idénticas.",
+        "Fork descargado por defecto puede tener código distinto del score publicitado; fijar versión y hashes.",
+        "Autor obtuvo scores repetidos iguales, pero eso no demuestra ausencia general de variabilidad ni significancia de0.001.",
+        "Resultados del autor, no reproducidos aquí. Lectura metodológica; no se ejecuta ni se importa código."
+      ],
+      "motivo": "Usuario pidió pasar al siguiente recurso."
+    },
+    "seyitkaangunes/ntl-extra-api-passages": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages",
+      "copia_revision": "research/20261117/resource_review/extra_api_passages",
+      "filas_segun_autor": 4998,
+      "modelos": 5,
+      "licencia_declarada": "CC BY 4.0",
+      "notas": [
+        "Fuente oficial Claude API según autor; 1000 prompts propios, cinco etiquetas Claude, dos rechazos excluidos.",
+        "Open Pool guardado atribuye2314 filas a esta fuente; no contar4998 como nuevas ni asumir2684 adicionales sin deduplicación entre todas las fuentes.",
+        "Autor reporta BA0.372→0.388 con SVC y peso sintético0.5;0.383→0.395 con tipografía. Sin mejora al mezclar con rasgos LLM congelados. No reproducido aquí.",
+        "Notebook descargado para inspección; sin salidas guardadas. No ejecutado.",
+        "CC BY permite uso comercial con atribución; no exige compartir premios por sí misma. Declaración sobre términos Anthropic procede del autor; cadena de términos no auditada."
+      ]
+    },
+    "dhruvtibarewal/nlm-matched-clean": {
+      "estado": "no_priorizado_por_revision",
+      "motivo": "Mezcla depurada de fuentes ya revisadas; novedad marginal y licencias upstream por fila. No presentado como corpus nuevo."
+    },
+    "anilmittal/ntl-deberta-frozen-gemini-features": {
+      "estado": "pendiente_procedencia",
+      "motivo": "Rasgos de37389 filas y benchmark1800; procedencia y separación de evaluación insuficientemente aclaradas. No recomendado todavía."
+    },
+    "keisukefujiwara/nlm-extra-gen": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/datasets/keisukefujiwara/nlm-extra-gen",
+      "copia_revision": "research/20261117/resource_review/keisuke_extra_gen",
+      "filas_verificadas": 3840,
+      "modelos": 12,
+      "filas_por_modelo": 320,
+      "prompts": 320,
+      "licencia_declarada": "CC0-1.0",
+      "duplicados_internos_texto_espacios_normalizados": 0,
+      "coincidencias_exactas_open_pool_guardado": 0,
+      "notas": [
+        "Incluye320 GPT5.5, modelo sin generación propia disponible. Identidad basada en etiquetas/proxy_model declarados, sin respuestas API originales para verificar.",
+        "No hay mejora de clasificación publicada en la ficha.",
+        "Comparación exacta tras normalizar espacios solo contra Open Pool guardado; no prueba independencia temática ni ausencia de similares o de coincidencias con otras fuentes.",
+        "Generado con Kaggle Benchmarks proxy. Licencia CC0 declarada no impone reparto de premios; términos del proxy/reglas aplicables pendientes antes de entrenamiento.",
+        "Datos descargados solo para revisión; no integrados en entrenamiento."
+      ],
+      "sha256_own_gen": "9230a934b62d830a2c876cb4b07dff79003d6166a1b364f48e5e701774c79eb4",
+      "carpeta": "recursos_concurso/10_keisuke_extra_gen",
+      "guardado_utc": "2026-11-17T19:49:21.305036+00:00",
+      "archivos_sha256": {
+        "dataset-metadata.json": "1392604bff11cac9c90e71b607789263630c973cec98dc60f7e1bd800fad13cb",
+        "own_gen.parquet": "9230a934b62d830a2c876cb4b07dff79003d6166a1b364f48e5e701774c79eb4",
+        "revision.json": "057f5eae4f02d458945e1bb1a5c6ddc9244d21a34fc76d29123e379dda9fb193"
+      }
+    },
+    "asteriospanoras/0-702-which-llms-look-alike-error-map-and-ideas": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/code/asteriospanoras/0-702-which-llms-look-alike-error-map-and-ideas",
+      "copia_revision": "research/20261117/resource_review/error_map",
+      "sha256": "2963ba41d2043e9500f6d5e41ba260b62cea05d58e836f1f6644e3c967d8ae7d",
+      "notas": [
+        "Análisis TFIDF+SVC con5folds por prompt, separado de pipeline público0.702 del título. No presenta análisis de errores del ensemble0.702.",
+        "Autor comunica34% modelo exacto,70% familia,65% top3; especialista binario entre top2 baja aproximadamente34→32%. Resultados no reproducidos; notebook descargado sin outputs.",
+        "Simula agrupaciones incompletas/contaminadas: centrado con2 textos pierde4–6pp; asignación con18 gana~10pp pero con25% intrusos desaparece ganancia. Solo clasificador/protocolo autor, no diagnóstico confirmado del test.",
+        "Curva truncado por caracteres puede motivar comprobar cobertura real de tokens; no demuestra mismo efecto en Qwen ni descarta señales más allá de TFIDF.",
+        "Texto del autor exagera imposibilidad de separar modelos por texto y universaliza umbral0.01 LB; no adoptar esas conclusiones generales.",
+        "Solo lectura; no ejecutar pipeline adjunto ni reutilizar código sin revisar licencias."
+      ],
+      "prioridad": "alta",
+      "valoracion_usuario": "sí, consérvalo, es muy importante",
+      "carpeta": "recursos_concurso/11_mapa_errores_llm",
+      "guardado_utc": "2026-11-17T19:51:05.007907+00:00",
+      "ejecutado": false,
+      "licencia_codigo": "pendiente de verificar antes de reutilizar",
+      "autor": "Asterios Panoras (asteriospanoras)",
+      "comprobaciones_estado": "Propuestas registradas, no ejecutadas ni incorporadas automáticamente a campañas.",
+      "archivos_sha256": {
+        "0-702-which-llms-look-alike-error-map-and-ideas.ipynb": "2963ba41d2043e9500f6d5e41ba260b62cea05d58e836f1f6644e3c967d8ae7d",
+        "revision.json": "397ea97470575d0895b0a921d175be01993249eaad44f8725df5cb10fc10bfec",
+        "kernel-metadata.json": "aff647bc3a9782108d834ef95d77bcf716bbcbdbfb26631d28616ed64ccdbe17",
+        "hallazgos_y_comprobaciones.csv": "bb377305cd0ab8446045985680a4bed86dcf652c6c3b63693680af1208de7bc9"
+      }
+    },
+    "discussion/752365": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/752365",
+      "notebook_relacionado": "https://www.kaggle.com/code/locdunhat/sinkhorn-rebalancing-under-balanced-accuracy",
+      "fuente_discusion": "research/20261117/resource_review/next_discussions/752365.json",
+      "copia_revision": "research/20261117/resource_review/sinkhorn_balance",
+      "sha256_notebook": "49252cda1333057c92c713706c7d3e1801d05034730b15ce9e920cb9b7a1aa9c",
+      "interes": "Prueba de sensibilidad de Sinkhorn ante proporciones de clases desiguales y lotes pequeños; comparación con offsets aprendidos fuera de la partición evaluada.",
+      "notas": [
+        "Boris: OOF agrupado5folds;40 pools de2000 por configuración con muestreo por clase con reemplazo. No son40 conjuntos independientes de textos nuevos.",
+        "OOF completo:argmax0.6387,3iter0.6409,50iter0.6379. Dirichlet1:argmax0.6361,3iter0.6284,50iter0.5704. Cifras publicadas por autor; no reproducidas aquí.",
+        "Comentario GoPain: DeBERTa0.521→0.560 con offsets crossfit; Qwen0.595→0.599;ensemble0.626→0.621. No mejora universal.",
+        "Notebook relacionado mezcla simulación de clases gaussianas y cifras OOF comunicadas; descarga sin outputs. Código no ejecutado.",
+        "Ya hicimos umbrales por autor:la novedad potencial es prueba de sensibilidad a composición/tamaño del lote, no presentar offsets como idea nueva no probada.",
+        "No inferir composición real del test, ni que pequeña mejora pública demuestra equilibrio. Validez de offsets ante cambios de distribución tampoco garantizada.",
+        "Notebook declara fuente MIT/dataset CC0; licencias de archivos/repo pendientes de verificación antes de reutilización. Lectura metodológica autorizada."
+      ],
+      "carpeta": "recursos_concurso/12_equilibrio_predicciones",
+      "guardado_utc": "2026-11-17T19:53:51.372888+00:00",
+      "ejecutado": false,
+      "comprobaciones_propuestas": [
+        "Medir en desarrollo la sensibilidad del ensemble a proporciones de autores desiguales y a distintos tamaños del lote.",
+        "Comparar argmax, ajuste parcial y ajuste completo con parámetros prefijados; contrastar con los umbrales por autor ya evaluados.",
+        "Mantener separación por prompt, registrar muestreo con reemplazo y no interpretar réplicas como nuevos textos independientes.",
+        "Seleccionar cualquier configuración solo en desarrollo; no ajustar con la reserva ni con el resultado del test oculto."
+      ],
+      "estado_comprobaciones": "Propuestas conservadas; no se inicia ninguna ejecución.",
+      "archivos_sha256": {
+        "discusion.json": "8551c85c2a4fdeade7a636c0e7daa02ba96d40c55ab8247ee46dfcfb0f686b77",
+        "revision.json": "c7cc8f6868fb99c80570e98409d13e004cfe12987d9572936cd23f5f89eba5e1",
+        "kernel-metadata.json": "614e14ba6bd230da0c6d75c2b5bc86466d6e5827909ed1773b3005347a0b9f23",
+        "resultados_publicados.csv": "6b64f773a722d334c789219230f2b9582a4d9bd3c62e6a57fe2681c82a61b36c",
+        "sinkhorn-rebalancing-under-balanced-accuracy.ipynb": "49252cda1333057c92c713706c7d3e1801d05034730b15ce9e920cb9b7a1aa9c"
+      }
+    },
+    "xiewenwei29/name-that-llm-w11-oof-eval": {
+      "estado": "pendiente_licencia_no_presentado",
+      "motivo": "Ficha declara licencia unknown; no recomendar uso hasta aclarar derechos."
+    },
+    "discussion/751871": {
+      "estado": "descartado_por_usuario",
+      "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/751871",
+      "titulo": "Notes from our runs: what transferred to the LB, what did not, and a GLM/Kimi dataset",
+      "fuente_discusion": "research/20261117/resource_review/next_discussions/751871.json",
+      "sha256_discusion": "67b8b59901978677621b164c896e278aae9a0620e9ce0acea5bc43b37743408c",
+      "copia_revision": "research/20261117/resource_review/glm_kimi_notes",
+      "notas": [
+        "Autor reporta Qwen3.5-9B-Base: lectura8capasCV0.578,lectura1capaCV0.582; desacuerdo29% de textos y mejora~2pp al mezclar. La tabla0.605 incluye además LoRA train-only; no atribuir toda esa cifra solo a mezclar dos lecturas.",
+        "Añadir datos de13/18autores a clasificadores congelados:autor comunica+4pp globales y−6pp recall de5autores no cubiertos. La explicación de atajo por prompt es hipótesis; no causalidad demostrada.",
+        "Modelo multicapa/frozen/train-only/two-stage tienen múltiples diferencias; cifras no aíslan efecto de una sola modificación.",
+        "Ya probamos lecturas multicapa y complementariedad; interés adicional son estos resultados externos y diagnóstico de cobertura, no presentarlo como idea nunca probada.",
+        "Fuente dataset enlazada ya aporta1482 filas a Open Pool guardado; discusión anuncia1516. No contabilizar como1516 nuevas.",
+        "Observación antigua sobre Kimi reasoning-off basada en emdash no establece mejor fidelidad global; contrasta con evidencia posterior de OpenRouter/OpenPool. No cambiar colectores ni protocolos por este hilo.",
+        "No inferir estructura del test de ausencia de mejora agrupando. Texto tiene inconsistencia: +10pp frente0.447→0.69. No usar esa cifra como efecto preciso.",
+        "Lectura metodológica; no ejecución ni incorporación a entrenamiento. Dataset declaraCCBY4; condiciones upstream/proveedor pendientes."
+      ]
+    },
+    "nuridudak/ntl-130k-clean-passages": {
+      "estado": "aprobado_y_guardado",
+      "url": "https://www.kaggle.com/datasets/nuridudak/ntl-130k-clean-passages",
+      "carpeta": "recursos_concurso/13_ntl_130k_clean",
+      "guardado_utc": "2026-11-17T20:21:16.135065+00:00",
+      "licencia_declarada": "CC BY-SA 4.0",
+      "archivos_verificados": {
+        "ntl_merged_external.parquet": {
+          "filas": 130863,
+          "columnas": [
+            "id",
+            "text",
+            "model",
+            "prompt_group",
+            "prompt",
+            "source",
+            "subset",
+            "setting",
+            "target_words",
+            "n_words",
+            "tier",
+            "style_ok",
+            "offstyle_origin",
+            "label_conflict",
+            "n_sources",
+            "neardup_cluster",
+            "neardup_drop",
+            "served_status",
+            "fam_pred_agree"
+          ]
+        },
+        "ntl_encoder_pool_122k.parquet": {
+          "filas": 122425,
+          "columnas": [
+            "id",
+            "text",
+            "model",
+            "grp",
+            "source"
+          ]
+        },
+        "official_folds.csv": {
+          "filas": 2699,
+          "columnas": [
+            "id",
+            "grp",
+            "fold"
+          ]
+        }
+      },
+      "notas": [
+        "Compilación de45+fuentes; no sumar sus filas a Open Pool como datos nuevos.",
+        "Open Pool guardado atribuye714 filas directamente a esta fuente; el solapamiento total puede ser mucho mayor al compartir fuentes originales.",
+        "Particiones official_folds.csv son las del autor; no sustituyen nuestras particiones congeladas.",
+        "fam_pred_agree se calculó con clasificador entrenado en train oficial según ficha; no usar como filtro independiente de nuestra reserva.",
+        "Licencia declarada permite uso comercial con atribución y condiciones aplicables; cadena de fuentes/proveedores pendiente de auditoría completa.",
+        "Descargado para investigación; no incorporado a entrenamiento."
+      ],
+      "archivos_sha256": {
+        "dataset-metadata.json": "c66201754fed9fad6092f184f70cffa58647a985c4e9b94774b52c3a97a29b81",
+        "ntl_merged_external.parquet": "e3ea9e27bbbd79b00cfef2faf84f34adccac2d843d417374d49a6674d56f8d67",
+        "sources.csv": "15916182ba20b7daadeb0d4a6253c0bda0a6a59264888c74949a2330dedb954c",
+        "ntl_encoder_pool_122k.parquet": "4e87d8b9ca64c405298e13a091c976cf17fda33f02e8348df66b722682765c0c",
+        "official_folds.csv": "c40ee6a4eda0fcd4c3747ecb2fecf8057207903337a5c56bbe5dfee88d3db18e"
+      }
+    }
+  },
+  "actualizado_utc": "2026-11-17T20:21:16.135065+00:00",
+  "instruccion": "Revisar uno a uno y avisar cuando se agoten los candidatos útiles identificados; no afirmar agotamiento universal de Kaggle.",
+  "agotados": false,
+  "cola_no_aprobada": [
+    {
+      "ref": "anilmittal/ntl-deberta-frozen-gemini-features",
+      "interes": "Pendiente aclarar procedencia; no recomendable por ahora."
+    }
+  ]
+}

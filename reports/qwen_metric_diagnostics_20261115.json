@@ -1,0 +1,14 @@
+{
+  "status": "implemented_waiting_holdout",
+  "tests_passed": 4,
+  "notebook_executed": true,
+  "training_source_and_protocol_unchanged": true,
+  "observer": {
+    "pid": 15235,
+    "utc": "2026-11-15T14:46:43.472988+00:00",
+    "role": "read-only campaign observer; writes separate diagnostics only"
+  },
+  "notebook": "notebooks/convergencia/qwen_diagnostico_metricas.ipynb",
+  "outputs": "outputs/qwen_metric_diagnostics_v1",
+  "holdout_evaluated": false
+}

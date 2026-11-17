@@ -1,0 +1,19 @@
+{
+  "v005_samples_and_evaluation_payload_unchanged": true,
+  "official_train_and_test_unchanged": true,
+  "snapshots": [
+    {
+      "collection": "pilot_v006_six_areas",
+      "accepted": 1210,
+      "samples_sha256": "d6b1fb3ef8f4acf6efef9f3fc1807231180514bd369a1807631564a66130e4bd"
+    },
+    {
+      "collection": "pilot_v006_poe",
+      "accepted": 12,
+      "samples_sha256": "a5bb1cfcc488f6d73a87bdc85e69f818506f6e0a50b3b52772265ca1241cd4eb"
+    }
+  ],
+  "related_unit_tests_passed": 12,
+  "scope": "Integrity of a growing collection; not a quality evaluation or completed coverage claim.",
+  "updated_utc": "2026-11-07T15:52:47.616400+00:00"
+}

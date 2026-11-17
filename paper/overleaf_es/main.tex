@@ -1,0 +1,321 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Atribución de textos generados por grandes modelos de lenguaje},
+  pdfauthor={Shengkai Zhu y Kaihao Wang}
+}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\bibsep}{0.4em}
+\title{Atribución de textos generados por\\ grandes modelos de lenguaje}
+\author{Shengkai Zhu \and Kaihao Wang}
+% Añadir afiliaciones y correos cuando estén confirmados.
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textit{[Aquí va el resumen, una vez definidos los métodos y los resultados.]}
+\end{abstract}
+
+\section{Introducción}
+
+La identificación de la fuente de un texto constituye un problema central
+en atribución de autoría. Con la disponibilidad de grandes modelos de
+lenguaje (LLM), este problema se extiende a un escenario en el que los
+autores candidatos son sistemas generativos. Determinar qué modelo produjo
+un pasaje resulta relevante para el análisis de la procedencia de datos
+sintéticos y la auditoría de colecciones textuales. La tarea requiere una
+distinción más específica que la detección de contenido artificial:
+mientras esta última separa textos humanos y generados, la atribución
+busca identificar su fuente entre varios modelos candidatos. Ambas
+formulaciones se contemplan de forma diferenciada en SemEval-2024
+Task~8~\citep{wang2024semeval}.
+
+La atribución resulta especialmente exigente cuando se realiza a partir de
+fragmentos breves y de instrucciones no observadas durante el
+entrenamiento. Las respuestas a una misma instrucción pueden compartir
+vocabulario, estructura argumentativa y restricciones de formato, lo que
+dificulta distinguir las regularidades asociadas al generador de las
+inducidas por la tarea. Name That LLM sitúa la evaluación en este escenario:
+se debe identificar uno de 18 modelos a partir de pasajes breves, con
+prompts de evaluación distintos de los disponibles en el conjunto de
+entrenamiento~\citep{kaggle2026overview}. En estas condiciones, la capacidad
+de reconocer diferencias entre los textos de entrenamiento no basta para
+establecer que dichas diferencias se mantengan ante nuevas instrucciones.
+
+La estilometría ofrece un marco para caracterizar la escritura mediante
+propiedades cuantificables. Las frecuencias de palabras funcionales, los
+patrones de puntuación, la diversidad léxica y la estructura sintáctica
+han sido estudiados como señales de autoría~\citep{stamatatos2009survey}.
+Su aplicación a textos generados permite examinar regularidades que no
+dependen exclusivamente de palabras temáticas concretas. Sin embargo,
+estas propiedades tampoco constituyen una firma invariable del autor:
+pueden cambiar con el género, la longitud y las condiciones de producción
+del texto. Su valor para la atribución debe establecerse mediante
+evaluación predictiva, más allá de la observación de diferencias
+descriptivas.
+
+Las representaciones neuronales permiten aprender patrones de atribución
+sin especificar previamente un inventario completo de rasgos. Esta
+flexibilidad plantea, a su vez, una dificultad de interpretación: una
+representación eficaz puede combinar información estilística y temática.
+Wegmann et al.~\citep{wegmann2022author} muestran que el aprendizaje a partir
+de etiquetas de autoría no garantiza la independencia respecto al
+contenido. Por tanto, la relación entre rendimiento de clasificación y
+captura del estilo no es directa, y depende de cómo se construyan los
+datos y se defina la evaluación.
+
+La combinación de señales explícitas y aprendidas tampoco asegura una
+mejora. En un estudio reciente de detección y atribución, Skurla et
+al.~\citep{skurla2026interpretable} observan que la contribución adicional de
+rasgos estilométricos es pequeña frente a la variación entre semillas
+cuando el sistema ya incorpora información de predictibilidad. Este
+antecedente señala una cuestión relevante para la atribución de modelos:
+determinar qué información resulta complementaria y qué información ya
+está representada por otros componentes. La existencia de señales
+estilísticas distinguibles no implica, por sí sola, una ganancia
+predictiva al incorporarlas a un clasificador.
+
+En este contexto, el presente trabajo aborda la atribución de textos
+breves a modelos de lenguaje en el marco de Name That LLM. El problema se
+centra en la identificación del generador a partir de su respuesta y en
+la generalización a instrucciones no observadas.
+
+\noindent\textit{[Aquí se resumirán el enfoque y las contribuciones del
+trabajo, una vez fijados los métodos y los resultados.]}
+
+\section{Estado del arte}
+
+\subsection{Estilometría y atribución de autoría}
+
+La atribución computacional de autoría se ha desarrollado a partir de
+representaciones que describen distintas propiedades de la escritura.
+Stamatatos~\citep{stamatatos2009survey} distingue cinco familias de
+características: léxicas, de caracteres, sintácticas, semánticas y
+específicas de la aplicación. Su clasificación relaciona el nivel de
+descripción del texto con los recursos necesarios para obtenerlo.
+La Tabla~\ref{tab:familias_estilometricas} sintetiza esta taxonomía y
+algunos ejemplos representativos.
+
+\begin{table}[!htb]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Familias de características estilométricas y recursos de extracción.
+Síntesis adaptada de la Tabla~1 de Stamatatos~\citep{stamatatos2009survey}.
+Los recursos dependen del descriptor concreto; no todos son necesarios
+para cada característica de una familia.}
+\label{tab:familias_estilometricas}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
+>{\raggedright\arraybackslash}p{0.48\linewidth}
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Familia} & \textbf{Ejemplos de características} &
+\textbf{Recursos habituales} \\
+\midrule
+Léxicas &
+Longitud de palabras y oraciones; riqueza del vocabulario; frecuencias
+de palabras; n-gramas de palabras; errores ortográficos. &
+Tokenización y, según la medida, segmentación de oraciones, lematización
+o corrección ortográfica. \\
+\addlinespace
+De caracteres &
+Tipos de caracteres; n-gramas de longitud fija o variable;
+medidas basadas en compresión. &
+Inventarios de caracteres, selección de rasgos o herramientas de
+compresión, según el descriptor. \\
+\addlinespace
+Sintácticas &
+Categorías gramaticales (POS); grupos sintácticos superficiales;
+estructura de oraciones y sintagmas; frecuencias de reglas de
+producción; errores sintácticos. &
+Etiquetado POS, segmentación en grupos y análisis sintáctico
+parcial o completo. \\
+\addlinespace
+Semánticas &
+Relaciones de sinonimia, dependencias semánticas y rasgos funcionales. &
+Tesauros, diccionarios especializados y análisis lingüístico
+o semántico, según la medida. \\
+\addlinespace
+Específicas de la aplicación &
+Propiedades de la estructura del documento, del contenido
+o de una lengua determinada. &
+Analizadores de formato, como HTML, y recursos léxicos
+o analizadores especializados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Esta clasificación ofrece un marco histórico para organizar los
+descriptores explícitos. Los recursos enumerados reflejan las
+aproximaciones recogidas en la revisión de 2009; las representaciones
+neuronales posteriores pueden aprender señales de distintos niveles sin
+mantener una correspondencia explícita con cada familia. Además, la
+distinción entre familias no equivale a una separación entre estilo y
+contenido: los rasgos semánticos o específicos de una aplicación pueden
+recoger información temática, de género o de formato. La taxonomía
+delimita, por tanto, un espacio de posibles representaciones, cuya
+utilidad para la atribución requiere evaluación en cada escenario.
+
+Los n-gramas de caracteres constituyen una representación capaz de
+recoger información heterogénea, desde secuencias internas de palabras
+hasta combinaciones que incluyen espacios y puntuación. Sapkota et
+al.~\citep{sapkota2015character} analizan distintas categorías de estos
+patrones y muestran que su contribución a la atribución no es uniforme.
+Su estudio pone de manifiesto que la eficacia de una representación no
+debe interpretarse automáticamente como evidencia de una única clase de
+señal estilística.
+
+La información sintáctica proporciona otra perspectiva sobre la
+organización del texto. Zhang et al.~\citep{zhang2018syntax} proponen una
+codificación de recorridos en árboles sintácticos mediante vectores
+alineados con las palabras, facilitando su integración con modelos
+neuronales. Sus resultados respaldan el interés de la estructura
+sintáctica en atribución humana. La extensión de esta evidencia a
+generadores automáticos requiere considerar las diferencias entre tareas,
+así como la dependencia de estas representaciones respecto a la calidad
+del análisis lingüístico.
+
+\subsection{Representaciones neuronales de estilo}
+
+El aprendizaje de representaciones de autoría busca capturar regularidades
+que permitan comparar textos más allá de rasgos definidos manualmente.
+Rivera-Soto et al.~\citep{rivera2021universal} estudian su transferencia
+entre dominios y encuentran que las representaciones neuronales no
+adquieren necesariamente propiedades universales de autoría. Las
+condiciones de entrenamiento influyen en qué invariancias se aprenden
+y en qué medida pueden trasladarse a otros conjuntos.
+
+La distinción entre estilo y contenido es central en esta línea de
+investigación. Wegmann et al.~\citep{wegmann2022author} muestran que
+entrenar con etiquetas de autoría puede favorecer el aprendizaje de
+información temática, dado que los textos de un mismo autor también
+pueden compartir contenido. Su propuesta introduce controles de
+contenido durante el aprendizaje y analiza si las representaciones
+resultantes priorizan propiedades estilísticas.
+
+StyleDistance~\citep{patel2025styledistance} aborda esta dificultad
+mediante ejemplos sintéticos con variaciones de estilo controladas.
+El método emplea paráfrasis que permiten construir contrastes más
+precisos entre contenido y estilo. En conjunto, estos trabajos indican
+que la independencia temática es una propiedad que debe evaluarse
+explícitamente, y no una consecuencia automática de utilizar un objetivo
+de autoría o una arquitectura neuronal.
+
+\subsection{Atribución de textos generados por modelos de lenguaje}
+
+La detección de texto artificial y la identificación de su generador
+comparten parte de sus técnicas, pero difieren en el nivel de resolución
+de la predicción. SemEval-2024 Task~8~\citep{wang2024semeval} distingue la
+clasificación binaria humano--máquina, la identificación de la fuente
+concreta y la localización de transiciones de autoría dentro de un texto.
+La atribución entre modelos se corresponde con el segundo de estos
+problemas, aunque cada evaluación puede utilizar conjuntos de fuentes y
+condiciones de generación diferentes.
+
+Los sistemas híbridos combinan información procedente de modelos de
+lenguaje con descriptores explícitos de los textos. Skurla et
+al.~\citep{skurla2026interpretable} estudian un sistema que integra
+representaciones contextuales, probabilidades basadas en predictibilidad
+y 26 características estilométricas para detección y atribución en
+inglés y español. En su evaluación, las probabilidades de predictibilidad
+constituyen la señal dominante; la estilometría aporta mejoras pequeñas,
+principalmente asociadas a diversidad léxica, que quedan dentro de la
+variación entre semillas al incorporar esas probabilidades.
+
+Estos resultados sitúan la complementariedad de las representaciones
+como una cuestión empírica. Las mejoras observadas dependen del conjunto
+de generadores, de los datos y de las señales ya disponibles en el
+sistema. Por ello, la literatura proporciona fundamentos para estudiar
+la atribución de LLM, pero no establece una combinación universalmente
+superior para textos breves y prompts no observados.
+
+\section{Metodología}
+\noindent\textit{[Aquí van los métodos.]}
+
+
+% Bibliografía integrada: basta copiar este archivo completo en main.tex.
+% No hace falta subir references.bib ni ejecutar BibTeX.
+% Overleaf resuelve las citas al recompilar el documento.
+\begin{thebibliography}{9}
+
+\bibitem{wang2024semeval}
+Y. Wang, J. Mansurov, P. Ivanov, J. Su, A. Shelmanov, A. Tsvigun,
+O. M. Afzal, T. Mahmoud, G. Puccetti y T. Arnold.
+\newblock SemEval-2024 Task 8: Multidomain, Multimodel and Multilingual
+Machine-Generated Text Detection.
+\newblock En \emph{Proceedings of the 18th International Workshop on Semantic
+Evaluation}, pp.~2057--2079, 2024.
+\newblock \url{https://doi.org/10.18653/v1/2024.semeval-1.279}.
+
+\bibitem{kaggle2026overview}
+Kaggle.
+\newblock \emph{Name That LLM: Competition Overview}, 2026.
+\newblock \url{https://www.kaggle.com/competitions/name-that-llm/overview/abstract}.
+\newblock Consultado el 14 de noviembre de 2026.
+
+\bibitem{stamatatos2009survey}
+E. Stamatatos.
+\newblock A Survey of Modern Authorship Attribution Methods.
+\newblock \emph{Journal of the American Society for Information Science and
+Technology}, 60(3):538--556, 2009.
+\newblock \url{https://doi.org/10.1002/asi.21001}.
+
+\bibitem{wegmann2022author}
+A. Wegmann, M. Schraagen y D. Nguyen.
+\newblock Same Author or Just Same Topic? Towards Content-Independent Style
+Representations.
+\newblock En \emph{Proceedings of the 7th Workshop on Representation Learning
+for NLP}, pp.~249--268, 2022.
+\newblock \url{https://doi.org/10.18653/v1/2022.repl4nlp-1.26}.
+
+\bibitem{skurla2026interpretable}
+A. Skurla, D. Macko y J. Simko.
+\newblock Interpretable Predictability-Based AI Text Detection: A Replication
+Study.
+\newblock En \emph{Findings of the Association for Computational Linguistics:
+EMNLP 2026}, pp.~43613--43633, 2026.
+\newblock \url{https://aclanthology.org/2026.findings-emnlp.2049/}.
+
+\bibitem{sapkota2015character}
+U. Sapkota, S. Bethard, M. Montes y T. Solorio.
+\newblock Not All Character N-grams Are Created Equal: A Study in Authorship
+Attribution.
+\newblock En \emph{Proceedings of NAACL-HLT}, pp.~93--102, 2015.
+\newblock \url{https://doi.org/10.3115/v1/N15-1010}.
+
+\bibitem{zhang2018syntax}
+R. Zhang, Z. Hu, H. Guo y Y. Mao.
+\newblock Syntax Encoding with Application in Authorship Attribution.
+\newblock En \emph{Proceedings of EMNLP}, pp.~2742--2753, 2018.
+\newblock \url{https://doi.org/10.18653/v1/D18-1294}.
+
+\bibitem{rivera2021universal}
+R. A. Rivera-Soto, O. E. Miano, J. Ordonez, B. Y. Chen, A. Khan,
+M. Bishop y N. Andrews.
+\newblock Learning Universal Authorship Representations.
+\newblock En \emph{Proceedings of EMNLP}, pp.~913--919, 2021.
+\newblock \url{https://doi.org/10.18653/v1/2021.emnlp-main.70}.
+
+\bibitem{patel2025styledistance}
+A. Patel, J. Zhu, J. Qiu, Z. Horvitz, M. Apidianaki, K. McKeown y
+C. Callison-Burch.
+\newblock StyleDistance: Stronger Content-Independent Style Embeddings with
+Synthetic Parallel Examples.
+\newblock En \emph{Proceedings of NAACL-HLT}, vol.~1, pp.~8662--8685, 2025.
+\newblock \url{https://doi.org/10.18653/v1/2025.naacl-long.436}.
+
+\end{thebibliography}
+\end{document}

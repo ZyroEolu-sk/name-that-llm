@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0037,Ideas históricas,Tripletas / CE,Control propio de la fuente,23.39506172839506,23.76543209876543,0.3703703703703653,-0.9876543209876544,1.666666666666667,540 originales; arquitectura histórica,nan,outputs/siamese_hard_negatives/20261107T172601035327Z/comparison.json

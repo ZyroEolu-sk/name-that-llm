@@ -1,0 +1,439 @@
+{
+  "retrieved_utc": "2026-11-07T12:26:18.296271+00:00",
+  "sources": [
+    {
+      "ref": "crtproduction/name-that-llm-open-pool",
+      "url": "https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool",
+      "directory": "data/external/research_20261107/crtproduction__name-that-llm-open-pool",
+      "files": [
+        {
+          "name": "dataq4_paired.csv",
+          "bytes": 1885
+        },
+        {
+          "name": "dataq4_runs.csv",
+          "bytes": 911
+        },
+        {
+          "name": "dataq_results.csv",
+          "bytes": 1514
+        },
+        {
+          "name": "fig1_clean_vs_raw.png",
+          "bytes": 82858
+        },
+        {
+          "name": "fig2_label_gain.png",
+          "bytes": 83155
+        },
+        {
+          "name": "fig3_style_gap.png",
+          "bytes": 89960
+        },
+        {
+          "name": "fig4_round2.png",
+          "bytes": 82347
+        },
+        {
+          "name": "fig5_v11_overview.png",
+          "bytes": 494753
+        },
+        {
+          "name": "gemini37_unverified.parquet",
+          "bytes": 5478635
+        },
+        {
+          "name": "ntl_open_pool.parquet",
+          "bytes": 105708387
+        },
+        {
+          "name": "panel_gaps.csv",
+          "bytes": 1165961
+        },
+        {
+          "name": "per_model.csv",
+          "bytes": 683
+        },
+        {
+          "name": "prompts.parquet",
+          "bytes": 1760130
+        },
+        {
+          "name": "removal_summary.csv",
+          "bytes": 280
+        },
+        {
+          "name": "removed_rows.csv",
+          "bytes": 2650206
+        },
+        {
+          "name": "sources.csv",
+          "bytes": 4779
+        },
+        {
+          "name": "style_gap.csv",
+          "bytes": 475
+        },
+        {
+          "name": "typography_match.csv",
+          "bytes": 11294
+        },
+        {
+          "name": "v11_append_log.csv",
+          "bytes": 678
+        },
+        {
+          "name": "v12_append_log.csv",
+          "bytes": 716
+        },
+        {
+          "name": "v13_append_by_source.csv",
+          "bytes": 892
+        },
+        {
+          "name": "v13_append_log.csv",
+          "bytes": 744
+        }
+      ],
+      "status": "readable",
+      "title": "Name That LLM Open Pool: 213k Clean Passages",
+      "licenses": [
+        {
+          "name": "CC-BY-SA-4.0"
+        }
+      ]
+    },
+    {
+      "ref": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "url": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "directory": "data/external/research_20261107/prvsiyan__prvsiyans-extended-name-that-llm-dataset",
+      "files": [
+        {
+          "name": "CHANGELOG.md",
+          "bytes": 9248
+        },
+        {
+          "name": "README.md",
+          "bytes": 34507
+        },
+        {
+          "name": "blocks.csv",
+          "bytes": 75905
+        },
+        {
+          "name": "cover_1200x675.png",
+          "bytes": 111668
+        },
+        {
+          "name": "label_summary.csv",
+          "bytes": 14325
+        },
+        {
+          "name": "make_cover.py",
+          "bytes": 4877
+        },
+        {
+          "name": "passages.csv",
+          "bytes": 20379000
+        },
+        {
+          "name": "passages_clean.csv",
+          "bytes": 7519791
+        },
+        {
+          "name": "prompts.csv",
+          "bytes": 596962
+        },
+        {
+          "name": "provenance.jsonl",
+          "bytes": 104431040
+        },
+        {
+          "name": "provenance_summary.json",
+          "bytes": 23125
+        },
+        {
+          "name": "starter_notebook.ipynb",
+          "bytes": 8448
+        },
+        {
+          "name": "train_vs_dataset_stats.csv",
+          "bytes": 4376
+        }
+      ],
+      "status": "readable",
+      "title": "prvsiyan's Extended Name That LLM Dataset",
+      "licenses": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "ref": "enaimaan/ntl-openai-generated-responses",
+      "url": "https://www.kaggle.com/datasets/enaimaan/ntl-openai-generated-responses",
+      "directory": "data/external/research_20261107/enaimaan__ntl-openai-generated-responses",
+      "files": [
+        {
+          "name": "CC-BY-4.0.txt",
+          "bytes": 18657
+        },
+        {
+          "name": "CC-BY-SA-3.0.txt",
+          "bytes": 22240
+        },
+        {
+          "name": "LICENSE.md",
+          "bytes": 1818
+        },
+        {
+          "name": "README.md",
+          "bytes": 4735
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 722
+        },
+        {
+          "name": "attribution.json",
+          "bytes": 5547
+        },
+        {
+          "name": "lineage-aliases.json",
+          "bytes": 56923
+        },
+        {
+          "name": "prompts.jsonl",
+          "bytes": 9053172
+        },
+        {
+          "name": "train.csv",
+          "bytes": 12286187
+        },
+        {
+          "name": "train.parquet",
+          "bytes": 5555757
+        }
+      ],
+      "status": "readable",
+      "title": "Name That LLM - OpenAI Generated Responses",
+      "licenses": [
+        {
+          "name": "other"
+        }
+      ]
+    },
+    {
+      "ref": "danielandresmiranda/ntl-openrouter-glm-kimi",
+      "url": "https://www.kaggle.com/datasets/danielandresmiranda/ntl-openrouter-glm-kimi",
+      "directory": "data/external/research_20261107/danielandresmiranda__ntl-openrouter-glm-kimi",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 3419
+        },
+        {
+          "name": "ntl_openrouter_glm_kimi.csv",
+          "bytes": 1276893
+        }
+      ],
+      "status": "readable",
+      "title": "NTL OpenRouter GLM and Kimi passages",
+      "licenses": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "ref": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "url": "https://www.kaggle.com/datasets/zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+      "directory": "data/external/research_20261107/zakirkhanaleemi__name-that-llm-benchmarks-proxy-generations",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2287
+        },
+        {
+          "name": "ntl_proxy_generations.csv",
+          "bytes": 928623
+        }
+      ],
+      "status": "readable",
+      "title": "Name That LLM: Benchmarks proxy generations",
+      "licenses": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "ref": "kilupy/ntl-claude-family-passages",
+      "url": "https://www.kaggle.com/datasets/kilupy/ntl-claude-family-passages",
+      "directory": "data/external/research_20261107/kilupy__ntl-claude-family-passages",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 4198
+        },
+        {
+          "name": "generate_prompts.py",
+          "bytes": 9196
+        },
+        {
+          "name": "ntl_claude_family_passages.parquet",
+          "bytes": 6549734
+        },
+        {
+          "name": "prompts.csv",
+          "bytes": 650340
+        },
+        {
+          "name": "stats.json",
+          "bytes": 211
+        }
+      ],
+      "status": "readable",
+      "title": "NTL: 16.6k Claude-family passages",
+      "licenses": [
+        {
+          "name": "unknown"
+        }
+      ]
+    },
+    {
+      "ref": "kilupy/ntl-18-model-corpus",
+      "url": "https://www.kaggle.com/datasets/kilupy/ntl-18-model-corpus",
+      "directory": "data/external/research_20261107/kilupy__ntl-18-model-corpus",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 3567
+        },
+        {
+          "name": "ntl_18model_passages.parquet",
+          "bytes": 7844470
+        },
+        {
+          "name": "prompts.csv",
+          "bytes": 754258
+        },
+        {
+          "name": "stats.json",
+          "bytes": 559
+        }
+      ],
+      "status": "readable",
+      "title": "NTL: 18-model prompt-paired corpus",
+      "licenses": [
+        {
+          "name": "unknown"
+        }
+      ]
+    },
+    {
+      "ref": "zeminglii/ntl-own-exact-route-generations",
+      "url": "https://www.kaggle.com/datasets/zeminglii/ntl-own-exact-route-generations",
+      "directory": "data/external/research_20261107/zeminglii__ntl-own-exact-route-generations",
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 1912
+        },
+        {
+          "name": "passages.csv",
+          "bytes": 1812600
+        }
+      ],
+      "status": "readable",
+      "title": "NTL own exact-route generations",
+      "licenses": [
+        {
+          "name": "Attribution 4.0 International (CC BY 4.0)"
+        }
+      ]
+    },
+    {
+      "ref": "olegzholobov/name-that-llm-response-corpus",
+      "url": "https://www.kaggle.com/datasets/olegzholobov/name-that-llm-response-corpus",
+      "directory": "data/external/research_20261107/olegzholobov__name-that-llm-response-corpus",
+      "files": [
+        {
+          "name": "README.txt",
+          "bytes": 6198
+        },
+        {
+          "name": "data_dictionary.json",
+          "bytes": 3182
+        },
+        {
+          "name": "external_all_wide.parquet",
+          "bytes": 226390430
+        },
+        {
+          "name": "external_cell_metadata.parquet",
+          "bytes": 17850728
+        },
+        {
+          "name": "external_cell_provenance.parquet",
+          "bytes": 40625399
+        },
+        {
+          "name": "external_response_metadata.parquet",
+          "bytes": 30680778
+        },
+        {
+          "name": "external_row_metadata.parquet",
+          "bytes": 4593634
+        },
+        {
+          "name": "external_short_wide.parquet",
+          "bytes": 14149789
+        },
+        {
+          "name": "manifest.json",
+          "bytes": 2428
+        },
+        {
+          "name": "quarantine_luna_author_asserted_wide.parquet",
+          "bytes": 29137730
+        },
+        {
+          "name": "quarantine_luna_cell_metadata.parquet",
+          "bytes": 18013874
+        },
+        {
+          "name": "quarantine_luna_cell_provenance.parquet",
+          "bytes": 10692115
+        },
+        {
+          "name": "quarantine_luna_row_metadata.parquet",
+          "bytes": 4887704
+        },
+        {
+          "name": "source_catalog.csv",
+          "bytes": 7151
+        },
+        {
+          "name": "validation.json",
+          "bytes": 5619
+        }
+      ],
+      "status": "readable",
+      "title": "Name That LLM: Response Corpus",
+      "licenses": [
+        {
+          "name": "other"
+        }
+      ]
+    },
+    {
+      "ref": "maniceet/name-that-llm-openrouter-openai-generations",
+      "url": "https://www.kaggle.com/datasets/maniceet/name-that-llm-openrouter-openai-generations",
+      "directory": "data/external/research_20261107/maniceet__name-that-llm-openrouter-openai-generations",
+      "status": "unavailable",
+      "error": "403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/ListDatasetFiles"
+    }
+  ],
+  "used_in_low_reasoning_experiment": false
+}

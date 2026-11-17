@@ -1,0 +1,27 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Qwen: umbrales por autor",
+  "status": "Resultados registrados",
+  "controls": [
+    "pool_rdrop_50_50 sin umbrales",
+    "attention_pool sin umbrales",
+    "rdrop sin umbrales",
+    "base sin umbrales",
+    "base",
+    "attention_pool",
+    "rdrop",
+    "pool_rdrop_50_50"
+  ],
+  "results": 4,
+  "comparisons": 4,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/convergencia/qwen_diagnostico_metricas.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/qwen_thresholds_v1/results.json"
+  ]
+}

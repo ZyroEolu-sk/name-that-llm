@@ -1,0 +1,21 @@
+{
+  "launched_utc": "2026-11-09T16:42:21.413276+00:00",
+  "pid": 55218,
+  "batch_id": "pilot_v007_six_areas_low",
+  "planned_cells": 2160,
+  "pilot_accepted": 9,
+  "models": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra"
+  ],
+  "log": "outputs/augmentation_v007_cli.log",
+  "status_file": "data/augmentation/pilot_v007_six_areas_low/manifest.json",
+  "command": "/home/sheng/venvs/ml/bin/python -u -B -m tools.expand_augmentation_v007 run-cli --workers 3"
+}

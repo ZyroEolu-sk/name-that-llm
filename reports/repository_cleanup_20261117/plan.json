@@ -1,0 +1,576 @@
+{
+  "created_utc": "2026-11-17T20:18:39.728604+00:00",
+  "moves": [
+    [
+      "notebooks/artifacts",
+      "outputs/notebook_artifacts",
+      true
+    ],
+    [
+      "docs/research_20261108",
+      "docs/estilometria",
+      true
+    ],
+    [
+      "research/20261117/resource_review",
+      "recursos_concurso/revision",
+      true
+    ],
+    [
+      "estado del arte.md",
+      "docs/referencias/estado_del_arte.md",
+      false
+    ]
+  ],
+  "duplicates": [
+    {
+      "old": "research/20261117/resource_review/vertex_gemini/dataset-metadata.json",
+      "canonical": "recursos_concurso/03_vertex_gemini_proxy_gpt/dataset-metadata.json",
+      "sha256": "bb6cb5b364fd4d85c10593f80de7219e9174b2ac21d729b52d16ac0ce1e291a8",
+      "bytes": 424
+    },
+    {
+      "old": "research/20261117/resource_review/vertex_gemini/README.md",
+      "canonical": "recursos_concurso/03_vertex_gemini_proxy_gpt/README.md",
+      "sha256": "50d3944465a6fd8e86878b112f45aa4ab514d440aa550609cb06cfca120135ee",
+      "bytes": 3816
+    },
+    {
+      "old": "research/20261117/resource_review/error_map/0-702-which-llms-look-alike-error-map-and-ideas.ipynb",
+      "canonical": "recursos_concurso/11_mapa_errores_llm/0-702-which-llms-look-alike-error-map-and-ideas.ipynb",
+      "sha256": "2963ba41d2043e9500f6d5e41ba260b62cea05d58e836f1f6644e3c967d8ae7d",
+      "bytes": 892885
+    },
+    {
+      "old": "research/20261117/resource_review/error_map/revision.json",
+      "canonical": "recursos_concurso/11_mapa_errores_llm/revision.json",
+      "sha256": "397ea97470575d0895b0a921d175be01993249eaad44f8725df5cb10fc10bfec",
+      "bytes": 1264
+    },
+    {
+      "old": "research/20261117/resource_review/error_map/kernel-metadata.json",
+      "canonical": "recursos_concurso/11_mapa_errores_llm/kernel-metadata.json",
+      "sha256": "aff647bc3a9782108d834ef95d77bcf716bbcbdbfb26631d28616ed64ccdbe17",
+      "bytes": 2687
+    },
+    {
+      "old": "research/20261117/resource_review/ntl_external_candidates/dataset-metadata.json",
+      "canonical": "recursos_concurso/02_external_training_candidates/dataset-metadata.json",
+      "sha256": "4f0d6db2372bdf86f6a57a31696829dfd263a3b365c1d1d31e69700d40a3fcd8",
+      "bytes": 5031
+    },
+    {
+      "old": "research/20261117/resource_review/ultrabert/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/pjmathematician/ultrabert-380m-ntl/dataset-metadata.json",
+      "sha256": "e05da146377ded0d6b3faa0ed9d41b278c89ec0b61362437ee955589ea8e284f",
+      "bytes": 663
+    },
+    {
+      "old": "research/20261117/resource_review/tells_v4/README.md",
+      "canonical": "recursos_concurso/08_tells_v4/README.md",
+      "sha256": "5658e94b80e9c3314ae35d1911a7cdc5e5e3fe7b3b19bfe88abd4ce21870669d",
+      "bytes": 6839
+    },
+    {
+      "old": "research/20261117/resource_review/validation_discussion/topic.json",
+      "canonical": "recursos_concurso/09_validacion_ensemble/discusion.json",
+      "sha256": "c78145e2f109639b89277d482c417f962d4c4a2e9b5ec7974b9fabf2713b6df4",
+      "bytes": 9542
+    },
+    {
+      "old": "research/20261117/resource_review/sinkhorn_balance/revision.json",
+      "canonical": "recursos_concurso/12_equilibrio_predicciones/revision.json",
+      "sha256": "c7cc8f6868fb99c80570e98409d13e004cfe12987d9572936cd23f5f89eba5e1",
+      "bytes": 1754
+    },
+    {
+      "old": "research/20261117/resource_review/sinkhorn_balance/kernel-metadata.json",
+      "canonical": "recursos_concurso/12_equilibrio_predicciones/kernel-metadata.json",
+      "sha256": "614e14ba6bd230da0c6d75c2b5bc86466d6e5827909ed1773b3005347a0b9f23",
+      "bytes": 715
+    },
+    {
+      "old": "research/20261117/resource_review/sinkhorn_balance/sinkhorn-rebalancing-under-balanced-accuracy.ipynb",
+      "canonical": "recursos_concurso/12_equilibrio_predicciones/sinkhorn-rebalancing-under-balanced-accuracy.ipynb",
+      "sha256": "49252cda1333057c92c713706c7d3e1801d05034730b15ce9e920cb9b7a1aa9c",
+      "bytes": 16789
+    },
+    {
+      "old": "research/20261117/resource_review/willrice/dataset-metadata.json",
+      "canonical": "recursos_concurso/04_openrouter_harvest/dataset-metadata.json",
+      "sha256": "7c993d2df91328be3d8fd25348cdc5ba9c8d460e39e7f113fae23fdea6acd61c",
+      "bytes": 8886
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/name-that-llm-0-702-all-public-what-failed.ipynb",
+      "canonical": "recursos_concurso/05_all_public_what_failed/name-that-llm-0-702-all-public-what-failed.ipynb",
+      "sha256": "f480228d2e7d119599305090264223f6948b40141d1be261cd5c6cb55677b863",
+      "bytes": 226146
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/kernel-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/kernel-metadata.json",
+      "sha256": "092f77fe1a91ad15f93d2b81e89d0ad2cee6f4c98dc2336ac8165978356bd5ca",
+      "bytes": 2668
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/metadata_fetch.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/metadata_fetch.json",
+      "sha256": "7c8f7d50dd931c32b62429d6d02762ba1c31eef3684cf7db74898a0478d5fe26",
+      "bytes": 10237
+    },
+    {
+      "old": "research/20261117/resource_review/next_discussions/752365.json",
+      "canonical": "recursos_concurso/12_equilibrio_predicciones/discusion.json",
+      "sha256": "8551c85c2a4fdeade7a636c0e7daa02ba96d40c55ab8247ee46dfcfb0f686b77",
+      "bytes": 7790
+    },
+    {
+      "old": "research/20261117/resource_review/read_the_fingerprints/kernel-metadata.json",
+      "canonical": "recursos_concurso/01_read_the_fingerprints/kernel-metadata.json",
+      "sha256": "d225788c603b8b1581ffa1b0778f4860cfffba3cfe077f233de0073b02344525",
+      "bytes": 2618
+    },
+    {
+      "old": "research/20261117/resource_review/read_the_fingerprints/0-702-read-the-fingerprints.ipynb",
+      "canonical": "recursos_concurso/01_read_the_fingerprints/0-702-read-the-fingerprints.ipynb",
+      "sha256": "46f442c8cbd09657e40cddacd62c32ac3798a7d0a4f0053828dd2b2453403c32",
+      "bytes": 276915
+    },
+    {
+      "old": "research/20261117/resource_review/keisuke_extra_gen/dataset-metadata.json",
+      "canonical": "recursos_concurso/10_keisuke_extra_gen/dataset-metadata.json",
+      "sha256": "1392604bff11cac9c90e71b607789263630c973cec98dc60f7e1bd800fad13cb",
+      "bytes": 840
+    },
+    {
+      "old": "research/20261117/resource_review/keisuke_extra_gen/own_gen.parquet",
+      "canonical": "recursos_concurso/10_keisuke_extra_gen/own_gen.parquet",
+      "sha256": "9230a934b62d830a2c876cb4b07dff79003d6166a1b364f48e5e701774c79eb4",
+      "bytes": 1926134
+    },
+    {
+      "old": "research/20261117/resource_review/keisuke_extra_gen/revision.json",
+      "canonical": "recursos_concurso/10_keisuke_extra_gen/revision.json",
+      "sha256": "057f5eae4f02d458945e1bb1a5c6ddc9244d21a34fc76d29123e379dda9fb193",
+      "bytes": 1175
+    },
+    {
+      "old": "research/20261117/resource_review/licenses/abdullah1afify/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/abdullah1afify/ntl-generations/dataset-metadata.json",
+      "sha256": "4834cd4a8949a5cbe14b10a72b0e9b8e6c538d5c3b8c886c98d26e06a9e07285",
+      "bytes": 475
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/leaderboard/name-that-llm.zip",
+      "canonical": "recursos_concurso/05_all_public_what_failed/leaderboard_evidencia.zip",
+      "sha256": "b305da660e056a6ccd72e6e02f1be628d18ac98c4c51fecd65f5e090e9f2f3d0",
+      "bytes": 195985
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/q14_license_check/meta.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/q14_v4_meta.json",
+      "sha256": "9ccf6470bf1b69d8f1033d06b6527569d07159499eba8c500135e860e55a518c",
+      "bytes": 1142
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/lightningv08/ntl-olmo2-native24-final-inference-assets/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/lightningv08/ntl-olmo2-native24-final-inference-assets/dataset-metadata.json",
+      "sha256": "6585689adcbf6546438fe8265ed4ceb45818bd74478d0ba6304ad55de8acd6bd",
+      "bytes": 6268
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/josephadamski91/ntl-atlas-qwen3-8b-v1/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/josephadamski91/ntl-atlas-qwen3-8b-v1/dataset-metadata.json",
+      "sha256": "abfbc7372281f2ab373a0efa3d2112e87665b63de9f410fc3214287ab636f729",
+      "bytes": 2935
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/abdullah1afify/ntl-generations/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/abdullah1afify/ntl-generations/dataset-metadata.json",
+      "sha256": "4834cd4a8949a5cbe14b10a72b0e9b8e6c538d5c3b8c886c98d26e06a9e07285",
+      "bytes": 475
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/prvsiyan/prvsiyans-extended-name-that-llm-dataset/dataset-metadata.json",
+      "canonical": "recursos_concurso/06_prvsiyan_extended/dataset-metadata.json",
+      "sha256": "f68b722295331b3d29019f96f7c6c51e4434e4601e74862399494d45ff3e79ef",
+      "bytes": 47305
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/kirilltym/ntl-spectral-style-heads-paired-4404/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/kirilltym/ntl-spectral-style-heads-paired-4404/dataset-metadata.json",
+      "sha256": "313b96a8d9a26f84acd6e312dd5ecff0800f204cd37c8819de705401f066f692",
+      "bytes": 1615
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/pjmathematician/ultrabert-380m-ntl/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/pjmathematician/ultrabert-380m-ntl/dataset-metadata.json",
+      "sha256": "e05da146377ded0d6b3faa0ed9d41b278c89ec0b61362437ee955589ea8e284f",
+      "bytes": 663
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/zbigniewkirchner/ntl-qwen3-8b-lora-claude-head/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/zbigniewkirchner/ntl-qwen3-8b-lora-claude-head/dataset-metadata.json",
+      "sha256": "656e9629fd859852206c4b2f97f4927b247418303416c12402005f6fea3ee554",
+      "bytes": 2791
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-enc-v5/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-enc-v5/dataset-metadata.json",
+      "sha256": "11cc857c3242604015369b01c43ce720049635db71839faa30937dbc920335ba",
+      "bytes": 337
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-l24-adapters-v5/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-l24-adapters-v5/dataset-metadata.json",
+      "sha256": "3208af974fdabf044e4f6fb518b5ae2ce7993aa33a155fe32258d0f3e84c14f2",
+      "bytes": 686
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-l24-adapters/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-l24-adapters/dataset-metadata.json",
+      "sha256": "b0056d8e1bed5c6ce640089c4bed0499e178149e01042a075721f1004d0798fe",
+      "bytes": 780
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-matched-clean/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-matched-clean/dataset-metadata.json",
+      "sha256": "c6bb14b493c3a23ba701c075d50e716cd30c574bf15835c2bd20ca50351d1972",
+      "bytes": 2724
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-offline-wheels/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/dhruvtibarewal/nlm-offline-wheels/dataset-metadata.json",
+      "sha256": "1a0e38ba8fb78a094bcb49dfa187e77e9a888ab828e293ca5b57c5e104f54581",
+      "bytes": 329
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/bbucxi/qwen35-9b-safetensors/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/bbucxi/qwen35-9b-safetensors/dataset-metadata.json",
+      "sha256": "caaef097b4cc0bfa401f74a1bf995cbe13cecc9fcad96586664136d189e7cd99",
+      "bytes": 332
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/crtproduction/name-that-llm-open-pool/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/crtproduction/name-that-llm-open-pool/dataset-metadata.json",
+      "sha256": "5ec99860b7d2eb271e9199a6c76801439824caf2da8b0be532fe176a03696ee5",
+      "bytes": 43453
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/nishantdahal/ntl-two-stage-lora/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/nishantdahal/ntl-two-stage-lora/dataset-metadata.json",
+      "sha256": "7dd13495f28ba9480c3eb9b9a77055ac7189c57eb419ea6944874525b5e5f10d",
+      "bytes": 2230
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/nishantdahal/ntl-handwriting-blend/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/nishantdahal/ntl-handwriting-blend/dataset-metadata.json",
+      "sha256": "48dbd1ad2dfaa6d10834ccd753c452c930837b31ed04ed4050d65c008dbc51c2",
+      "bytes": 3044
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/dophuchung/ntl-proxy-generations/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/dophuchung/ntl-proxy-generations/dataset-metadata.json",
+      "sha256": "d627467fc040f0826135069bae339c38727c9b4585cc015d9e5bab63caacbdf3",
+      "bytes": 398
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/seyitkaangunes/ntl-extra-api-passages/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/seyitkaangunes/ntl-extra-api-passages/dataset-metadata.json",
+      "sha256": "11e344adc454e80278bc66fa0f1dd31a039ba43d8d473c1b78c2528bdc8634e7",
+      "bytes": 8613
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/jamesliebel/glm53-flash-iq3xxs-segs-mirror/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/jamesliebel/glm53-flash-iq3xxs-segs-mirror/dataset-metadata.json",
+      "sha256": "1f66e29c75fe64209dc3c8ba7a8e627548768eaa3616e60931eceb59cc85a5af",
+      "bytes": 664
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/jamesliebel/glm53-iq3xxs-segs-a-mirror/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/jamesliebel/glm53-iq3xxs-segs-a-mirror/dataset-metadata.json",
+      "sha256": "1c1c846d69f28734c2519db2c2f967dd970fdafb297bb09a3df095d4837d7579",
+      "bytes": 683
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/jamesliebel/glm53-iq3xxs-segs-b-mirror/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/jamesliebel/glm53-iq3xxs-segs-b-mirror/dataset-metadata.json",
+      "sha256": "b8adc0e96a00088f0663bb3d2112dc50d2081116521dc594406cbffd84943aa9",
+      "bytes": 681
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/nuridudak/ntl-q14-lora/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/nuridudak/ntl-q14-lora/dataset-metadata.json",
+      "sha256": "5f82c67e13c6db1b9886c0a210fe2bafbe8b8a7cb0f78df59da6afe2955df84d",
+      "bytes": 306
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/nuridudak/ntl-two-stage-encoders/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/nuridudak/ntl-two-stage-encoders/dataset-metadata.json",
+      "sha256": "fb32703ec6f196457c07c0f07b95635792b94d7efb0d3470a2b99b4d9b8671f3",
+      "bytes": 9879
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/nuridudak/ntl-svc-prefit-pool-v4n/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/nuridudak/ntl-svc-prefit-pool-v4n/dataset-metadata.json",
+      "sha256": "a31a824743df1149825c5bc97152b0075870d3b6bfefb96d5639d83ae436db39",
+      "bytes": 352
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/nuridudak/ntl-q14-lora-v4/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/nuridudak/ntl-q14-lora-v4/dataset-metadata.json",
+      "sha256": "05114b1e023a86ec6b3ef150dab1046de4be7295e7c0fca3b5a2bd4657955d39",
+      "bytes": 330
+    },
+    {
+      "old": "research/20261117/resource_review/all_public_what_failed/dataset_metadata/lucasboesen/ntl-free-proxy-generations/dataset-metadata.json",
+      "canonical": "recursos_concurso/05_all_public_what_failed/dataset_metadata/lucasboesen/ntl-free-proxy-generations/dataset-metadata.json",
+      "sha256": "a47b6080db0b8af9623b5f37ed7871c0dfb328f837200be3edfb87534d5d0e18",
+      "bytes": 4014
+    }
+  ],
+  "caches": [
+    {
+      "path": "tools/__pycache__/baseline.cpython-312.pyc",
+      "sha256": "f1a6de29507bcd19ca7b640358c0594c0612e68d543c1a6f894b9f9aebce43dc",
+      "bytes": 6381,
+      "source": "tools/baseline.py"
+    },
+    {
+      "path": "tools/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "1db4ca5a6d94d60c15145181f657ad753c3f1d8b7709602daef653df4ad0eda6",
+      "bytes": 418,
+      "source": "tools/__init__.py"
+    },
+    {
+      "path": "tools/__pycache__/summarize_expansion_status.cpython-312.pyc",
+      "sha256": "c731d992e2719b5b73a031de4c9c06e97afa57281b7fae154c6e0e589fa33658",
+      "bytes": 7833,
+      "source": "tools/summarize_expansion_status.py"
+    },
+    {
+      "path": "tools/__pycache__/augmentation_pilot.cpython-312.pyc",
+      "sha256": "dcecec16aa524210d43a99b5cc473d1e5855f143785591290dd34816ec548851",
+      "bytes": 31538,
+      "source": "tools/augmentation_pilot.py"
+    },
+    {
+      "path": "tools/__pycache__/run_low_reasoning_campaign.cpython-312.pyc",
+      "sha256": "d16efedd7f464ceef3cd632156d59374080c0c04354efbf9a3d2952c9039fb80",
+      "bytes": 6964,
+      "source": "tools/run_low_reasoning_campaign.py"
+    },
+    {
+      "path": "tools/__pycache__/download_public_augmentation_samples.cpython-312.pyc",
+      "sha256": "677dfdb2f33ae8b8a70d81b39cb3bace7f393f16096bbcfec1f30f7190c0d837",
+      "bytes": 5224,
+      "source": "tools/download_public_augmentation_samples.py"
+    },
+    {
+      "path": "tools/__pycache__/prepare_external_augmentation_pool.cpython-312.pyc",
+      "sha256": "04059abf9e06e96c5ac963b98add3b37fdfaa46a1f2d2bb9f9ee775e94db0402",
+      "bytes": 12326,
+      "source": "tools/prepare_external_augmentation_pool.py"
+    },
+    {
+      "path": "tools/__pycache__/regenerate_low_reasoning.cpython-312.pyc",
+      "sha256": "9406c9e0d9b1083b106c774dbb6692e416e6f1f293e1f2e966084880bdc024a1",
+      "bytes": 24200,
+      "source": "tools/regenerate_low_reasoning.py"
+    },
+    {
+      "path": "tools/__pycache__/notebook_sources.cpython-312.pyc",
+      "sha256": "4a7ba5cc43d102c8d8b395774ec6150647ef744618caa540eac9582a5f731940",
+      "bytes": 2293,
+      "source": "tools/notebook_sources.py"
+    },
+    {
+      "path": "tools/__pycache__/data_registry.cpython-312.pyc",
+      "sha256": "82f947916441793df35d63cea683e4e99ab052ce8e92d5e19a6ecf1db3805d39",
+      "bytes": 15236,
+      "source": "tools/data_registry.py"
+    },
+    {
+      "path": "tools/__pycache__/summarize_low_reasoning_results.cpython-312.pyc",
+      "sha256": "b2de80e6a7db57cb0c50a903ea898e57a27353a4d3856d9112e6ef4897949f49",
+      "bytes": 7284,
+      "source": "tools/summarize_low_reasoning_results.py"
+    },
+    {
+      "path": "tools/__pycache__/audit_external_data_sources.cpython-312.pyc",
+      "sha256": "55caaf2e0e34dd3fcff687cdcc4404f79feb980721f33e0321c81a66b1ea65a1",
+      "bytes": 4071,
+      "source": "tools/audit_external_data_sources.py"
+    },
+    {
+      "path": "tools/__pycache__/expand_augmentation.cpython-312.pyc",
+      "sha256": "2451759191ef2431b0331acf6444bfbe1d3af03c94f1b0bf624e1041cfdd28dc",
+      "bytes": 27995,
+      "source": "tools/expand_augmentation.py"
+    },
+    {
+      "path": "tools/__pycache__/generate_claude_batch.cpython-312.pyc",
+      "sha256": "e9e5a0f28fc714454c14c76fac291ee32a0660f78e06427e270551aa170f01c1",
+      "bytes": 27506,
+      "source": "tools/generate_claude_batch.py"
+    },
+    {
+      "path": "tools/__pycache__/retry_augmentation.cpython-312.pyc",
+      "sha256": "c9282246de31b24b422f030460f29d2a0173729121ef07118c668d4371d3d453",
+      "bytes": 25131,
+      "source": "tools/retry_augmentation.py"
+    },
+    {
+      "path": "tools/__pycache__/prepare_low_reasoning_experiment.cpython-312.pyc",
+      "sha256": "5a392b5908877cd0c0af7289a5f46eaa83573a0c5d107bb51bb7ffe10b4a6ec7",
+      "bytes": 9826,
+      "source": "tools/prepare_low_reasoning_experiment.py"
+    },
+    {
+      "path": "tools/__pycache__/generate_codex_batch.cpython-312.pyc",
+      "sha256": "457d336be52fa96484084f57f0851b77a95e591a575dd066a393e953c171e072",
+      "bytes": 25568,
+      "source": "tools/generate_codex_batch.py"
+    },
+    {
+      "path": "tools/__pycache__/evaluate_augmentation.cpython-312.pyc",
+      "sha256": "0f9a6f80a26f05512a5384c894a71fdf99cbc1e4c64f775ad149c39197a7c2a7",
+      "bytes": 10505,
+      "source": "tools/evaluate_augmentation.py"
+    },
+    {
+      "path": "tools/__pycache__/build_dataset.cpython-312.pyc",
+      "sha256": "6e5ab43b4a062226c3ac919249590a463d503bd7c4efa7ea87d452435c86c739",
+      "bytes": 8616,
+      "source": "tools/build_dataset.py"
+    },
+    {
+      "path": "tests/__pycache__/test_augmentation_pilot.cpython-312.pyc",
+      "sha256": "4de7938b44de56f449da0cea4b333a2ecb6b41f6056fa99a5c14e4f19b3f542f",
+      "bytes": 6156,
+      "source": "tests/test_augmentation_pilot.py"
+    },
+    {
+      "path": "tests/__pycache__/test_build_dataset.cpython-312.pyc",
+      "sha256": "a7869e26155cfc441525a10f6e3f6e1f36cb2dac62d83e62ebbf70f41f186163",
+      "bytes": 6601,
+      "source": "tests/test_build_dataset.py"
+    },
+    {
+      "path": "tests/__pycache__/test_augmentation_expansion.cpython-312.pyc",
+      "sha256": "3f18cfee5ec91eb709a104389cbe3615eb0834ddb3d14e61a0d11c989b8a98fe",
+      "bytes": 7721,
+      "source": "tests/test_augmentation_expansion.py"
+    },
+    {
+      "path": "tests/__pycache__/test_reasoning_provenance.cpython-312.pyc",
+      "sha256": "cc96a958aa2accf5da4558d1d8222bde0d606545f7ffc6aa176089e430e0c713",
+      "bytes": 4586,
+      "source": "tests/test_reasoning_provenance.py"
+    },
+    {
+      "path": "tests/__pycache__/test_data_registry.cpython-312.pyc",
+      "sha256": "e572db5912a0bb8e0ce2eeb0d29186ba19abc37bc29f07ac88695b3ca013b297",
+      "bytes": 8166,
+      "source": "tests/test_data_registry.py"
+    },
+    {
+      "path": "tests/__pycache__/test_augmentation_retry.cpython-312.pyc",
+      "sha256": "9df26ebcc16a436aab5e88815ec9685d0406e59ef11c572f81611b71146e0a50",
+      "bytes": 6470,
+      "source": "tests/test_augmentation_retry.py"
+    },
+    {
+      "path": "research/20261114/qwen_followup/__pycache__/core.cpython-312.pyc",
+      "sha256": "f0c61b411e0ba2dd573ebbac1f85ffe181c778590b82c8da140da0e3e22d25bc",
+      "bytes": 166043,
+      "source": "research/20261114/qwen_followup/core.py"
+    },
+    {
+      "path": "research/20261114/llm_boosting/__pycache__/solar_priority.cpython-312.pyc",
+      "sha256": "95f7f40aa8b6bffd74e81e3c3d85cae1a48bad72762fb9d4cb07591d5ed4652b",
+      "bytes": 3391,
+      "source": "research/20261114/llm_boosting/solar_priority.py"
+    },
+    {
+      "path": "research/20261114/pca_qwen/__pycache__/core.cpython-312.pyc",
+      "sha256": "b08a0cd859c1d16af1170538f78c8a49d4aca47162a070ff88f211266dd38422",
+      "bytes": 102873,
+      "source": "research/20261114/pca_qwen/core.py"
+    },
+    {
+      "path": "research/20261114/pca_geometry/__pycache__/core.cpython-312.pyc",
+      "sha256": "dc7f5908ba9741c354594c909c830e450a90a7f1de503ffe54f4d96ba9edf055",
+      "bytes": 61176,
+      "source": "research/20261114/pca_geometry/core.py"
+    },
+    {
+      "path": "research/20261114/qwen_followup_gpu/__pycache__/core.cpython-312.pyc",
+      "sha256": "6264447b8dcb341389f289d6380b4c51d766f2eb354860801467c333670bde00",
+      "bytes": 167534,
+      "source": "research/20261114/qwen_followup_gpu/core.py"
+    },
+    {
+      "path": "research/20261108/style_adapter_memory/__pycache__/implementation.cpython-312.pyc",
+      "sha256": "b28e044898766d5774b3add8dbabeb360adef78414b97d5fe371b8d07bac2a1c",
+      "bytes": 45122,
+      "source": "research/20261108/style_adapter_memory/implementation.py"
+    },
+    {
+      "path": "research/20261109/splice_originals/__pycache__/execute_notebook.cpython-312.pyc",
+      "sha256": "6883f86a90578efc6da229322f49b317fad3aff8aed2666bfffea10f279fee9f",
+      "bytes": 6054,
+      "source": "research/20261109/splice_originals/execute_notebook.py"
+    },
+    {
+      "path": "research/20261109/full_finetune_ensemble/__pycache__/core.cpython-312.pyc",
+      "sha256": "8193657b9453db1b500d7f3afa3f839aed999d5853d834f93a08b90e336d7826",
+      "bytes": 33169,
+      "source": "research/20261109/full_finetune_ensemble/core.py"
+    },
+    {
+      "path": "research/20261109/augmentation_kimi/__pycache__/core.cpython-312.pyc",
+      "sha256": "cd8b6d9e530ce871506587af3c9e86f550d8516c47cfad7ef43ad99173c006bb",
+      "bytes": 96906,
+      "source": "research/20261109/augmentation_kimi/core.py"
+    },
+    {
+      "path": "research/20261109/augmentation_kimi/__pycache__/prepare.cpython-312.pyc",
+      "sha256": "d05f0987d5d8b2bf81d096589d0dda2174d44ee4463e59bbdc7532907e0a20e0",
+      "bytes": 17499,
+      "source": "research/20261109/augmentation_kimi/prepare.py"
+    },
+    {
+      "path": "research/20261110/comparison_all/__pycache__/report_cells.cpython-312.pyc",
+      "sha256": "c1cdea5875190dde14ae2808706f8c82e60146a4b4bd56324cbf70652c73e11b",
+      "bytes": 44298,
+      "source": "research/20261110/comparison_all/report_cells.py"
+    },
+    {
+      "path": "research/20261110/comparison_all/__pycache__/build.cpython-312.pyc",
+      "sha256": "95383efec082510279ad585f99b1212486950d05e1d33f4054b3d823d35ebc88",
+      "bytes": 3213,
+      "source": "research/20261110/comparison_all/build.py"
+    },
+    {
+      "path": "research/20261110/convergence/__pycache__/execute_queue.cpython-312.pyc",
+      "sha256": "3262c1b1a546a1de39f168abb366cd9484328e4192f1f4ee88bcd22527b86173",
+      "bytes": 16108,
+      "source": "research/20261110/convergence/execute_queue.py"
+    },
+    {
+      "path": "research/20261110/convergence/__pycache__/remote_recovery.cpython-312.pyc",
+      "sha256": "7be5859e4a637e9608f947c9e5e7527e7f6e0b2efe31a7056535c9466c234249",
+      "bytes": 9215,
+      "source": "research/20261110/convergence/remote_recovery.py"
+    },
+    {
+      "path": "research/20261110/convergence/__pycache__/seed_policy.cpython-312.pyc",
+      "sha256": "2cf4104e5e90e9ba6b27a1d43291ae65c9b3d5c817eb39944cb6cb3d313f5abf",
+      "bytes": 6754,
+      "source": "research/20261110/convergence/seed_policy.py"
+    }
+  ],
+  "no_git_root": true
+}

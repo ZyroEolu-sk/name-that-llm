@@ -1,0 +1,13 @@
+{
+  "pdf_pages": 27,
+  "reference_entries": 45,
+  "references_with_pdf_hyperlinks": 45,
+  "document_sections": 19,
+  "display_equations": 22,
+  "math_parse_errors": 0,
+  "internal_links_valid": true,
+  "standalone_html_scripts": 0,
+  "all_six_notebooks_and_metric_sources_unchanged": true,
+  "bibtex_entries_and_braces_checked": true,
+  "numerical_examples": "Geometry and autograd examples checked; not an authorship evaluation."
+}

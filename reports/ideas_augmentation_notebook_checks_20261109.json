@@ -1,0 +1,32 @@
+{
+  "cnn_embeddings": {
+    "status": "passed",
+    "code_cells": 17,
+    "mode": "definitions, CPU technical checks and real result views; training handled by shared master"
+  },
+  "stylometry_tfidf": {
+    "status": "passed",
+    "code_cells": 17,
+    "mode": "definitions, CPU technical checks and real result views; training handled by shared master"
+  },
+  "siamese_hard_negatives": {
+    "status": "passed",
+    "code_cells": 17,
+    "mode": "definitions, CPU technical checks and real result views; training handled by shared master"
+  },
+  "conv_transformer": {
+    "status": "passed",
+    "code_cells": 17,
+    "mode": "definitions, CPU technical checks and real result views; training handled by shared master"
+  },
+  "style_memory": {
+    "status": "passed",
+    "code_cells": 17,
+    "mode": "definitions, CPU technical checks and real result views; training handled by shared master"
+  },
+  "prompt_subspace": {
+    "status": "passed",
+    "code_cells": 17,
+    "mode": "definitions, CPU technical checks and real result views; training handled by shared master"
+  }
+}

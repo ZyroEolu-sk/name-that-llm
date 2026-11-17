@@ -1,0 +1,928 @@
+{
+  "created_utc": "2026-11-10T08:46:25.299335+00:00",
+  "status": "active_local_recovery_after_kaggle_cancellation",
+  "jobs": [
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 42,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 42,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 42,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "triplet",
+      "seed": 42,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "control",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "style",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "memory",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "triplet",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "cnn",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "subspace",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 43,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 43,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 43,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "triplet",
+      "seed": 43,
+      "host": "kaggle",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "control",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "style",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "memory",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "triplet",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "cnn",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "subspace",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "triplet",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "control",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "style",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "cnn",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "arm": "control",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/mezclas_originales.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "all_splices",
+      "arm": "control",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/mezclas_originales.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "arm": "control",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/mezclas_originales.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "all_splices",
+      "arm": "control",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/mezclas_originales.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "arm": "control",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/mezclas_originales.ipynb",
+      "status": "prepared"
+    },
+    {
+      "condition": "all_splices",
+      "arm": "control",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/mezclas_originales.ipynb",
+      "status": "prepared"
+    }
+  ],
+  "total": 43,
+  "core_sha256": "182cf76cb0f18d703fa2d264673b2738c2aa215122b04b381ed7ce968f37eaf3",
+  "engine_sha256": "4b9669c46f1dbe4d9a663bc61a35bd0f9487ebe184c3b5c3c8e2f242faf039e9",
+  "local_fits": 35,
+  "remote_fits": 8,
+  "remote_payload": "Self-contained notebooks, official competition input and public pretrained ModernBERT only. No private generated rows, credentials or trained local weights.",
+  "comparisons": "Every within-condition idea/control comparison uses the same seed host. Cross-condition augmentation comparisons for seeds 42/43 span hosts and possibly precision; record that limitation.",
+  "estimate_hours": [
+    14,
+    26
+  ],
+  "estimate_status": "Remaining 48-fit campaign estimate; approximately 0.51 seconds/step observed locally. Assumes ordinary fits around 2040\u20134200 steps and splice fits around 6700\u20138500, plus overhead. Not a deadline; actual development plateaus determine work.",
+  "remote_runs": {
+    "42": {
+      "kernel": "shengkaizhu/ntl-convergence-originals-seed-42-v1",
+      "push": "accepted",
+      "version": 2,
+      "retry": "v2 push rejected: maximum batch GPU session count of 2 reached; v1 still queued",
+      "last_retry_unix": 1794303058.002176,
+      "retry_state": "accepted",
+      "retry_response": "Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)\nKernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/shengkaizhu/ntl-convergence-originals-seed-42-v1\n",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "status_checked_utc": "2026-11-10T09:33:43.182591+00:00",
+      "local_continuation": true
+    },
+    "43": {
+      "kernel": "shengkaizhu/ntl-convergence-originals-seed-43-v1",
+      "push": "accepted",
+      "version": 2,
+      "status": "CANCEL_ACKNOWLEDGED",
+      "failure": "Kaggle lacks local ntl-modernbert-common kernelspec; no training executed",
+      "retry": "v2 accepted; python3 kernelspec",
+      "status_checked_utc": "2026-11-10T09:33:43.182591+00:00",
+      "local_continuation": true
+    }
+  },
+  "local_queue_pid": 8399,
+  "launched_utc": "2026-11-10T08:49:52.394206+00:00",
+  "updated_utc": "2026-11-11T07:10:02.307256+00:00",
+  "cancelled_jobs": [
+    {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "style",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "memory",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "triplet",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "cnn",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "subspace",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "style",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "memory",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "triplet",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "cnn",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "subspace",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "style",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "memory",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "triplet",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "cnn",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "subspace",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove previous augmentation 2837"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "control",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "style",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "memory",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "triplet",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "cnn",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "subspace",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "control",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "style",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "memory",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "triplet",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "cnn",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "subspace",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "control",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "style",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "memory",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "triplet",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "cnn",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/conv_transformer.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "subspace",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_by_user",
+      "cancellation_reason": "Remove more augmentation with Kimi x2"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "memory",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/style_memory.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": -1.9444444444444433,
+      "paired_seed_gains_pp": {
+        "42": -2.962962962962962,
+        "43": -0.9259259259259245
+      }
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "triplet",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": -0.8333333333333331,
+      "paired_seed_gains_pp": {
+        "42": -1.1111111111111127,
+        "43": -0.5555555555555536
+      }
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "subspace",
+      "seed": 44,
+      "host": "local",
+      "notebook": "notebooks/convergencia/prompt_subspace.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": 0.7407407407407418,
+      "paired_seed_gains_pp": {
+        "42": -0.5555555555555536,
+        "43": 2.037037037037037
+      }
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "previous_host": "kaggle",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": -0.18518518518518268,
+      "paired_seed_gains_pp": {
+        "44": -0.18518518518518268
+      }
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "previous_host": "kaggle",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": -0.18518518518518268,
+      "paired_seed_gains_pp": {
+        "44": -0.18518518518518268
+      }
+    }
+  ],
+  "excluded_conditions": [
+    "augmentation_2837",
+    "augmentation_5512_kimi2"
+  ],
+  "estimate_updated_utc": "2026-11-10T09:33:43.182591+00:00",
+  "seed_repeat_policy": {
+    "threshold_pp": 1.0,
+    "comparison": "mean paired accuracy gain within condition",
+    "minimum_completed_pairs": 1,
+    "completed_pairs_require": "development_plateau",
+    "preserve_active": true,
+    "preserve_remote_already_submitted": true,
+    "preserve_ordinary_controls": true,
+    "splice_controls_cancelled_with_variant": true,
+    "scope": "Exploratory resource allocation using previously examined original holdout; not independent confirmation"
+  },
+  "local_paused_by_user": false,
+  "local_pause_reason": "Priority permutation and omission experiments completed; resume preserved checkpoint.",
+  "priority_comparisons_required": [
+    "outputs/priority_word_perturbations_v1/word_permutation/comparison.json",
+    "outputs/priority_word_perturbations_v1/word_omission/comparison.json",
+    "outputs/priority_word_perturbations_v1/sentence_permutation/comparison.json"
+  ],
+  "recovery_20261111": {
+    "report": "reports/convergence_local_recovery_20261111.json",
+    "jobs": [
+      {
+        "condition": "originals",
+        "arm": "cnn",
+        "seed": 42,
+        "host": "local",
+        "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+        "status": "recovered_pending_local",
+        "previous_host": "kaggle"
+      },
+      {
+        "condition": "originals",
+        "arm": "conv_transformer",
+        "seed": 42,
+        "host": "local",
+        "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+        "status": "recovered_pending_local",
+        "previous_host": "kaggle"
+      },
+      {
+        "condition": "originals",
+        "arm": "subspace",
+        "seed": 42,
+        "host": "local",
+        "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+        "status": "recovered_pending_local",
+        "previous_host": "kaggle"
+      },
+      {
+        "condition": "originals",
+        "arm": "cnn",
+        "seed": 43,
+        "host": "local",
+        "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+        "status": "recovered_pending_local",
+        "previous_host": "kaggle"
+      },
+      {
+        "condition": "originals",
+        "arm": "conv_transformer",
+        "seed": 43,
+        "host": "local",
+        "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+        "status": "recovered_pending_local",
+        "previous_host": "kaggle"
+      },
+      {
+        "condition": "originals",
+        "arm": "subspace",
+        "seed": 43,
+        "host": "local",
+        "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+        "status": "recovered_pending_local",
+        "previous_host": "kaggle"
+      }
+    ],
+    "limitation": "Continuation moves Tesla T4 / torch 2.11 to RTX 5070 / torch 2.10. Same recorded BF16 recipe and checkpoints; cross-device results are exploratory, not exact single-host repetitions."
+  },
+  "remaining_execution_host": "local",
+  "user_local_only_confirmed_utc": "2026-11-11T08:24:40.298524+00:00"
+}

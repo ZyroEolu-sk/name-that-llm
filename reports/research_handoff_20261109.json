@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-11-09T21:56:17.978027+00:00",
+  "workspace": "/home/sheng/proyectos/name-that-llm",
+  "user_departure_local": "2026-11-09 23:00 Europe/Madrid",
+  "read_first": "notebooks/estado_y_reanudacion_20261109.ipynb",
+  "active_splice_state_snapshot": {
+    "status": "training",
+    "condition": "all_splices",
+    "step": 4050,
+    "total_steps": 5179,
+    "rows_seen": 129600,
+    "total_rows": 165697,
+    "elapsed_seconds": 2025.9510228030013,
+    "estimated_remaining_seconds": 564.7651122826145,
+    "experimental": true,
+    "updated_utc": "2026-11-09T21:55:59.486222+00:00",
+    "pid": 307832
+  },
+  "best_splice_development_snapshot": {
+    "step": 3108,
+    "rows_seen": 99456,
+    "loss": 0.9234994737289971,
+    "dev_ba": 0.3032407407407407,
+    "dev_ce": 3.4460911750793457,
+    "elapsed_seconds": 1544.7181715299994
+  },
+  "tasks": {
+    "original_only_splice_generation": "complete; 163970 unique samples, 11.15 MiB including provenance",
+    "fixed_budget_splice_training": "running locally; two conditions, seed 42; control not yet completed",
+    "best_0632_ensemble_with_augmentation": "draft saved, not launched; see reports/reliable_splice_preparation_20261109.json",
+    "focal_loss_idea": "saved in ideas-name-that-llm.html section 27; not implemented; cloud page not changed",
+    "all_modernbert_to_convergence": "explicitly authorized; 90-fit plan saved, runner not yet implemented or launched",
+    "older_kaggle_full_finetune": "separate old pipeline; consult reports/full_finetune_ensemble_execution_20261109.json; last observed queued"
+  },
+  "do_not_claim": [
+    "No final result for the splice-vs-control experiment yet",
+    "No new score for Reliable + splices",
+    "No convergence-study jobs started"
+  ],
+  "resume_fixed_budget_command": "/home/sheng/venvs/ml/bin/python -u research/20261109/splice_originals/execute_notebook.py",
+  "resume_guards": [
+    "Read live state and inspect process before starting",
+    "execution.lock and training.lock prevent duplicates",
+    "Do not edit notebook/protocol while running",
+    "resume.pt stores model, optimizer, scheduler, data-order position and RNG; final completed fits are hash-verified and reused"
+  ],
+  "no_action_on_shutdown": "No shutdown, process termination or scheduler installed. Local work stops if the machine powers off; remote Kaggle jobs continue, local monitors stop.",
+  "last_verified_resume_checkpoint": {
+    "condition": "all_splices",
+    "step": 3750,
+    "rows_seen": 120000,
+    "includes": [
+      "model",
+      "optimizer",
+      "scheduler",
+      "RNG",
+      "data-order position"
+    ],
+    "verified_by": "torch.load with mmap, CPU; no training interruption"
+  }
+}

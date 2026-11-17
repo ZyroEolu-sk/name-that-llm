@@ -1,0 +1,2 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0218,TF-IDF inicial,Baseline,Modelo / configuración individual,5 folds agrupados; 2.699 originales,30.705940840169028,TF-IDF inicial · mismo OOF histórico,30.705940840169028,0.0,,,,,,,OOF,outputs/baseline/metrics.json,Inventario histórico: reports/comparison_all_20261110/todos_los_resultados.csv

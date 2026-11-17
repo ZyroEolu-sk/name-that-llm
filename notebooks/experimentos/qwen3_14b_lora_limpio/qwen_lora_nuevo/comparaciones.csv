@@ -1,0 +1,4 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0176,Qwen LoRA nuevo,attention_pool,LoRA limpio media,35.18518518518518,38.7037037037037,3.5185185185185155,-0.5555555555555552,7.592592592592593,"Reserva histórica540, exploratoria","600 pasos, sin confirmar meseta; seleccionado540",outputs/qwen_followup_gpu_v1/attention_pool/results.json
+C0177,Qwen LoRA nuevo,cnn_attention,LoRA limpio media,35.18518518518518,34.074074074074076,-1.1111111111111127,-4.62962962962963,2.2222222222222223,"Reserva histórica540, exploratoria","600 pasos, sin confirmar meseta; seleccionado540",outputs/qwen_followup_gpu_v1/cnn_attention/results.json
+C0178,Qwen LoRA nuevo,rdrop,LoRA limpio media,35.18518518518518,36.2962962962963,1.1111111111111127,-1.4814814814814814,3.703703703703704,"Reserva histórica540, exploratoria","600 pasos, sin confirmar meseta; seleccionado540",outputs/qwen_followup_gpu_v1/rdrop/results.json

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "results_exactly_preserved": 432,
+  "comparisons_exactly_preserved": 232,
+  "development_records_exactly_preserved": 470,
+  "coverage_rows_exactly_once": 1134,
+  "baseline_classification_regressions_checked": {
+    "Ideas históricas: cnn": "qwen3_14b_embeddings_estaticos",
+    "Ideas históricas: conv": "qwen3_14b_embeddings_estaticos",
+    "Ideas históricas: triplet": "tfidf_mlp",
+    "Ideas históricas: memory": "roberta_base_congelado",
+    "Ideas históricas: subspace": "roberta_base_congelado",
+    "Ideas históricas: style": "tfidf_svm",
+    "SVC de dominio": "tfidf_svm",
+    "ModernBERT: Originales": "modernbert_base",
+    "Baselines neuronales": "bert_mini"
+  },
+  "notebooks_of_evidence": 79,
+  "all_evidence_notebooks_markdown_only": true,
+  "original_notebooks_sha256_preserved": 77,
+  "links_checked": 1220,
+  "broken_links": [],
+  "kaggle_ignore_verified_by_git": true,
+  "generation_is_not_training": true,
+  "scope": "All rows of the recorded classification history, plus current/interrupted campaign states and completion-marker inventory. Counts of reports, rows and files are not independent training counts."
+}

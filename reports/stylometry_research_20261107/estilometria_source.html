@@ -1,0 +1,2909 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estilometría y atribución de modelos de lenguaje</title><style>
+:root{--ink:#172331;--blue:#174f74;--muted:#4d5c68;--line:#c8d4df;--paper:#fff;--shade:#f1f5f8;}
+*{box-sizing:border-box}body{font:16px/1.58 Georgia,"Times New Roman",serif;color:var(--ink);background:#e8edf1;margin:0}
+main{max-width:1100px;margin:28px auto;padding:54px 62px;background:var(--paper);box-shadow:0 2px 14px #0001}
+h1,h2,h3,h4,nav,.eyebrow,.badge{font-family:Arial,sans-serif}h1{font-size:38px;line-height:1.14;letter-spacing:-.7px;color:var(--blue);margin:12px 0 20px}
+h2{font-size:25px;line-height:1.25;color:var(--blue);border-bottom:1px solid var(--line);padding-bottom:8px;margin:46px 0 20px;break-after:avoid}
+h3{font-size:19px;color:#203b50;margin:28px 0 10px;break-after:avoid}h4{font-size:16px;margin:20px 0 6px}
+p{margin:12px 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}code{font:13px/1.4 monospace;overflow-wrap:anywhere;background:#f2f4f5;padding:1px 3px}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14px;line-height:1.4;table-layout:auto}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--shade);font-family:Arial,sans-serif}thead{display:table-header-group}tr{break-inside:avoid}
+.eyebrow{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}.subtitle{font-size:20px;color:var(--muted)}.meta{font-size:14px;color:var(--muted)}
+.box{padding:16px 20px;background:var(--shade);border-left:4px solid var(--blue);margin:22px 0;break-inside:avoid}.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+p:has(+ .equation){break-after:avoid}.equation{overflow-x:auto;margin:22px 0;padding:4px 0;break-inside:avoid}.cite{font:12px Arial,sans-serif;white-space:nowrap;vertical-align:super}.small{font-size:13px;color:var(--muted)}
+nav ol{columns:2;column-gap:36px;font-size:14px;padding-left:24px}nav li{break-inside:avoid;margin:5px 0}ul,ol{padding-left:24px}li{margin:6px 0}.badge{font-size:11px;background:#e6eef4;padding:3px 6px;color:#25475f;border-radius:3px}
+.ref{padding:13px 0;border-bottom:1px solid #dce3e9;break-inside:avoid}.ref p{margin:4px 0}.ref-title{font-weight:bold}.url{font:12px/1.35 Arial,sans-serif;overflow-wrap:anywhere}.caption{font-size:13px;color:var(--muted);margin-top:-8px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}.reading-route{border-top:2px solid var(--blue);padding-top:14px}
+@page{size:A4;margin:18mm 17mm 19mm} @media print{body{background:#fff;font-size:10.3pt;line-height:1.42}main{padding:0;margin:0;max-width:none;box-shadow:none}h1{font-size:29pt}h2{font-size:17pt;margin-top:26px}h3{font-size:12.5pt}table{font-size:8.3pt}th,td{padding:5px 6px}.equation{overflow:visible;font-size:9.2pt}.ref{font-size:9.2pt}.small,.meta{font-size:8.5pt}nav ol{font-size:9pt}.cover{break-after:page}.no-print{display:none}a{color:#174f74}.ref a{color:#174f74}}
+
+.effect-figure svg{width:100%;height:auto}.effect-figure{margin:24px 0;break-inside:avoid}pre{padding:12px;background:#f2f4f5;font:12px/1.4 monospace;white-space:pre-wrap}pre code{font:inherit}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],tags:'ams'},
+svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:true}};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head><body><main><header class="cover">
+<div class="eyebrow">Name That LLM · dossier de investigación</div>
+<h1>Estilometría y atribución<br>de modelos de lenguaje</h1>
+<p class="subtitle">Fundamentos, representaciones, evidencia y experimentos para textos cortos</p>
+<p class="meta">Consulta bibliográfica: 7 de noviembre de 2026 · Versión 1<br>
+45 referencias anotadas · 19 capítulos y apéndices · 22 ecuaciones</p>
+<div class="box"><p>Documento de trabajo para decidir y programar experimentos.
+Separa resultados de otros autores, evidencia del proyecto, derivaciones matemáticas
+y propuestas aún no evaluadas.</p></div>
+<nav><h2>Contenido</h2><ol><li><a href="#synthesis">Síntesis para Name That LLM</a></li><li><a href="#scope">Alcance, búsqueda y nivel de evidencia</a></li><li><a href="#tasks">Qué es medir estilo y qué problema resolvemos</a></li><li><a href="#features">Inventario razonado de rasgos estilométricos</a></li><li><a href="#short">Textos cortos, diversidad léxica y estabilidad</a></li><li><a href="#classic">Métodos clásicos: perfiles, márgenes y compresión</a></li><li><a href="#delex">Reducir contenido sin destruir la construcción</a></li><li><a href="#relations">Relaciones entre palabras funcionales y perfiles generativos</a></li><li><a href="#architectures">Arquitecturas que pueden conservar patrones de escritura</a></li><li><a href="#embeddings">Embeddings de estilo, pérdidas y evaluación específica</a></li><li><a href="#scoring">La lectura de la representación: pooling e interacción tardía</a></li><li><a href="#interpretation">Interpretabilidad: rasgos explícitos, probing y diccionarios dispersos</a></li><li><a href="#llms">Evidencia específica de LLMs y límites de las huellas</a></li><li><a href="#evaluation">Protocolo para que una mejora sea interpretable</a></li><li><a href="#project">Qué sabemos por nuestros seis experimentos</a></li><li><a href="#experiments">Experimentos propuestos y prioridades</a></li><li><a href="#reading">Ruta de lectura y preguntas abiertas</a></li><li><a href="#bibliography">Bibliografía anotada</a></li><li><a href="#annex">Apéndices y procedencia</a></li></ol></nav>
+<p class="small reading-route">Lectura rápida: capítulos 1, 11, 15 y 16.
+Para fundamentos: capítulos 3–8. Para verificar afirmaciones: bibliografía y apéndices.</p>
+</header><section id="synthesis"><h2>1. Síntesis para Name That LLM</h2><div class="box"><p><strong>Conclusión de trabajo.</strong> La estilometría ofrece
+varias formas de representar regularidades de escritura. Para nuestro problema,
+las prioridades son controlar contenido y longitud, conservar estructura local
+y comparar mecanismos de lectura de la representación. Una red más profunda o
+un embedding llamado “de estilo” no garantizan por sí solos una mejora.</p></div>
+<p>Esta revisión conecta teoría, métodos publicados y seis experimentos del proyecto.
+La atribución buscada es elegir entre <strong>18 generadores</strong> a partir de una
+respuesta corta a un prompt desconocido. El estilo observable puede depender tanto
+del modelo como de la tarea y de las condiciones de generación. No es una constante
+inmutable del nombre comercial del autor.</p>
+<table><thead><tr><th>Idea principal</th><th>Consecuencia práctica</th></tr></thead><tbody>
+<tr><td>Autoría, similitud de estilo y detección de IA son tareas diferentes.</td><td>Elegir la métrica y el control para atribución de modelos; no trasladar cifras de detección binaria.</td></tr>
+<tr><td>El contenido puede simular señal de autor.</td><td>Separar por prompt, comparar dentro de temas y auditar derivados de grupos reservados.</td></tr>
+<tr><td>Los rasgos explícitos son auditables, pero ruidosos en textos cortos.</td><td>Usar tasas, ventanas y suavizado; medir sensibilidad a longitud y tokenización.</td></tr>
+<tr><td>Una representación y su scorer forman una receta conjunta.</td><td>Comparar pooling, cabeza lineal e interacción local con el mismo encoder.</td></tr>
+<tr><td>Una coordenada o filtro no equivale a una regla pura de estilo.</td><td>Separar visualización, probing, ablación e interpretación causal.</td></tr>
+</tbody></table>
+<p>La literatura de transferencia y evaluación de embeddings respalda prestar
+atención a estas distinciones, aunque no proporciona una arquitectura ganadora
+universal para nuestras clases. <a class="cite" href="#ref-cisr">[22]</a> <a class="cite" href="#ref-luar">[21]</a> <a class="cite" href="#ref-steb">[26]</a></p>
+<p><strong>Prioridad recomendada:</strong> comenzar con canales deslexicalizados y
+relaciones entre palabras funcionales; después estudiar interacción tardía de
+tokens o fragmentos. Esta priorización es una inferencia para el proyecto, no
+una mejora ya medida.</p></section>
+<section id="scope"><h2>2. Alcance, búsqueda y nivel de evidencia</h2><p>Revisión amplia orientada a decisiones, con corte de consulta el
+<strong>7 de noviembre de 2026</strong>. Incluye <strong>45 referencias</strong>
+desde métodos clásicos hasta preprints de 2026. Se buscaron términos como
+<em>stylometry</em>, <em>cross-topic authorship attribution</em>, <em>content-independent
+style embeddings</em>, <em>function word adjacency</em>, <em>LLM attribution</em>,
+<em>late interaction</em> y <em>short text authorship</em>.</p>
+<p>Se priorizaron publicaciones originales, ACL Anthology, arXiv, PMLR, JMLR,
+editoriales y repositorios de sus autores. Los resultados de buscadores y las
+revisiones se usaron para localizar trabajos; la bibliografía remite a fuentes
+primarias o al propio artículo de revisión, no a resúmenes de terceros.
+No se trata de una revisión sistemática PRISMA ni de un metaanálisis.</p>
+<table><thead><tr><th>Etiqueta</th><th>Qué significa en este documento</th></tr></thead><tbody>
+<tr><td>Evidencia publicada</td><td>El trabajo informa un resultado en su propio conjunto y protocolo. Se indica si es artículo, taller o preprint.</td></tr>
+<tr><td>Resultado del proyecto</td><td>Se lee de un artefacto local identificado por ruta y hash. No es una reproducción automática de un paper.</td></tr>
+<tr><td>Derivación o ejemplo matemático</td><td>Explica una propiedad del método; no mide clasificación de autores.</td></tr>
+<tr><td>Hipótesis propuesta</td><td>Requiere su propio control, desarrollo y evaluación. No lleva una puntuación inventada.</td></tr>
+</tbody></table>
+<p>La bibliografía anota la profundidad de consulta: resumen editorial,
+resumen/metadatos o secciones concretas de texto completo. No se afirma haber
+leído íntegramente los 45 trabajos. Las recomendaciones se apoyan en esa lectura
+acotada y en nuestros ensayos; otras referencias sirven de contexto.</p>
+<p>Las revisiones generales y las iniciativas de estandarización muestran por qué
+la evaluación depende del dominio, tamaño de muestra y definición de tarea.
+<a class="cite" href="#ref-survey">[1]</a> <a class="cite" href="#ref-valla">[14]</a></p></section>
+<section id="tasks"><h2>3. Qué es medir estilo y qué problema resolvemos</h2><p>La estilometría cuantifica regularidades de elección lingüística: palabras,
+construcciones, puntuación, ritmo y organización, entre otras. El análisis puede
+ser descriptivo o alimentar una decisión de autoría. Que una variable discrimine
+autores en un conjunto no demuestra que sea independiente de contenido, época,
+género o proceso de edición.</p>
+<table><thead><tr><th>Tarea</th><th>Pregunta</th><th>Salida y evaluación habituales</th></tr></thead><tbody>
+<tr><td>Atribución cerrada</td><td>¿Cuál de los autores candidatos escribió el texto?</td><td>Una etiqueta; BA, accuracy, macro-F1 y confusiones.</td></tr>
+<tr><td>Verificación</td><td>¿Dos muestras comparten autor?</td><td>Similitud o decisión binaria; AUC, tasas de error y umbral.</td></tr>
+<tr><td>Atribución abierta</td><td>¿Es de un candidato conocido o de otra fuente?</td><td>Clase o rechazo; rendimiento y cobertura con desconocidos.</td></tr>
+<tr><td>Similitud de estilo</td><td>¿Qué textos se parecen en una dimensión de escritura?</td><td>Ranking o preferencia, con contenido controlado.</td></tr>
+<tr><td>Detección humano/IA</td><td>¿Se escribió o se generó?</td><td>Dos clases; no identifica necesariamente al generador.</td></tr>
+<tr><td>Cambio de estilo</td><td>¿Dónde cambia la autoría o la forma de escribir?</td><td>Segmentos o fronteras; exige otra unidad de evaluación.</td></tr>
+</tbody></table>
+<p>Valla organiza atribución y verificación; SemEval-2024 Task 8 separa detección,
+atribución de fuente y cambio humano/máquina. Esa separación evita comparar
+puntuaciones que responden a problemas distintos. <a class="cite" href="#ref-valla">[14]</a> <a class="cite" href="#ref-semeval">[40]</a></p>
+<p>En nuestro corpus, <code>model</code> es la clase, <code>text</code> la entrada y
+<code>prompt_id</code> la unidad de agrupación. Hay 2.699 textos, 150 grupos y
+18 clases; falta una respuesta de claude-fable-5 en p002. Las seis áreas oficiales
+son filosofía, física, matemáticas, biología, informática y prosa creativa.
+Ni las seis familias de proveedores ni los cinco subtemas históricos son áreas
+oficiales adicionales. Este alcance procede de las instrucciones del proyecto
+y el <a href="https://www.kaggle.com/competitions/name-that-llm/overview/abstract">overview oficial</a> y la <a href="https://www.kaggle.com/competitions/name-that-llm/data">descripción de datos</a>.</p>
+<h3>Modelo conceptual de la observación</h3>
+<p>Una respuesta puede representarse como una muestra de una distribución
+condicionada por autor \(A\), prompt \(G\), razonamiento \(R\), longitud pedida \(L\),
+decodificación \(D\), versión \(V\) y otras condiciones \(U\):</p>
+<div class="equation">\[X\sim P(X\mid A,G,R,L,D,V,U).\tag{1}\]</div>
+<p>Esta expresión organiza factores posibles; no afirma que podamos estimarlos
+todos ni que el efecto sea aditivo. Clasificar \(A\) desde \(X\) puede explotar
+correlaciones con los demás factores. Por ello, una “huella del modelo” se debe
+entender como regularidad bajo condiciones, no como firma criptográfica.</p></section>
+<section id="features"><h2>4. Inventario razonado de rasgos estilométricos</h2><table><thead><tr><th>Familia</th><th>Ejemplos</th><th>Señal posible y principal confusión</th></tr></thead><tbody>
+<tr><td>Palabras funcionales</td><td>Artículos, preposiciones, pronombres, auxiliares.</td><td>Preferencias gramaticales; también dependen de género, persona narrativa y tarea.</td></tr>
+<tr><td>Léxico y repetición</td><td>Palabras frecuentes, hapax, repeticiones, diversidad.</td><td>Preferencias de elección; muy sensibles a tema y longitud.</td></tr>
+<tr><td>N-gramas de caracteres</td><td>Fronteras, sufijos, secuencias con signos y espacios.</td><td>Mezclan morfología, ortografía, vocabulario y formato; no son estilo puro.</td></tr>
+<tr><td>Puntuación y ortografía</td><td>Guiones, comas, punto y coma, comillas, contracciones.</td><td>Hábitos observables; pueden venir del sistema, de un editor o de una normalización.</td></tr>
+<tr><td>Ritmo</td><td>Longitud de frases y cláusulas, dispersión, alternancia.</td><td>Organización local; segmentadores fallan con abreviaturas, ecuaciones y código.</td></tr>
+<tr><td>Gramática superficial</td><td>Distribuciones y n-gramas de POS, voz, formas verbales.</td><td>Construcción de frases; exige auditar tokenizador y tagger.</td></tr>
+<tr><td>Sintaxis estructural</td><td>Dependencias, ramas y profundidad del árbol.</td><td>Preferencias estructurales; fuerte dependencia del parser y del dominio.</td></tr>
+<tr><td>Relaciones funcionales</td><td>Transiciones y proximidad entre palabras funcionales.</td><td>Orden y combinaciones que las frecuencias marginales pierden; gran escasez por texto.</td></tr>
+<tr><td>Discurso y retórica</td><td>Concesiones, conectores, matizadores, cierres y ejemplos.</td><td>Formas de desarrollar una respuesta; fáciles de imponer mediante prompt.</td></tr>
+<tr><td>Predictibilidad</td><td>NLL, entropía, rango del token bajo un modelo de referencia.</td><td>Preferencias de continuación relativas a ese evaluador; no logits del autor original.</td></tr>
+<tr><td>Representaciones aprendidas</td><td>Vectores de texto, tokens, atributos o prototipos.</td><td>Combinaciones distribuidas de señales; interpretación y transferencia deben medirse.</td></tr>
+<tr><td>Formato de código/matemáticas</td><td>Comentarios, operadores, notación, estructura de fragmentos.</td><td>Importante en respuestas técnicas; puede reflejar lenguaje solicitado y contenido.</td></tr>
+</tbody></table>
+<p>Las familias se solapan. Sapkota y colaboradores muestran la utilidad de
+desagregar tipos de n-gramas; los trabajos de distorsión y codificación sintáctica
+motivan separar canales de contenido y construcción. <a class="cite" href="#ref-ngrams">[6]</a> <a class="cite" href="#ref-distortion">[7]</a> <a class="cite" href="#ref-syntax">[9]</a></p>
+<h3>Normalizar un recuento no elimina todo sesgo de longitud</h3>
+<p>Si una señal aparece \(c_j\) veces en \(n\) oportunidades, la tasa es
+\(r_j=c_j/n\). Bajo un modelo Bernoulli ideal e independiente, su varianza sería:</p>
+<div class="equation">\[\operatorname{Var}(r_j)=\frac{p_j(1-p_j)}{n}.\tag{2}\]</div>
+<p>Es un ejemplo explicativo, no un modelo realista completo del lenguaje: los
+eventos lingüísticos se agrupan y no son independientes. Aun con tasas, un
+texto corto tiene más incertidumbre y muchos ceros. Hay que elegir denominador
+coherente: signos por carácter y signos por palabra describen cosas distintas.</p>
+<p>Para pequeñas muestras puede ensayarse suavizado con un perfil de entrenamiento
+\(q_j\), nunca con todo el conjunto reservado:</p>
+<div class="equation">\[\hat p_j=\frac{c_j+\lambda q_j}{n+\lambda}.\tag{3}\]</div>
+<p>El parámetro \(\lambda\) se elige en desarrollo. Suavizar y luego estandarizar
+no es equivalente a estandarizar primero. Un ratio, un indicador de presencia y
+un recuento absoluto deben presentarse como variables diferentes.</p></section>
+<section id="short"><h2>5. Textos cortos, diversidad léxica y estabilidad</h2><p>Los estudios literarios muestran pérdidas de estabilidad al reducir muestras.
+Eder encuentra necesidades de miles de palabras en sus corpus y métodos; eso
+no establece una cota universal para toda atribución. Las CNN de tweets ilustran
+un escenario corto diferente. La longitud útil depende de tarea, autores,
+entrenamiento, dominio y distribución de las señales. <a class="cite" href="#ref-eder">[3]</a> <a class="cite" href="#ref-shortcnn">[16]</a></p>
+<h3>Diversidad: TTR, MATTR y otras alternativas</h3>
+<p>Si hay \(V\) tipos en \(N\) tokens, \(\mathrm{TTR}=V/N\). Aumentar \(N\) tiende
+a cambiar esa medida aunque el proceso léxico no cambie. MATTR promedia TTR en
+ventanas fijas; para \(N\geq w\):</p>
+<div class="equation">\[\operatorname{MATTR}_w=\frac1{N-w+1}\sum_{t=1}^{N-w+1}\frac{|\{x_t,\ldots,x_{t+w-1}\}|}{w}.\tag{4}\]</div>
+<p>Con \(N&lt;w\), nuestro extractor usa TTR del texto completo: vuelve a aparecer
+dependencia con longitud y cambia la definición operativa. MTLD y HD-D aportan
+otras formas de medir diversidad; su validación publicada no garantiza estabilidad
+con cualquier número de tokens, tokenizer o mezcla de código y prosa.
+<a class="cite" href="#ref-mattr">[4]</a> <a class="cite" href="#ref-mtld">[5]</a></p>
+<h3>Cómo estudiar estabilidad sin fabricar más observaciones</h3>
+<p>Conviene medir el rendimiento por bandas de longitud y comprobar si un rasgo
+se conserva al tomar fragmentos de una misma respuesta. Esos fragmentos deben
+seguir en el mismo grupo de evaluación: multiplicarlos no crea autores ni prompts
+independientes. Las ventanas solapadas comparten casi todo su contenido.</p>
+<p>En nuestro train todas las respuestas son de un párrafo en el EDA conservado.
+Eso limita lo que puede aprenderse sobre organización entre párrafos, encabezados
+o listas. Una variable casi constante aporta poco poder discriminativo aquí,
+aunque sea importante en otro corpus.</p>
+<p>La transformación a minúsculas, la unificación de comillas o la eliminación de
+espacios pueden borrar señales útiles. La alternativa es auditar un canal crudo y
+otro normalizado, manteniendo reglas fijas y aprendiendo sus pesos solo en ajuste
+y desarrollo. No debe suponerse que “limpiar más” siempre ayuda.</p></section>
+<section id="classic"><h2>6. Métodos clásicos: perfiles, márgenes y compresión</h2><h3>Delta y distancias entre perfiles</h3>
+<p>Burrows compara frecuencias de palabras comunes estandarizadas. Una formulación
+de trabajo usa media y desviación aprendidas en entrenamiento y distancia L1 media:</p>
+<div class="equation">\[z_j(x)=\frac{f_j(x)-\mu_j}{\sigma_j},\qquad \Delta(x,a)=\frac1d\sum_{j=1}^d|z_j(x)-z_j(a)|.\tag{5}\]</div>
+<p>Las variables constantes se descartan o se protegen numéricamente. Un perfil
+por autor puede agregarse desde sus textos de entrenamiento. Las palabras comunes
+no son necesariamente solo palabras funcionales. La simplicidad permite inspección;
+la sensibilidad a género y muestras pequeñas impide tratarlo como identidad infalible.
+<a class="cite" href="#ref-delta">[2]</a></p>
+<h3>TF-IDF y clasificación regularizada</h3>
+<p>N-gramas de palabras y caracteres con SVM constituyen un control práctico.
+En un vectorizador con frecuencia sublineal e IDF suavizado:</p>
+<div class="equation">\[v_j(x)=(1+\log c_j(x))\left(\log\frac{1+N_T}{1+\operatorname{df}_{j,T}}+1\right),\quad c_j(x)>0.\tag{6}\]</div>
+<p>Los términos ausentes reciben cero y se aplica la normalización configurada.
+El vocabulario e IDF deben aprenderse en \(T\). Las variantes del proyecto no son
+idénticas: cambian mayúsculas, normalización de la unión y presupuesto de selección.
+Un cambio de esas decisiones puede explicar diferencias de puntuación.</p>
+<p>El SVM decide por márgenes \(s_a=w_a^\top\phi(x)+b_a\). Los coeficientes dependen
+de la escala y de rasgos correlacionados. Que un conector tenga gran coeficiente
+no prueba que el modelo lo use por una razón lingüística estable ni que ese
+conector sea exclusivo del autor. <a class="cite" href="#ref-survey">[1]</a> <a class="cite" href="#ref-ngrams">[6]</a></p>
+<h3>Compresión y modelos de secuencia</h3>
+<p>Un modelo que comprime bien un texto le asigna continuaciones predecibles.
+Hay antecedentes de categorización mediante compresión. Una distancia normalizada
+práctica es:</p>
+<div class="equation">\[\operatorname{NCD}(x,y)=\frac{C(xy)-\min(C(x),C(y))}{\max(C(x),C(y))}.\tag{7}\]</div>
+<p>\(C\) es longitud comprimida, no el parámetro de SVM. La medida práctica depende
+del compresor, su ventana, cabeceras y del orden de concatenación. Para un párrafo
+corto, esas constantes pesan mucho. La distancia de información ideal y una
+aproximación con gzip no tienen exactamente las mismas garantías.
+<a class="cite" href="#ref-compression">[12]</a> <a class="cite" href="#ref-ncd">[13]</a></p>
+<h3>Unmasking</h3>
+<p>La verificación por unmasking estudia la degradación de una separación al retirar
+sucesivamente rasgos discriminativos. Es otra manera de preguntar si dos conjuntos
+difieren profundamente, en vez de confiar en un solo marcador. Su formulación
+original sobre textos largos no se traslada sin cambios a nuestras respuestas
+cortas. <a class="cite" href="#ref-unmask">[11]</a></p></section>
+<section id="delex"><h2>7. Reducir contenido sin destruir la construcción</h2><p>La independencia de contenido es un objetivo gradual. El tema cambia qué
+palabras y estructuras resultan naturales; borrar sustantivos no separa por
+completo estilo y semántica. La distorsión de texto y el POS-eliding son
+antecedentes para poner a prueba canales con menos vocabulario temático.
+<a class="cite" href="#ref-distortion">[7]</a> <a class="cite" href="#ref-pos">[8]</a></p>
+<h3>Diseño de canales comparables</h3>
+<table><thead><tr><th>Canal</th><th>Transformación</th><th>Qué puede perderse</th></tr></thead><tbody>
+<tr><td>Crudo</td><td>Texto original con signos y mayúsculas.</td><td>Conserva también tema, entidades y artefactos de formato.</td></tr>
+<tr><td>Funcional</td><td>Preserva lista fija de palabras funcionales y puntuación; sustituye otro léxico.</td><td>Elecciones léxicas genuinas del autor.</td></tr>
+<tr><td>POS híbrido</td><td>Conserva tokens frecuentes y sustituye seleccionados por categorías gramaticales.</td><td>Errores del parser; la frecuencia de corte puede cambiar qué se oculta.</td></tr>
+<tr><td>Caracteres tipados</td><td>Separa n-gramas de signos, fronteras, interiores y otras familias.</td><td>Menor cobertura por subgrupo y mayor búsqueda de configuraciones.</td></tr>
+<tr><td>Sintaxis</td><td>POS, dependencias o caminos del árbol con etiquetas reducidas.</td><td>Ambigüedad estructural y fallos con código, fórmulas o fragmentos.</td></tr>
+</tbody></table>
+<p>Por ejemplo, una transformación ilustrativa podría conservar <em>However, the
+… of the …</em> y sustituir el léxico intermedio. Si se usa un número de asteriscos
+igual a la longitud original, se conserva longitud de palabra; si se usa un
+marcador único, se la elimina. Son intervenciones diferentes, que deben nombrarse
+y compararse por separado.</p>
+<p>Las reglas por frecuencia se estiman exclusivamente en entrenamiento. La lista
+fija de palabras funcionales puede definirse antes del ensayo. El control es el
+mismo clasificador sobre texto completo; conviene añadir una variante de solo
+canal reducido y otra de fusión. El peso cero debe estar disponible para evitar
+forzar una señal que no ayude.</p>
+<p>La sintaxis puede aportar información que no recogen los recuentos, pero una
+dependencia del parser no es una explicación de autoría validada. Nuestra versión
+estilométrica actual usa reglas superficiales y 129 variables; no contiene todavía
+una implementación de POS o dependencias. <a class="cite" href="#ref-syntax">[9]</a></p></section>
+<section id="relations"><h2>8. Relaciones entre palabras funcionales y perfiles generativos</h2><h3>Más allá de contar palabras aisladas</h3>
+<p>Dos autores pueden usar cantidades similares de artículos y preposiciones,
+pero combinarlos en órdenes distintos. Las Word Adjacency Networks modelan
+proximidades dirigidas entre palabras funcionales y permiten interpretarlas como
+transiciones. Esa relación es una señal distinta de sus frecuencias marginales.
+<a class="cite" href="#ref-wan">[10]</a></p>
+<p>Una adaptación sencilla para estudiar aquí podría contar, dentro de ventanas
+que no crucen frases, transiciones \(u\to v\) con peso por distancia:</p>
+<div class="equation">\[A_{uv}=\sum_{t}\sum_{\delta=1}^{w}\alpha^{\delta-1}\mathbf1[x_t=u,\ x_{t+\delta}=v].\tag{8}\]</div>
+<p>Es una formulación de implementación propuesta, inspirada en WAN, no una
+reproducción ya ejecutada. Tras suavizar cada fila se obtiene una matriz \(P_a\)
+por autor de entrenamiento. Una regla simple de puntuación usa la entropía cruzada
+de las transiciones observadas en el texto:</p>
+<div class="equation">\[\operatorname{CE}_{a}(x)=-\frac{\sum_{u,v}n_{uv}(x)\log P_a(v\mid u)}{\max(1,\sum_{u,v}n_{uv}(x))}.\tag{9}\]</div>
+<p>El WAN publicado compara cadenas mediante entropía relativa, con su tratamiento
+de frecuencias estacionarias y soporte. La regla anterior es una adaptación más
+simple, no esa medida exacta. Con 80 palabras funcionales hay 6.400 pares posibles:
+un párrafo aporta muy pocas transiciones. Por eso hacen falta suavizado, ventanas
+cortas y comparación contra solo unigramas.</p>
+<h3>Modelo de caracteres compartido, cabeza por autor</h3>
+<p>Otra manera de guardar preferencias es aprender a predecir el siguiente carácter.
+El antecedente de Bagnall comparte el cuerpo recurrente y separa salidas por autor.
+Los Authorial Language Models recientes adaptan modelos por candidato y comparan
+perplejidad. Son modelos aprendidos de sus muestras, no acceso al generador original.
+<a class="cite" href="#ref-bagnall">[27]</a> <a class="cite" href="#ref-alm">[28]</a></p>
+<div class="equation">\[\ell_a(x)=-\frac1T\sum_{t=1}^{T}\log p_{\theta,\phi_a}(x_t\mid x_{&lt;t}),\qquad \hat a=\arg\min_a\ell_a(x).\tag{10}\]</div>
+<p>Una GRU pequeña con 18 cabezas de caracteres sería programable y permitiría
+compartir regularidades de lengua. Hay que fijar alfabeto, definición de longitud
+y tratamiento de tokens desconocidos. Comparar perplejidades de tokenizadores
+distintos no tiene una interpretación directa; con cabezas compartiendo tokenizer
+se reduce ese problema.</p>
+<p>El control pertinente sería una cabeza discriminativa sobre el mismo cuerpo y
+presupuesto comparable, además de un baseline de n-gramas. Un promedio de pérdidas
+por carácter puede seguir respondiendo a tema, idioma y formato. Ninguna de estas
+dos propuestas se ha entrenado en nuestros seis notebooks.</p></section>
+<section id="architectures"><h2>9. Arquitecturas que pueden conservar patrones de escritura</h2><h3>Representación estática y contextual</h3>
+<p>Una tabla de embeddings asigna un vector a cada ID de token; ejecutar un encoder
+contextual cambia ese vector según el resto de la secuencia. Nuestros primeros
+experimentos CNN usan una tabla Qwen congelada de 5.120 dimensiones, no la ejecución
+de Qwen completo. StyleDistance y RoBERTa congelados sí ejecutan un encoder
+contextual y producen 768 dimensiones por posición. La distinción cambia qué
+patrones pueden existir antes de entrenar el clasificador. <a class="cite" href="#ref-bert">[19]</a> <a class="cite" href="#ref-modernbert">[45]</a></p>
+<h3>CNN: filtros que recorren posiciones</h3>
+<p>Para vectores de token \(u_t\), un filtro de ancho \(k\) puede responder a una
+construcción local mediante:</p>
+<div class="equation">\[a_{t,f}^{(k)}=\operatorname{ReLU}\left(b_{k,f}+\sum_{j=0}^{k-1}\langle w_{k,f,j},u_{t+j}\rangle\right).\tag{11}\]</div>
+<p>La CNN desplaza el filtro por la secuencia y combina canales. Máximo y media
+resumen presencia intensa y frecuencia de activación. Hay antecedentes sobre
+vectores de palabras y sobre caracteres de textos cortos. Un filtro puede responder
+a varias familias de n-gramas: su identidad no se deduce de un solo ejemplo de
+máxima activación. <a class="cite" href="#ref-kim">[15]</a> <a class="cite" href="#ref-shortcnn">[16]</a> <a class="cite" href="#ref-cnninterpret">[17]</a></p>
+<p>Las ventanas con padding deben excluirse del pooling. Un max sobre posiciones
+artificiales puede convertirse en una señal involuntaria de longitud. Los
+asserts de invariancia de nuestros notebooks verifican esa propiedad del código;
+no constituyen evidencia de mejora predictiva.</p>
+<h3>Activaciones CNN como secuencia de un Transformer</h3>
+<p>En el híbrido ya implementado, la atención recibe activaciones por posición,
+no los pesos de los filtros. Cada token de esa nueva secuencia resume patrones
+locales de varios anchos. Atención y posiciones pueden relacionarlos a distancia:</p>
+<div class="equation">\[\operatorname{Attn}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_h}}+M\right)V.\tag{12}\]</div>
+<p>\(M\) impide atender a claves de padding. La capacidad adicional puede ayudar o
+sobreajustar. Un control con identidad y partes comunes inicializadas igual aísla
+una ablación de receta; falta todavía un control con igual número de parámetros.
+La atención publicada originalmente es un mecanismo general, no un resultado de
+estilometría entre nuestros generadores. <a class="cite" href="#ref-attention">[18]</a></p>
+<h3>Por qué tratar los embeddings como una imagen exige una justificación</h3>
+<p>Las coordenadas adyacentes de un embedding no son píxeles vecinos. Para una
+transformación invertible \(R\), una cabeza lineal puede reparametrizarse sin
+alterar sus logits:</p>
+<div class="equation">\[h'=Rh,\qquad W'=WR^{-1},\qquad W'h'=Wh.\tag{13}\]</div>
+<p>Esta identidad matemática ilustra que la función predictiva no fija un
+significado lingüístico único por coordenada. Una convolución 2D sobre una cuadrícula
+arbitraria introduce un supuesto de vecindad entre canales que debe comprobarse.
+No demuestra que tal red nunca funcione; justifica comparar contra convolución 1D
+por tokens y contra una proyección que no suponga esa geometría.</p>
+<p>CANINE muestra otra vía para representar caracteres sin un vocabulario de
+subpalabras convencional. Su diseño es antecedente arquitectónico, no evidencia
+de una superioridad ya medida en este concurso. <a class="cite" href="#ref-canine">[20]</a></p></section>
+<section id="embeddings"><h2>10. Embeddings de estilo, pérdidas y evaluación específica</h2><table><thead><tr><th>Trabajo</th><th>Qué aporta</th><th>Qué no garantiza</th></tr></thead><tbody>
+<tr><td>LUAR</td><td>Representaciones de autoría a partir de colecciones; transferencia entre dominios.</td><td>Transferencia uniforme al estilo de una única respuesta de un LLM.</td></tr>
+<tr><td>CISR / Wegmann y colaboradores</td><td>Entrenamiento de verificación con control de conversación o dominio.</td><td>Eliminar toda señal temática o capturar todo estilo.</td></tr>
+<tr><td>LISA</td><td>Atributos de estilo interpretables aprendidos de anotación sintética.</td><td>Que la interpretación del anotador sea correcta o relevante para nuestras clases.</td></tr>
+<tr><td>StyleDistance</td><td>Contraste sobre paráfrasis y variaciones controladas de atributos.</td><td>Mejorar automáticamente un clasificador congelado de 18 modelos.</td></tr>
+<tr><td>STEL</td><td>Pruebas de similitud de estilo con contenido controlado.</td><td>Ser un modelo o una evaluación completa de autoría.</td></tr>
+<tr><td>STEB</td><td>Benchmark de múltiples tareas de estilo y lenguas.</td><td>Un ranking de modelos que valga para todos los objetivos.</td></tr>
+</tbody></table>
+<p>LUAR observa transferencia desigual. CISR distingue verificación de autor y estilo
+independiente del tema. LISA ofrece una representación cuyo objetivo incluye
+atributos interpretables. Son aproximaciones con objetivos distintos; una
+comparación debe mantener tanto el encoder como su forma de uso identificados.
+<a class="cite" href="#ref-luar">[21]</a> <a class="cite" href="#ref-cisr">[22]</a> <a class="cite" href="#ref-lisa">[24]</a></p>
+<p>StyleDistance entrena RoBERTa con tripletas sintéticas de 40 atributos. Su artículo
+evalúa control de contenido y reconoce sesgos de generación y foco a nivel de frase.
+STEL y STEB proporcionan maneras complementarias de evaluar representaciones;
+nuestros tres probes manuales no sustituyen esos benchmarks. <a class="cite" href="#ref-styledistance">[25]</a> <a class="cite" href="#ref-stel">[23]</a> <a class="cite" href="#ref-steb">[26]</a></p>
+<h3>Contraste supervisado con más de un positivo</h3>
+<p>En vez de un solo positivo por ancla, SupCon puede promediar varios. Para vectores
+normalizados \(z_i\), temperatura \(\tau\) y positivos \(\mathcal P_i\):</p>
+<div class="equation">\[\mathcal L_{\rm SupCon}=-\sum_i\frac1{|\mathcal P_i|}\sum_{p\in\mathcal P_i}\log\frac{\exp(z_i^\top z_p/\tau)}{\sum_{j\ne i}\exp(z_i^\top z_j/\tau)}.\tag{14}\]</div>
+<p>Se inspira en un objetivo publicado en visión; la adaptación textual debe tratar
+correctamente varios textos del mismo autor y la selección por prompt. Un positivo excluido por la regla de prompt no debe convertirse automáticamente en un falso negativo. Los positivos
+de otro prompt y negativos del mismo prompt intentan reducir atajos de contenido.
+Los negativos más difíciles pueden ser ruido o autores con estilos realmente
+parecidos; minarlos con más agresividad no garantiza mejor clasificación.
+<a class="cite" href="#ref-supcon">[32]</a> <a class="cite" href="#ref-triplet">[31]</a></p>
+<h3>Memoria de prototipos</h3>
+<p>Un banco de centros por autor conserva varias regiones de la representación.
+Nuestra regla de máximo de similitud necesita igual número de centros por clase;
+de lo contrario, una clase con más oportunidades puede ganar por cobertura.
+KMeans dentro del autor puede separar temas en vez de estilos. El espacio, el
+centrado, la cantidad de centros y la regla de decisión son hipótesis independientes.</p></section>
+<section id="scoring"><h2>11. La lectura de la representación: pooling e interacción tardía</h2><p>Un preprint de 2026 estudia modelos de autoría con el mismo encoder, datos y
+objetivo, pero distintos scorers, en un corpus académico. Sus análisis distinguen
+rasgos linealmente recuperables y señales que afectan la decisión. Motiva examinar
+el scorer; no predice una ganancia de tamaño fijo en nuestro concurso.
+<a class="cite" href="#ref-scorer2026">[30]</a></p>
+<h3>Un vector frente a un conjunto de vectores</h3>
+<p>La media reduce \(L\times d\) números a \(d\). La interacción tardía conserva
+vectores locales hasta compararlos. ColBERT es un antecedente en recuperación.
+Una versión normalizada de MaxSim que podríamos ensayar es:</p>
+<div class="equation">\[s(q,d)=\frac1{|q|}\sum_{i=1}^{|q|}\max_{j\in[|d|]}\cos(h_i^q,h_j^d).\tag{15}\]</div>
+<p>El promedio en lugar de suma es una decisión propuesta para controlar longitud.
+No hace desaparecer la ventaja de un candidato largo que ofrece más oportunidades
+para un máximo. Puede simetrizarse \(s_{\rm sym}(q,d)=[s(q,d)+s(d,q)]/2\) o limitar
+de igual manera las memorias de candidatos. El score puede seguir prefiriendo
+coincidencias de contenido. <a class="cite" href="#ref-colbert">[29]</a></p>
+<h3>Ejemplo numérico comprobado</h3>
+<p>Sean \(Q=\{(1,0),(0,1)\}\), \(D_1=Q\) y
+\(D_2=\{(1,1)/\sqrt2,(1,1)/\sqrt2\}\). El coseno entre promedios es uno en ambos
+casos, mientras que el MaxSim normalizado anterior da:</p>
+<div class="equation">\[s(Q,D_1)=1,\qquad s(Q,D_2)=1/\sqrt2\simeq0.7071.\tag{16}\]</div>
+<p>El ejemplo se verificó numéricamente y se guarda en
+<code>geometry_checks.json</code>. Demuestra que las reglas leen información
+distinta, no que una de esas geometrías sea una característica real de autoría.</p>
+<h3>Dos matices para no sobrerinterpretar el mecanismo</h3>
+<p><strong>Orden.</strong> Promediar un conjunto fijo de vectores es invariante a
+permutar sus filas. Un encoder contextual puede cambiar todos esos vectores al
+reordenar el texto. Por tanto, mean pooling contextual no implica que el modelo
+sea incapaz de representar orden. MaxSim tampoco incorpora por sí solo una
+restricción de orden: esa información puede llegar desde el encoder o los fragmentos.</p>
+<p><strong>Gradientes.</strong> La asimetría de MaxSim importa. Ignorando empates,
+si \(j^*(i)\) es la mejor referencia de cada token consulta, entonces:</p>
+<div class="equation">\[\frac{\partial s}{\partial h_i^q}=\frac1{|q|}\frac{\partial\cos(h_i^q,h_{j^*(i)}^d)}{\partial h_i^q},\qquad
+\frac{\partial s}{\partial h_j^d}=\frac1{|q|}\sum_{i:j^*(i)=j}\frac{\partial\cos(h_i^q,h_j^d)}{\partial h_j^d}.\tag{17}\]</div>
+<p>Una fila de referencia no seleccionada puede recibir gradiente cero; cada token
+consulta sí tiene un mejor emparejamiento, aunque su derivada concreta pueda
+anularse. No sería correcto generalizar que “la mayoría de tokens no recibe
+gradiente” a ambos lados de cualquier implementación. Esta es una comprobación
+matemática propia, acompañada por un caso de autograd.</p>
+<p>En el estudio de 2026 se enmascara también puntuación en una de las recetas.
+Copiar esa decisión sin prueba sería arriesgado para nuestro objetivo: nuestros
+rasgos explícitos consideran informativa la puntuación. La selección de máscaras
+debe ser una ablación, no una propiedad asumida del estilo.</p></section>
+<section id="interpretation"><h2>12. Interpretabilidad: rasgos explícitos, probing y diccionarios dispersos</h2><p>Conviene distinguir tres preguntas: si una señal puede recuperarse de la
+representación; si el clasificador depende de ella; y si esa dependencia refleja
+una propiedad lingüística estable del autor. Probing, ablación y evaluación de
+transferencia responden a preguntas diferentes.</p>
+<table><thead><tr><th>Procedimiento</th><th>Qué permite observar</th><th>Límite</th></tr></thead><tbody>
+<tr><td>Coeficiente lineal</td><td>Contribución bajo una escala y representación fijadas.</td><td>Correlaciones y redundancia impiden leerlo como causa aislada.</td></tr>
+<tr><td>Ejemplos de alta activación</td><td>Fragmentos a los que responde un filtro.</td><td>Selección retrospectiva; varios patrones pueden activar el mismo filtro.</td></tr>
+<tr><td>Probe de rasgo</td><td>Información accesible para otro predictor.</td><td>No prueba uso por el clasificador original.</td></tr>
+<tr><td>Ablación de activaciones</td><td>Dependencia de la decisión respecto a una intervención interna.</td><td>La intervención puede sacar al modelo de su distribución normal.</td></tr>
+<tr><td>Pruebas cruzando contenido</td><td>Estabilidad bajo una intervención externa definida.</td><td>La transformación puede cambiar también estilo o naturalidad.</td></tr>
+</tbody></table>
+<p>LISA es una vía para supervisar atributos con nombres. Otra, más exploratoria,
+es aprender un diccionario disperso sobre activaciones. Un objetivo ilustrativo
+de autoencoder disperso es:</p>
+<div class="equation">\[\mathcal L_{\rm SAE}=\|h-Dz\|_2^2+\lambda\|z\|_1,\qquad z=\operatorname{ReLU}(Eh+b).\tag{18}\]</div>
+<p>Se requieren restricciones o normalización del diccionario para evitar que
+escalar \(D\) y \(z\) reduzca artificialmente la penalización. El artículo de
+autoencoders dispersos estudia interpretabilidad de activaciones; no identifica
+por sí solo estilos de nuestros autores. <a class="cite" href="#ref-lisa">[24]</a> <a class="cite" href="#ref-sae">[34]</a></p>
+<p>Un diccionario puede capturar idioma, tema, longitud, palabras y formato, además
+de construcción. Para llamar estilístico a un factor habría que evaluar ejemplos
+fuera de entrenamiento, controles de contenido y estabilidad. En este proyecto
+lo situaría como herramienta de análisis posterior, por detrás de los controles
+léxicos y de la comparación de scorers.</p></section>
+<section id="llms"><h2>13. Evidencia específica de LLMs y límites de las huellas</h2><h3>Estilo del generador bajo condiciones</h3>
+<p>La tarea, el mensaje de sistema, longitud, razonamiento y decodificación pueden
+modificar la superficie del texto. RAID documenta sensibilidad de detectores a
+cambios de dominio, muestreo y ataques. Es evidencia de detección que motiva
+robustez, no una evaluación de atribución de nuestras 18 clases. <a class="cite" href="#ref-raid">[39]</a></p>
+<p>Un preprint de 2025 clasifica cuatro familias mediante la unanimidad de tres
+clasificadores y reporta alta precisión sobre predicciones aceptadas. Para leer
+ese resultado hay que conocer la fracción aceptada: abstenerse en casos difíciles
+no es lo mismo que producir una etiqueta para todos los ejemplos. Además,
+reconocer una familia es distinto de distinguir versiones cercanas de esa familia.
+<a class="cite" href="#ref-fingerprints">[41]</a></p>
+<h3>Rangos, entropías y transiciones bajo un evaluador</h3>
+<p>GLTR, DetectGPT, Fast-DetectGPT y Binoculars explotan distintas señales
+probabilísticas. Sus accesos y objetivos varían. Log-probabilidad bajo un modelo
+de referencia no equivale a la probabilidad que tuvo el token para el generador
+original. Un buen detector humano/IA no proporciona automáticamente un score
+comparativo entre los 18 modelos. <a class="cite" href="#ref-gltr">[35]</a> <a class="cite" href="#ref-detectgpt">[36]</a> <a class="cite" href="#ref-fastdetect">[37]</a> <a class="cite" href="#ref-binoculars">[38]</a></p>
+<p>TRACE representa transiciones de rangos o entropías calculados por otro modelo.
+GhostWriteBench estudia libros de decenas de miles de palabras. El apéndice de
+longitud informa convergencia alrededor de 10.000 tokens para una variante y
+50.000 para otra; no valida el método con párrafos de cien palabras. Una versión
+de pocos bins y fuerte suavizado sería una nueva hipótesis para textos cortos.
+<a class="cite" href="#ref-trace">[42]</a></p>
+<h3>Detectabilidad y autenticidad</h3>
+<p>El preprint ForgePrint estudia reescritura dirigida que desplaza atribuciones
+hacia una fuente objetivo. Por tanto, un texto compatible con un perfil no es
+prueba definitiva de que se generó con ese modelo. Esta limitación es relevante
+para auditar datos sintéticos o sustitutos: el autor real y las condiciones de
+generación siguen siendo la procedencia, aunque un clasificador prefiera otra clase.
+<a class="cite" href="#ref-forge">[43]</a></p>
+<h3>Lo que faltaría comprobar en el concurso</h3>
+<p>Se necesitan controles con prompts nuevos, longitudes comparables y modelos de
+la identidad correcta. Las etiquetas de procedencia del proyecto distinguen
+generador, clase objetivo y estado de identidad. El razonamiento solicitado debe
+separarse del observado. Un texto de un sustituto o una paráfrasis producida por
+otro generador no se convierte en una respuesta auténtica del modelo objetivo.</p>
+<p>Esta revisión no propone reenviar peticiones de resultado incierto ni modifica
+el supervisor de augmentation. El documento no incorpora sus nuevas filas a
+ningún ensayo evaluado.</p></section>
+<section id="evaluation"><h2>14. Protocolo para que una mejora sea interpretable</h2><h3>Separación por prompt y selección interior</h3>
+<p>Las respuestas al mismo prompt comparten contenido. Una división aleatoria de
+filas puede dejar esa señal a ambos lados. El grupo reservado también debe excluir
+todos sus derivados si se usa augmentation. Guardar solo IDs nuevos de generación
+no elimina esa dependencia.</p>
+<p>Vocabularios, escalas, SVD, centros y umbrales se ajustan dentro de entrenamiento.
+Calcular embeddings de un encoder congelado sobre los textos completos no ajusta
+esas estadísticas. La selección de hiperparámetros requiere su propio desarrollo;
+elegir una época por la mejor BA convierte esa reserva en selección.</p>
+<h3>Métrica y efecto</h3>
+<div class="equation">\[R_a=\frac{\operatorname{TP}_a}{n_a},\qquad \operatorname{BA}=\frac1{18}\sum_{a=1}^{18}R_a,\qquad
+\Delta=\operatorname{BA}_{\rm variante}-\operatorname{BA}_{\rm control}.\tag{19}\]</div>
+<p>La diferencia se presenta en puntos porcentuales. Contar cuántos autores
+mejoran no basta: \(\Delta\) depende de las magnitudes de sus cambios. En una
+reserva con 30 textos por autor, un error cambia su recall en 3,33 puntos.
+Promediar tres semillas sobre esas filas no crea 90 textos independientes.</p>
+<p>Se debe informar si la medida es BA OOF concatenada, media de BA por fold,
+media de BA entre semillas o BA del ensemble de probabilidades. En general,
+no son la misma función:</p>
+<div class="equation">\[\operatorname{BA}\!\left(y,\arg\max_c\frac1S\sum_s p_{s,c}\right)\ne
+\frac1S\sum_s\operatorname{BA}\!\left(y,\arg\max_c p_{s,c}\right).\tag{20}\]</div>
+<h3>Incertidumbre y varias ideas exploradas</h3>
+<p>El bootstrap pareado debe remuestrear prompts enteros con las mismas
+predicciones del control y variante. Sus percentiles forman un intervalo
+condicional a esos modelos. No incluyen automáticamente repetición de
+entrenamiento, selección histórica ni cambio del test.</p>
+<div class="equation">\[I_{.95}=[Q_{.025}(\Delta^*),Q_{.975}(\Delta^*)].\tag{21}\]</div>
+<p>Una única semilla y un componente no demuestran mejora del ensemble. Probar
+muchas ideas sobre la misma reserva incrementa la selección retrospectiva.
+La validación cruzada actual tampoco borra que el corpus ya influyó en decisiones
+anteriores. Conviene fijar la receta antes de confirmar en nuevos prompts.</p>
+<h3>Diagnósticos adicionales</h3>
+<p>Además de BA y recall: confusiones dentro de familia, comportamiento por longitud,
+truncación, estabilidad de features, coste y calibración. Las probabilidades
+softmax no son confianza calibrada; temperature scaling u otros ajustes usan
+desarrollo separado. Para sistemas con rechazo se informa rendimiento y cobertura,
+no solo precisión entre los aceptados. <a class="cite" href="#ref-calibration">[44]</a></p></section>
+<section id="project"><h2>15. Qué sabemos por nuestros seis experimentos</h2><p>Los valores siguientes se leen de las ejecuciones guardadas; esta investigación
+no reentrena modelos. Los dos grupos de protocolo se mantienen separados.
+Todos los ensayos usan originales y no incorporan la colección de augmentation
+que sigue generándose.</p>
+<h3>15.1. Reserva histórica de 540 textos</h3><table><thead><tr><th>Experimento</th><th>Control</th><th>Variante</th><th>Δ e intervalo 95%, puntos</th></tr></thead><tbody><tr><td>CNN / promedio</td><td>Promedio de tokens<br>27,59 %</td><td>CNN<br>23,52 %</td><td>-4,07<br>[-7,59; -0,74]</td></tr><tr><td>Estilometría + TF-IDF</td><td>TF-IDF<br>27,96 %</td><td>TF-IDF + estilo<br>31,11 %</td><td>+3,15<br>[+0,00; +6,48]</td></tr><tr><td>Tripletas / CE</td><td>CE<br>23,40 %</td><td>CE + tripletas<br>23,77 %</td><td>+0,37<br>[-0,99; +1,67]</td></tr><tr><td>CNN + Transformer</td><td>CNN alineada<br>20,86 %</td><td>CNN + Transformer<br>22,96 %</td><td>+2,10<br>[+0,19; +3,95]</td></tr></tbody></table><p>Las CNN iniciales usan una semilla; tripletas y CNN–Transformer usan tres y su medida principal promedia BA por semilla. La estilometría tiene selección del peso en desarrollo. La reserva ya se había observado en el historial del proyecto.</p><h3>15.2. Cinco folds exteriores y selección interior</h3><table><thead><tr><th>Experimento</th><th>Control</th><th>Variante</th><th>Δ e intervalo 95%, puntos</th></tr></thead><tbody><tr><td>StyleDistance / RoBERTa</td><td>RoBERTa + lineal<br>33,00 %</td><td>StyleDistance + lineal<br>30,23 %</td><td>-2,78<br>[-4,52; -0,96]</td></tr><tr><td>Subespacio de prompt</td><td>RoBERTa + lineal<br>33,00 %</td><td>Proyección elegida<br>32,82 %</td><td>-0,19<br>[-1,08; +0,70]</td></tr></tbody></table><p>Se calcula BA sobre una predicción exterior por cada original. No es la misma comparación que la reserva de 540 textos. Estos datos tampoco son un test externo que nunca haya intervenido en la investigación.</p><figure class="effect-figure"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="728.423049pt" height="505.19952pt" viewBox="0 0 728.423049 505.19952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-07T23:21:36.784524</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 505.19952 
+L 728.423049 505.19952 
+L 728.423049 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 140.375 307.588322 
+L 661.670352 307.588322 
+L 661.670352 48.075949 
+L 140.375 48.075949 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 163.32511 307.588322 
+L 163.32511 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m0bd015b6db" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0bd015b6db" x="163.32511" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 228.896852 307.588322 
+L 228.896852 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="228.896852" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 294.468595 307.588322 
+L 294.468595 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="294.468595" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 360.040337 307.588322 
+L 360.040337 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="360.040337" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 425.61208 307.588322 
+L 425.61208 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="425.61208" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 491.183822 307.588322 
+L 491.183822 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="491.183822" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 556.755564 307.588322 
+L 556.755564 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="556.755564" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 622.327307 307.588322 
+L 622.327307 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="622.327307" y="307.588322" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17"/>
+     <g id="text_1">
+      <!-- CNN / promedio -->
+      <g transform="translate(49.2125 63.671184) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-43" d="M 4122 4306 
+L 4122 3641 
+Q 3803 3938 3442 4084 
+Q 3081 4231 2675 4231 
+Q 1875 4231 1450 3742 
+Q 1025 3253 1025 2328 
+Q 1025 1406 1450 917 
+Q 1875 428 2675 428 
+Q 3081 428 3442 575 
+Q 3803 722 4122 1019 
+L 4122 359 
+Q 3791 134 3420 21 
+Q 3050 -91 2638 -91 
+Q 1578 -91 968 557 
+Q 359 1206 359 2328 
+Q 359 3453 968 4101 
+Q 1578 4750 2638 4750 
+Q 3056 4750 3426 4639 
+Q 3797 4528 4122 4306 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-4e" d="M 628 4666 
+L 1478 4666 
+L 3547 763 
+L 3547 4666 
+L 4159 4666 
+L 4159 0 
+L 3309 0 
+L 1241 3903 
+L 1241 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-20" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-2f" d="M 1625 4666 
+L 2156 4666 
+L 531 -594 
+L 0 -594 
+L 1625 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-70" d="M 1159 525 
+L 1159 -1331 
+L 581 -1331 
+L 581 3500 
+L 1159 3500 
+L 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+z
+M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-72" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-6f" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-6d" d="M 3328 2828 
+Q 3544 3216 3844 3400 
+Q 4144 3584 4550 3584 
+Q 5097 3584 5394 3201 
+Q 5691 2819 5691 2113 
+L 5691 0 
+L 5113 0 
+L 5113 2094 
+Q 5113 2597 4934 2840 
+Q 4756 3084 4391 3084 
+Q 3944 3084 3684 2787 
+Q 3425 2491 3425 1978 
+L 3425 0 
+L 2847 0 
+L 2847 2094 
+Q 2847 2600 2669 2842 
+Q 2491 3084 2119 3084 
+Q 1678 3084 1418 2786 
+Q 1159 2488 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1356 3278 1631 3431 
+Q 1906 3584 2284 3584 
+Q 2666 3584 2933 3390 
+Q 3200 3197 3328 2828 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-65" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-64" d="M 2906 2969 
+L 2906 4863 
+L 3481 4863 
+L 3481 0 
+L 2906 0 
+L 2906 525 
+Q 2725 213 2448 61 
+Q 2172 -91 1784 -91 
+Q 1150 -91 751 415 
+Q 353 922 353 1747 
+Q 353 2572 751 3078 
+Q 1150 3584 1784 3584 
+Q 2172 3584 2448 3432 
+Q 2725 3281 2906 2969 
+z
+M 947 1747 
+Q 947 1113 1208 752 
+Q 1469 391 1925 391 
+Q 2381 391 2643 752 
+Q 2906 1113 2906 1747 
+Q 2906 2381 2643 2742 
+Q 2381 3103 1925 3103 
+Q 1469 3103 1208 2742 
+Q 947 2381 947 1747 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-69" d="M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 603 4863 
+L 1178 4863 
+L 1178 4134 
+L 603 4134 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-43"/>
+       <use xlink:href="#DejaVuSans-4e" transform="translate(69.824219 0)"/>
+       <use xlink:href="#DejaVuSans-4e" transform="translate(144.628906 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(219.433594 0)"/>
+       <use xlink:href="#DejaVuSans-2f" transform="translate(251.220703 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(284.912109 0)"/>
+       <use xlink:href="#DejaVuSans-70" transform="translate(316.699219 0)"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(380.175781 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(419.039062 0)"/>
+       <use xlink:href="#DejaVuSans-6d" transform="translate(480.220703 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(577.632812 0)"/>
+       <use xlink:href="#DejaVuSans-64" transform="translate(639.15625 0)"/>
+       <use xlink:href="#DejaVuSans-69" transform="translate(702.632812 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(730.416016 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_18"/>
+     <g id="text_2">
+      <!-- Estilometría + TF-IDF -->
+      <g transform="translate(21.815625 142.311298) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-45" d="M 628 4666 
+L 3578 4666 
+L 3578 4134 
+L 1259 4134 
+L 1259 2753 
+L 3481 2753 
+L 3481 2222 
+L 1259 2222 
+L 1259 531 
+L 3634 531 
+L 3634 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-73" d="M 2834 3397 
+L 2834 2853 
+Q 2591 2978 2328 3040 
+Q 2066 3103 1784 3103 
+Q 1356 3103 1142 2972 
+Q 928 2841 928 2578 
+Q 928 2378 1081 2264 
+Q 1234 2150 1697 2047 
+L 1894 2003 
+Q 2506 1872 2764 1633 
+Q 3022 1394 3022 966 
+Q 3022 478 2636 193 
+Q 2250 -91 1575 -91 
+Q 1294 -91 989 -36 
+Q 684 19 347 128 
+L 347 722 
+Q 666 556 975 473 
+Q 1284 391 1588 391 
+Q 1994 391 2212 530 
+Q 2431 669 2431 922 
+Q 2431 1156 2273 1281 
+Q 2116 1406 1581 1522 
+L 1381 1569 
+Q 847 1681 609 1914 
+Q 372 2147 372 2553 
+Q 372 3047 722 3315 
+Q 1072 3584 1716 3584 
+Q 2034 3584 2315 3537 
+Q 2597 3491 2834 3397 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-74" d="M 1172 4494 
+L 1172 3500 
+L 2356 3500 
+L 2356 3053 
+L 1172 3053 
+L 1172 1153 
+Q 1172 725 1289 603 
+Q 1406 481 1766 481 
+L 2356 481 
+L 2356 0 
+L 1766 0 
+Q 1100 0 847 248 
+Q 594 497 594 1153 
+L 594 3053 
+L 172 3053 
+L 172 3500 
+L 594 3500 
+L 594 4494 
+L 1172 4494 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-6c" d="M 603 4863 
+L 1178 4863 
+L 1178 0 
+L 603 0 
+L 603 4863 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-ed" d="M 1322 5119 
+L 1944 5119 
+L 926 3944 
+L 447 3944 
+L 1322 5119 
+z
+M 603 3500 
+L 1178 3500 
+L 1178 0 
+L 603 0 
+L 603 3500 
+z
+M 891 3584 
+L 891 3584 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-61" d="M 2194 1759 
+Q 1497 1759 1228 1600 
+Q 959 1441 959 1056 
+Q 959 750 1161 570 
+Q 1363 391 1709 391 
+Q 2188 391 2477 730 
+Q 2766 1069 2766 1631 
+L 2766 1759 
+L 2194 1759 
+z
+M 3341 1997 
+L 3341 0 
+L 2766 0 
+L 2766 531 
+Q 2569 213 2275 61 
+Q 1981 -91 1556 -91 
+Q 1019 -91 701 211 
+Q 384 513 384 1019 
+Q 384 1609 779 1909 
+Q 1175 2209 1959 2209 
+L 2766 2209 
+L 2766 2266 
+Q 2766 2663 2505 2880 
+Q 2244 3097 1772 3097 
+Q 1472 3097 1187 3025 
+Q 903 2953 641 2809 
+L 641 3341 
+Q 956 3463 1253 3523 
+Q 1550 3584 1831 3584 
+Q 2591 3584 2966 3190 
+Q 3341 2797 3341 1997 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-2b" d="M 2944 4013 
+L 2944 2272 
+L 4684 2272 
+L 4684 1741 
+L 2944 1741 
+L 2944 0 
+L 2419 0 
+L 2419 1741 
+L 678 1741 
+L 678 2272 
+L 2419 2272 
+L 2419 4013 
+L 2944 4013 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-54" d="M -19 4666 
+L 3928 4666 
+L 3928 4134 
+L 2272 4134 
+L 2272 0 
+L 1638 0 
+L 1638 4134 
+L -19 4134 
+L -19 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-46" d="M 628 4666 
+L 3309 4666 
+L 3309 4134 
+L 1259 4134 
+L 1259 2759 
+L 3109 2759 
+L 3109 2228 
+L 1259 2228 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-2d" d="M 313 2009 
+L 1997 2009 
+L 1997 1497 
+L 313 1497 
+L 313 2009 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-49" d="M 628 4666 
+L 1259 4666 
+L 1259 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-44" d="M 1259 4147 
+L 1259 519 
+L 2022 519 
+Q 2988 519 3436 956 
+Q 3884 1394 3884 2338 
+Q 3884 3275 3436 3711 
+Q 2988 4147 2022 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 1925 4666 
+Q 3281 4666 3915 4102 
+Q 4550 3538 4550 2338 
+Q 4550 1131 3912 565 
+Q 3275 0 1925 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-45"/>
+       <use xlink:href="#DejaVuSans-73" transform="translate(63.183594 0)"/>
+       <use xlink:href="#DejaVuSans-74" transform="translate(115.283203 0)"/>
+       <use xlink:href="#DejaVuSans-69" transform="translate(154.492188 0)"/>
+       <use xlink:href="#DejaVuSans-6c" transform="translate(182.275391 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(210.058594 0)"/>
+       <use xlink:href="#DejaVuSans-6d" transform="translate(271.240234 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(368.652344 0)"/>
+       <use xlink:href="#DejaVuSans-74" transform="translate(430.175781 0)"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(469.384766 0)"/>
+       <use xlink:href="#DejaVuSans-ed" transform="translate(510.498047 0)"/>
+       <use xlink:href="#DejaVuSans-61" transform="translate(538.28125 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(599.560547 0)"/>
+       <use xlink:href="#DejaVuSans-2b" transform="translate(631.347656 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(715.136719 0)"/>
+       <use xlink:href="#DejaVuSans-54" transform="translate(746.923828 0)"/>
+       <use xlink:href="#DejaVuSans-46" transform="translate(808.007812 0)"/>
+       <use xlink:href="#DejaVuSans-2d" transform="translate(865.527344 0)"/>
+       <use xlink:href="#DejaVuSans-49" transform="translate(901.611328 0)"/>
+       <use xlink:href="#DejaVuSans-44" transform="translate(931.103516 0)"/>
+       <use xlink:href="#DejaVuSans-46" transform="translate(1008.105469 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_19"/>
+     <g id="text_3">
+      <!-- Tripletas / CE -->
+      <g transform="translate(63.289062 220.951411) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-54"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(46.333984 0)"/>
+       <use xlink:href="#DejaVuSans-69" transform="translate(87.447266 0)"/>
+       <use xlink:href="#DejaVuSans-70" transform="translate(115.230469 0)"/>
+       <use xlink:href="#DejaVuSans-6c" transform="translate(178.707031 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(206.490234 0)"/>
+       <use xlink:href="#DejaVuSans-74" transform="translate(268.013672 0)"/>
+       <use xlink:href="#DejaVuSans-61" transform="translate(307.222656 0)"/>
+       <use xlink:href="#DejaVuSans-73" transform="translate(368.501953 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(420.601562 0)"/>
+       <use xlink:href="#DejaVuSans-2f" transform="translate(452.388672 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(486.080078 0)"/>
+       <use xlink:href="#DejaVuSans-43" transform="translate(517.867188 0)"/>
+       <use xlink:href="#DejaVuSans-45" transform="translate(587.691406 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_20"/>
+     <g id="text_4">
+      <!-- CNN + Transformer -->
+      <g transform="translate(31.695312 299.591524) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-6e" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-66" d="M 2375 4863 
+L 2375 4384 
+L 1825 4384 
+Q 1516 4384 1395 4259 
+Q 1275 4134 1275 3809 
+L 1275 3500 
+L 2222 3500 
+L 2222 3053 
+L 1275 3053 
+L 1275 0 
+L 697 0 
+L 697 3053 
+L 147 3053 
+L 147 3500 
+L 697 3500 
+L 697 3744 
+Q 697 4328 969 4595 
+Q 1241 4863 1831 4863 
+L 2375 4863 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-43"/>
+       <use xlink:href="#DejaVuSans-4e" transform="translate(69.824219 0)"/>
+       <use xlink:href="#DejaVuSans-4e" transform="translate(144.628906 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(219.433594 0)"/>
+       <use xlink:href="#DejaVuSans-2b" transform="translate(251.220703 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(335.009766 0)"/>
+       <use xlink:href="#DejaVuSans-54" transform="translate(366.796875 0)"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(413.130859 0)"/>
+       <use xlink:href="#DejaVuSans-61" transform="translate(454.244141 0)"/>
+       <use xlink:href="#DejaVuSans-6e" transform="translate(515.523438 0)"/>
+       <use xlink:href="#DejaVuSans-73" transform="translate(578.902344 0)"/>
+       <use xlink:href="#DejaVuSans-66" transform="translate(631.001953 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(666.207031 0)"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(727.388672 0)"/>
+       <use xlink:href="#DejaVuSans-6d" transform="translate(766.751953 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(864.164062 0)"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(925.6875 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 176.682317 59.871966 
+L 401.478035 59.871966 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #174f74; stroke-width: 2"/>
+   </g>
+   <g id="line2d_21">
+    <defs>
+     <path id="maf69515c09" d="M 0 5 
+L 0 -5 
+" style="stroke: #174f74"/>
+    </defs>
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="176.682317" y="59.871966" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="401.478035" y="59.871966" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 425.61208 138.512079 
+L 638.113097 138.512079 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #174f74; stroke-width: 2"/>
+   </g>
+   <g id="line2d_23">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="425.61208" y="138.512079" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="638.113097" y="138.512079" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 393.230972 217.152192 
+L 480.255198 217.152192 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #174f74; stroke-width: 2"/>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="393.230972" y="217.152192" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="480.255198" y="217.152192" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 431.683537 295.792305 
+L 555.136509 295.792305 
+" clip-path="url(#p83494da275)" style="fill: none; stroke: #174f74; stroke-width: 2"/>
+   </g>
+   <g id="line2d_27">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="431.683537" y="295.792305" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_28">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#maf69515c09" x="555.136509" y="295.792305" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <path d="M 425.61208 307.588322 
+L 425.61208 48.075949 
+" clip-path="url(#p83494da275)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #7a8791"/>
+   </g>
+   <g id="line2d_30">
+    <defs>
+     <path id="mbaf1fe84d4" d="M 0 3 
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132 
+C 2.683901 1.55874 3 0.795609 3 0 
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132 
+C 1.55874 -2.683901 0.795609 -3 0 -3 
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132 
+C -2.683901 -1.55874 -3 -0.795609 -3 0 
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132 
+C -1.55874 2.683901 -0.795609 3 0 3 
+z
+" style="stroke: #174f74"/>
+    </defs>
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#mbaf1fe84d4" x="292.040012" y="59.871966" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_31">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#mbaf1fe84d4" x="528.826859" y="138.512079" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_32">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#mbaf1fe84d4" x="437.754995" y="217.152192" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_33">
+    <g clip-path="url(#p83494da275)">
+     <use xlink:href="#mbaf1fe84d4" x="494.421933" y="295.792305" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 140.375 307.588322 
+L 661.670352 307.588322 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <!-- -4.07 pp -->
+    <g style="fill: #172331" transform="translate(674.702736 62.631341) scale(0.1 -0.1)">
+     <defs>
+      <path id="DejaVuSans-34" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-2e" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-30" d="M 2034 4250 
+Q 1547 4250 1301 3770 
+Q 1056 3291 1056 2328 
+Q 1056 1369 1301 889 
+Q 1547 409 2034 409 
+Q 2525 409 2770 889 
+Q 3016 1369 3016 2328 
+Q 3016 3291 2770 3770 
+Q 2525 4250 2034 4250 
+z
+M 2034 4750 
+Q 2819 4750 3233 4129 
+Q 3647 3509 3647 2328 
+Q 3647 1150 3233 529 
+Q 2819 -91 2034 -91 
+Q 1250 -91 836 529 
+Q 422 1150 422 2328 
+Q 422 3509 836 4129 
+Q 1250 4750 2034 4750 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-37" d="M 525 4666 
+L 3525 4666 
+L 3525 4397 
+L 1831 0 
+L 1172 0 
+L 2766 4134 
+L 525 4134 
+L 525 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-2d"/>
+     <use xlink:href="#DejaVuSans-34" transform="translate(36.083984 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(99.707031 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(131.494141 0)"/>
+     <use xlink:href="#DejaVuSans-37" transform="translate(195.117188 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(258.740234 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(290.527344 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(354.003906 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- +3.15 pp -->
+    <g style="fill: #172331" transform="translate(674.702736 141.271454) scale(0.1 -0.1)">
+     <defs>
+      <path id="DejaVuSans-33" d="M 2597 2516 
+Q 3050 2419 3304 2112 
+Q 3559 1806 3559 1356 
+Q 3559 666 3084 287 
+Q 2609 -91 1734 -91 
+Q 1441 -91 1130 -33 
+Q 819 25 488 141 
+L 488 750 
+Q 750 597 1062 519 
+Q 1375 441 1716 441 
+Q 2309 441 2620 675 
+Q 2931 909 2931 1356 
+Q 2931 1769 2642 2001 
+Q 2353 2234 1838 2234 
+L 1294 2234 
+L 1294 2753 
+L 1863 2753 
+Q 2328 2753 2575 2939 
+Q 2822 3125 2822 3475 
+Q 2822 3834 2567 4026 
+Q 2313 4219 1838 4219 
+Q 1578 4219 1281 4162 
+Q 984 4106 628 3988 
+L 628 4550 
+Q 988 4650 1302 4700 
+Q 1616 4750 1894 4750 
+Q 2613 4750 3031 4423 
+Q 3450 4097 3450 3541 
+Q 3450 3153 3228 2886 
+Q 3006 2619 2597 2516 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-31" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-35" d="M 691 4666 
+L 3169 4666 
+L 3169 4134 
+L 1269 4134 
+L 1269 2991 
+Q 1406 3038 1543 3061 
+Q 1681 3084 1819 3084 
+Q 2600 3084 3056 2656 
+Q 3513 2228 3513 1497 
+Q 3513 744 3044 326 
+Q 2575 -91 1722 -91 
+Q 1428 -91 1123 -41 
+Q 819 9 494 109 
+L 494 744 
+Q 775 591 1075 516 
+Q 1375 441 1709 441 
+Q 2250 441 2565 725 
+Q 2881 1009 2881 1497 
+Q 2881 1984 2565 2268 
+Q 2250 2553 1709 2553 
+Q 1456 2553 1204 2497 
+Q 953 2441 691 2322 
+L 691 4666 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-2b"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(83.789062 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(147.412109 0)"/>
+     <use xlink:href="#DejaVuSans-31" transform="translate(179.199219 0)"/>
+     <use xlink:href="#DejaVuSans-35" transform="translate(242.822266 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(306.445312 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(338.232422 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(401.708984 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- +0.37 pp -->
+    <g style="fill: #172331" transform="translate(674.702736 219.911567) scale(0.1 -0.1)">
+     <use xlink:href="#DejaVuSans-2b"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(83.789062 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(147.412109 0)"/>
+     <use xlink:href="#DejaVuSans-33" transform="translate(179.199219 0)"/>
+     <use xlink:href="#DejaVuSans-37" transform="translate(242.822266 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(306.445312 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(338.232422 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(401.708984 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- +2.10 pp -->
+    <g style="fill: #172331" transform="translate(674.702736 298.55168) scale(0.1 -0.1)">
+     <defs>
+      <path id="DejaVuSans-32" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-2b"/>
+     <use xlink:href="#DejaVuSans-32" transform="translate(83.789062 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(147.412109 0)"/>
+     <use xlink:href="#DejaVuSans-31" transform="translate(179.199219 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(242.822266 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(306.445312 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(338.232422 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(401.708984 0)"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <!-- Reserva histórica: 540 textos, selección en desarrollo -->
+    <g transform="translate(140.375 36.075949) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-52" d="M 2841 2188 
+Q 3044 2119 3236 1894 
+Q 3428 1669 3622 1275 
+L 4263 0 
+L 3584 0 
+L 2988 1197 
+Q 2756 1666 2539 1819 
+Q 2322 1972 1947 1972 
+L 1259 1972 
+L 1259 0 
+L 628 0 
+L 628 4666 
+L 2053 4666 
+Q 2853 4666 3247 4331 
+Q 3641 3997 3641 3322 
+Q 3641 2881 3436 2590 
+Q 3231 2300 2841 2188 
+z
+M 1259 4147 
+L 1259 2491 
+L 2053 2491 
+Q 2509 2491 2742 2702 
+Q 2975 2913 2975 3322 
+Q 2975 3731 2742 3939 
+Q 2509 4147 2053 4147 
+L 1259 4147 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-76" d="M 191 3500 
+L 800 3500 
+L 1894 563 
+L 2988 3500 
+L 3597 3500 
+L 2284 0 
+L 1503 0 
+L 191 3500 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-68" d="M 3513 2113 
+L 3513 0 
+L 2938 0 
+L 2938 2094 
+Q 2938 2591 2744 2837 
+Q 2550 3084 2163 3084 
+Q 1697 3084 1428 2787 
+Q 1159 2491 1159 1978 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2956 
+Q 1366 3272 1645 3428 
+Q 1925 3584 2291 3584 
+Q 2894 3584 3203 3211 
+Q 3513 2838 3513 2113 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-f3" d="M 1959 3097 
+Q 1497 3097 1228 2736 
+Q 959 2375 959 1747 
+Q 959 1119 1226 758 
+Q 1494 397 1959 397 
+Q 2419 397 2687 759 
+Q 2956 1122 2956 1747 
+Q 2956 2369 2687 2733 
+Q 2419 3097 1959 3097 
+z
+M 1959 3584 
+Q 2709 3584 3137 3096 
+Q 3566 2609 3566 1747 
+Q 3566 888 3137 398 
+Q 2709 -91 1959 -91 
+Q 1206 -91 779 398 
+Q 353 888 353 1747 
+Q 353 2609 779 3096 
+Q 1206 3584 1959 3584 
+z
+M 2394 5119 
+L 3016 5119 
+L 1998 3944 
+L 1519 3944 
+L 2394 5119 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-63" d="M 3122 3366 
+L 3122 2828 
+Q 2878 2963 2633 3030 
+Q 2388 3097 2138 3097 
+Q 1578 3097 1268 2742 
+Q 959 2388 959 1747 
+Q 959 1106 1268 751 
+Q 1578 397 2138 397 
+Q 2388 397 2633 464 
+Q 2878 531 3122 666 
+L 3122 134 
+Q 2881 22 2623 -34 
+Q 2366 -91 2075 -91 
+Q 1284 -91 818 406 
+Q 353 903 353 1747 
+Q 353 2603 823 3093 
+Q 1294 3584 2113 3584 
+Q 2378 3584 2631 3529 
+Q 2884 3475 3122 3366 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-3a" d="M 750 794 
+L 1409 794 
+L 1409 0 
+L 750 0 
+L 750 794 
+z
+M 750 3309 
+L 1409 3309 
+L 1409 2516 
+L 750 2516 
+L 750 3309 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-78" d="M 3513 3500 
+L 2247 1797 
+L 3578 0 
+L 2900 0 
+L 1881 1375 
+L 863 0 
+L 184 0 
+L 1544 1831 
+L 300 3500 
+L 978 3500 
+L 1906 2253 
+L 2834 3500 
+L 3513 3500 
+z
+" transform="scale(0.015625)"/>
+      <path id="DejaVuSans-2c" d="M 750 794 
+L 1409 794 
+L 1409 256 
+L 897 -744 
+L 494 -744 
+L 750 256 
+L 750 794 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-52"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(64.982422 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(126.505859 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(178.605469 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(240.128906 0)"/>
+     <use xlink:href="#DejaVuSans-76" transform="translate(281.242188 0)"/>
+     <use xlink:href="#DejaVuSans-61" transform="translate(340.421875 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(401.701172 0)"/>
+     <use xlink:href="#DejaVuSans-68" transform="translate(433.488281 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(496.867188 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(524.650391 0)"/>
+     <use xlink:href="#DejaVuSans-74" transform="translate(576.75 0)"/>
+     <use xlink:href="#DejaVuSans-f3" transform="translate(615.958984 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(677.140625 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(718.253906 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(746.037109 0)"/>
+     <use xlink:href="#DejaVuSans-61" transform="translate(801.017578 0)"/>
+     <use xlink:href="#DejaVuSans-3a" transform="translate(862.296875 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(895.988281 0)"/>
+     <use xlink:href="#DejaVuSans-35" transform="translate(927.775391 0)"/>
+     <use xlink:href="#DejaVuSans-34" transform="translate(991.398438 0)"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(1055.021484 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(1118.644531 0)"/>
+     <use xlink:href="#DejaVuSans-74" transform="translate(1150.431641 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(1189.640625 0)"/>
+     <use xlink:href="#DejaVuSans-78" transform="translate(1249.414062 0)"/>
+     <use xlink:href="#DejaVuSans-74" transform="translate(1308.59375 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(1347.802734 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(1408.984375 0)"/>
+     <use xlink:href="#DejaVuSans-2c" transform="translate(1461.083984 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(1492.871094 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(1524.658203 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(1576.757812 0)"/>
+     <use xlink:href="#DejaVuSans-6c" transform="translate(1638.28125 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(1666.064453 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(1727.587891 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(1782.568359 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(1837.548828 0)"/>
+     <use xlink:href="#DejaVuSans-f3" transform="translate(1865.332031 0)"/>
+     <use xlink:href="#DejaVuSans-6e" transform="translate(1926.513672 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(1989.892578 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(2021.679688 0)"/>
+     <use xlink:href="#DejaVuSans-6e" transform="translate(2083.203125 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(2146.582031 0)"/>
+     <use xlink:href="#DejaVuSans-64" transform="translate(2178.369141 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(2241.845703 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(2303.369141 0)"/>
+     <use xlink:href="#DejaVuSans-61" transform="translate(2355.46875 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(2416.748047 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(2456.111328 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(2494.974609 0)"/>
+     <use xlink:href="#DejaVuSans-6c" transform="translate(2556.15625 0)"/>
+     <use xlink:href="#DejaVuSans-6c" transform="translate(2583.939453 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(2611.722656 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 140.375 467.64327 
+L 661.670352 467.64327 
+L 661.670352 337.887083 
+L 140.375 337.887083 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_9">
+     <g id="line2d_34">
+      <path d="M 163.32511 467.64327 
+L 163.32511 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="163.32511" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- −8 -->
+      <g transform="translate(155.954016 482.241707) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-2212" d="M 678 2272 
+L 4684 2272 
+L 4684 1741 
+L 678 1741 
+L 678 2272 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-38" d="M 2034 2216 
+Q 1584 2216 1326 1975 
+Q 1069 1734 1069 1313 
+Q 1069 891 1326 650 
+Q 1584 409 2034 409 
+Q 2484 409 2743 651 
+Q 3003 894 3003 1313 
+Q 3003 1734 2745 1975 
+Q 2488 2216 2034 2216 
+z
+M 1403 2484 
+Q 997 2584 770 2862 
+Q 544 3141 544 3541 
+Q 544 4100 942 4425 
+Q 1341 4750 2034 4750 
+Q 2731 4750 3128 4425 
+Q 3525 4100 3525 3541 
+Q 3525 3141 3298 2862 
+Q 3072 2584 2669 2484 
+Q 3125 2378 3379 2068 
+Q 3634 1759 3634 1313 
+Q 3634 634 3220 271 
+Q 2806 -91 2034 -91 
+Q 1263 -91 848 271 
+Q 434 634 434 1313 
+Q 434 1759 690 2068 
+Q 947 2378 1403 2484 
+z
+M 1172 3481 
+Q 1172 3119 1398 2916 
+Q 1625 2713 2034 2713 
+Q 2441 2713 2670 2916 
+Q 2900 3119 2900 3481 
+Q 2900 3844 2670 4047 
+Q 2441 4250 2034 4250 
+Q 1625 4250 1398 4047 
+Q 1172 3844 1172 3481 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-2212"/>
+       <use xlink:href="#DejaVuSans-38" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_36">
+      <path d="M 228.896852 467.64327 
+L 228.896852 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="228.896852" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- −6 -->
+      <g transform="translate(221.525759 482.241707) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-36" d="M 2113 2584 
+Q 1688 2584 1439 2293 
+Q 1191 2003 1191 1497 
+Q 1191 994 1439 701 
+Q 1688 409 2113 409 
+Q 2538 409 2786 701 
+Q 3034 994 3034 1497 
+Q 3034 2003 2786 2293 
+Q 2538 2584 2113 2584 
+z
+M 3366 4563 
+L 3366 3988 
+Q 3128 4100 2886 4159 
+Q 2644 4219 2406 4219 
+Q 1781 4219 1451 3797 
+Q 1122 3375 1075 2522 
+Q 1259 2794 1537 2939 
+Q 1816 3084 2150 3084 
+Q 2853 3084 3261 2657 
+Q 3669 2231 3669 1497 
+Q 3669 778 3244 343 
+Q 2819 -91 2113 -91 
+Q 1303 -91 875 529 
+Q 447 1150 447 2328 
+Q 447 3434 972 4092 
+Q 1497 4750 2381 4750 
+Q 2619 4750 2861 4703 
+Q 3103 4656 3366 4563 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-2212"/>
+       <use xlink:href="#DejaVuSans-36" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_38">
+      <path d="M 294.468595 467.64327 
+L 294.468595 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="294.468595" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <!-- −4 -->
+      <g transform="translate(287.097501 482.241707) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-2212"/>
+       <use xlink:href="#DejaVuSans-34" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_40">
+      <path d="M 360.040337 467.64327 
+L 360.040337 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="360.040337" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <!-- −2 -->
+      <g transform="translate(352.669243 482.241707) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-2212"/>
+       <use xlink:href="#DejaVuSans-32" transform="translate(83.789062 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_42">
+      <path d="M 425.61208 467.64327 
+L 425.61208 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="425.61208" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <!-- 0 -->
+      <g transform="translate(422.43083 482.241707) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-30"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_44">
+      <path d="M 491.183822 467.64327 
+L 491.183822 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="491.183822" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <!-- 2 -->
+      <g transform="translate(488.002572 482.241707) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-32"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_46">
+      <path d="M 556.755564 467.64327 
+L 556.755564 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="556.755564" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <!-- 4 -->
+      <g transform="translate(553.574314 482.241707) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-34"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_48">
+      <path d="M 622.327307 467.64327 
+L 622.327307 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.18; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m0bd015b6db" x="622.327307" y="467.64327" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <!-- 6 -->
+      <g transform="translate(619.146057 482.241707) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-36"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_18">
+     <!-- Diferencia de balanced accuracy: variante − control (puntos porcentuales) -->
+     <g transform="translate(214.123457 495.919832) scale(0.1 -0.1)">
+      <defs>
+       <path id="DejaVuSans-62" d="M 3116 1747 
+Q 3116 2381 2855 2742 
+Q 2594 3103 2138 3103 
+Q 1681 3103 1420 2742 
+Q 1159 2381 1159 1747 
+Q 1159 1113 1420 752 
+Q 1681 391 2138 391 
+Q 2594 391 2855 752 
+Q 3116 1113 3116 1747 
+z
+M 1159 2969 
+Q 1341 3281 1617 3432 
+Q 1894 3584 2278 3584 
+Q 2916 3584 3314 3078 
+Q 3713 2572 3713 1747 
+Q 3713 922 3314 415 
+Q 2916 -91 2278 -91 
+Q 1894 -91 1617 61 
+Q 1341 213 1159 525 
+L 1159 0 
+L 581 0 
+L 581 4863 
+L 1159 4863 
+L 1159 2969 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-75" d="M 544 1381 
+L 544 3500 
+L 1119 3500 
+L 1119 1403 
+Q 1119 906 1312 657 
+Q 1506 409 1894 409 
+Q 2359 409 2629 706 
+Q 2900 1003 2900 1516 
+L 2900 3500 
+L 3475 3500 
+L 3475 0 
+L 2900 0 
+L 2900 538 
+Q 2691 219 2414 64 
+Q 2138 -91 1772 -91 
+Q 1169 -91 856 284 
+Q 544 659 544 1381 
+z
+M 1991 3584 
+L 1991 3584 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-79" d="M 2059 -325 
+Q 1816 -950 1584 -1140 
+Q 1353 -1331 966 -1331 
+L 506 -1331 
+L 506 -850 
+L 844 -850 
+Q 1081 -850 1212 -737 
+Q 1344 -625 1503 -206 
+L 1606 56 
+L 191 3500 
+L 800 3500 
+L 1894 763 
+L 2988 3500 
+L 3597 3500 
+L 2059 -325 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-28" d="M 1984 4856 
+Q 1566 4138 1362 3434 
+Q 1159 2731 1159 2009 
+Q 1159 1288 1364 580 
+Q 1569 -128 1984 -844 
+L 1484 -844 
+Q 1016 -109 783 600 
+Q 550 1309 550 2009 
+Q 550 2706 781 3412 
+Q 1013 4119 1484 4856 
+L 1984 4856 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-29" d="M 513 4856 
+L 1013 4856 
+Q 1481 4119 1714 3412 
+Q 1947 2706 1947 2009 
+Q 1947 1309 1714 600 
+Q 1481 -109 1013 -844 
+L 513 -844 
+Q 928 -128 1133 580 
+Q 1338 1288 1338 2009 
+Q 1338 2731 1133 3434 
+Q 928 4138 513 4856 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#DejaVuSans-44"/>
+      <use xlink:href="#DejaVuSans-69" transform="translate(77.001953 0)"/>
+      <use xlink:href="#DejaVuSans-66" transform="translate(104.785156 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(139.990234 0)"/>
+      <use xlink:href="#DejaVuSans-72" transform="translate(201.513672 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(240.376953 0)"/>
+      <use xlink:href="#DejaVuSans-6e" transform="translate(301.900391 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(365.279297 0)"/>
+      <use xlink:href="#DejaVuSans-69" transform="translate(420.259766 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(448.042969 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(509.322266 0)"/>
+      <use xlink:href="#DejaVuSans-64" transform="translate(541.109375 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(604.585938 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(666.109375 0)"/>
+      <use xlink:href="#DejaVuSans-62" transform="translate(697.896484 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(761.373047 0)"/>
+      <use xlink:href="#DejaVuSans-6c" transform="translate(822.652344 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(850.435547 0)"/>
+      <use xlink:href="#DejaVuSans-6e" transform="translate(911.714844 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(975.09375 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(1030.074219 0)"/>
+      <use xlink:href="#DejaVuSans-64" transform="translate(1091.597656 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(1155.074219 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(1186.861328 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(1248.140625 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(1303.121094 0)"/>
+      <use xlink:href="#DejaVuSans-75" transform="translate(1358.101562 0)"/>
+      <use xlink:href="#DejaVuSans-72" transform="translate(1421.480469 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(1462.59375 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(1523.873047 0)"/>
+      <use xlink:href="#DejaVuSans-79" transform="translate(1578.853516 0)"/>
+      <use xlink:href="#DejaVuSans-3a" transform="translate(1630.783203 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(1664.474609 0)"/>
+      <use xlink:href="#DejaVuSans-76" transform="translate(1696.261719 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(1755.441406 0)"/>
+      <use xlink:href="#DejaVuSans-72" transform="translate(1816.720703 0)"/>
+      <use xlink:href="#DejaVuSans-69" transform="translate(1857.833984 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(1885.617188 0)"/>
+      <use xlink:href="#DejaVuSans-6e" transform="translate(1946.896484 0)"/>
+      <use xlink:href="#DejaVuSans-74" transform="translate(2010.275391 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(2049.484375 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(2111.007812 0)"/>
+      <use xlink:href="#DejaVuSans-2212" transform="translate(2142.794922 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(2226.583984 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(2258.371094 0)"/>
+      <use xlink:href="#DejaVuSans-6f" transform="translate(2313.351562 0)"/>
+      <use xlink:href="#DejaVuSans-6e" transform="translate(2374.533203 0)"/>
+      <use xlink:href="#DejaVuSans-74" transform="translate(2437.912109 0)"/>
+      <use xlink:href="#DejaVuSans-72" transform="translate(2477.121094 0)"/>
+      <use xlink:href="#DejaVuSans-6f" transform="translate(2515.984375 0)"/>
+      <use xlink:href="#DejaVuSans-6c" transform="translate(2577.166016 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(2604.949219 0)"/>
+      <use xlink:href="#DejaVuSans-28" transform="translate(2636.736328 0)"/>
+      <use xlink:href="#DejaVuSans-70" transform="translate(2675.75 0)"/>
+      <use xlink:href="#DejaVuSans-75" transform="translate(2739.226562 0)"/>
+      <use xlink:href="#DejaVuSans-6e" transform="translate(2802.605469 0)"/>
+      <use xlink:href="#DejaVuSans-74" transform="translate(2865.984375 0)"/>
+      <use xlink:href="#DejaVuSans-6f" transform="translate(2905.193359 0)"/>
+      <use xlink:href="#DejaVuSans-73" transform="translate(2966.375 0)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(3018.474609 0)"/>
+      <use xlink:href="#DejaVuSans-70" transform="translate(3050.261719 0)"/>
+      <use xlink:href="#DejaVuSans-6f" transform="translate(3113.738281 0)"/>
+      <use xlink:href="#DejaVuSans-72" transform="translate(3174.919922 0)"/>
+      <use xlink:href="#DejaVuSans-63" transform="translate(3213.783203 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(3268.763672 0)"/>
+      <use xlink:href="#DejaVuSans-6e" transform="translate(3330.287109 0)"/>
+      <use xlink:href="#DejaVuSans-74" transform="translate(3393.666016 0)"/>
+      <use xlink:href="#DejaVuSans-75" transform="translate(3432.875 0)"/>
+      <use xlink:href="#DejaVuSans-61" transform="translate(3496.253906 0)"/>
+      <use xlink:href="#DejaVuSans-6c" transform="translate(3557.533203 0)"/>
+      <use xlink:href="#DejaVuSans-65" transform="translate(3585.316406 0)"/>
+      <use xlink:href="#DejaVuSans-73" transform="translate(3646.839844 0)"/>
+      <use xlink:href="#DejaVuSans-29" transform="translate(3698.939453 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_50"/>
+     <g id="text_19">
+      <!-- StyleDistance / RoBERTa -->
+      <g transform="translate(7.2 347.584311) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-53" d="M 3425 4513 
+L 3425 3897 
+Q 3066 4069 2747 4153 
+Q 2428 4238 2131 4238 
+Q 1616 4238 1336 4038 
+Q 1056 3838 1056 3469 
+Q 1056 3159 1242 3001 
+Q 1428 2844 1947 2747 
+L 2328 2669 
+Q 3034 2534 3370 2195 
+Q 3706 1856 3706 1288 
+Q 3706 609 3251 259 
+Q 2797 -91 1919 -91 
+Q 1588 -91 1214 -16 
+Q 841 59 441 206 
+L 441 856 
+Q 825 641 1194 531 
+Q 1563 422 1919 422 
+Q 2459 422 2753 634 
+Q 3047 847 3047 1241 
+Q 3047 1584 2836 1778 
+Q 2625 1972 2144 2069 
+L 1759 2144 
+Q 1053 2284 737 2584 
+Q 422 2884 422 3419 
+Q 422 4038 858 4394 
+Q 1294 4750 2059 4750 
+Q 2388 4750 2728 4690 
+Q 3069 4631 3425 4513 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-42" d="M 1259 2228 
+L 1259 519 
+L 2272 519 
+Q 2781 519 3026 730 
+Q 3272 941 3272 1375 
+Q 3272 1813 3026 2020 
+Q 2781 2228 2272 2228 
+L 1259 2228 
+z
+M 1259 4147 
+L 1259 2741 
+L 2194 2741 
+Q 2656 2741 2882 2914 
+Q 3109 3088 3109 3444 
+Q 3109 3797 2882 3972 
+Q 2656 4147 2194 4147 
+L 1259 4147 
+z
+M 628 4666 
+L 2241 4666 
+Q 2963 4666 3353 4366 
+Q 3744 4066 3744 3513 
+Q 3744 3084 3544 2831 
+Q 3344 2578 2956 2516 
+Q 3422 2416 3680 2098 
+Q 3938 1781 3938 1306 
+Q 3938 681 3513 340 
+Q 3088 0 2303 0 
+L 628 0 
+L 628 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-53"/>
+       <use xlink:href="#DejaVuSans-74" transform="translate(63.476562 0)"/>
+       <use xlink:href="#DejaVuSans-79" transform="translate(102.685547 0)"/>
+       <use xlink:href="#DejaVuSans-6c" transform="translate(161.865234 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(189.648438 0)"/>
+       <use xlink:href="#DejaVuSans-44" transform="translate(251.171875 0)"/>
+       <use xlink:href="#DejaVuSans-69" transform="translate(328.173828 0)"/>
+       <use xlink:href="#DejaVuSans-73" transform="translate(355.957031 0)"/>
+       <use xlink:href="#DejaVuSans-74" transform="translate(408.056641 0)"/>
+       <use xlink:href="#DejaVuSans-61" transform="translate(447.265625 0)"/>
+       <use xlink:href="#DejaVuSans-6e" transform="translate(508.544922 0)"/>
+       <use xlink:href="#DejaVuSans-63" transform="translate(571.923828 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(626.904297 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(688.427734 0)"/>
+       <use xlink:href="#DejaVuSans-2f" transform="translate(720.214844 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(753.90625 0)"/>
+       <use xlink:href="#DejaVuSans-52" transform="translate(785.693359 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(850.675781 0)"/>
+       <use xlink:href="#DejaVuSans-42" transform="translate(911.857422 0)"/>
+       <use xlink:href="#DejaVuSans-45" transform="translate(980.460938 0)"/>
+       <use xlink:href="#DejaVuSans-52" transform="translate(1043.644531 0)"/>
+       <use xlink:href="#DejaVuSans-54" transform="translate(1105.876953 0)"/>
+       <use xlink:href="#DejaVuSans-61" transform="translate(1150.460938 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_51"/>
+     <g id="text_20">
+      <!-- Subespacio de prompt -->
+      <g transform="translate(15.885937 465.54448) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-53"/>
+       <use xlink:href="#DejaVuSans-75" transform="translate(63.476562 0)"/>
+       <use xlink:href="#DejaVuSans-62" transform="translate(126.855469 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(190.332031 0)"/>
+       <use xlink:href="#DejaVuSans-73" transform="translate(251.855469 0)"/>
+       <use xlink:href="#DejaVuSans-70" transform="translate(303.955078 0)"/>
+       <use xlink:href="#DejaVuSans-61" transform="translate(367.431641 0)"/>
+       <use xlink:href="#DejaVuSans-63" transform="translate(428.710938 0)"/>
+       <use xlink:href="#DejaVuSans-69" transform="translate(483.691406 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(511.474609 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(572.65625 0)"/>
+       <use xlink:href="#DejaVuSans-64" transform="translate(604.443359 0)"/>
+       <use xlink:href="#DejaVuSans-65" transform="translate(667.919922 0)"/>
+       <use xlink:href="#DejaVuSans-20" transform="translate(729.443359 0)"/>
+       <use xlink:href="#DejaVuSans-70" transform="translate(761.230469 0)"/>
+       <use xlink:href="#DejaVuSans-72" transform="translate(824.707031 0)"/>
+       <use xlink:href="#DejaVuSans-6f" transform="translate(863.570312 0)"/>
+       <use xlink:href="#DejaVuSans-6d" transform="translate(924.751953 0)"/>
+       <use xlink:href="#DejaVuSans-70" transform="translate(1022.164062 0)"/>
+       <use xlink:href="#DejaVuSans-74" transform="translate(1085.640625 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="LineCollection_5">
+    <path d="M 277.54223 343.785092 
+L 394.158262 343.785092 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #174f74; stroke-width: 2"/>
+   </g>
+   <g id="line2d_52">
+    <g clip-path="url(#pb4dca8aa8a)">
+     <use xlink:href="#maf69515c09" x="277.54223" y="343.785092" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_53">
+    <g clip-path="url(#pb4dca8aa8a)">
+     <use xlink:href="#maf69515c09" x="394.158262" y="343.785092" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="LineCollection_6">
+    <path d="M 390.327539 461.745262 
+L 448.683619 461.745262 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke: #174f74; stroke-width: 2"/>
+   </g>
+   <g id="line2d_54">
+    <g clip-path="url(#pb4dca8aa8a)">
+     <use xlink:href="#maf69515c09" x="390.327539" y="461.745262" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_55">
+    <g clip-path="url(#pb4dca8aa8a)">
+     <use xlink:href="#maf69515c09" x="448.683619" y="461.745262" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_56">
+    <path d="M 425.61208 467.64327 
+L 425.61208 337.887083 
+" clip-path="url(#pb4dca8aa8a)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #7a8791"/>
+   </g>
+   <g id="line2d_57">
+    <g clip-path="url(#pb4dca8aa8a)">
+     <use xlink:href="#mbaf1fe84d4" x="334.605412" y="343.785092" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="line2d_58">
+    <g clip-path="url(#pb4dca8aa8a)">
+     <use xlink:href="#mbaf1fe84d4" x="419.532472" y="461.745262" style="fill: #174f74; stroke: #174f74"/>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 140.375 467.64327 
+L 661.670352 467.64327 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_21">
+    <!-- -2.78 pp -->
+    <g style="fill: #172331" transform="translate(674.702736 346.544467) scale(0.1 -0.1)">
+     <use xlink:href="#DejaVuSans-2d"/>
+     <use xlink:href="#DejaVuSans-32" transform="translate(36.083984 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(99.707031 0)"/>
+     <use xlink:href="#DejaVuSans-37" transform="translate(131.494141 0)"/>
+     <use xlink:href="#DejaVuSans-38" transform="translate(195.117188 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(258.740234 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(290.527344 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(354.003906 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- -0.19 pp -->
+    <g style="fill: #172331" transform="translate(674.702736 464.504637) scale(0.1 -0.1)">
+     <defs>
+      <path id="DejaVuSans-39" d="M 703 97 
+L 703 672 
+Q 941 559 1184 500 
+Q 1428 441 1663 441 
+Q 2288 441 2617 861 
+Q 2947 1281 2994 2138 
+Q 2813 1869 2534 1725 
+Q 2256 1581 1919 1581 
+Q 1219 1581 811 2004 
+Q 403 2428 403 3163 
+Q 403 3881 828 4315 
+Q 1253 4750 1959 4750 
+Q 2769 4750 3195 4129 
+Q 3622 3509 3622 2328 
+Q 3622 1225 3098 567 
+Q 2575 -91 1691 -91 
+Q 1453 -91 1209 -44 
+Q 966 3 703 97 
+z
+M 1959 2075 
+Q 2384 2075 2632 2365 
+Q 2881 2656 2881 3163 
+Q 2881 3666 2632 3958 
+Q 2384 4250 1959 4250 
+Q 1534 4250 1286 3958 
+Q 1038 3666 1038 3163 
+Q 1038 2656 1286 2365 
+Q 1534 2075 1959 2075 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-2d"/>
+     <use xlink:href="#DejaVuSans-30" transform="translate(36.083984 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(99.707031 0)"/>
+     <use xlink:href="#DejaVuSans-31" transform="translate(131.494141 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(195.117188 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(258.740234 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(290.527344 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(354.003906 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
+    <!-- Cinco folds exteriores: 2.699 predicciones OOF, selección interior -->
+    <g transform="translate(140.375 325.887083) scale(0.11 -0.11)">
+     <defs>
+      <path id="DejaVuSans-4f" d="M 2522 4238 
+Q 1834 4238 1429 3725 
+Q 1025 3213 1025 2328 
+Q 1025 1447 1429 934 
+Q 1834 422 2522 422 
+Q 3209 422 3611 934 
+Q 4013 1447 4013 2328 
+Q 4013 3213 3611 3725 
+Q 3209 4238 2522 4238 
+z
+M 2522 4750 
+Q 3503 4750 4090 4092 
+Q 4678 3434 4678 2328 
+Q 4678 1225 4090 567 
+Q 3503 -91 2522 -91 
+Q 1538 -91 948 565 
+Q 359 1222 359 2328 
+Q 359 3434 948 4092 
+Q 1538 4750 2522 4750 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#DejaVuSans-43"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(69.824219 0)"/>
+     <use xlink:href="#DejaVuSans-6e" transform="translate(97.607422 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(160.986328 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(215.966797 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(277.148438 0)"/>
+     <use xlink:href="#DejaVuSans-66" transform="translate(308.935547 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(344.140625 0)"/>
+     <use xlink:href="#DejaVuSans-6c" transform="translate(405.322266 0)"/>
+     <use xlink:href="#DejaVuSans-64" transform="translate(433.105469 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(496.582031 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(548.681641 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(580.46875 0)"/>
+     <use xlink:href="#DejaVuSans-78" transform="translate(640.242188 0)"/>
+     <use xlink:href="#DejaVuSans-74" transform="translate(699.421875 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(738.630859 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(800.154297 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(841.267578 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(869.050781 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(930.232422 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(969.095703 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(1030.619141 0)"/>
+     <use xlink:href="#DejaVuSans-3a" transform="translate(1082.71875 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(1116.410156 0)"/>
+     <use xlink:href="#DejaVuSans-32" transform="translate(1148.197266 0)"/>
+     <use xlink:href="#DejaVuSans-2e" transform="translate(1211.820312 0)"/>
+     <use xlink:href="#DejaVuSans-36" transform="translate(1243.607422 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(1307.230469 0)"/>
+     <use xlink:href="#DejaVuSans-39" transform="translate(1370.853516 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(1434.476562 0)"/>
+     <use xlink:href="#DejaVuSans-70" transform="translate(1466.263672 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(1529.740234 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(1568.603516 0)"/>
+     <use xlink:href="#DejaVuSans-64" transform="translate(1630.126953 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(1693.603516 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(1721.386719 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(1776.367188 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(1831.347656 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(1859.130859 0)"/>
+     <use xlink:href="#DejaVuSans-6e" transform="translate(1920.3125 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(1983.691406 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(2045.214844 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(2097.314453 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(2129.101562 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(2207.8125 0)"/>
+     <use xlink:href="#DejaVuSans-46" transform="translate(2286.523438 0)"/>
+     <use xlink:href="#DejaVuSans-2c" transform="translate(2344.042969 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(2375.830078 0)"/>
+     <use xlink:href="#DejaVuSans-73" transform="translate(2407.617188 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(2459.716797 0)"/>
+     <use xlink:href="#DejaVuSans-6c" transform="translate(2521.240234 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(2549.023438 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(2610.546875 0)"/>
+     <use xlink:href="#DejaVuSans-63" transform="translate(2665.527344 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(2720.507812 0)"/>
+     <use xlink:href="#DejaVuSans-f3" transform="translate(2748.291016 0)"/>
+     <use xlink:href="#DejaVuSans-6e" transform="translate(2809.472656 0)"/>
+     <use xlink:href="#DejaVuSans-20" transform="translate(2872.851562 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(2904.638672 0)"/>
+     <use xlink:href="#DejaVuSans-6e" transform="translate(2932.421875 0)"/>
+     <use xlink:href="#DejaVuSans-74" transform="translate(2995.800781 0)"/>
+     <use xlink:href="#DejaVuSans-65" transform="translate(3035.009766 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(3096.533203 0)"/>
+     <use xlink:href="#DejaVuSans-69" transform="translate(3137.646484 0)"/>
+     <use xlink:href="#DejaVuSans-6f" transform="translate(3165.429688 0)"/>
+     <use xlink:href="#DejaVuSans-72" transform="translate(3226.611328 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_24">
+   <!-- Efectos pareados de nuestros seis experimentos -->
+   <g transform="translate(11.39976 18.597656) scale(0.15 -0.15)">
+    <use xlink:href="#DejaVuSans-45"/>
+    <use xlink:href="#DejaVuSans-66" transform="translate(63.183594 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(98.388672 0)"/>
+    <use xlink:href="#DejaVuSans-63" transform="translate(159.912109 0)"/>
+    <use xlink:href="#DejaVuSans-74" transform="translate(214.892578 0)"/>
+    <use xlink:href="#DejaVuSans-6f" transform="translate(254.101562 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(315.283203 0)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(367.382812 0)"/>
+    <use xlink:href="#DejaVuSans-70" transform="translate(399.169922 0)"/>
+    <use xlink:href="#DejaVuSans-61" transform="translate(462.646484 0)"/>
+    <use xlink:href="#DejaVuSans-72" transform="translate(523.925781 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(562.789062 0)"/>
+    <use xlink:href="#DejaVuSans-61" transform="translate(624.3125 0)"/>
+    <use xlink:href="#DejaVuSans-64" transform="translate(685.591797 0)"/>
+    <use xlink:href="#DejaVuSans-6f" transform="translate(749.068359 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(810.25 0)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(862.349609 0)"/>
+    <use xlink:href="#DejaVuSans-64" transform="translate(894.136719 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(957.613281 0)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(1019.136719 0)"/>
+    <use xlink:href="#DejaVuSans-6e" transform="translate(1050.923828 0)"/>
+    <use xlink:href="#DejaVuSans-75" transform="translate(1114.302734 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(1177.681641 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(1239.205078 0)"/>
+    <use xlink:href="#DejaVuSans-74" transform="translate(1291.304688 0)"/>
+    <use xlink:href="#DejaVuSans-72" transform="translate(1330.513672 0)"/>
+    <use xlink:href="#DejaVuSans-6f" transform="translate(1369.376953 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(1430.558594 0)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(1482.658203 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(1514.445312 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(1566.544922 0)"/>
+    <use xlink:href="#DejaVuSans-69" transform="translate(1628.068359 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(1655.851562 0)"/>
+    <use xlink:href="#DejaVuSans-20" transform="translate(1707.951172 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(1739.738281 0)"/>
+    <use xlink:href="#DejaVuSans-78" transform="translate(1799.511719 0)"/>
+    <use xlink:href="#DejaVuSans-70" transform="translate(1858.691406 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(1922.167969 0)"/>
+    <use xlink:href="#DejaVuSans-72" transform="translate(1983.691406 0)"/>
+    <use xlink:href="#DejaVuSans-69" transform="translate(2024.804688 0)"/>
+    <use xlink:href="#DejaVuSans-6d" transform="translate(2052.587891 0)"/>
+    <use xlink:href="#DejaVuSans-65" transform="translate(2150 0)"/>
+    <use xlink:href="#DejaVuSans-6e" transform="translate(2211.523438 0)"/>
+    <use xlink:href="#DejaVuSans-74" transform="translate(2274.902344 0)"/>
+    <use xlink:href="#DejaVuSans-6f" transform="translate(2314.111328 0)"/>
+    <use xlink:href="#DejaVuSans-73" transform="translate(2375.292969 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p83494da275">
+   <rect x="140.375" y="48.075949" width="521.295352" height="259.512373"/>
+  </clipPath>
+  <clipPath id="pb4dca8aa8a">
+   <rect x="140.375" y="337.887083" width="521.295352" height="129.756187"/>
+  </clipPath>
+ </defs>
+</svg>
+<figcaption class="caption">Figura 1. Cada fila es un efecto pareado dentro de un experimento, con intervalo condicional por prompt. Las filas usan controles y recetas distintos; la figura no ordena arquitecturas por calidad absoluta.</figcaption></figure>
+<h3>Qué nos permiten concluir</h3>
+<p>La CNN inicial pierde frente al promedio en esa configuración. El híbrido
+CNN–Transformer mejora su propio control alineado; ese control tiene otros
+filtros, posiciones y pooling que la CNN inicial. Compararlos como un único
+baseline común sería incorrecto.</p>
+<p>La fusión de rasgos explícitos obtiene una ganancia observada, pero su intervalo
+alcanza cero. La pequeña diferencia de tripletas también incluye ambos signos.
+StyleDistance congelado pierde frente a RoBERTa lineal; los prototipos no superan
+sus cabezas lineales. La proyección de prompt queda prácticamente empatada.</p>
+<p>Estos resultados aconsejan evaluar transferencia y mecanismo de lectura
+por separado. No demuestran que las representaciones estilísticas, la reducción
+de contenido o los objetivos métricos fracasen en general.</p>
+<h3>Autores individuales</h3>
+<table><thead><tr><th>Experimento</th><th>Autores con mayor recall</th><th>Autores con menor recall</th></tr></thead><tbody>
+<tr><td>CNN / promedio</td><td>8</td><td>8</td></tr><tr><td>Estilometría + TF-IDF</td><td>8</td><td>5</td></tr><tr><td>Tripletas / CE</td><td>5</td><td>11</td></tr><tr><td>CNN + Transformer</td><td>12</td><td>6</td></tr><tr><td>StyleDistance / RoBERTa</td><td>7</td><td>11</td></tr><tr><td>Subespacio de prompt</td><td>8</td><td>8</td></tr></tbody></table><p>En tripletas mejoran cinco autores y empeoran once, aunque la diferencia media es positiva. El incremento grande de unas clases puede compensar pérdidas pequeñas de otras. Las tablas completas de recall se vinculan en el inventario de evidencia.</p></section>
+<section id="experiments"><h2>16. Experimentos propuestos y prioridades</h2><p>Las propuestas siguientes están <strong>sin evaluar</strong>, salvo los componentes
+identificados en la sección anterior. La prioridad combina cercanía a la hipótesis,
+coste y posibilidad de interpretar un resultado negativo. No es una predicción
+de su puntuación. La documentación se limita a nuestros seis notebooks y no crea
+otros cuadernos de entrenamiento.</p>
+<table><thead><tr><th>Prioridad</th><th>Hipótesis y contraste</th><th>Control y diagnóstico</th></tr></thead><tbody>
+<tr><td>1 · CPU</td><td>Canal funcional/POS y n-gramas tipados aportan señal adicional al TF-IDF actual.</td><td>Mismo SVM y búsqueda interior; comparar crudo, reducido y fusión, incluido peso cero. Auditar longitud y tasa de palabras ocultadas.</td></tr>
+<tr><td>2 · CPU</td><td>El orden entre palabras funcionales distingue autores que tienen frecuencias parecidas.</td><td>Unigramas frente a transiciones con igual vocabulario y suavizado. Registrar proporción de transiciones observadas por texto.</td></tr>
+<tr><td>3 · GPU / caché</td><td>Una representación local llega mejor al clasificador si se retrasa su agregación.</td><td>Mismo encoder congelado; media, fragmentos e interacción tardía. Igualar número de candidatos, longitud y máscaras.</td></tr>
+<tr><td>4 · GPU pequeña</td><td>Predecir caracteres con un cuerpo compartido y cabezas por autor añade una señal generativa útil.</td><td>Cabeza discriminativa sobre el mismo cuerpo, presupuesto comparable y baseline de n-gramas. Comparar NLL y fusión, no solo pérdida de ajuste.</td></tr>
+<tr><td>5 · Representación</td><td>Atributos explícitos aprendidos, o un encoder de autoría distinto, complementan los rasgos actuales.</td><td>Misma cabeza y folds; congelado primero. Auditar licencia, tokenizer, pooling y dominio; no elegir por nombre de modelo.</td></tr>
+<tr><td>6 · Objetivo</td><td>Varios positivos controlados por prompt son más estables que el único positivo más difícil.</td><td>CE y tripletas ya definidos frente a SupCon o minería moderada; igual encoder, semillas y lotes. Registrar anclas válidas y distancias.</td></tr>
+<tr><td>7 · Objetivo adversarial</td><td>Penalizar información de prompt conserva autoría y ayuda ante nuevos prompts.</td><td>Mismo encoder con peso adversarial cero. Seleccionar peso solo en interior; no interpretar adversario débil como eliminación completa de contenido.</td></tr>
+<tr><td>8 · Análisis</td><td>Un diccionario disperso produce factores más inspeccionables que filtros o coordenadas aisladas.</td><td>Comparar reconstrucción, estabilidad y ablación con direcciones de control. Medir si son tema, longitud o formato antes de llamarlos estilo.</td></tr>
+</tbody></table>
+<p>Las prioridades 1–3 se apoyan en antecedentes de distorsión, relaciones y
+comparación local, además de nuestros resultados. Las adaptaciones concretas
+son nuestras y requieren evaluación. <a class="cite" href="#ref-distortion">[7]</a> <a class="cite" href="#ref-pos">[8]</a> <a class="cite" href="#ref-wan">[10]</a> <a class="cite" href="#ref-colbert">[29]</a></p>
+<h3>Formulación del adversario, si se ensaya</h3>
+<p>Un encoder \(\theta\), cabeza de autor \(\phi\) y adversario de prompt \(\psi\)
+pueden entrenarse con un problema de oposición:</p>
+<div class="equation">\[\min_{\theta,\phi}\max_\psi\left[\mathcal L_{\rm autor}(\theta,\phi)-\lambda\mathcal L_{\rm prompt}(\theta,\psi)\right].\tag{22}\]</div>
+<p>El adversario intenta minimizar su CE y el encoder recibe el signo opuesto.
+Es una adaptación del principio de inversión de gradiente, no el experimento
+original de adaptación de dominios. Un prompt exterior no es una clase conocida
+del adversario; la utilidad debe juzgarse en atribución exterior, no solo en
+accuracy interna del adversario. <a class="cite" href="#ref-dann">[33]</a></p>
+<h3>Plantilla mínima de experimento</h3>
+<ol>
+<li>Fijar hipótesis, control, transformación y presupuesto antes de mirar la reserva.</li>
+<li>Usar los mismos folds, IDs, clases y política de exclusión para ambos brazos.</li>
+<li>Aprender transformaciones y seleccionar pesos dentro del entrenamiento exterior.</li>
+<li>Guardar predicciones, BA, recall, costes y configuración; informar también empeoramientos.</li>
+<li>Confirmar una receta elegida con nuevos prompts o una evaluación adicional definida, sin reescribir su historia.</li>
+</ol></section>
+<section id="reading"><h2>17. Ruta de lectura y preguntas abiertas</h2><h3>Para entender el problema antes de programar</h3>
+<ol>
+<li>Stamatatos: taxonomía de métodos y tareas. <a class="cite" href="#ref-survey">[1]</a></li>
+<li>Burrows y Eder: perfiles, dominio y tamaño de muestra. <a class="cite" href="#ref-delta">[2]</a> <a class="cite" href="#ref-eder">[3]</a></li>
+<li>Sapkota y Stamatatos: qué contienen los n-gramas y qué cambia al ocultar léxico. <a class="cite" href="#ref-ngrams">[6]</a> <a class="cite" href="#ref-distortion">[7]</a></li>
+<li>Wegmann y colaboradores: atribución no equivale a estilo independiente de contenido. <a class="cite" href="#ref-cisr">[22]</a> <a class="cite" href="#ref-stel">[23]</a></li>
+</ol>
+<h3>Para trabajar con representaciones</h3>
+<ol>
+<li>LUAR, LISA y StyleDistance: objetivos y representaciones distintas. <a class="cite" href="#ref-luar">[21]</a> <a class="cite" href="#ref-lisa">[24]</a> <a class="cite" href="#ref-styledistance">[25]</a></li>
+<li>ColBERT y el preprint de 2026 sobre scorer: conservar información local hasta comparar. <a class="cite" href="#ref-colbert">[29]</a> <a class="cite" href="#ref-scorer2026">[30]</a></li>
+<li>STEB y Valla: comprobar qué tarea y dominio sustenta cada conclusión. <a class="cite" href="#ref-steb">[26]</a> <a class="cite" href="#ref-valla">[14]</a></li>
+</ol>
+<h3>Preguntas abiertas relevantes</h3>
+<p>¿Qué señales permanecen cuando se iguala longitud? ¿Qué parte discrimina familia
+y qué parte versión del modelo? ¿Cómo cambian los rasgos bajo otra instrucción
+de estilo o razonamiento? ¿Una memoria de fragmentos representa autores o temas?
+¿Puede una cabeza sencilla leer mejor los mismos tokens? ¿Dónde aporta valor
+una anotación interpretable y dónde introduce sesgo del anotador?</p>
+<p>No hay en esta revisión una respuesta universal. El resultado útil es una
+colección de hipótesis separables y de protocolos que permiten rechazarlas.
+El objetivo práctico es atribuir mejor bajo condiciones conocidas y reconocer
+qué cambios todavía no se han validado.</p></section>
+<section id="bibliography"><h2>18. Bibliografía anotada</h2><div class="ref" id="ref-survey">
+<p><strong>[1]</strong> Stamatatos, Efstathios (2009).
+<span class="ref-title">A survey of modern authorship attribution methods</span>. JASIST 60(3), 538–556.</p>
+<p><span class="badge">revisión revisada</span>
+<span class="small">Consulta: resumen editorial.</span></p>
+<p class="url"><a href="https://doi.org/10.1002/asi.21001">https://doi.org/10.1002/asi.21001</a></p>
+<p>Taxonomía clásica de tareas y familias de rasgos. La publicación online es de 2008; el volumen es de 2009. No establece un ganador universal para LLMs.</p></div>
+<div class="ref" id="ref-delta">
+<p><strong>[2]</strong> Burrows, John (2002).
+<span class="ref-title">Delta: a Measure of Stylistic Difference and a Guide to Likely Authorship</span>. Literary and Linguistic Computing 17(3), 267–287.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen editorial.</span></p>
+<p class="url"><a href="https://doi.org/10.1093/llc/17.3.267">https://doi.org/10.1093/llc/17.3.267</a></p>
+<p>Comparación mediante frecuencias normalizadas de palabras comunes. Sus condiciones literarias y tamaños de muestra difieren de los del concurso.</p></div>
+<div class="ref" id="ref-eder">
+<p><strong>[3]</strong> Eder, Maciej (2015).
+<span class="ref-title">Does size matter? Authorship attribution, small samples, big problem</span>. Digital Scholarship in the Humanities 30(2), 167–182.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen editorial.</span></p>
+<p class="url"><a href="https://doi.org/10.1093/llc/fqt066">https://doi.org/10.1093/llc/fqt066</a></p>
+<p>Analiza estabilidad con longitud, idioma y muestreo. Los umbrales de miles de palabras observados en esos corpus no son una imposibilidad universal para textos cortos. Online desde 2013.</p></div>
+<div class="ref" id="ref-mattr">
+<p><strong>[4]</strong> Covington, Michael A.; McFall, Joe D. (2010).
+<span class="ref-title">Cutting the Gordian Knot: The Moving-Average Type–Token Ratio (MATTR)</span>. Journal of Quantitative Linguistics 17(2), 94–100.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen editorial.</span></p>
+<p class="url"><a href="https://doi.org/10.1080/09296171003643098">https://doi.org/10.1080/09296171003643098</a></p>
+<p>Motiva ventanas de longitud fija para comparar diversidad léxica. En nuestro extractor, el tratamiento de textos menores que la ventana debe auditarse por separado.</p></div>
+<div class="ref" id="ref-mtld">
+<p><strong>[5]</strong> McCarthy, Philip M.; Jarvis, Scott (2010).
+<span class="ref-title">MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches to lexical diversity assessment</span>. Behavior Research Methods 42, 381–392.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen editorial.</span></p>
+<p class="url"><a href="https://doi.org/10.3758/BRM.42.2.381">https://doi.org/10.3758/BRM.42.2.381</a></p>
+<p>Compara validez de índices de diversidad en dos corpus. No convierte una medida de diversidad en un identificador suficiente de autor.</p></div>
+<div class="ref" id="ref-ngrams">
+<p><strong>[6]</strong> Sapkota, Upendra; Bethard, Steven; Montes, Manuel; Solorio, Thamar (2015).
+<span class="ref-title">Not All Character N-grams Are Created Equal: A Study in Authorship Attribution</span>. NAACL-HLT, 93–102.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: metadatos y partes del PDF.</span></p>
+<p class="url"><a href="https://aclanthology.org/N15-1010/">https://aclanthology.org/N15-1010/</a></p>
+<p>Descompone n-gramas según aspectos lingüísticos. Motiva separar señales de puntuación, frontera de palabra y contenido en lugar de llamar estilo a cualquier n-grama.</p></div>
+<div class="ref" id="ref-distortion">
+<p><strong>[7]</strong> Stamatatos, Efstathios (2017).
+<span class="ref-title">Authorship Attribution Using Text Distortion</span>. EACL, 1138–1149.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y partes del PDF.</span></p>
+<p class="url"><a href="https://aclanthology.org/E17-1107/">https://aclanthology.org/E17-1107/</a></p>
+<p>Distorsiona texto antes de extraer rasgos para reducir dependencia temática. La mejora publicada bajo cambio de tema no garantiza mejora en nuestras 18 clases.</p></div>
+<div class="ref" id="ref-pos">
+<p><strong>[8]</strong> Hitschler, Julian; van den Berg, Esther; Rehbein, Ines (2017).
+<span class="ref-title">Authorship Attribution with Convolutional Neural Networks and POS-Eliding</span>. Workshop on Stylistic Variation, 53–58.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/W17-4907/">https://aclanthology.org/W17-4907/</a></p>
+<p>Sustituye vocabulario menos frecuente por etiquetas gramaticales en publicaciones científicas. Motiva un canal deslexicalizado; requiere controlar errores del parser.</p></div>
+<div class="ref" id="ref-syntax">
+<p><strong>[9]</strong> Zhang, Richong; Hu, Zhiyuan; Guo, Hongyu; Mao, Yongyi (2018).
+<span class="ref-title">Syntax Encoding with Application in Authorship Attribution</span>. EMNLP, 2742–2753.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/D18-1294/">https://aclanthology.org/D18-1294/</a></p>
+<p>Integra representaciones de caminos sintácticos con modelos a nivel de palabra. Es antecedente de un canal sintáctico, no de estilo puro automáticamente identificado.</p></div>
+<div class="ref" id="ref-wan">
+<p><strong>[10]</strong> Segarra, Santiago; Eisen, Mark; Ribeiro, Alejandro (2014).
+<span class="ref-title">Authorship Attribution through Function Word Adjacency Networks</span>. arXiv:1406.4469.</p>
+<p><span class="badge">preprint consultado</span>
+<span class="small">Consulta: resumen y descripción matemática de los autores.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/1406.4469">https://arxiv.org/abs/1406.4469</a></p>
+<p>Representa relaciones ordenadas entre palabras funcionales como cadenas de Markov. La versión arXiv consultada se distingue de la comunicación ICASSP de 2013 y de publicaciones posteriores.</p></div>
+<div class="ref" id="ref-unmask">
+<p><strong>[11]</strong> Koppel, Moshe; Schler, Jonathan; Bonchek-Dokow, Elisheva (2007).
+<span class="ref-title">Measuring Differentiability: Unmasking Pseudonymous Authors</span>. JMLR 8, 1261–1276.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y partes del PDF.</span></p>
+<p class="url"><a href="https://www.jmlr.org/beta/papers/v8/koppel07a.html">https://www.jmlr.org/beta/papers/v8/koppel07a.html</a></p>
+<p>Estudia cómo se degrada una separación al retirar rasgos. Se diseñó para verificación con textos largos; aplicarlo directamente a párrafos cortos sería otra hipótesis.</p></div>
+<div class="ref" id="ref-compression">
+<p><strong>[12]</strong> Frank, Eibe; Chui, Chang; Witten, Ian H. (2000).
+<span class="ref-title">Text categorization using compression models</span>. University of Waikato, working paper.</p>
+<p><span class="badge">informe de autores</span>
+<span class="small">Consulta: resumen institucional.</span></p>
+<p class="url"><a href="https://researchcommons.waikato.ac.nz/items/c5d87988-f831-43fe-8d60-8d0e4b6c68ff">https://researchcommons.waikato.ac.nz/items/c5d87988-f831-43fe-8d60-8d0e4b6c68ff</a></p>
+<p>Antecedente de clasificación con modelos de compresión. Es categorización general y no evidencia directa de discriminación entre modelos de lenguaje.</p></div>
+<div class="ref" id="ref-ncd">
+<p><strong>[13]</strong> Li, Ming; Chen, Xin; Li, Xin; Ma, Bin; Vitanyi, Paul M. B. (2004).
+<span class="ref-title">The Similarity Metric</span>. IEEE Transactions on Information Theory 50(12), 3250–3264.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y definición de la medida.</span></p>
+<p class="url"><a href="https://homepages.cwi.nl/~paulv/papers/similarity.pdf">https://homepages.cwi.nl/~paulv/papers/similarity.pdf</a></p>
+<p>La distancia de información teórica se aproxima mediante compresores. El resultado práctico hereda sus sesgos y restricciones, especialmente con textos muy cortos.</p></div>
+<div class="ref" id="ref-valla">
+<p><strong>[14]</strong> Tyo, Jacob; Dhingra, Bhuwan; Lipton, Zachary C. (2023).
+<span class="ref-title">Valla: Standardizing and Benchmarking Authorship Attribution and Verification Through Empirical Evaluation and Comparative Analysis</span>. IJCNLP-AACL, 649–660.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: metadatos y encabezado del PDF.</span></p>
+<p class="url"><a href="https://aclanthology.org/2023.ijcnlp-main.43/">https://aclanthology.org/2023.ijcnlp-main.43/</a></p>
+<p>Referencia para estandarizar tareas, conjuntos y comparaciones de atribución/verificación. Importa el protocolo completo, no el nombre de la arquitectura.</p></div>
+<div class="ref" id="ref-kim">
+<p><strong>[15]</strong> Kim, Yoon (2014).
+<span class="ref-title">Convolutional Neural Networks for Sentence Classification</span>. EMNLP 2014.</p>
+<p><span class="badge">artículo revisado; versión arXiv</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/1408.5882">https://arxiv.org/abs/1408.5882</a></p>
+<p>Antecedente de filtros sobre secuencias de embeddings y pooling. Su tarea no es atribución entre LLMs.</p></div>
+<div class="ref" id="ref-shortcnn">
+<p><strong>[16]</strong> Shrestha, Prasha; Sierra, Sebastian; Gonzalez, Fabio; Montes, Manuel; Rosso, Paolo; Solorio, Thamar (2017).
+<span class="ref-title">Convolutional Neural Networks for Authorship Attribution of Short Texts</span>. EACL, 669–674.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/E17-2106/">https://aclanthology.org/E17-2106/</a></p>
+<p>CNN de n-gramas de caracteres para tweets, con interpretación de fragmentos. Apoya estudiar texto corto sin trasladar sus porcentajes al concurso.</p></div>
+<div class="ref" id="ref-cnninterpret">
+<p><strong>[17]</strong> Jacovi, Alon; Shalom, Oren Sar; Goldberg, Yoav (2018).
+<span class="ref-title">Understanding Convolutional Neural Networks for Text Classification</span>. BlackboxNLP 2018; arXiv v3 de 2020.</p>
+<p><span class="badge">artículo de taller</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/1809.08037">https://arxiv.org/abs/1809.08037</a></p>
+<p>Los filtros pueden responder a varias clases de n-gramas. Una activación elevada no proporciona por sí sola una etiqueta semántica única.</p></div>
+<div class="ref" id="ref-attention">
+<p><strong>[18]</strong> Vaswani, Ashish et al. (2017).
+<span class="ref-title">Attention Is All You Need</span>. NeurIPS 2017.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y mecanismo conocido contrastado con nuestro código.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></p>
+<p>Justifica la interacción por atención y posiciones, no una garantía de superioridad estilométrica.</p></div>
+<div class="ref" id="ref-bert">
+<p><strong>[19]</strong> Devlin, Jacob; Chang, Ming-Wei; Lee, Kenton; Toutanova, Kristina (2019).
+<span class="ref-title">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</span>. NAACL-HLT 2019.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/N19-1423/">https://aclanthology.org/N19-1423/</a></p>
+<p>Antecedente del encoder contextual bidireccional. La distinción importante en el proyecto es ejecutar el encoder o consultar solo su tabla de tokens.</p></div>
+<div class="ref" id="ref-canine">
+<p><strong>[20]</strong> Clark, Jonathan H.; Garrette, Dan; Turc, Iulia; Wieting, John (2022).
+<span class="ref-title">Canine: Pre-training an Efficient Tokenization-Free Encoder for Language Representation</span>. TACL 10, 73–91.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y metadatos.</span></p>
+<p class="url"><a href="https://aclanthology.org/2022.tacl-1.5/">https://aclanthology.org/2022.tacl-1.5/</a></p>
+<p>Antecedente de codificación a nivel de caracteres con reducción de longitud. No es un benchmark de atribución de los modelos del concurso.</p></div>
+<div class="ref" id="ref-luar">
+<p><strong>[21]</strong> Rivera-Soto, Rafael A.; Miano, Olivia Elizabeth; Ordonez, Juanita; Chen, Barry Y.; Khan, Aleem; Bishop, Marcus; Andrews, Nicholas (2021).
+<span class="ref-title">Learning Universal Authorship Representations</span>. EMNLP, 913–919.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y secciones de objetivo/arquitectura del PDF.</span></p>
+<p class="url"><a href="https://aclanthology.org/2021.emnlp-main.70/">https://aclanthology.org/2021.emnlp-main.70/</a></p>
+<p>Representa colecciones de textos y estudia transferencia entre dominios. La transferencia es desigual: no hay universalidad garantizada para un solo párrafo de un LLM.</p></div>
+<div class="ref" id="ref-cisr">
+<p><strong>[22]</strong> Wegmann, Anna; Schraagen, Marijn; Nguyen, Dong (2022).
+<span class="ref-title">Same Author or Just Same Topic? Towards Content-Independent Style Representations</span>. RepL4NLP, 249–268.</p>
+<p><span class="badge">artículo de taller</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/2022.repl4nlp-1.26/">https://aclanthology.org/2022.repl4nlp-1.26/</a></p>
+<p>Controla contenido mediante conversación/dominio al entrenar verificación. Distingue buen rendimiento de autoría y una representación de estilo general.</p></div>
+<div class="ref" id="ref-stel">
+<p><strong>[23]</strong> Wegmann, Anna; Nguyen, Dong (2021).
+<span class="ref-title">Does It Capture STEL? A Modular, Similarity-based Linguistic Style Evaluation Framework</span>. EMNLP, 7109–7130.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y descripción de la tarea.</span></p>
+<p class="url"><a href="https://aclanthology.org/2021.emnlp-main.569/">https://aclanthology.org/2021.emnlp-main.569/</a></p>
+<p>Evalúa similitud de estilo controlando contenido. Sus dimensiones son acotadas: no equivalen a medir todo el estilo ni la clasificación de 18 autores.</p></div>
+<div class="ref" id="ref-lisa">
+<p><strong>[24]</strong> Patel, Ajay; Rao, Delip; Kothary, Ansh; McKeown, Kathleen; Callison-Burch, Chris (2023).
+<span class="ref-title">Learning Interpretable Style Embeddings via Prompting LLMs</span>. Findings of EMNLP, 15270–15290.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/2023.findings-emnlp.1020/">https://aclanthology.org/2023.findings-emnlp.1020/</a></p>
+<p>Construye StyleGenome y aprende atributos de estilo interpretables a partir de anotación sintética. Las categorías y errores del anotador forman parte de lo aprendido.</p></div>
+<div class="ref" id="ref-styledistance">
+<p><strong>[25]</strong> Patel, Ajay; Zhu, Jiacheng; Qiu, Justin; Horvitz, Zachary; Apidianaki, Marianna; McKeown, Kathleen; Callison-Burch, Chris (2025).
+<span class="ref-title">StyleDistance: Stronger Content-Independent Style Embeddings with Synthetic Parallel Examples</span>. NAACL, 8662–8685.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: secciones de método, evaluación y limitaciones del PDF.</span></p>
+<p class="url"><a href="https://aclanthology.org/2025.naacl-long.436/">https://aclanthology.org/2025.naacl-long.436/</a></p>
+<p>Entrena RoBERTa con paráfrasis sintéticas y variaciones controladas de 40 atributos. Sus límites incluyen sesgo sintético y foco en frases; nuestra transferencia congelada no mejora el control.</p></div>
+<div class="ref" id="ref-steb">
+<p><strong>[26]</strong> Rivera Soto, Rafael; Wegmann, Anna; Aggazzotti, Cristina (2026).
+<span class="ref-title">STEB: Style Text Embedding Benchmark</span>. arXiv:2606.31741v1.</p>
+<p><span class="badge">preprint</span>
+<span class="small">Consulta: resumen y repositorio de autores.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2606.31741">https://arxiv.org/abs/2606.31741</a></p>
+<p>Agrupa 96 datasets de siete lenguas y varias tareas; el resumen no identifica un embedding superior en todas. La diversidad de tareas impide una clasificación única de modelos.</p></div>
+<div class="ref" id="ref-bagnall">
+<p><strong>[27]</strong> Bagnall, Douglas (2016).
+<span class="ref-title">Author Identification using Multi-headed Recurrent Neural Networks</span>. CLEF 2016 / arXiv v2; original de 2015.</p>
+<p><span class="badge">trabajo de evaluación; versión arXiv</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/1506.04891v2">https://arxiv.org/abs/1506.04891v2</a></p>
+<p>Comparte una RNN de caracteres y separa cabezas de predicción por autor. Es antecedente directo de una alternativa generativa pequeña, todavía no ensayada aquí.</p></div>
+<div class="ref" id="ref-alm">
+<p><strong>[28]</strong> Huang, Weihang; Murakami, Akira; Grieve, Jack (2025).
+<span class="ref-title">Attributing authorship via the perplexity of authorial language models</span>. PLOS ONE, e0327081.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y descripción del método.</span></p>
+<p class="url"><a href="https://doi.org/10.1371/journal.pone.0327081">https://doi.org/10.1371/journal.pone.0327081</a></p>
+<p>Adapta un modelo de lenguaje por autor y compara predictibilidad. Esa likelihood aprendida no es la probabilidad del generador original cerrado.</p></div>
+<div class="ref" id="ref-colbert">
+<p><strong>[29]</strong> Khattab, Omar; Zaharia, Matei (2020).
+<span class="ref-title">ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT</span>. SIGIR 2020.</p>
+<p><span class="badge">artículo revisado; versión arXiv</span>
+<span class="small">Consulta: resumen y definición del mecanismo de comparación.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2004.12832">https://arxiv.org/abs/2004.12832</a></p>
+<p>Compara vectores de tokens después de codificar textos por separado. La tarea original es recuperación; la adaptación de autoría requiere su propia evaluación.</p></div>
+<div class="ref" id="ref-scorer2026">
+<p><strong>[30]</strong> Kulumba, Francis; Vimont, Guillaume; Romary, Laurent; Cafiero, Florian (2026).
+<span class="ref-title">Where Does Authorship Signal Emerge in Encoder-Based Language Models?</span>. arXiv:2605.19908v2; under review según la ficha.</p>
+<p><span class="badge">preprint</span>
+<span class="small">Consulta: resumen y lectura selectiva de secciones 2–4.</span></p>
+<p class="url"><a href="https://arxiv.org/html/2605.19908v2">https://arxiv.org/html/2605.19908v2</a></p>
+<p>Distingue disponibilidad de rasgos y uso por el scorer en un corpus académico. Se examinan críticamente las generalizaciones sobre orden y gradientes; no es una mejora medida en nuestro concurso.</p></div>
+<div class="ref" id="ref-triplet">
+<p><strong>[31]</strong> Hermans, Alexander; Beyer, Lucas; Leibe, Bastian (2017).
+<span class="ref-title">In Defense of the Triplet Loss for Person Re-Identification</span>. arXiv:1703.07737.</p>
+<p><span class="badge">preprint metodológico</span>
+<span class="small">Consulta: resumen y mecanismo batch-hard.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/1703.07737">https://arxiv.org/abs/1703.07737</a></p>
+<p>Antecedente de minería métrica en visión. Nuestra restricción de positivos/negativos por prompt es una adaptación distinta.</p></div>
+<div class="ref" id="ref-supcon">
+<p><strong>[32]</strong> Khosla, Prannay; Teterwak, Piotr; Wang, Chen; Sarna, Aaron; Tian, Yonglong; Isola, Phillip; Maschinot, Aaron; Liu, Ce; Krishnan, Dilip (2020).
+<span class="ref-title">Supervised Contrastive Learning</span>. NeurIPS 2020.</p>
+<p><span class="badge">artículo revisado; versión arXiv</span>
+<span class="small">Consulta: resumen y objetivo.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2004.11362">https://arxiv.org/abs/2004.11362</a></p>
+<p>Permite varios positivos por clase. Sus resultados visuales no demuestran que reemplazar CE por SupCon mejore la atribución textual.</p></div>
+<div class="ref" id="ref-dann">
+<p><strong>[33]</strong> Ganin, Yaroslav; Ustinova, Evgeniya; Ajakan, Hana; Germain, Pascal; Larochelle, Hugo; Laviolette, Francois; March, Mario; Lempitsky, Victor (2016).
+<span class="ref-title">Domain-Adversarial Training of Neural Networks</span>. JMLR 17(59), 1–35.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y mecanismo de inversión de gradiente.</span></p>
+<p class="url"><a href="https://www.jmlr.org/papers/v17/15-239.html">https://www.jmlr.org/papers/v17/15-239.html</a></p>
+<p>Justifica un objetivo adversarial de dominio. Penalizar prompt en nuestro clasificador es una propuesta, no el experimento original del artículo.</p></div>
+<div class="ref" id="ref-sae">
+<p><strong>[34]</strong> Cunningham, Hoagy; Ewart, Aidan; Riggs, Logan; Huben, Robert; Sharkey, Lee (2023).
+<span class="ref-title">Sparse Autoencoders Find Highly Interpretable Features in Language Models</span>. arXiv:2309.08600v3.</p>
+<p><span class="badge">preprint consultado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2309.08600v3">https://arxiv.org/abs/2309.08600v3</a></p>
+<p>Aprende direcciones dispersas a partir de activaciones. No demuestra que un diccionario aprendido en nuestro corpus corresponda a rasgos puros de estilo.</p></div>
+<div class="ref" id="ref-gltr">
+<p><strong>[35]</strong> Gehrmann, Sebastian; Strobelt, Hendrik; Rush, Alexander (2019).
+<span class="ref-title">GLTR: Statistical Detection and Visualization of Generated Text</span>. ACL System Demonstrations, 111–116.</p>
+<p><span class="badge">demostración revisada</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/P19-3019/">https://aclanthology.org/P19-3019/</a></p>
+<p>Introduce visualización de predictibilidad y rangos de tokens para detectar generación. Detección humano/máquina y atribución del modelo son objetivos distintos.</p></div>
+<div class="ref" id="ref-detectgpt">
+<p><strong>[36]</strong> Mitchell, Eric; Lee, Yoonho; Khazatsky, Alexander; Manning, Christopher D.; Finn, Chelsea (2023).
+<span class="ref-title">DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature</span>. ICML, PMLR 202, 24950–24962.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://proceedings.mlr.press/v202/mitchell23a.html">https://proceedings.mlr.press/v202/mitchell23a.html</a></p>
+<p>Usa log-probabilidades y perturbaciones. El acceso requerido a una función probabilística no está disponible para todos nuestros generadores cerrados.</p></div>
+<div class="ref" id="ref-fastdetect">
+<p><strong>[37]</strong> Bao, Guangsheng; Zhao, Yanbin; Teng, Zhiyang; Yang, Linyi; Zhang, Yue (2024).
+<span class="ref-title">Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature</span>. ICLR 2024 camera version según arXiv.</p>
+<p><span class="badge">artículo revisado; versión arXiv</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2310.05130v3">https://arxiv.org/abs/2310.05130v3</a></p>
+<p>Acelera el contraste probabilístico y contempla modelos de referencia. Sigue siendo detección y no identificación garantizada de la procedencia original.</p></div>
+<div class="ref" id="ref-binoculars">
+<p><strong>[38]</strong> Hans, Abhimanyu; Schwarzschild, Avi; Cherepanova, Valeriia; Kazemi, Hamid; Saha, Aniruddha; Goldblum, Micah; Geiping, Jonas; Goldstein, Tom (2024).
+<span class="ref-title">Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text</span>. arXiv:2401.12070v3.</p>
+<p><span class="badge">versión arXiv consultada</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2401.12070v3">https://arxiv.org/abs/2401.12070v3</a></p>
+<p>Contrasta dos modelos relacionados para detectar texto generado. Dos modelos de referencia no equivalen a disponer de logits de los 18 generadores objetivo.</p></div>
+<div class="ref" id="ref-raid">
+<p><strong>[39]</strong> Dugan, Liam; Hwang, Alyssa; Trhlik, Filip; Zhu, Andrew; Ludan, Josh Magnus; Xu, Hainiu; Ippolito, Daphne; Callison-Burch, Chris (2024).
+<span class="ref-title">RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors</span>. ACL, 12463–12492.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen y descripción del benchmark.</span></p>
+<p class="url"><a href="https://aclanthology.org/2024.acl-long.674/">https://aclanthology.org/2024.acl-long.674/</a></p>
+<p>Estudia dominios, ataques y estrategias de decodificación. Su advertencia sobre cambio de condiciones es relevante, pero no evalúa directamente nuestras 18 clases.</p></div>
+<div class="ref" id="ref-semeval">
+<p><strong>[40]</strong> Wang, Yuxia; Mansurov, Jonibek; Ivanov, Petar; Su, Jinyan; Shelmanov, Artem; Tsvigun, Akim; Afzal, Osama Mohammed; Mahmoud, Tarek; Puccetti, Giovanni; Arnold, Thomas (2024).
+<span class="ref-title">SemEval-2024 Task 8: Multidomain, Multimodel and Multilingual Machine-Generated Text Detection</span>. SemEval, 2057–2079.</p>
+<p><span class="badge">informe de tarea compartida revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://aclanthology.org/2024.semeval-1.279/">https://aclanthology.org/2024.semeval-1.279/</a></p>
+<p>Subtask B distingue fuentes específicas; A es binaria y C segmenta autoría mixta. No intercambiar métricas ni resultados entre esas tareas.</p></div>
+<div class="ref" id="ref-fingerprints">
+<p><strong>[41]</strong> Bitton, Yehonatan; Bitton, Elad; Nisan, Shai (2025).
+<span class="ref-title">Detecting Stylistic Fingerprints of Large Language Models</span>. arXiv:2503.01659.</p>
+<p><span class="badge">preprint</span>
+<span class="small">Consulta: resumen y comprobación del criterio de unanimidad.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2503.01659">https://arxiv.org/abs/2503.01659</a></p>
+<p>Clasifica cuatro familias con unanimidad de un ensemble. La alta precisión de predicciones aceptadas debe leerse junto a cobertura; no es BA forzada de 18 modelos.</p></div>
+<div class="ref" id="ref-trace">
+<p><strong>[42]</strong> Shetty, Anudeex; Xu, Qiongkai; Ohrimenko, Olga; Lau, Jey Han (2026).
+<span class="ref-title">Who Wrote the Book? Detecting and Attributing LLM Ghostwriters</span>. arXiv v3; ficha indica aceptación en EMNLP 2026.</p>
+<p><span class="badge">preprint consultado; aceptación declarada por autores</span>
+<span class="small">Consulta: método TRACE, contexto del corpus y apéndice E.</span></p>
+<p class="url"><a href="https://arxiv.org/html/2603.28054v3">https://arxiv.org/html/2603.28054v3</a></p>
+<p>Usa transiciones de rangos/entropía bajo un evaluador. El estudio es de libros; sus curvas de longitud no prueban utilidad con párrafos de cien palabras.</p></div>
+<div class="ref" id="ref-forge">
+<p><strong>[43]</strong> Yuan, Haohan; Chen, Simin; Niu, Xi; Guo, Hanqing; Xu, Depeng; Zhang, Haopeng (2026).
+<span class="ref-title">Forging LLM Authorship Fingerprints with Targeted Rewriting</span>. arXiv:2609.38831v1.</p>
+<p><span class="badge">preprint</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2609.38831">https://arxiv.org/abs/2609.38831</a></p>
+<p>Estudia reescritura dirigida que cambia la atribución en resumen. Una huella estadística detectable no es una firma criptográfica ni prueba definitiva de identidad.</p></div>
+<div class="ref" id="ref-calibration">
+<p><strong>[44]</strong> Guo, Chuan; Pleiss, Geoff; Sun, Yu; Weinberger, Kilian Q. (2017).
+<span class="ref-title">On Calibration of Modern Neural Networks</span>. ICML, PMLR 70, 1321–1330.</p>
+<p><span class="badge">artículo revisado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://proceedings.mlr.press/v70/guo17a.html">https://proceedings.mlr.press/v70/guo17a.html</a></p>
+<p>Fundamenta separar probabilidades softmax y confianza calibrada. La calibración requiere datos de desarrollo propios, no reajuste sobre test.</p></div>
+<div class="ref" id="ref-modernbert">
+<p><strong>[45]</strong> Warner, Benjamin; Chaffin, Antoine; Clavie, Benjamin et al. (2024).
+<span class="ref-title">Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference</span>. arXiv:2412.13663.</p>
+<p><span class="badge">preprint consultado</span>
+<span class="small">Consulta: resumen.</span></p>
+<p class="url"><a href="https://arxiv.org/abs/2412.13663">https://arxiv.org/abs/2412.13663</a></p>
+<p>Referencia del encoder de varios estudios recientes. Una arquitectura contextual eficiente no constituye por sí misma una solución de estilometría.</p></div></section>
+<section id="annex"><h2>19. Apéndices y procedencia</h2><h3>A. Ejemplo reproducible de pooling y MaxSim</h3>
+<p>Este código no usa datos del concurso y no es un experimento de clasificación.
+Es un ejemplo geométrico para interpretar la sección 11.</p>
+<pre><code>import torch
+from torch.nn.functional import normalize, cosine_similarity
+q = torch.tensor([[1., 0.], [0., 1.]])
+d1 = q.clone()
+d2 = normalize(torch.tensor([[1., 1.], [1., 1.]]), dim=1)
+for d in (d1, d2):
+    pooled = cosine_similarity(q.mean(0), d.mean(0), dim=0)
+    local = (q @ d.T).max(dim=1).values.mean()
+    print(float(pooled), float(local))
+# Aproximadamente: (1, 1) y (1, 0.7071)
+</code></pre>
+<p>La comprobación complementaria de autograd obtuvo gradientes no nulos en ambos
+tokens consulta y cero en una referencia no seleccionada. Los valores, sin
+redondeo editorial, se guardan en <code>geometry_checks.json</code>.</p>
+<h3>B. Inventario de evidencia del proyecto</h3>
+<p>Los hashes corresponden a los archivos usados para construir las tablas de
+esta revisión. El documento no modifica notebooks, pesos, salidas de entrenamiento
+ni muestras generadas. Las rutas son relativas a la raíz del proyecto.</p>
+<h4>CNN / promedio</h4><p><code>notebooks/cnn_embeddings.ipynb</code></p><p><code>outputs/cnn_embeddings/20261107T145644557390Z/comparison.json</code><br><span class="small">SHA-256: 674663d758051d6b83b4b4f9df6eee2c1ba3233818ee38e3cfb2ae048204397d</span></p><p class="small">Recall completo: <code>outputs/cnn_embeddings/20261107T145644557390Z/per_class_recall.csv</code>.</p><h4>Estilometría + TF-IDF</h4><p><code>notebooks/stylometry_tfidf.ipynb</code></p><p><code>outputs/stylometry_tfidf/20261107T171128139203Z/comparison.json</code><br><span class="small">SHA-256: d160793bb9a01ac724ae72ceef96060f51b5ca68a99da7026a6dbf9aabeeab20</span></p><p class="small">Recall completo: <code>outputs/stylometry_tfidf/20261107T171128139203Z/per_class_recall.csv</code>.</p><h4>Tripletas / CE</h4><p><code>notebooks/siamese_hard_negatives.ipynb</code></p><p><code>outputs/siamese_hard_negatives/20261107T172601035327Z/comparison.json</code><br><span class="small">SHA-256: 16fd0c48438272be0eabfc0eb8c8cbb1dcaef7e59cb861b69adf9f06465f7e9d</span></p><p class="small">Recall completo: <code>outputs/siamese_hard_negatives/20261107T172601035327Z/per_class_recall.csv</code>.</p><h4>CNN + Transformer</h4><p><code>notebooks/conv_transformer.ipynb</code></p><p><code>outputs/conv_transformer/20261107T175412242812Z/comparison.json</code><br><span class="small">SHA-256: 9389901d1dd3b6ef68eace3d42ac2efbd5d7d164b003eb462130300597e0802b</span></p><p class="small">Recall completo: <code>outputs/conv_transformer/20261107T175412242812Z/per_class_recall.csv</code>.</p><h4>StyleDistance / RoBERTa</h4><p><code>notebooks/style_memory.ipynb</code></p><p><code>outputs/style_memory/20261107T203556921818Z/comparison.json</code><br><span class="small">SHA-256: 544c804a4030aa9fdbc03f00ae8f84f3c773dfdceaaf7bbc7a2c702bfc50e400</span></p><p class="small">Recall completo: <code>outputs/style_memory/20261107T203556921818Z/per_class_recall.csv</code>.</p><h4>Subespacio de prompt</h4><p><code>notebooks/prompt_subspace.ipynb</code></p><p><code>outputs/prompt_subspace/20261107T204109691238Z/comparison.json</code><br><span class="small">SHA-256: 8814a5ba563336162b1eafa01e9926d2895a3e12932c5d84b15a349f42256d1c</span></p><p class="small">Recall completo: <code>outputs/prompt_subspace/20261107T204109691238Z/per_class_recall.csv</code>.</p><h3>C. Archivos editables y regeneración</h3><p><code>build_report.py</code> contiene la redacción y bibliografía; <code>project_evidence.json</code> y <code>effects.svg</code> conservan los datos y la figura ya preparados. Ejecutar <code>python build_report.py</code> y después <code>python render_report.py</code> regenera el documento. Renderizar requiere Playwright y Chromium; el HTML final y el PDF son autónomos. <code>build_evidence.py</code> reconstruye la figura si están disponibles los artefactos originales y numpy, pandas y matplotlib.</p></section><footer><p class="small">Fin de la versión 1 · Las propuestas no son mejoras demostradas. Bibliografía y ejemplos reproducibles adjuntos al documento.</p></footer></main></body></html>

@@ -1,0 +1,21 @@
+{
+  "status": "training",
+  "seed": 44,
+  "new_fits": [
+    "text_pos",
+    "pos_only"
+  ],
+  "control": "originals/control_seed44",
+  "notebook": "notebooks/convergencia/texto_y_etiquetas_pos.ipynb",
+  "hashes": {
+    "core_sha256": "182cf76cb0f18d703fa2d264673b2738c2aa215122b04b381ed7ce968f37eaf3",
+    "engine_sha256": "6f76a5e2285b6d2b042e677d8db7923e0e66b185190fc1bd43a755df057a5f27",
+    "extension_sha256": "da6c6c69eb54e05e5165a407dfe941ccb9ed8d95c5d48db45dff04232694507d"
+  },
+  "automatic_extra_seeds": false,
+  "user_clarification": "Texto original + etiquetas POS",
+  "execution_host": "local",
+  "execution_report": "reports/pos_labels_execution_20261113.json",
+  "live_state": "outputs/pos_labels_v1/state.json",
+  "preflight": "outputs/pos_labels_v1/preflight.json"
+}

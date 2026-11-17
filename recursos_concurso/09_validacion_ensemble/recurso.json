@@ -1,0 +1,15 @@
+{
+  "titulo": "Validación y complementariedad del ensemble",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/753177",
+  "estado": "aprobado para conservar como referencia metodológica",
+  "guardado_utc": "2026-11-17T19:27:39.511052+00:00",
+  "fuente_sha256": "c78145e2f109639b89277d482c417f962d4c4a2e9b5ec7974b9fabf2713b6df4",
+  "observaciones": [
+    "La autora comunica mejora OOF individual0.569→0.605 y caída del ensemble0.651→0.647 al sustituir el miembro. Posibles causas: diversidad de errores, pesos de mezcla o variabilidad; no causalidad demostrada.",
+    "Evaluar al componente dentro de la mezcla con comparaciones emparejadas; mejor precisión individual no garantiza aportación al conjunto.",
+    "En pipelines con agrupación/centrado por prompt, comprobar sensibilidad con2,3,6 y18 respuestas por prompt, reconstruyendo grupos como en inferencia. No afirmar que el test oculto tenga un número conocido de respuestas por prompt.",
+    "GoPain informa Pearson0.91 para m2 en primeros10 envíos, -0.22 en siguientes5 y0.79 en15 totales. Hubo selección de162 configuraciones y un punto influyente; no tomar0.91 como validación universal.",
+    "La revisión no añade código ni pesos al entrenamiento; leer ideas no concede licencia sobre otros artefactos."
+  ],
+  "entrenamiento_iniciado": false
+}

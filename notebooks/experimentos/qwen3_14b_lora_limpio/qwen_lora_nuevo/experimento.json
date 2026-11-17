@@ -1,0 +1,26 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Qwen: LoRA nuevo",
+  "status": "Resultados registrados",
+  "controls": [
+    "Qwen LoRA limpio · media final",
+    "LoRA limpio media"
+  ],
+  "results": 3,
+  "comparisons": 3,
+  "details": 3,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/qwen_lora_interpretacion.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/qwen_followup_gpu_v1/attention_pool/results.json",
+    "outputs/qwen_followup_gpu_v1/rdrop/results.json",
+    "outputs/qwen_followup_gpu_v1/cnn_attention/results.json",
+    "outputs/qwen_followup_gpu_v1/attention_pool/encoder/complete.json",
+    "outputs/qwen_followup_gpu_v1/cnn_attention/encoder/complete.json",
+    "outputs/qwen_followup_gpu_v1/rdrop/encoder/complete.json"
+  ]
+}

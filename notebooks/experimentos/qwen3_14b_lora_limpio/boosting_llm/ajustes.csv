@@ -1,0 +1,5 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0229,outputs/llm_boosting_v1/boost_qwen25_7b/complete.json,dev,39.58333333333333,Ver campo y fuente: desarrollo o reserva según artefacto,,60,development_plateau,39.58333333333333,,1.808015214987336
+D0230,outputs/llm_boosting_v1/boost_qwen3_8b/complete.json,dev,39.58333333333333,Ver campo y fuente: desarrollo o reserva según artefacto,,240,development_plateau,39.58333333333333,,1.8091695728556658
+D0231,outputs/llm_boosting_v1/independent_qwen25_7b/complete.json,dev,21.75925925925926,Ver campo y fuente: desarrollo o reserva según artefacto,,420,max_budget_not_converged,21.75925925925926,,2.0293958799252643
+D0232,outputs/llm_boosting_v1/independent_qwen3_8b/complete.json,dev,22.685185185185183,Ver campo y fuente: desarrollo o reserva según artefacto,,480,max_budget_not_converged,22.685185185185187,,2.0121790896673253

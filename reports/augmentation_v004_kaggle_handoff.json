@@ -1,0 +1,46 @@
+{
+  "phase": "remote_comparison_complete",
+  "updated_utc": "2026-11-07T11:23:58.893611+00:00",
+  "kernel": "shengkaizhu/ntl-qwen14b-augmentation-v004-paired",
+  "kernel_version": 3,
+  "url": "https://www.kaggle.com/code/shengkaizhu/ntl-qwen14b-augmentation-v004-paired",
+  "private_dataset": "shengkaizhu/ntl-private-augmentation-v004-paired-inputs",
+  "remote_status_at_handoff": "RUNNING",
+  "remote_compute": "T4 x2 configured; GPU access verified in first startup",
+  "local_baseline_complete": true,
+  "local_process_stopped": true,
+  "cohort": {
+    "official_fit_rows": 2159,
+    "held_out_rows": 540,
+    "extra_fit_rows": 700,
+    "excluded_synthetic_rows": 156
+  },
+  "remote_comparison": "Both arms start fresh on Kaggle with identical initialization, GPU precision and 300 successful optimizer updates each.",
+  "resume": "Results and artifacts remain in the private Kaggle notebook outputs; local checkpoint also preserved.",
+  "local_baseline_balanced_accuracy": 0.4740740740740741,
+  "remote_gpu_access_verified": true,
+  "remote_smoke_passed": true,
+  "remote_training_workers_started": [
+    "baseline",
+    "augmented"
+  ],
+  "local_gpu_memory_used_mib": 0,
+  "verified_utc": "2026-11-06T23:07:08Z",
+  "remote_log_command": "/home/sheng/venvs/ml/bin/kaggle kernels logs shengkaizhu/ntl-qwen14b-augmentation-v004-paired --follow",
+  "remote_status": "COMPLETE",
+  "results_dir": "outputs/augmentation_v004/kaggle_v3_results",
+  "comparison": {
+    "baseline": 0.46111111111111114,
+    "augmented": 0.44999999999999996,
+    "delta": -0.011111111111111183,
+    "fixed": 48,
+    "broken": 54,
+    "paired_prompt_bootstrap_95_interval": [
+      -0.04814814814814815,
+      0.025925925925925925
+    ],
+    "scope": "One prompt-group holdout and one seed, freshly trained Qwen3-14B 27-layer QLoRA component, not full ensemble or leaderboard.",
+    "uncertainty": "Bootstrap conditional on the two trained models; does not include training randomness or test shift."
+  },
+  "review_report": "reports/augmentation_v004_completed_review.json"
+}

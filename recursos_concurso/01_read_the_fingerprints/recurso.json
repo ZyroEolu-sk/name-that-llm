@@ -1,0 +1,19 @@
+{
+  "titulo": "Read the Fingerprints",
+  "autor": "Areeb Ali (areebbb)",
+  "url": "https://www.kaggle.com/code/areebbb/0-702-read-the-fingerprints",
+  "estado": "aprobado por el usuario",
+  "guardado_utc": "2026-11-17T15:52:11.732798+00:00",
+  "copia_original_sin_modificar": true,
+  "ejecutado": false,
+  "interes": [
+    "Secciones 15 y 19: especialistas TF-IDF dentro de Google, OpenAI y Anthropic; conservan la probabilidad total de cada familia.",
+    "What we tested next: resultados positivos y negativos, comparaciones y limitaciones.",
+    "Sección 0: explicación visual del pipeline y confusiones entre modelos."
+  ],
+  "nota_puntuacion": "El texto atribuye 0.702 a la base anterior. La versión descargada añade especialistas y declara pendiente su resultado público; no hemos reproducido ni verificado sus mejoras.",
+  "archivos_sha256": {
+    "0-702-read-the-fingerprints.ipynb": "46f442c8cbd09657e40cddacd62c32ac3798a7d0a4f0053828dd2b2453403c32",
+    "kernel-metadata.json": "d225788c603b8b1581ffa1b0778f4860cfffba3cfe077f233de0073b02344525"
+  }
+}

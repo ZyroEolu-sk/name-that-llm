@@ -1,0 +1,86 @@
+{
+  "batch_id": "claude_code_v002",
+  "label_status": "provider_metadata_verified",
+  "status": "generated_and_validated",
+  "started_at": "2026-10-23T21:59:02.085138+00:00",
+  "finished_at": "2026-10-23T22:03:26.302869+00:00",
+  "claude_code_version": "2.1.309",
+  "per_model": {
+    "claude-opus-4-6": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "verified": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "confirmed_response_models": [
+        "claude-opus-4-6"
+      ],
+      "word_count_min": 49,
+      "word_count_max": 221,
+      "total_cost_usd": 0.3909
+    },
+    "claude-opus-4-8": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "verified": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "confirmed_response_models": [
+        "claude-opus-4-8"
+      ],
+      "word_count_min": 46,
+      "word_count_max": 204,
+      "total_cost_usd": 0.4919
+    },
+    "claude-opus-5": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "verified": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "confirmed_response_models": [
+        "claude-opus-5"
+      ],
+      "word_count_min": 48,
+      "word_count_max": 210,
+      "total_cost_usd": 0.7265
+    },
+    "claude-sonnet-5": {
+      "requested": 50,
+      "generated_with_text": 50,
+      "verified": 50,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "confirmed_response_models": [
+        "claude-sonnet-5"
+      ],
+      "word_count_min": 41,
+      "word_count_max": 219,
+      "total_cost_usd": 0.1986
+    },
+    "claude-fable-5": {
+      "requested": 51,
+      "generated_with_text": 51,
+      "verified": 51,
+      "quarantined": 0,
+      "quarantine_reasons": [],
+      "confirmed_response_models": [
+        "claude-fable-5"
+      ],
+      "word_count_min": 46,
+      "word_count_max": 205,
+      "total_cost_usd": 1.2451
+    }
+  },
+  "totals": {
+    "requested": 251,
+    "verified": 251,
+    "quarantined": 0
+  },
+  "not_done": [
+    "not ingested into data/augmentation/accepted.jsonl",
+    "all_data.csv not rebuilt",
+    "no training run",
+    "no Kaggle submission"
+  ]
+}

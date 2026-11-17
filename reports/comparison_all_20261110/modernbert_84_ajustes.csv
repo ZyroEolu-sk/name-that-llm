@@ -1,0 +1,85 @@
+condicion,brazo,modelo,semilla,accuracy,balanced_accuracy,fuente
+Originales,control,Modelo base,42,0.22962962962962963,0.2296296296296296,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json
+Originales,control,Modelo base,43,0.23703703703703705,0.23703703703703705,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed43/complete.json
+Originales,control,Modelo base,44,0.2111111111111111,0.2111111111111111,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed44/complete.json
+Originales,style,Rama estilométrica,42,0.21851851851851853,0.2185185185185185,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/style_seed42/complete.json
+Originales,style,Rama estilométrica,43,0.22592592592592592,0.22592592592592597,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/style_seed43/complete.json
+Originales,style,Rama estilométrica,44,0.22962962962962963,0.22962962962962966,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/style_seed44/complete.json
+Originales,memory,Estilometría + memoria,42,0.22592592592592592,0.22592592592592592,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/memory_seed42/complete.json
+Originales,memory,Estilometría + memoria,43,0.2537037037037037,0.25370370370370365,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/memory_seed43/complete.json
+Originales,memory,Estilometría + memoria,44,0.23148148148148148,0.2314814814814815,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/memory_seed44/complete.json
+Originales,triplet,Pérdida triplet,42,0.22037037037037038,0.22037037037037038,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/triplet_seed42/complete.json
+Originales,triplet,Pérdida triplet,43,0.23333333333333334,0.23333333333333328,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/triplet_seed43/complete.json
+Originales,triplet,Pérdida triplet,44,0.21296296296296297,0.21296296296296297,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/triplet_seed44/complete.json
+Originales,cnn,CNN sobre embeddings,42,0.21851851851851853,0.21851851851851856,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/cnn_seed42/complete.json
+Originales,cnn,CNN sobre embeddings,43,0.2222222222222222,0.2222222222222222,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/cnn_seed43/complete.json
+Originales,cnn,CNN sobre embeddings,44,0.2518518518518518,0.2518518518518518,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/cnn_seed44/complete.json
+Originales,conv_transformer,CNN + atención,42,0.16111111111111112,0.1611111111111111,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/conv_transformer_seed42/complete.json
+Originales,conv_transformer,CNN + atención,43,0.2111111111111111,0.2111111111111111,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/conv_transformer_seed43/complete.json
+Originales,conv_transformer,CNN + atención,44,0.2,0.20000000000000004,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/conv_transformer_seed44/complete.json
+Originales,subspace,Subespacio de prompt,42,0.21296296296296297,0.212962962962963,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/subspace_seed42/complete.json
+Originales,subspace,Subespacio de prompt,43,0.19074074074074074,0.19074074074074077,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/subspace_seed43/complete.json
+Originales,subspace,Subespacio de prompt,44,0.22037037037037038,0.22037037037037036,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/subspace_seed44/complete.json
+Augmentation 2.837 (25%),control,Modelo base,42,0.21296296296296297,0.21296296296296297,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json
+Augmentation 2.837 (25%),control,Modelo base,43,0.1648148148148148,0.1648148148148148,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed43/complete.json
+Augmentation 2.837 (25%),control,Modelo base,44,0.2111111111111111,0.2111111111111111,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed44/complete.json
+Augmentation 2.837 (25%),style,Rama estilométrica,42,0.2074074074074074,0.2074074074074074,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed42/complete.json
+Augmentation 2.837 (25%),style,Rama estilométrica,43,0.22777777777777777,0.22777777777777775,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed43/complete.json
+Augmentation 2.837 (25%),style,Rama estilométrica,44,0.18518518518518517,0.1851851851851852,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed44/complete.json
+Augmentation 2.837 (25%),memory,Estilometría + memoria,42,0.2037037037037037,0.20370370370370372,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed42/complete.json
+Augmentation 2.837 (25%),memory,Estilometría + memoria,43,0.22407407407407406,0.22407407407407406,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed43/complete.json
+Augmentation 2.837 (25%),memory,Estilometría + memoria,44,0.1962962962962963,0.1962962962962963,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed44/complete.json
+Augmentation 2.837 (25%),triplet,Pérdida triplet,42,0.20555555555555555,0.20555555555555555,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed42/complete.json
+Augmentation 2.837 (25%),triplet,Pérdida triplet,43,0.19444444444444445,0.19444444444444442,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed43/complete.json
+Augmentation 2.837 (25%),triplet,Pérdida triplet,44,0.18518518518518517,0.18518518518518517,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed44/complete.json
+Augmentation 2.837 (25%),cnn,CNN sobre embeddings,42,0.2037037037037037,0.20370370370370372,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed42/complete.json
+Augmentation 2.837 (25%),cnn,CNN sobre embeddings,43,0.15185185185185185,0.15185185185185182,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed43/complete.json
+Augmentation 2.837 (25%),cnn,CNN sobre embeddings,44,0.17592592592592593,0.17592592592592593,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed44/complete.json
+Augmentation 2.837 (25%),conv_transformer,CNN + atención,42,0.15925925925925927,0.1592592592592593,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed42/complete.json
+Augmentation 2.837 (25%),conv_transformer,CNN + atención,43,0.18518518518518517,0.1851851851851852,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed43/complete.json
+Augmentation 2.837 (25%),conv_transformer,CNN + atención,44,0.20185185185185187,0.20185185185185184,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed44/complete.json
+Augmentation 2.837 (25%),subspace,Subespacio de prompt,42,0.1925925925925926,0.1925925925925926,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed42/complete.json
+Augmentation 2.837 (25%),subspace,Subespacio de prompt,43,0.23333333333333334,0.23333333333333328,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed43/complete.json
+Augmentation 2.837 (25%),subspace,Subespacio de prompt,44,0.1925925925925926,0.1925925925925926,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed44/complete.json
+Augmentation 5.512 (50%),control,Modelo base,42,0.2,0.19999999999999998,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json
+Augmentation 5.512 (50%),control,Modelo base,43,0.20925925925925926,0.20925925925925926,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed43/complete.json
+Augmentation 5.512 (50%),control,Modelo base,44,0.19814814814814816,0.19814814814814816,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed44/complete.json
+Augmentation 5.512 (50%),style,Rama estilométrica,42,0.19444444444444445,0.19444444444444445,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed42/complete.json
+Augmentation 5.512 (50%),style,Rama estilométrica,43,0.20185185185185187,0.20185185185185184,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed43/complete.json
+Augmentation 5.512 (50%),style,Rama estilométrica,44,0.19814814814814816,0.19814814814814813,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed44/complete.json
+Augmentation 5.512 (50%),memory,Estilometría + memoria,42,0.18333333333333332,0.18333333333333332,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed42/complete.json
+Augmentation 5.512 (50%),memory,Estilometría + memoria,43,0.17592592592592593,0.17592592592592593,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed43/complete.json
+Augmentation 5.512 (50%),memory,Estilometría + memoria,44,0.2074074074074074,0.2074074074074074,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed44/complete.json
+Augmentation 5.512 (50%),triplet,Pérdida triplet,42,0.17222222222222222,0.17222222222222222,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed42/complete.json
+Augmentation 5.512 (50%),triplet,Pérdida triplet,43,0.2037037037037037,0.20370370370370366,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed43/complete.json
+Augmentation 5.512 (50%),triplet,Pérdida triplet,44,0.22037037037037038,0.22037037037037038,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed44/complete.json
+Augmentation 5.512 (50%),cnn,CNN sobre embeddings,42,0.18703703703703703,0.187037037037037,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed42/complete.json
+Augmentation 5.512 (50%),cnn,CNN sobre embeddings,43,0.17222222222222222,0.1722222222222222,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed43/complete.json
+Augmentation 5.512 (50%),cnn,CNN sobre embeddings,44,0.21481481481481482,0.2148148148148148,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed44/complete.json
+Augmentation 5.512 (50%),conv_transformer,CNN + atención,42,0.16296296296296298,0.16296296296296295,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed42/complete.json
+Augmentation 5.512 (50%),conv_transformer,CNN + atención,43,0.18888888888888888,0.1888888888888889,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed43/complete.json
+Augmentation 5.512 (50%),conv_transformer,CNN + atención,44,0.22407407407407406,0.22407407407407406,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed44/complete.json
+Augmentation 5.512 (50%),subspace,Subespacio de prompt,42,0.20555555555555555,0.20555555555555557,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed42/complete.json
+Augmentation 5.512 (50%),subspace,Subespacio de prompt,43,0.1814814814814815,0.18148148148148147,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed43/complete.json
+Augmentation 5.512 (50%),subspace,Subespacio de prompt,44,0.18703703703703703,0.18703703703703703,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed44/complete.json
+Más datos + Kimi ×2,control,Modelo base,42,0.20555555555555555,0.20555555555555557,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json
+Más datos + Kimi ×2,control,Modelo base,43,0.18888888888888888,0.18888888888888886,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed43/complete.json
+Más datos + Kimi ×2,control,Modelo base,44,0.1814814814814815,0.18148148148148147,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed44/complete.json
+Más datos + Kimi ×2,style,Rama estilométrica,42,0.21851851851851853,0.2185185185185185,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/style_seed42/complete.json
+Más datos + Kimi ×2,style,Rama estilométrica,43,0.17407407407407408,0.17407407407407408,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/style_seed43/complete.json
+Más datos + Kimi ×2,style,Rama estilométrica,44,0.17962962962962964,0.17962962962962964,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/style_seed44/complete.json
+Más datos + Kimi ×2,memory,Estilometría + memoria,42,0.18518518518518517,0.18518518518518517,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/memory_seed42/complete.json
+Más datos + Kimi ×2,memory,Estilometría + memoria,43,0.18703703703703703,0.187037037037037,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/memory_seed43/complete.json
+Más datos + Kimi ×2,memory,Estilometría + memoria,44,0.20555555555555555,0.20555555555555555,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/memory_seed44/complete.json
+Más datos + Kimi ×2,triplet,Pérdida triplet,42,0.19074074074074074,0.19074074074074074,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/triplet_seed42/complete.json
+Más datos + Kimi ×2,triplet,Pérdida triplet,43,0.1925925925925926,0.19259259259259262,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/triplet_seed43/complete.json
+Más datos + Kimi ×2,triplet,Pérdida triplet,44,0.18703703703703703,0.187037037037037,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/triplet_seed44/complete.json
+Más datos + Kimi ×2,cnn,CNN sobre embeddings,42,0.16296296296296298,0.16296296296296298,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/cnn_seed42/complete.json
+Más datos + Kimi ×2,cnn,CNN sobre embeddings,43,0.16111111111111112,0.16111111111111112,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/cnn_seed43/complete.json
+Más datos + Kimi ×2,cnn,CNN sobre embeddings,44,0.1814814814814815,0.18148148148148147,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/cnn_seed44/complete.json
+Más datos + Kimi ×2,conv_transformer,CNN + atención,42,0.20185185185185187,0.20185185185185184,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/conv_transformer_seed42/complete.json
+Más datos + Kimi ×2,conv_transformer,CNN + atención,43,0.09444444444444444,0.09444444444444444,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/conv_transformer_seed43/complete.json
+Más datos + Kimi ×2,conv_transformer,CNN + atención,44,0.16666666666666666,0.16666666666666666,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/conv_transformer_seed44/complete.json
+Más datos + Kimi ×2,subspace,Subespacio de prompt,42,0.19074074074074074,0.19074074074074074,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/subspace_seed42/complete.json
+Más datos + Kimi ×2,subspace,Subespacio de prompt,43,0.17222222222222222,0.1722222222222222,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/subspace_seed43/complete.json
+Más datos + Kimi ×2,subspace,Subespacio de prompt,44,0.1925925925925926,0.1925925925925926,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/subspace_seed44/complete.json

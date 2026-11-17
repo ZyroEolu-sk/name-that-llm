@@ -1,0 +1,2 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+ModernBERT-large,Mezclar 75% neural + 25% TF-IDF,Control propio de la fuente,35.092592592592595,39.444444444444436,4.3518518518518405,,,Media de selección y confirmación; no equiparar a reserva común,nan,notebooks/artifacts/modernbert/run_retry_v1/comparison.csv

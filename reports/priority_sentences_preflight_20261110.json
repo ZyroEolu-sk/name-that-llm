@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "counts": {
+    "rows": 1727,
+    "selected_rows": 863,
+    "actually_changed_rows": 856,
+    "selected_rows_with_fewer_than_two_sentences": 7,
+    "moved_sentence_positions": 3517
+  },
+  "checks": [
+    "unchanged evaluation tokens",
+    "preserved characters and sentence fragments",
+    "same selected fit ids",
+    "control hyperparameters and partitions",
+    "abbreviation and one-fragment checks"
+  ]
+}

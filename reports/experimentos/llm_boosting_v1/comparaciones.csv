@@ -1,0 +1,3 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+Boosting LLM,boost_selected,base_qwen14,35.18518518518518,37.592592592592595,2.4074074074074083,,,"Reserva histórica540, exploratoria",,outputs/llm_boosting_v1/results.json
+Boosting LLM,independent_selected,base_qwen14,35.18518518518518,36.85185185185185,1.6666666666666607,,,"Reserva histórica540, exploratoria",,outputs/llm_boosting_v1/results.json

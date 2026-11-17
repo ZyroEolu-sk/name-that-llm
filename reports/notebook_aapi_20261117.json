@@ -1,0 +1,762 @@
+{
+  "status": "complete",
+  "references": [
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Procesamiento de Lenguaje Natural (NLP)/BERT/bert_simplificado.ipynb",
+      "sha256": "4fd5d3e7a9b6da972f7bf11382dee26b928ffdc3b54c67656630864aacd34f0d"
+    },
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Visión por computador/siamese/siamese_clase.ipynb",
+      "sha256": "ff998ca54a7b05ce94f98d9b34782a9ec6abd2b4b1dce2b1444ada6580c60c6a"
+    },
+    {
+      "path": "/mnt/c/Users/sheng/OneDrive - Universidad Politécnica de Madrid/UPM/4_CURSO-CDIA/1_SEMESTRE/Algoritmos_y_Arquitecturas_para_Procesado_de_Imagenes/Visión por computador/MLPMixer/MLPMixer.ipynb",
+      "sha256": "ee5c5af42d3125b6570c9913cbdebfd2f801aa79d573c0d3ddb5942bf1587c82"
+    }
+  ],
+  "original_notebooks": 83,
+  "modified_in_place": 76,
+  "presentation_copies": 2,
+  "excluded": [
+    {
+      "path": "notebooks/artifacts/modernbert/gpu_probe/gpu_probe.ipynb",
+      "sha256": "924eb2c9952d3118b81b65fdd2201b4fb1b188cb2f79b4dbbb44d4671bae4fe4",
+      "reason": "Historical artifact or unchanged public reproduction"
+    },
+    {
+      "path": "notebooks/artifacts/modernbert/kaggle_inference_from_kernel/modernbert_submission.ipynb",
+      "sha256": "74a53fa0eec755b615fa7a9100fe2d4c9e2061d88bff71e0413a53986d56f48d",
+      "reason": "Historical artifact or unchanged public reproduction"
+    },
+    {
+      "path": "notebooks/artifacts/modernbert/kaggle_train/modernbert_large.ipynb",
+      "sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be",
+      "reason": "Historical artifact or unchanged public reproduction"
+    },
+    {
+      "path": "notebooks/artifacts/modernbert/kaggle_train_retry/modernbert_large.ipynb",
+      "sha256": "73c138358e9ea403fbe736cedabdbe7eecf737236a5424006a46e5fd5394f0be",
+      "reason": "Historical artifact or unchanged public reproduction"
+    },
+    {
+      "path": "notebooks/kaggle/ntl_public_0687_reproduction/0-687-it-actually-works.ipynb",
+      "sha256": "2c88b18305b8841a7857a7b61a1598b9b147a2c2ee98fe442baabf022637383f",
+      "reason": "Historical artifact or unchanged public reproduction"
+    }
+  ],
+  "backup": "research/20261117/notebook_aapi/originals.zip",
+  "training_launched": false,
+  "checks": [
+    "ordered AST equality",
+    "per-original-cell AST equality",
+    "Jupyter cell compilation",
+    "saved outputs equality",
+    "original metadata and execution counts",
+    "unique cell IDs",
+    "nbformat schema"
+  ],
+  "notebooks": [
+    {
+      "source": "notebooks/auditoria_epocas_y_parada.ipynb",
+      "destination": "notebooks/auditoria_epocas_y_parada.ipynb",
+      "before_sha256": "580b49fbbde9c3c35e7e0c1dbd225e7e7217b8c92c3152b1128853f5368cdb77",
+      "after_sha256": "f50671ad33c372e380b90811dd8e19d6f3db98f59e8eb532cf49b71f674e7979",
+      "code_cells_before": 4,
+      "code_cells_after": 4,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/auditoria_validacion_original.ipynb",
+      "destination": "notebooks/auditoria_validacion_original.ipynb",
+      "before_sha256": "1f7eb4d698e232b27e6af75975db6d9f9f7b23e603b5c57c11bfd2066387b365",
+      "after_sha256": "4214169a26fd35d2cad7bf326da19355ba6642e5fcfe990ef71ab30b9cfcc2d2",
+      "code_cells_before": 1,
+      "code_cells_after": 1,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/benchmark.ipynb",
+      "destination": "notebooks/benchmark.ipynb",
+      "before_sha256": "713682e9e1716406ade4bbcf07435dc6b09a4fdbc69454ae9506828ae178015f",
+      "after_sha256": "6ae226b1e50c7ad4f2acd26678f68195ae013d7ba0604b111628ffa0f3463865",
+      "code_cells_before": 9,
+      "code_cells_after": 9,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/bert_lora.ipynb",
+      "destination": "notebooks/bert_lora.ipynb",
+      "before_sha256": "c58b8852c666b89ea610be5c83aa094f1b89f03b412606bc9e00bfcd82f3ea7a",
+      "after_sha256": "9d7ac201f356ef0bd087ff0a7c97aadb3e8dc540e79bcb1cb479f62ca1f417e3",
+      "code_cells_before": 9,
+      "code_cells_after": 9,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/cnn_embeddings.ipynb",
+      "destination": "notebooks/cnn_embeddings.ipynb",
+      "before_sha256": "65cb1c80829062b937832c33128e7d97545a0449df9eb0fb64a5e0a69b7e5ca6",
+      "after_sha256": "57d70f6d151c2e3de9dd3e4c1b270cefd1f4d3ebfafa3fbe4f70f0d3c776698c",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/comparacion_todos_los_experimentos.ipynb",
+      "destination": "notebooks/comparacion_todos_los_experimentos.ipynb",
+      "before_sha256": "cb30bdc49182b3dbfdea15a5ba675aa6b813000b737d533b5f5fc2a114a51ecb",
+      "after_sha256": "fe199d2aa3e4f57a242a71ab43a98051fd34a560a6d937f6f6ba05e5c781dfd1",
+      "code_cells_before": 14,
+      "code_cells_after": 14,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/conv_transformer.ipynb",
+      "destination": "notebooks/conv_transformer.ipynb",
+      "before_sha256": "6e9849f1650d90e880ebc48c3de6febc1dadf5205f4963b3ba303a10e9e89369",
+      "after_sha256": "3f0442d26211b0c6e0c83b798adcbfb38043c1aa5304eb323b76ab56b26fe382",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/avisos_finalizacion.ipynb",
+      "destination": "notebooks/convergencia/avisos_finalizacion.ipynb",
+      "before_sha256": "3598fd665c371839d7d38ab44b4820f4cf893880134609fb8b58395f4686392a",
+      "after_sha256": "93115b5faa2b140b78cf1bc2b3137b846434d6a6271252b672ee75f9101b1db4",
+      "code_cells_before": 4,
+      "code_cells_after": 4,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/boosting_llm_lora.ipynb",
+      "destination": "notebooks/convergencia/boosting_llm_lora.ipynb",
+      "before_sha256": "521b1d9ec158c72b422e9bd919aeb0c95ed73ac294e09883f7e2a214454557a8",
+      "after_sha256": "0fac6f6a78154d60bf41e59ca8f720351ee392cda48c1b25e36af92d204b2b9b",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/boosting_neuronal_secuencial.ipynb",
+      "destination": "notebooks/convergencia/boosting_neuronal_secuencial.ipynb",
+      "before_sha256": "e15804e8b78f8518374107aa4f5118dd2fc15f270d6a04d53c9fd06a58d6fe53",
+      "after_sha256": "f8009ca367447829afbe6f4aea495290c29c334753550c331290b914765f1f6c",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/cnn_atencion_sintaxis.ipynb",
+      "destination": "notebooks/convergencia/cnn_atencion_sintaxis.ipynb",
+      "before_sha256": "0c664d91a527c3f48397e691c0a51400d1e0ca36fa9a6c54ad9c2c4a870252c5",
+      "after_sha256": "79efc81ca142454fd8f7e28d16a2f01ea7766cb056d1342fba95ab72f3745141",
+      "code_cells_before": 39,
+      "code_cells_after": 39,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "destination": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "before_sha256": "3a96e3ff57ef36ab432677c26e89f6e481ddc5d1af84fa4a7082a35cc6dd429f",
+      "after_sha256": "db2a3f4f4c468ab8c7c897bec049ac2d550641279fbcb3f70604fb3084841cba",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/cnn_sintaxis_comparacion_capas.ipynb",
+      "destination": "notebooks/convergencia/cnn_sintaxis_comparacion_capas.ipynb",
+      "before_sha256": "1b246b132fd32c67c6cc3d5b8426295518b4b23004b23260c909a93a70d384a4",
+      "after_sha256": "79a75e2905db42cf26ac18eb1da699452c6e4142991185fad1474a0db703271a",
+      "code_cells_before": 46,
+      "code_cells_after": 46,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/comparacion_permutacion_omision.ipynb",
+      "destination": "notebooks/convergencia/comparacion_permutacion_omision.ipynb",
+      "before_sha256": "55e4ca29e2d7c87b66db97548490657e00e9e2aa7744af89ca7315e4263787ef",
+      "after_sha256": "a07b21a02ce21282ba07c3e97c18dd225e43b720cb98c2e80cd6893f1f48e12f",
+      "code_cells_before": 1,
+      "code_cells_after": 1,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/conv_transformer.ipynb",
+      "destination": "notebooks/convergencia/conv_transformer.ipynb",
+      "before_sha256": "d452098f4ed2a25779a526a7eee43997faf3167c5ce6dcfec4fdf714591c6f8f",
+      "after_sha256": "43d5e5d159836c2f83fa6a06dfa08284d59eacc0d9239f5485728000b0f56be2",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/focal_gram_controlado.ipynb",
+      "destination": "notebooks/convergencia/focal_gram_controlado.ipynb",
+      "before_sha256": "f790235f1e7585c3574b6e1e0f1abbd48c37900de803df45daff70a8258eebae",
+      "after_sha256": "ce6d06d05c9bbc7073b9d72ab2fc4f730631a6188352518891d98b1bf11d75ff",
+      "code_cells_before": 43,
+      "code_cells_after": 44,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/convergencia/mezclas_originales.ipynb",
+      "destination": "notebooks/convergencia/mezclas_originales.ipynb",
+      "before_sha256": "3662eaa3740fb629b9831ee59da3475cec4435244e857f63aa0f322edcf556fa",
+      "after_sha256": "3eb7cc33b709e51a580d47ea3244701bcf1cd5fd1ab84bd7b9e10916116390ac",
+      "code_cells_before": 33,
+      "code_cells_after": 33,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/modelo_base.ipynb",
+      "destination": "notebooks/convergencia/modelo_base.ipynb",
+      "before_sha256": "211bd126dc9da66ef59bde875e430e98268b1826fa32cf432d845886256c410b",
+      "after_sha256": "7bf3a4ce5040348e2b4aa9e121bd5be837e2c29d351af19d97ef9962323987a1",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/omision_palabras.ipynb",
+      "destination": "notebooks/convergencia/omision_palabras.ipynb",
+      "before_sha256": "a2604216e73dbec35e1c71fb41b88064d282fa799b6ebd0ff2a2ea0ac9514076",
+      "after_sha256": "1c5ae1733dc2dd1f172ea285b829652a1c34e7f26d46554f5a9940f5c70bba02",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/originales_recuperados.ipynb",
+      "destination": "notebooks/convergencia/originales_recuperados.ipynb",
+      "before_sha256": "db36be798f9a8a3ad3583456d39d3dc11266ab454f5f5fc26a3769e8703bce56",
+      "after_sha256": "b7f1185be04541272a5e230ef2ed140cbac0f64085c90847c19717ee39a29822",
+      "code_cells_before": 31,
+      "code_cells_after": 31,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/pca_angulos_fc.ipynb",
+      "destination": "notebooks/convergencia/pca_angulos_fc.ipynb",
+      "before_sha256": "021f6cd595e583423e693a84b5fae49aa42a7c4cd7699b0024a888b3c0624277",
+      "after_sha256": "2b5515b39f644f0eea5022c39f580c2dcbbe46c092314b5a1e4bbb8781d00df9",
+      "code_cells_before": 29,
+      "code_cells_after": 29,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/permutacion_frases.ipynb",
+      "destination": "notebooks/convergencia/permutacion_frases.ipynb",
+      "before_sha256": "49eca5a4fa6c156458251269e6d3e29b5b6909be7684b2507b3444b6fe7cddca",
+      "after_sha256": "2d54475952bbeb511dec903c6a40454a84760aa230aa399058b4d31d40b43da3",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/permutacion_palabras.ipynb",
+      "destination": "notebooks/convergencia/permutacion_palabras.ipynb",
+      "before_sha256": "47f849bea3c24eade037aa397e4d765f0f67a26c88e8a250678440e5881b4c8d",
+      "after_sha256": "d4758526d6e5083831db7c6c2b5a8b6a9f8dc4aa1cabfc8f9e8cf2619d43a7fd",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/piloto_focal_gram.ipynb",
+      "destination": "notebooks/convergencia/piloto_focal_gram.ipynb",
+      "before_sha256": "6cc5bb6dd20a3925f237e529c523f02d972ae15ee82c17329cca1c63ec11ae6f",
+      "after_sha256": "de53465429658c1643c24148cccd1f9b4dd5674d82e4bfbcc1bb18ea25a01327",
+      "code_cells_before": 41,
+      "code_cells_after": 43,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb",
+      "destination": "notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb",
+      "before_sha256": "76105a6906ffd283edcbc424d2417888d2f9d6258348973dcd712992d0c86cf1",
+      "after_sha256": "146606cb51c19c02e43ba35e9e6fd806549ae6724d1e7f11454b035ea04d4c5c",
+      "code_cells_before": 75,
+      "code_cells_after": 78,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/convergencia/piloto_referencia_local.ipynb",
+      "destination": "notebooks/convergencia/piloto_referencia_local.ipynb",
+      "before_sha256": "05a719fa54fbe1256f32d8ba78d0c11a701d28de7a4626c07b12ee7988343691",
+      "after_sha256": "17f652f7afcdf1b072f889355c3f4ed0bc0d53e9454326695ed9c7c1d27ef3c7",
+      "code_cells_before": 6,
+      "code_cells_after": 6,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/piloto_ultimos_bloques.ipynb",
+      "destination": "notebooks/convergencia/piloto_ultimos_bloques.ipynb",
+      "before_sha256": "ef23b515f2c53499f80b990e6d6262fad048a63000939985dd4f4e4a862e0007",
+      "after_sha256": "d534c72aff7325cd95c9f4c953330eb61e60500c13dcafd35245db904fb2cca9",
+      "code_cells_before": 49,
+      "code_cells_after": 50,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/convergencia/politica_repeticiones.ipynb",
+      "destination": "notebooks/convergencia/politica_repeticiones.ipynb",
+      "before_sha256": "60dd9a9c9aa7d48369f53d3d308659645fa6b251b6f3fe23cbf029787af28392",
+      "after_sha256": "67bf2da5e524b8e8981ca0f95aa8ec7fc36e4bc94da5cb477513f674282b13ff",
+      "code_cells_before": 2,
+      "code_cells_after": 4,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/convergencia/prompt_subspace.ipynb",
+      "destination": "notebooks/convergencia/prompt_subspace.ipynb",
+      "before_sha256": "d0d14115e5d04ba93d02fea991f57bf0cb94767f3af90d04c34addc4ba7d0ef1",
+      "after_sha256": "435773da529c3a990ea0522cb6a74141ca693ae4c59e76931faa2d9efca74bb4",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/qwen_augmentation_controlado.ipynb",
+      "destination": "notebooks/convergencia/aapi/qwen_augmentation_controlado.ipynb",
+      "before_sha256": "cb3cb177b16f48a90567e1aadd4efa591f010a283aa566c6830abbcea50ba169",
+      "after_sha256": "8c1365e3be3ba5fa52a5a43eee59c22f8bb53daff27d74bb9d3479a9ce8e503f",
+      "code_cells_before": 4,
+      "code_cells_after": 69,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/convergencia/qwen_augmentation_sin_glm.ipynb",
+      "destination": "notebooks/convergencia/aapi/qwen_augmentation_sin_glm.ipynb",
+      "before_sha256": "62ae55533ac79c18185988c77f64a6f20be4269a854782b176cc3f298985644b",
+      "after_sha256": "7a4d296ee6a64d5c3ca41e344a12507e58de1d3870879df1310e6d4bab4a0f81",
+      "code_cells_before": 4,
+      "code_cells_after": 70,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/convergencia/qwen_capas_contrastes_interpretacion.ipynb",
+      "destination": "notebooks/convergencia/qwen_capas_contrastes_interpretacion.ipynb",
+      "before_sha256": "362584590c657990f534a8af40acee012dace1ea0c1cc4b98415f8a43e51b13a",
+      "after_sha256": "78955967ad280bc7a51a6e5b580a7acfcf6b2af885aa9f64a1ee90984aeac0d0",
+      "code_cells_before": 70,
+      "code_cells_after": 73,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/convergencia/qwen_diagnostico_metricas.ipynb",
+      "destination": "notebooks/convergencia/qwen_diagnostico_metricas.ipynb",
+      "before_sha256": "5c10fcb8eb2ded8090ff7761d3ca7b1eaad56dc40398bffdfa202d4447ed13a9",
+      "after_sha256": "1849f7024348ba7f8444c5297fbd8cf2becd54b41e6b817e7eac9b82b53ad8ba",
+      "code_cells_before": 6,
+      "code_cells_after": 6,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/qwen_lora_interpretacion.ipynb",
+      "destination": "notebooks/convergencia/qwen_lora_interpretacion.ipynb",
+      "before_sha256": "a2a6f650cff91865d744b69685760b2a44dba37e06a248a5d0dc185ce1494c34",
+      "after_sha256": "20389c79eafc906ada481bbcf50b40ab794e34ba4bf7ff8b0eb4308d31678d00",
+      "code_cells_before": 71,
+      "code_cells_after": 74,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/convergencia/qwen_multicapa_pooling_rdrop.ipynb",
+      "destination": "notebooks/convergencia/qwen_multicapa_pooling_rdrop.ipynb",
+      "before_sha256": "45b4b88fedf26fa3d677def59e97722e081a0ccb519183385315637944cebc5b",
+      "after_sha256": "6379fd7a3121c71c74b25348578a5fae124b38c1d984c6022b3a7ad7c6aee392",
+      "code_cells_before": 75,
+      "code_cells_after": 78,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/convergencia/qwen_pca_angulos_fc.ipynb",
+      "destination": "notebooks/convergencia/qwen_pca_angulos_fc.ipynb",
+      "before_sha256": "ab0af264a080ee7b47f3ae2db8166f07e13b5a31dfd16307f560bbb9af44890b",
+      "after_sha256": "f8fbc8d69702382abc30ab3ec609e9530b2028964441e0ad9b6b5d38179333eb",
+      "code_cells_before": 43,
+      "code_cells_after": 46,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/convergencia/referencias_locales_sorpresa.ipynb",
+      "destination": "notebooks/convergencia/referencias_locales_sorpresa.ipynb",
+      "before_sha256": "6d92a159d7c08832698a8a3a367cd90ea991cef71ec675890da5127b5646e278",
+      "after_sha256": "49ef7041bb2867f69bfc9f038190aa8fa8888cac06d1bc2958275db97bb7880b",
+      "code_cells_before": 6,
+      "code_cells_after": 6,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb",
+      "destination": "notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb",
+      "before_sha256": "f287fa8aeb34ba3857b73c7eb07510dddbb7c0ba9b64a49c64af9e8bc2b02e58",
+      "after_sha256": "5d358e7c4a667681651325f9e1435fb7a4bbb4c1ffb49a9bea16c6ae86f64675",
+      "code_cells_before": 50,
+      "code_cells_after": 51,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "destination": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "before_sha256": "04f4353fcfb5c9d09a6e03b298285d374385252785430b5b1651f8b17286fe08",
+      "after_sha256": "e096c32314e74ae7233bf18e8bee77ea11b898dbbf771fb4de51c5d48054e963",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/sintaxis_jerarquica.ipynb",
+      "destination": "notebooks/convergencia/sintaxis_jerarquica.ipynb",
+      "before_sha256": "83a84a5da78a4639e7c1c60c4471438079dd95a98df9b5f01423c7b156e6d30d",
+      "after_sha256": "81f559d3586fc4d9171643e72b31e0ad57778f100cec4aadaea9bc283b83a018",
+      "code_cells_before": 44,
+      "code_cells_after": 44,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb",
+      "destination": "notebooks/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb",
+      "before_sha256": "ef590235acc24c9c6214506df8cf4f74af969a3ff2f9a6b69c53badcdccd68a1",
+      "after_sha256": "ca25330074327b609df664284b66196beb548ac08fcdf963089f0a1a4ab62f3f",
+      "code_cells_before": 43,
+      "code_cells_after": 43,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/style_memory.ipynb",
+      "destination": "notebooks/convergencia/style_memory.ipynb",
+      "before_sha256": "2748a08ab0c9a0e4cc6ab5903f78f621e26f5d94d682c6e08452ccd591cf4604",
+      "after_sha256": "94ac7fe9ae64ed8be1cda8ecfd1eb37f2a60485ad082c0b3d98e5c9c3a2e32d0",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "destination": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "before_sha256": "ce63119c8bb99e06564f047a4910bf9a86230da62bb37a48d4eb6deda00ee693",
+      "after_sha256": "d45606b65879d9d81b473b6cb2c0668eb8f5b2a6f570c3f7d65fdb950c737ec1",
+      "code_cells_before": 30,
+      "code_cells_after": 30,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/convergencia/texto_y_etiquetas_pos.ipynb",
+      "destination": "notebooks/convergencia/texto_y_etiquetas_pos.ipynb",
+      "before_sha256": "b3cb24d4ba333296fd0976b51f946fc2ca131a94bdc2d5e94b8a321752bd8827",
+      "after_sha256": "83577bccb63e758c6e84cd5b085b6eeaebcfafdcc25b7f7a86d706595a5d01b8",
+      "code_cells_before": 37,
+      "code_cells_after": 37,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/eda.ipynb",
+      "destination": "notebooks/eda.ipynb",
+      "before_sha256": "4d3ff852af98fe40cca8fd9fc37add2833e16451bb688e316cb3c12055432730",
+      "after_sha256": "ff96be8d366b56a5aef40ab7c76a56a3ed3fa31f569c1501ce8d2932fb79d446",
+      "code_cells_before": 12,
+      "code_cells_after": 12,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/ensemble_0632_augmentation_entrenamiento.ipynb",
+      "destination": "notebooks/ensemble_0632_augmentation_entrenamiento.ipynb",
+      "before_sha256": "c82fb07500cf5a47295161bbfee1d90be64224772d734de582d52731cf10d18f",
+      "after_sha256": "b6e27fc39ce993d330635258456c145861bcfe68c6cbf6ded3c18dcabcbe5a7b",
+      "code_cells_before": 4,
+      "code_cells_after": 14,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/estado_y_reanudacion_20261109.ipynb",
+      "destination": "notebooks/estado_y_reanudacion_20261109.ipynb",
+      "before_sha256": "250a3535f0e008905825b4e7861a9ba028c901c51fa4ce440d7737b72a2660de",
+      "after_sha256": "a714cdf391e5cc29014d648a6e00f7b51d26dcf8ce2603e85eab3e365daa96b8",
+      "code_cells_before": 1,
+      "code_cells_after": 1,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/estado_y_reanudacion_20261110.ipynb",
+      "destination": "notebooks/estado_y_reanudacion_20261110.ipynb",
+      "before_sha256": "d8e09749b4c05de6fe21c6cb7cdae9aa0a65e92a8b1d2258748c95e928d71967",
+      "after_sha256": "4b399ad92996f0a23761c0345a4a7bfbabc3bd278b59976458bf8a44002aa5ed",
+      "code_cells_before": 1,
+      "code_cells_after": 1,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/experimento_mezclas_originales.ipynb",
+      "destination": "notebooks/experimento_mezclas_originales.ipynb",
+      "before_sha256": "da2dbf0dd4e2503efa095b0778f375b1f270dcdbe9b5a4ce5063206b3c88af94",
+      "after_sha256": "9fa41af747485168955c7796d4d3b6159e0f240564d0d2006938f393f55ebaa4",
+      "code_cells_before": 7,
+      "code_cells_after": 7,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/indice.ipynb",
+      "destination": "notebooks/indice.ipynb",
+      "before_sha256": "fcc426895814c0d43863fca705edd803925e5a71150534ba8b528dd92910acfb",
+      "after_sha256": "3a52bb89db0a67dbd3a258750aa5d715567e062cb2f41aff5af10a142b08990f",
+      "code_cells_before": 0,
+      "code_cells_after": 0,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/kaggle/baseline.ipynb",
+      "destination": "notebooks/kaggle/baseline.ipynb",
+      "before_sha256": "bbf73f82e274ea9fad19683eab24a8c4e61f4fb94d852b00f49a9e6afc1159bb",
+      "after_sha256": "edeff55fad95615e1eb442a1886c692331b4647377acb117970c0340d1fca80d",
+      "code_cells_before": 2,
+      "code_cells_after": 3,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/kaggle/bert/bert_submission.ipynb",
+      "destination": "notebooks/kaggle/bert/bert_submission.ipynb",
+      "before_sha256": "7908bc41f1c4bc6b3d34a54b415a56e81df5027328c2c69d45a460e60e58dc41",
+      "after_sha256": "270f512f5b6a44348d474d24bc00ef6f4eed427ca386cc21301cc26fd09c4322",
+      "code_cells_before": 3,
+      "code_cells_after": 3,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/kaggle/convergence_continue_seed42_20261111/train.ipynb",
+      "destination": "notebooks/kaggle/convergence_continue_seed42_20261111/train.ipynb",
+      "before_sha256": "cbd86855e79f16c6638dbfdce348cd3bdd249293edb10337326c4125a4344123",
+      "after_sha256": "b3a7860d93c0513cf1cca291a269c89aa74491bfa06449f5b2fa3e99dfdabb2c",
+      "code_cells_before": 9,
+      "code_cells_after": 36,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/kaggle/convergence_continue_seed43_20261111/train.ipynb",
+      "destination": "notebooks/kaggle/convergence_continue_seed43_20261111/train.ipynb",
+      "before_sha256": "2c1c80f08fb0d8ebbf296f8ec03ffcfdd43e9c8f1ff8c7d88c46d1b752641ea7",
+      "after_sha256": "77fe4b2271b88c3d54a0bf9bb8c14f1309ae88574840f4e5d6fedfd5cc54056b",
+      "code_cells_before": 9,
+      "code_cells_after": 36,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/kaggle/convergence_originals_seed42/train.ipynb",
+      "destination": "notebooks/kaggle/convergence_originals_seed42/train.ipynb",
+      "before_sha256": "ed92456d4c09b8bec08ffe6aeba5377da4bb1361370c083c09ef46b11b021667",
+      "after_sha256": "d3ae69d928ac2b49a98c3742b13850449fc33d2fae778088017b58ca2916bf9f",
+      "code_cells_before": 12,
+      "code_cells_after": 39,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/kaggle/convergence_originals_seed43/train.ipynb",
+      "destination": "notebooks/kaggle/convergence_originals_seed43/train.ipynb",
+      "before_sha256": "1a047ec9350b0e8b277087e70a1887bac2a937dc23bfab681947640647032cd7",
+      "after_sha256": "cfe034ec2a1d11e8044533e2fc40f40cdfe6aa0f4b6a824689e5c1884d2c1f4d",
+      "code_cells_before": 12,
+      "code_cells_after": 39,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/kaggle/full_finetune_ensemble_inference/inference.ipynb",
+      "destination": "notebooks/kaggle/full_finetune_ensemble_inference/inference.ipynb",
+      "before_sha256": "833f955e2a4581b9db1eb0e2cd43dc70baeebf1f68b139de180320f5f0241021",
+      "after_sha256": "f35572352f7b8c5ce40f89dcd124d5ad8d056ba151d2c88ccbd0c5c8a64ef854",
+      "code_cells_before": 5,
+      "code_cells_after": 5,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/kaggle/full_finetune_ensemble_train/train.ipynb",
+      "destination": "notebooks/kaggle/full_finetune_ensemble_train/train.ipynb",
+      "before_sha256": "80e29f4a696d09b100b157aa20e61e971f9860677cc3aa6e774d41c1a1038435",
+      "after_sha256": "c5910889884349b207717ae42fd73613d9c27aaeee812a827aa0dae38058753e",
+      "code_cells_before": 13,
+      "code_cells_after": 13,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+      "destination": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+      "before_sha256": "e6e4d8c6e8a064833c73a4a5ab07a3665ffe08ad671ad9b820f64518a5dae1ce",
+      "after_sha256": "5da5722b999ecb9a17fcf86f7486cbf58fad8526f88b633aea3a8f363e9a02b4",
+      "code_cells_before": 2,
+      "code_cells_after": 2,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/kaggle/reliable_splice_train/train.ipynb",
+      "destination": "notebooks/kaggle/reliable_splice_train/train.ipynb",
+      "before_sha256": "c82fb07500cf5a47295161bbfee1d90be64224772d734de582d52731cf10d18f",
+      "after_sha256": "8f19b57854b494b58cfec61ed1605a81ca89ec92c03039072d1ea87bc85cdbf5",
+      "code_cells_before": 4,
+      "code_cells_after": 14,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+      "destination": "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+      "before_sha256": "e3935bbd186c6dccd1021b6b5550342abed50dc7aa13ab8be2bc35428565ecd6",
+      "after_sha256": "8422dca0c52240e598878b75e2dd4265f95b8a35cd0553719a63205b1be35010",
+      "code_cells_before": 3,
+      "code_cells_after": 3,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/modernbert_large.ipynb",
+      "destination": "notebooks/modernbert_large.ipynb",
+      "before_sha256": "7d4a49c61f6022f9c150ef6a2f7bd3e580aa158c0ab523df46e645ff85d6c55f",
+      "after_sha256": "3ee3ea99d3cd7195775740eeb1243756b1719e0d0c582f5bc916fcb19d457302",
+      "code_cells_before": 6,
+      "code_cells_after": 15,
+      "split_original_cells": 2
+    },
+    {
+      "source": "notebooks/preparacion_augmentation_validacion.ipynb",
+      "destination": "notebooks/preparacion_augmentation_validacion.ipynb",
+      "before_sha256": "da91da472746f93f0d9c1229b54f25b146f15d70ce8bba536182e473fe1097aa",
+      "after_sha256": "4c4193cd1f4c8020e4a7db5be2a5b41611f4edbf2bcdcd8067a97477ae0004d8",
+      "code_cells_before": 1,
+      "code_cells_after": 1,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/preparacion_mezclas_originales.ipynb",
+      "destination": "notebooks/preparacion_mezclas_originales.ipynb",
+      "before_sha256": "b43fc39cccb9c8737135ad8ebbc1270659056d9f9ea5f91ee35247c68c33883c",
+      "after_sha256": "25823e973d3f6f45dd1336812484833afd6df0d4661d262813ba713b64f3d3a3",
+      "code_cells_before": 1,
+      "code_cells_after": 1,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/prompt_reconstruction.ipynb",
+      "destination": "notebooks/prompt_reconstruction.ipynb",
+      "before_sha256": "713f43c064f2b71f755e9d5123eb51577915ad05ba67381773c76f7ba519d0ce",
+      "after_sha256": "c31ad5dbdf03746b9d647198b3fc52d9a2bec51a50701f17acc2ca73862c0b3d",
+      "code_cells_before": 6,
+      "code_cells_after": 6,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/prompt_subspace.ipynb",
+      "destination": "notebooks/prompt_subspace.ipynb",
+      "before_sha256": "fdd296c3f273b6c22690e1a6469a26ee505d1c377f2ac0964bcb95b4b34bc63e",
+      "after_sha256": "8940f20218c5ac924a94188505f12f38a7df4b2d251886bd7c8428ffa095295a",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/research_20261108/distortion.ipynb",
+      "destination": "notebooks/research_20261108/distortion.ipynb",
+      "before_sha256": "a962c2cee95951fc728551289ed20b0b379c996c4f260db66a6be0a58ad1506a",
+      "after_sha256": "cc84deea1c841c94bbc107345509861dd82a753d43a60852a37fecc3feb5a71f",
+      "code_cells_before": 5,
+      "code_cells_after": 5,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/research_20261108/fusion.ipynb",
+      "destination": "notebooks/research_20261108/fusion.ipynb",
+      "before_sha256": "5b0d54159e99110dfc35adf1c070b86a3c04a70ce854fa6750ba3d8b77bcddd7",
+      "after_sha256": "8ec06b348a9f887d2d359894db91fa451128b078d148bd230a7190974a21b299",
+      "code_cells_before": 4,
+      "code_cells_after": 4,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/research_20261108/stability.ipynb",
+      "destination": "notebooks/research_20261108/stability.ipynb",
+      "before_sha256": "95d008906d27bc4f00d51cd41fcd202f0a1dd6fe0626bd1bb7baec8f0019fabf",
+      "after_sha256": "6cbee204576ca9173516447cad49a30f5558907da8fa194d1b13f0f65996c607",
+      "code_cells_before": 5,
+      "code_cells_after": 5,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/research_20261108/transformer_style_memory.ipynb",
+      "destination": "notebooks/research_20261108/transformer_style_memory.ipynb",
+      "before_sha256": "23469095b24d7a2f4d426aa29d7450f44e2423af22b523cf8fa4e2153b0d08ab",
+      "after_sha256": "b707aa460d70fb224da45ce655fb55cfd44a0c5529604079b7f30c23d30590d0",
+      "code_cells_before": 3,
+      "code_cells_after": 5,
+      "split_original_cells": 1
+    },
+    {
+      "source": "notebooks/research_20261109/full_finetune_weighted_ensemble.ipynb",
+      "destination": "notebooks/research_20261109/full_finetune_weighted_ensemble.ipynb",
+      "before_sha256": "80e29f4a696d09b100b157aa20e61e971f9860677cc3aa6e774d41c1a1038435",
+      "after_sha256": "b078957c89814d554f8cbd3afd51be2f2623fac9adc5e095f1d15a6dfeabfd54",
+      "code_cells_before": 13,
+      "code_cells_after": 13,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/research_20261109/full_finetune_weighted_ensemble_inference.ipynb",
+      "destination": "notebooks/research_20261109/full_finetune_weighted_ensemble_inference.ipynb",
+      "before_sha256": "833f955e2a4581b9db1eb0e2cd43dc70baeebf1f68b139de180320f5f0241021",
+      "after_sha256": "2e8af2c69c53c29f94a04d9405e30b5317ca4f5f7424ec7028ad49ab8fba3939",
+      "code_cells_before": 5,
+      "code_cells_after": 5,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/siamese_hard_negatives.ipynb",
+      "destination": "notebooks/siamese_hard_negatives.ipynb",
+      "before_sha256": "4086a430460a4e31ae877b439b14e1599051c03e406909bcfc9f089a3adc08d9",
+      "after_sha256": "d457f56936c0309fbc64c9131eebc05d67d9c0c521cd266b739b878719614dd6",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/style_memory.ipynb",
+      "destination": "notebooks/style_memory.ipynb",
+      "before_sha256": "54303dd782a9047d7d232d06fe6689da2789313aaf5d5c79e712c5dcb7793cc0",
+      "after_sha256": "1de735704ca9d2e86b0682c0712672751ee662204b3dbdd043b0158d227f9c6a",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/stylometry_tfidf.ipynb",
+      "destination": "notebooks/stylometry_tfidf.ipynb",
+      "before_sha256": "8ab633d33f98dbc17e0e5103e7fa63758af51180e041ca404e69de8f209cceaf",
+      "after_sha256": "d4dfea32400fc6a269662b0d4cece6c7a274641d10861bf91cc76993b8530901",
+      "code_cells_before": 18,
+      "code_cells_after": 18,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/tfidf_tuning.ipynb",
+      "destination": "notebooks/tfidf_tuning.ipynb",
+      "before_sha256": "e2f7efe0eb19970f1af7aad85d2383e71bcabccfd55409509805a6a1fc9b4ac4",
+      "after_sha256": "9e61f2c5155f6f41c436760f30bf751098be9cc1d4c1ec2851b00252e98731df",
+      "code_cells_before": 4,
+      "code_cells_after": 4,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/validacion_ideas_augmentation.ipynb",
+      "destination": "notebooks/validacion_ideas_augmentation.ipynb",
+      "before_sha256": "917c9f20b78e50dd1b6ecc5f2ec5d92bd9bc0cbf40c8de99f7b3fe98e1e9e11a",
+      "after_sha256": "95b1c517cd077c1cf08ef7f7a48f9fc3bec5c283844e67ddd9334ae5c786f5b6",
+      "code_cells_before": 38,
+      "code_cells_after": 38,
+      "split_original_cells": 0
+    },
+    {
+      "source": "notebooks/validacion_ideas_modernbert.ipynb",
+      "destination": "notebooks/validacion_ideas_modernbert.ipynb",
+      "before_sha256": "2faf45b04afcfcbd4c997cee0bccd3f094f82975e5f8d906659455d2b504d079",
+      "after_sha256": "babc3d678dae0437fd2ae833bb1fa577227beaed68a53047f58360f908bdfb69",
+      "code_cells_before": 33,
+      "code_cells_after": 33,
+      "split_original_cells": 0
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "explicitly_approved_by_user",
+  "action": "Upload new private dataset and run a private Kaggle notebook",
+  "destination": "Kaggle account shengkaizhu, dataset ntl-private-augmentation-v005-low-inputs, notebook ntl-qwen14b-augmentation-v005-low",
+  "reason": "Automatic review requires explicit destination/payload authorization. Do not upload or launch until the user explicitly approves.",
+  "generation_authorized_and_continuing": true,
+  "prepared_payload": "outputs/augmentation_v005_low/kaggle_input/experiment_payload.zip",
+  "payload_sha256": "da022c1a67321afbc251d6ff612b4472583ae7b6d0031d3043d9361e7aa4fd16",
+  "payload_bytes": 2364160,
+  "credential_files_in_payload": false,
+  "private_dataset": true,
+  "private_notebook": true,
+  "scope": "Upload prepared payload and run paired control/low-augmentation comparison; no leaderboard submission.",
+  "user_approval": "sí",
+  "approved_utc": "2026-11-07T12:21:42.782586+00:00",
+  "canonical_notebook_id": "shengkaizhu/ntl-qwen14b-augmentation-v005-low-reasoning",
+  "canonical_slug_note": "Kaggle derived this slug automatically from the approved notebook title; same private experiment."
+}

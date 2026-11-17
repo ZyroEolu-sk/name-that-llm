@@ -1,0 +1,10 @@
+{
+  "experiment": "tfidf_baseline",
+  "data_dir": "data/original",
+  "model_config": "config/model.json",
+  "validation": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  }
+}

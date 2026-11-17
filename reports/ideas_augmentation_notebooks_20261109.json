@@ -1,0 +1,37 @@
+{
+  "backup": "outputs/notebook_backups/ideas_before_augmentation_execution_20261109.zip",
+  "changes": {
+    "notebooks/cnn_embeddings.ipynb": {
+      "before": "2ecc9dc7e8d6fb5857e206c0f6cb78d9eafd16659d7a63ade60d6a850d256ef3",
+      "after": "31b005d90f93dd97fc6c60c271e31b93b40c7e545489986efbbaa7a6f7dc6469"
+    },
+    "notebooks/stylometry_tfidf.ipynb": {
+      "before": "a15f2dd4affd1ed6ddd0fe5f63b22b81e1eb9bb1629cfc6f138ab285f4a4316a",
+      "after": "5ea776d627224b9a906e01aeb0e83ef7c1b9e5a851f960c06734a8803af0f474"
+    },
+    "notebooks/siamese_hard_negatives.ipynb": {
+      "before": "366b3d07221fc62d37cf8eb6c7cc160ae0e3fe2983a731b9bd6b655d5d69521c",
+      "after": "1b3ef07aafb256f09571005a1b8b7351f822072bddfda99cf2bf9c7cea209dac"
+    },
+    "notebooks/conv_transformer.ipynb": {
+      "before": "4f53fb2fb004f804a3c86c249bd43b46ff28b53dbd961d4382c09daa95498450",
+      "after": "1d4a00a9accfd85a3af515f8c3e2ce77d4e97f2cd9d56a1af05223a22f0abf33"
+    },
+    "notebooks/style_memory.ipynb": {
+      "before": "27f16217a036cc5ce7e222c0fcb9ca1ca3abed822137a644c1f949e017c21b50",
+      "after": "c8f7d560115649d7e0d9165328fe230b142117c3e2059adc48de187e8ff71047"
+    },
+    "notebooks/prompt_subspace.ipynb": {
+      "before": "c6d8358717279f2e640e4a6f586246588e49629a5952ee8047b214ab527ba3fe",
+      "after": "f2aae725a433ca6efe521ce6f5bb14e0ccac28ddb9c54dd21dce96944df93e9a"
+    }
+  },
+  "execution": "notebooks/validacion_ideas_augmentation.ipynb",
+  "status": "running_shared_experiment",
+  "evaluation_originals_only": true,
+  "new_fits": 21,
+  "no_augmentation_fits_reused": 21,
+  "ensemble_weights_source": "development only",
+  "results_refresh_pid": 212875,
+  "technical_checks": "reports/ideas_augmentation_notebook_checks_20261109.json"
+}

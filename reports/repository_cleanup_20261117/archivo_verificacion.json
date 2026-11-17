@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-17T20:44:11.541694+00:00",
+  "passed": true,
+  "retained_notebooks": 23,
+  "archived_notebooks_sha256_verified": 54,
+  "removed_copies_backed_up": 5,
+  "retained_byte_identical": 21,
+  "retained_code_outputs_unchanged_except_markdown_index": true,
+  "markdown_only_changes": [
+    "notebooks/indice.ipynb",
+    "notebooks/eda.ipynb"
+  ],
+  "metadata_moved": 8,
+  "python_companions_originals_preserved": 2,
+  "gitignore_checked_with_git": true,
+  "backup_verified": "notebooks/archivo/20261117/copias_y_documentacion_antes.zip",
+  "experiment_execution": false,
+  "documentation_links_checked": 211,
+  "broken_links": [],
+  "previously_protected_files_matched_at_original_archive_or_backup": 518,
+  "unexpected_protected_changes": [],
+  "retained_location_counts": {
+    "notebooks_root": 9,
+    "convergencia": 9,
+    "kaggle": 5
+  }
+}

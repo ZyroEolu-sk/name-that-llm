@@ -1,0 +1,14 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Diagnóstico de gradientes sin GLM",
+  "status": "Seguimiento; consultar estado vivo",
+  "controls": [],
+  "results": 0,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [],
+  "implementation_note": "No se ha localizado en esta ficha una implementación exacta independiente; se enlazan las fuentes verificables del resultado. No se inventa una receta ni se atribuye un entrenamiento propio a una auditoría externa.",
+  "sources": []
+}

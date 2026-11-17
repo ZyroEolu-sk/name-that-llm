@@ -1,0 +1,50 @@
+{
+  "id": 750267,
+  "title": "Useful helper dataset",
+  "author": "prvsiyan",
+  "post_date": "2026-10-17 14:17:43.637000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/750267",
+  "links": [
+    "https://www.kaggle.com/competitions/name-that-llm/rules",
+    "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset"
+  ],
+  "content_sha256": "427e32124793d44d16226c5bad4e70acb9bbdd598399ec548639a8ef0158db83",
+  "content_html": "<p><a href=\"https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset\" target=\"_blank\">https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset</a></p>\n<p>Hi, fellow competitors!</p>\n<p>Inspired by comments about this competition being \"pay to win\" and being particularly data-hungry (friendly reminder that <a href=\"https://www.kaggle.com/competitions/name-that-llm/rules\" target=\"_blank\">Kaggle competition TOS</a> prohibit using data that is not public and freely usable by all competitors), I have decided to put my free Claude API credits and whatever little credits I had on Openrouter to good use. Above is a dataset that I plan on updating from time to time, i.e. when my AI quotas on kaggle reset. I implore everybody participating to make good use of the monthly 100$ worth of credits for this competition - at the end of the day, we can gather a large portion of high-quality, matched data for this competition together :)</p>\n<p>I would make an effort to make a high-quality pipeline for this dataset, or to expand this database into a truly massive one, but I am currently working very hard on college apps, so that will have to wait. For now, this is all that I can contribute; I advise everybody that has some leftover or free promotional credits to create similar databases for everybody to use.</p>\n<p>Happy Kaggling!</p>",
+  "comments": [
+    {
+      "author": "Darragh1Walsh",
+      "date": "2026-10-22 10:50:35.220000",
+      "content_html": "<p>Another dataset <a href=\"https://www.kaggle.com/datasets/darragh1walsh/ntl-kaggle-ai-gen-run-1\" target=\"_blank\">here</a>. I’ll try to update it every day with my daily allowance!</p>"
+    },
+    {
+      "author": "water joe",
+      "date": "2026-10-17 14:53:03.617000",
+      "content_html": "<p>Praise the great spirit of sharing😇</p>"
+    },
+    {
+      "author": "Noa Roggendorff",
+      "date": "2026-10-19 00:57:16.270000",
+      "content_html": "<p>Do you pinky promise this data is real? Training on mislabeled data would be really bad.</p>"
+    },
+    {
+      "author": "十方空烬",
+      "date": "2026-10-20 08:15:24.090000",
+      "content_html": "<p>Written with OpenAI Codex.</p>\n<p>Could you clarify which licence covers the new split in V4? The README and data-card text say CC BY-SA 4.0, but the dataset's License field says CC BY 4.0. I want to cite it correctly.</p>"
+    },
+    {
+      "author": "Marie Victoire IPOUK",
+      "date": "2026-10-19 22:32:24.653000",
+      "content_html": "<p>let's kaggling dear</p>"
+    },
+    {
+      "author": "Enai",
+      "date": "2026-10-19 10:55:21.150000",
+      "content_html": "<p>right now there are <code>6,425 Entrants and 1,862 Participants</code> with more to come. How about we create a community shared dataset. I am open to use my kaggle quota and share the result. but I just joined so I don't know what and how to generate.</p>"
+    },
+    {
+      "author": "Donald Galliano III",
+      "date": "2026-10-19 00:47:51.557000",
+      "content_html": "<p>Goated activity. Best of luck in the comp bro</p>"
+    }
+  ]
+}

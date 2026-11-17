@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-08",
+  "selection": "Síntesis selectiva de ocho referencias; no revisión sistemática ni ranking de resultados entre corpus.",
+  "references": [
+    {
+      "title": "Stamatatos (2009). A Survey of Modern Authorship Attribution Methods.",
+      "url": "https://icsdweb.aegean.gr/stamatatos/papers/survey.pdf"
+    },
+    {
+      "title": "Sapkota et al. (2015). Not All Character N-grams Are Created Equal.",
+      "url": "https://aclanthology.org/N15-1010/"
+    },
+    {
+      "title": "Zhang et al. (2018). Syntax Encoding with Application in Authorship Attribution.",
+      "url": "https://aclanthology.org/D18-1294/"
+    },
+    {
+      "title": "Wegmann et al. (2022). Same Author or Just Same Topic?",
+      "url": "https://aclanthology.org/2022.repl4nlp-1.26/"
+    },
+    {
+      "title": "Patel et al. (2025). StyleDistance.",
+      "url": "https://aclanthology.org/2025.naacl-long.436/"
+    },
+    {
+      "title": "Rivera Soto et al. (2026). STEB: Style Text Embedding Benchmark. Preprint.",
+      "url": "https://arxiv.org/abs/2606.31741"
+    },
+    {
+      "title": "Ko et al. (2026). Who’s Behind the Text? Robust Model Authorship Attribution. Preprint.",
+      "url": "https://arxiv.org/abs/2610.19583"
+    },
+    {
+      "title": "Skurla et al. (2026). Interpretable Predictability-Based AI Text Detection: A Replication Study.",
+      "url": "https://aclanthology.org/2026.findings-emnlp.2049/"
+    }
+  ],
+  "new_reference_outside_previous_47": "https://aclanthology.org/2026.findings-emnlp.2049/",
+  "notebooks_unchanged": 15
+}

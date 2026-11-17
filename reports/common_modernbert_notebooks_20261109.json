@@ -1,0 +1,150 @@
+{
+  "backup": "outputs/notebook_backups/ideas_before_common_modernbert_20261109.zip",
+  "previous_sha256": {
+    "notebooks/cnn_embeddings.ipynb": "2712f121846abacb8114d561ff126c4a6df08bcc035d8266bc7d2630384f04b7",
+    "notebooks/stylometry_tfidf.ipynb": "6f77e216b771377aa702c17f27ae84f3dac2611955e89282317fa03892a9d6ae",
+    "notebooks/siamese_hard_negatives.ipynb": "bde0719a151632336c2b347a4adf3f0dabef544e920bea732877f91fdee74fe6",
+    "notebooks/conv_transformer.ipynb": "0c9a565bde15187cc848bc9dbdd7678058905c6fe296f85752f7dfde2bda7021",
+    "notebooks/style_memory.ipynb": "85884e027847c5d25ef0979625f29caff1a2b745a9f06dd1edb7099e597d7734",
+    "notebooks/prompt_subspace.ipynb": "78fa976600fc85e35aed9eaf807c62a0a1e71d67a2b896067591e6969a161c93"
+  },
+  "scope": [
+    "cnn_embeddings",
+    "stylometry_tfidf",
+    "siamese_hard_negatives",
+    "conv_transformer",
+    "style_memory",
+    "prompt_subspace"
+  ],
+  "status": "complete",
+  "common_core_sha256": "2475985aa7f739aaf2ed1bbe2a8c9c498c39299737303956f8af19a59ed7fdb0",
+  "common_protocol": "ideas_modernbert_v1",
+  "full_training_started": false,
+  "arms": {
+    "cnn_embeddings": [
+      "control",
+      "cnn"
+    ],
+    "stylometry_tfidf": [
+      "control",
+      "style"
+    ],
+    "siamese_hard_negatives": [
+      "control",
+      "triplet"
+    ],
+    "conv_transformer": [
+      "control",
+      "cnn",
+      "conv_transformer"
+    ],
+    "style_memory": [
+      "control",
+      "style",
+      "memory"
+    ],
+    "prompt_subspace": [
+      "control",
+      "subspace"
+    ]
+  },
+  "current_sha256": {
+    "notebooks/cnn_embeddings.ipynb": "9a4118ba28e259a82a941868d1e71a3b05381f65202f79cdece1b50210bfbf78",
+    "notebooks/stylometry_tfidf.ipynb": "283798b561ace888a2095f087b927f439970bd25d7dbebca8c07629238d65023",
+    "notebooks/siamese_hard_negatives.ipynb": "985563f83d41add5491279033546f4576a22b80bb3d1dd072f2fc9a6b03ff39f",
+    "notebooks/conv_transformer.ipynb": "b64d961f0ed70aa6b0ae249a471a0e488d6cb268da7ed8e4f63e3bfb6a902f5a",
+    "notebooks/style_memory.ipynb": "44783cb4d176ef469ff33da5e900ee341ba96e8a8e2908f44968b4d855d8a932",
+    "notebooks/prompt_subspace.ipynb": "54988bdf91826c251b268de8250198626b5a0efaaf291630e8575fe1fd9a848c"
+  },
+  "validation": {
+    "notebooks_valid": 6,
+    "common_code_identical": true,
+    "partitions_identical": true,
+    "paired_batches_identical": true,
+    "initial_shared_weights_identical": true,
+    "all_parameters_gradient_and_update_test": [
+      "control",
+      "cnn",
+      "conv_transformer",
+      "style",
+      "memory",
+      "triplet",
+      "subspace"
+    ],
+    "padding_invariance": [
+      "control",
+      "cnn",
+      "conv_transformer",
+      "style",
+      "memory",
+      "triplet",
+      "subspace"
+    ],
+    "features": 129,
+    "backup_hashes_verified": true,
+    "new_classification_results": false,
+    "notebook_end_to_end_execution_without_training": true
+  },
+  "executed_notebooks": [
+    "cnn_embeddings",
+    "stylometry_tfidf",
+    "siamese_hard_negatives",
+    "conv_transformer",
+    "style_memory",
+    "prompt_subspace"
+  ],
+  "real_backbone_smoke": {
+    "scope": "Technical smoke only: real pretrained ModernBERT; 36 fit, 18 dev, 18 heldout texts, 64-token cap, one epoch. Not the full experiment and not classification evidence.",
+    "arms": {
+      "control": {
+        "trainable_parameters": 149115282,
+        "frozen_parameters": 0,
+        "missing_gradients": [],
+        "backbone_changes": {
+          "backbone.embeddings.tok_embeddings.weight": 1.7881393432617188e-07,
+          "backbone.layers.10.mlp.Wo.weight": 3.0100345611572266e-05,
+          "backbone.layers.21.mlp.Wo.weight": 3.0100345611572266e-05
+        },
+        "checkpoint_roundtrip": true,
+        "initial_shared_sha256": "996416a9ca410e5e1bff48354894b489d6b407e36a72e1f4522d23c05768bc8c"
+      },
+      "conv_transformer": {
+        "trainable_parameters": 149442724,
+        "frozen_parameters": 0,
+        "missing_gradients": [],
+        "backbone_changes": {
+          "backbone.embeddings.tok_embeddings.weight": 1.7881393432617188e-07,
+          "backbone.layers.10.mlp.Wo.weight": 3.007054328918457e-05,
+          "backbone.layers.21.mlp.Wo.weight": 3.007054328918457e-05
+        },
+        "checkpoint_roundtrip": true,
+        "initial_shared_sha256": "996416a9ca410e5e1bff48354894b489d6b407e36a72e1f4522d23c05768bc8c"
+      },
+      "memory": {
+        "trainable_parameters": 149155621,
+        "frozen_parameters": 0,
+        "missing_gradients": [],
+        "backbone_changes": {
+          "backbone.embeddings.tok_embeddings.weight": 1.7881393432617188e-07,
+          "backbone.layers.10.mlp.Wo.weight": 3.0100345611572266e-05,
+          "backbone.layers.21.mlp.Wo.weight": 3.0100345611572266e-05
+        },
+        "checkpoint_roundtrip": true,
+        "initial_shared_sha256": "996416a9ca410e5e1bff48354894b489d6b407e36a72e1f4522d23c05768bc8c"
+      },
+      "subspace": {
+        "trainable_parameters": 149115282,
+        "frozen_parameters": 0,
+        "missing_gradients": [],
+        "backbone_changes": {
+          "backbone.embeddings.tok_embeddings.weight": 1.7881393432617188e-07,
+          "backbone.layers.10.mlp.Wo.weight": 3.0100345611572266e-05,
+          "backbone.layers.21.mlp.Wo.weight": 3.0100345611572266e-05
+        },
+        "checkpoint_roundtrip": true,
+        "initial_shared_sha256": "996416a9ca410e5e1bff48354894b489d6b407e36a72e1f4522d23c05768bc8c"
+      }
+    }
+  },
+  "updated_utc": "2026-11-09T15:10:16.611285+00:00"
+}

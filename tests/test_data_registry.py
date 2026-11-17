@@ -64,3 +64,18 @@ class RegistryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PromptPlanV2Tests(unittest.TestCase):
+    def test_v2_plan_excludes_earth_and_keeps_v1_intact(self):
+        from tools.data_registry import all_prompt_lookup
+        v1, v2 = make_prompts("v1"), make_prompts("v2")
+        self.assertEqual(len(v2), 51)
+        self.assertNotIn("earth", set(v2.topic))
+        self.assertEqual(set(v2.topic), {"physics", "biology", "mathematics", "computing", "philosophy", "creative"})
+        self.assertTrue(v2.prompt_id.str.startswith("aug_v2_").all())
+        self.assertTrue(set(v1.prompt_id).isdisjoint(v2.prompt_id))
+        self.assertTrue(v2.target_words.between(40, 250).all())
+        self.assertEqual(sorted(v1.target_words), sorted(v2.target_words))
+        self.assertTrue(v1.equals(pd.read_csv(ROOT / "data/augmentation/prompts.csv")))
+        self.assertEqual(len(all_prompt_lookup()), 102)

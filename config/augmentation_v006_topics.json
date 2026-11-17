@@ -1,0 +1,74 @@
+{
+  "philosophy": [
+    ["moral_luck", "Discuss whether people should be judged differently when identical careless choices happen to have different consequences."],
+    ["personal_identity", "Discuss what could make a person remain the same person despite large changes in memories and character."],
+    ["testimony_and_knowledge", "Explain when relying on another person's testimony can count as knowledge rather than mere trust."],
+    ["free_will", "Discuss whether meaningful responsibility is possible if human decisions have physical causes."],
+    ["conscious_experience", "Discuss why explaining the functions of a brain might still leave questions about subjective experience."],
+    ["procedural_justice", "Discuss whether a fair procedure is enough to make its outcome just."],
+    ["future_generations", "Discuss what obligations present people might have toward people who will live centuries from now."],
+    ["aesthetic_judgment", "Discuss whether disagreements about beauty imply that every aesthetic judgment is equally justified."],
+    ["tolerance_limits", "Discuss how a tolerant society might justify limits on conduct that threatens other people's freedom."],
+    ["instrumental_value", "Explain the distinction between valuing something as a means and valuing it for its own sake, using an ordinary example."]
+  ],
+  "physics": [
+    ["quantum_tunneling", "Explain how quantum tunneling differs from an ordinary object acquiring enough energy to cross a barrier."],
+    ["buoyancy", "Explain why a hollow steel ship can float even though a solid piece of steel sinks."],
+    ["entropy", "Explain why mixing two gases is easy while separating them again usually requires work."],
+    ["refraction", "Explain why a submerged object appears displaced when viewed from above the surface of water."],
+    ["time_dilation", "Explain why two accurate clocks can accumulate different elapsed times after following different journeys."],
+    ["electromagnetic_induction", "Explain how moving a magnet near a coil can produce an electric current without touching the wire."],
+    ["wave_interference", "Explain how two waves can combine to create regions of unusually small or large amplitude."],
+    ["orbital_motion", "Explain how a satellite can keep falling toward Earth without hitting the ground."],
+    ["heat_capacity", "Explain why equal amounts of energy can cause different temperature changes in different materials."],
+    ["superconductivity", "Explain what is unusual about electrical resistance and magnetic behavior in a superconductor below its transition temperature."]
+  ],
+  "mathematics": [
+    ["pigeonhole_principle", "Explain the pigeonhole principle and show how it guarantees a repeated property without identifying the particular objects involved."],
+    ["conditional_probability", "Explain why a rare condition can remain unlikely after a positive but imperfect test, using a simple numerical example."],
+    ["eulerian_paths", "Explain how the numbers of edges meeting each vertex determine whether a connected graph can be traced in one uninterrupted walk using each edge once."],
+    ["infinitely_many_primes", "Explain the central idea of a proof that there are infinitely many prime numbers."],
+    ["limits_and_continuity", "Explain the difference between a function approaching a limit at a point and the function being continuous there."],
+    ["irrational_square_roots", "Explain why the square root of two cannot be expressed as a ratio of integers."],
+    ["eigenvectors", "Explain geometrically what an eigenvector and its eigenvalue describe about a linear transformation."],
+    ["expected_value", "Explain why the expected value of a random outcome need not be an outcome that can actually occur."],
+    ["geometric_series", "Explain how an infinite sum of positive terms can have a finite value, using a geometric series."],
+    ["combinatorial_counting", "Explain why counting ordered selections and counting unordered selections produce different answers."]
+  ],
+  "biology": [
+    ["homeostatic_feedback", "Explain how negative feedback helps an organism keep an internal condition within a useful range."],
+    ["immune_memory", "Explain why the immune system can respond differently to a familiar threat than to its first encounter with it."],
+    ["symbiosis", "Explain how a mutually beneficial relationship between two species can persist even though their interests are not identical."],
+    ["genetic_drift", "Explain how the frequency of an inherited variant can change by chance, especially in a small population."],
+    ["apoptosis", "Explain how the controlled death of some cells can benefit the development or maintenance of an organism."],
+    ["epigenetic_regulation", "Explain how cells with the same DNA sequence can maintain different patterns of gene activity."],
+    ["ecological_succession", "Explain how the species living in an area can change after a major disturbance without following an inevitable fixed endpoint."],
+    ["photosynthesis_limits", "Explain why increasing the amount of light does not always make a plant photosynthesize faster."],
+    ["convergent_evolution", "Explain how distantly related organisms can evolve similar features in similar environments."],
+    ["circadian_rhythms", "Explain how an internal biological clock can keep approximately daily time and still adjust to changes in daylight."]
+  ],
+  "computing": [
+    ["hash_collisions", "Explain why different inputs can share the same hash value and how a hash table remains useful despite collisions."],
+    ["cache_invalidation", "Explain why keeping a cached copy of changing information correct can be harder than storing the copy."],
+    ["race_conditions", "Explain how two individually sensible operations can produce an incorrect result when their execution overlaps."],
+    ["distributed_consensus", "Explain why computers communicating over an unreliable network can find it difficult to agree on a shared decision."],
+    ["garbage_collection", "Explain how automatic memory management distinguishes objects that may still be needed from objects that can be reclaimed."],
+    ["recursive_algorithms", "Explain how a recursive algorithm solves a problem through smaller instances and why its stopping condition matters."],
+    ["algorithmic_complexity", "Explain why an algorithm with more setup work can eventually be faster on sufficiently large inputs."],
+    ["prefix_trees", "Explain how a prefix tree organizes strings and why it can help with autocomplete."],
+    ["public_key_cryptography", "Explain conceptually how public-key cryptography allows a public key to be shared without revealing the corresponding private key."],
+    ["virtual_memory", "Explain how virtual memory gives a program its own view of addresses while the operating system manages physical storage."]
+  ],
+  "creative": [
+    ["last_tram", "Write a scene in which the driver of the last tram notices a passenger waiting at a stop that was closed years ago. Keep the scene grounded in sensory details."],
+    ["mapmakers_error", "Write a scene in which a mapmaker discovers that a tiny drawing error has become a real place that local people remember visiting."],
+    ["orchard_reunion", "Write a scene in which two estranged siblings meet in their abandoned family orchard and struggle to begin an ordinary conversation."],
+    ["night_bakery", "Write a scene in which an apprentice baker working before dawn finds an unexpected message formed by flour on a workbench."],
+    ["museum_silence", "Write a scene in which a museum cleaner notices that a familiar portrait has begun to look toward a different part of the room."],
+    ["train_platform", "Write a scene in which a traveler decides whether to board a train while holding an unopened envelope from an old friend."],
+    ["clockmakers_gift", "Write a scene in which a clockmaker presents a customer with a clock that measures something other than time."],
+    ["rooftop_garden", "Write a scene in which neighbors who rarely speak cooperate to protect a rooftop garden during an approaching storm."],
+    ["empty_theater", "Write a scene in which an actor returns to an empty theater to retrieve a forgotten object and hears a single person applauding."],
+    ["winter_market", "Write a scene in which a vendor at a winter market recognizes an object they made many years earlier in a stranger's hands."]
+  ]
+}

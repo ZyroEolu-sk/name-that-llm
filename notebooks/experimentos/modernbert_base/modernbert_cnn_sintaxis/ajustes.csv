@@ -1,0 +1,3 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0450,outputs/syntax_cnn_v1/hybrid_head/syntax_seed44/complete.json,/,30.000000000000004,Ver campo y fuente: desarrollo o reserva según artefacto,44,600,development_plateau,30.0,,
+D0451,outputs/syntax_cnn_v1/hybrid_head/syntax_seed44/complete.json,best_development_ba,34.72222222222222,Desarrollo: selección de checkpoint; no reserva,44,600,development_plateau,,,

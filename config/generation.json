@@ -1,0 +1,18 @@
+{
+  "target_per_model": 200,
+  "registry_dir": "data/generated/registry_v001",
+  "topics_file": "config/prompt_topics.json",
+  "prompt_prefix": "aug_v1",
+  "length_cycle": [
+    50,
+    75,
+    100,
+    150,
+    200
+  ],
+  "length_repetitions": 10,
+  "extra_lengths": [
+    125
+  ],
+  "shuffle_seed": 42
+}

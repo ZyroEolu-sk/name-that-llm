@@ -1,0 +1,24 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Qwen: piloto multicapa 300 pasos",
+  "status": "Resultados registrados",
+  "controls": [
+    "many8_mean"
+  ],
+  "results": 2,
+  "comparisons": 1,
+  "details": 2,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/screening_qwen_combo_v1/many8_mean/results.json",
+    "outputs/screening_qwen_combo_v1/many8_pool/results.json",
+    "outputs/screening_qwen_combo_v1/results.json",
+    "outputs/screening_qwen_combo_v1/many8_mean/encoder/complete.json",
+    "outputs/screening_qwen_combo_v1/many8_pool/encoder/complete.json"
+  ]
+}

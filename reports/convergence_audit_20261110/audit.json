@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-11-10T09:20:42.446280+00:00",
+  "fixed_budget_fits": 84,
+  "best_checkpoint_last_epoch": 60,
+  "strict_ba_gain_last_epoch": 57,
+  "svc_fits": 40,
+  "svc_before_iteration_cap": 40,
+  "convergence_completed": [],
+  "stop_policy": "Every 60 steps; min 600, or 5179 in splice; patience 8 and min_delta .002; three LR halvings and one further plateau cause stop; checkpoint max development BA, tie CE.",
+  "no_retraining": "Completed convergence jobs are skipped; no SVC refit requested by this audit.",
+  "technical_failure": "Kaggle kernelspec error occurred before training; unrelated to epoch count."
+}

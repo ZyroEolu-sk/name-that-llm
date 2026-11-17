@@ -1,0 +1,33 @@
+{
+  "stage": "gpu",
+  "phase": "paused_for_shutdown",
+  "utc": "2026-11-14T23:29:41.713057+00:00",
+  "former_pid": 83643,
+  "former_finalizer_pid": 83933,
+  "arm": "attention_pool",
+  "resume_step": 330,
+  "checkpoint": "outputs/qwen_followup_gpu_v1/attention_pool/encoder/resume.pt",
+  "checkpoint_sha256": "af3afded91ec33baeb9c86f2477f7c94d18956ae72d128ef79395e39f282d216",
+  "protocol_sha256": "33d05cb26f96f7bb615d8c7b772bab809d958ee8c292639f75139a759e556822",
+  "optimizer_rng_verified": true,
+  "best_development": {
+    "step": 300,
+    "loss": 1.8170928657054901,
+    "accuracy": 0.3263888888888889,
+    "balanced_accuracy": 0.3263888888888889,
+    "cross_entropy": 1.8563010490802225,
+    "stale": 0
+  },
+  "reason": "User will shut down PC for the night",
+  "remaining": [
+    "finish attention_pool",
+    "cnn_attention",
+    "rdrop",
+    "holdout evaluation",
+    "interpretation",
+    "independent final audit"
+  ],
+  "automatic_resume": false,
+  "source_unchanged": true,
+  "global_lock_released": true
+}

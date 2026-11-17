@@ -1,0 +1,24 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Boosting LLM",
+  "status": "Resultados registrados",
+  "controls": [
+    "base_qwen14"
+  ],
+  "results": 4,
+  "comparisons": 2,
+  "details": 4,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/boosting_llm_lora.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/llm_boosting_v1/results.json",
+    "outputs/llm_boosting_v1/boost_qwen25_7b/complete.json",
+    "outputs/llm_boosting_v1/boost_qwen3_8b/complete.json",
+    "outputs/llm_boosting_v1/independent_qwen25_7b/complete.json",
+    "outputs/llm_boosting_v1/independent_qwen3_8b/complete.json"
+  ]
+}

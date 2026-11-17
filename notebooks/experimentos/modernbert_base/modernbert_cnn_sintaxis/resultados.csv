@@ -1,0 +1,2 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0232,ModernBERT: CNN + sintaxis,syntax,Modelo / configuración individual,Reserva histórica · 540 textos,30.000000000000004,Sintaxis profunda sin CNN,28.7037037037037,1.2962962962963047,34.72222222222222,,,44,2520,600,development_plateau,outputs/syntax_cnn_v1/hybrid_head/syntax_seed44/complete.json,

@@ -1,0 +1,25 @@
+{
+  "purpose": "Small mathematical examples, not a trained model or empirical authorship evaluation.",
+  "mean_cosine": {
+    "same_token_set": 0.9999999403953552,
+    "different_token_set": 1.0
+  },
+  "normalized_maxsim": {
+    "same_token_set": 1.0,
+    "different_token_set": 0.7071067690849304
+  },
+  "selected_reference_indices": [
+    0,
+    1
+  ],
+  "query_gradient_norms": [
+    0.0961538553237915,
+    0.0961538553237915
+  ],
+  "reference_gradient_norms": [
+    0.0980580747127533,
+    0.0980580747127533,
+    0.0
+  ],
+  "note": "Mean cosine is identical while late scores differ. For this asymmetric max-sim score, every query has a selected match; unused reference rows can receive zero gradient."
+}

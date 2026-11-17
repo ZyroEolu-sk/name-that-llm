@@ -1,0 +1,7 @@
+campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+Clasificadores clásicos,adaboost,Qwen congelado PCA + logística,36.29629629629629,19.259259259259256,-17.037037037037038,-21.296296296296294,-12.777777777777777,Reserva histórica 540; exploratoria,,outputs/remaining_classical_v1/results.json
+Clasificadores clásicos,catboost,Qwen congelado PCA + logística,36.29629629629629,32.03703703703703,-4.259259259259263,-7.962962962962955,-0.3703703703703709,Reserva histórica 540; exploratoria,,outputs/remaining_classical_v1/results.json
+Clasificadores clásicos,lightgbm,Qwen congelado PCA + logística,36.29629629629629,31.11111111111111,-5.185185185185182,-8.888888888888886,-1.2962962962962954,Reserva histórica 540; exploratoria,,outputs/remaining_classical_v1/results.json
+Clasificadores clásicos,logistic,Qwen congelado PCA + logística,36.29629629629629,36.29629629629629,0.0,0.0,0.0,Reserva histórica 540; exploratoria,,outputs/remaining_classical_v1/results.json
+Clasificadores clásicos,xgboost,Qwen congelado PCA + logística,36.29629629629629,29.074074074074076,-7.222222222222219,-11.111111111111116,-2.962962962962956,Reserva histórica 540; exploratoria,,outputs/remaining_classical_v1/results.json
+Clasificadores clásicos,pair_specialists,Qwen congelado PCA + logística,36.29629629629629,35.18518518518518,-1.1111111111111072,-2.4074074074074083,0.18518518518518268,Reserva histórica 540; exploratoria,,outputs/remaining_classical_v1/results.json

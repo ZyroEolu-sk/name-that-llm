@@ -1,0 +1,43 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "Convergencia: augmentation_5512",
+  "status": "Resultados registrados",
+  "controls": [
+    "control · semilla 44",
+    "control · media de las mismas semillas 42,43,44",
+    "control · semilla 42",
+    "control · semilla 43",
+    "control · media de las mismas semillas 42,43",
+    "control, mismas semillas"
+  ],
+  "results": 25,
+  "comparisons": 7,
+  "details": 36,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/modelo_base.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_convergence_v1/augmentation_5512/conv_transformer_seed44/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/conv_transformer_seed42/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/conv_transformer_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/cnn_seed42/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/subspace_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/style_seed42/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/cnn_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/cnn_seed44/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/style_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/style_seed44/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/subspace_seed42/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/control_seed44/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/control_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/control_seed42/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/triplet_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/memory_seed43/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/triplet_seed42/complete.json",
+    "outputs/ideas_convergence_v1/augmentation_5512/memory_seed42/complete.json",
+    "reports/comparison_all_20261110/convergencia_por_semilla.csv"
+  ]
+}

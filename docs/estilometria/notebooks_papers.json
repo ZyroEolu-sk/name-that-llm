@@ -1,0 +1,1151 @@
+{
+  "date": "2026-11-08",
+  "scope": "15 notebooks de experimentación y las 47 páginas de referencia abiertas. Se conservan los notebooks y la bibliografía histórica.",
+  "counts": {
+    "experimental_notebooks": 15,
+    "previously_opened_references": 47,
+    "additional_notebook_references": 8
+  },
+  "groups": [
+    {
+      "id": "fundamentos",
+      "title": "Fundamentos y evaluación de autoría",
+      "count": 5,
+      "paper_keys": [
+        "survey",
+        "delta",
+        "eder",
+        "valla",
+        "steb"
+      ],
+      "description": "Taxonomía, frecuencias comunes, longitud del texto y comparaciones reproducibles."
+    },
+    {
+      "id": "rasgos",
+      "title": "Léxico, sintaxis y distorsión",
+      "count": 9,
+      "paper_keys": [
+        "mattr",
+        "mtld",
+        "ngrams",
+        "distortion",
+        "pos",
+        "syntax",
+        "wan",
+        "unmask",
+        "style2018"
+      ],
+      "description": "Diversidad léxica, n-gramas, palabras funcionales y reducción de contenido."
+    },
+    {
+      "id": "arquitecturas",
+      "title": "CNN y transformers",
+      "count": 7,
+      "paper_keys": [
+        "kim",
+        "shortcnn",
+        "cnninterpret",
+        "attention",
+        "bert",
+        "canine",
+        "modernbert"
+      ],
+      "description": "Filtros locales, atención, codificación de caracteres y encoders preentrenados."
+    },
+    {
+      "id": "representaciones",
+      "title": "Embeddings de estilo y separación del tema",
+      "count": 11,
+      "paper_keys": [
+        "luar",
+        "cisr",
+        "stel",
+        "lisa",
+        "styledistance",
+        "scorer2026",
+        "triplet",
+        "supcon",
+        "dann",
+        "sae",
+        "colbert"
+      ],
+      "description": "Aprendizaje contrastivo, transferencia, interpretación y control del dominio."
+    },
+    {
+      "id": "generativos",
+      "title": "Atribución generativa, compresión y likelihood",
+      "count": 5,
+      "paper_keys": [
+        "compression",
+        "ncd",
+        "bagnall",
+        "alm",
+        "atlas"
+      ],
+      "description": "Clasificar por compresibilidad o por ajuste de modelos condicionados por autor."
+    },
+    {
+      "id": "deteccion",
+      "title": "Detección estadística de texto generado",
+      "count": 4,
+      "paper_keys": [
+        "gltr",
+        "detectgpt",
+        "fastdetect",
+        "binoculars"
+      ],
+      "description": "Probabilidades y curvatura para detectar texto generado. Su tarea no equivale automáticamente a identificar una de nuestras 18 clases."
+    },
+    {
+      "id": "llm",
+      "title": "Huellas de LLM, benchmarks y robustez",
+      "count": 5,
+      "paper_keys": [
+        "raid",
+        "semeval",
+        "fingerprints",
+        "trace",
+        "forge"
+      ],
+      "description": "Evaluación entre modelos y dominios, atribución y resistencia a reescrituras."
+    },
+    {
+      "id": "calibracion",
+      "title": "Calibración y combinación de predicciones",
+      "count": 1,
+      "paper_keys": [
+        "calibration"
+      ],
+      "description": "Ajuste de confianza; no garantiza que una fusión mejore la clasificación."
+    }
+  ],
+  "notebooks": [
+    {
+      "path": "notebooks/cnn_embeddings.ipynb",
+      "title": "CNN sobre embeddings",
+      "description": "Filtros Conv1d sobre secuencias de embeddings estáticos y control de promedio.",
+      "scope": "Método usado: CNN; los embeddings no implican ejecutar el transformer completo.",
+      "paper_keys": [
+        "kim"
+      ],
+      "additional_keys": [],
+      "sha256": "2712f121846abacb8114d561ff126c4a6df08bcc035d8266bc7d2630384f04b7"
+    },
+    {
+      "path": "notebooks/stylometry_tfidf.ipynb",
+      "title": "Estilometría + TF-IDF",
+      "description": "Rasgos explícitos de léxico, palabras funcionales, puntuación y ritmo con SVM.",
+      "scope": "MATTR sí aparece en el extractor. MTLD y análisis sintáctico profundo quedan fuera de esta implementación.",
+      "paper_keys": [
+        "mattr",
+        "ngrams",
+        "delta"
+      ],
+      "additional_keys": [],
+      "sha256": "6f77e216b771377aa702c17f27ae84f3dac2611955e89282317fa03892a9d6ae"
+    },
+    {
+      "path": "notebooks/siamese_hard_negatives.ipynb",
+      "title": "Encoder siamés y tripletas",
+      "description": "Encoder compartido con negativos condicionados por prompt.",
+      "scope": "Triplet loss es antecedente directo de la pérdida. El control de contenido de CISR inspira el muestreo.",
+      "paper_keys": [
+        "triplet",
+        "cisr"
+      ],
+      "additional_keys": [],
+      "sha256": "bde0719a151632336c2b347a4adf3f0dabef544e920bea732877f91fdee74fe6"
+    },
+    {
+      "path": "notebooks/conv_transformer.ipynb",
+      "title": "CNN seguida de atención",
+      "description": "Compara procesamiento local por CNN con atención posterior.",
+      "scope": "CNN y atención son mecanismos usados. CANINE sirve de antecedente de reducción de secuencia, no es el modelo ejecutado.",
+      "paper_keys": [
+        "kim",
+        "attention",
+        "canine"
+      ],
+      "additional_keys": [],
+      "sha256": "0c9a565bde15187cc848bc9dbdd7678058905c6fe296f85752f7dfde2bda7021"
+    },
+    {
+      "path": "notebooks/style_memory.ipynb",
+      "title": "Memoria de estilo y prototipos",
+      "description": "Transferencia de StyleDistance y memoria por autor.",
+      "scope": "Se utiliza un encoder de StyleDistance. LUAR y LISA son contexto; no se entrenan esos métodos aquí.",
+      "paper_keys": [
+        "styledistance",
+        "luar",
+        "lisa"
+      ],
+      "additional_keys": [],
+      "sha256": "85884e027847c5d25ef0979625f29caff1a2b745a9f06dd1edb7099e597d7734"
+    },
+    {
+      "path": "notebooks/prompt_subspace.ipynb",
+      "title": "Subespacio asociado al prompt",
+      "description": "Estima efectos de prompt y atenúa sus direcciones mediante SVD.",
+      "scope": "Propuesta lineal del proyecto. CISR y StyleDistance motivan separar contenido y estilo; no describen este algoritmo exacto.",
+      "paper_keys": [
+        "cisr",
+        "styledistance"
+      ],
+      "additional_keys": [],
+      "sha256": "78fa976600fc85e35aed9eaf807c62a0a1e71d67a2b896067591e6969a161c93"
+    },
+    {
+      "path": "notebooks/research_20261108/stability.ipynb",
+      "title": "Estabilidad entre prompts",
+      "description": "Pondera rasgos por la estabilidad del contraste entre autores.",
+      "scope": "Propuesta del proyecto, sin publicación propia ni originalidad global demostrada. CISR y el análisis de estilo son antecedentes conceptuales.",
+      "paper_keys": [
+        "cisr",
+        "style2018"
+      ],
+      "additional_keys": [],
+      "sha256": "95d008906d27bc4f00d51cd41fcd202f0a1dd6fe0626bd1bb7baec8f0019fabf"
+    },
+    {
+      "path": "notebooks/research_20261108/distortion.ipynb",
+      "title": "Dos vistas de distorsión",
+      "description": "Combina texto original y dos enmascaramientos antes del SVM.",
+      "scope": "Adaptación de distorsión: no usa POS ni implementa redes WAN.",
+      "paper_keys": [
+        "distortion",
+        "style2018"
+      ],
+      "additional_keys": [],
+      "sha256": "a962c2cee95951fc728551289ed20b0b379c996c4f260db66a6be0a58ad1506a"
+    },
+    {
+      "path": "notebooks/research_20261108/fusion.ipynb",
+      "title": "Fusión de Qwen y vistas lingüísticas",
+      "description": "Evalúa logits guardados de Qwen y un auxiliar elegido en entrenamiento.",
+      "scope": "La temperatura se ajusta en desarrollo. ATLAS es precedente de evidencia complementaria; este notebook no entrena ATLAS.",
+      "paper_keys": [
+        "calibration",
+        "distortion",
+        "atlas"
+      ],
+      "additional_keys": [],
+      "sha256": "5b0d54159e99110dfc35adf1c070b86a3c04a70ce854fa6750ba3d8b77bcddd7"
+    },
+    {
+      "path": "notebooks/bert_lora.ipynb",
+      "title": "BERT con LoRA",
+      "description": "Clasificador BERT adaptado con matrices de bajo rango.",
+      "scope": "BERT y LoRA son los métodos de referencia. La cita LoRA se añade como complemento, fuera de las 47 páginas anteriores.",
+      "paper_keys": [
+        "bert"
+      ],
+      "additional_keys": [
+        "lora"
+      ],
+      "sha256": "c58b8852c666b89ea610be5c83aa094f1b89f03b412606bc9e00bfcd82f3ea7a"
+    },
+    {
+      "path": "notebooks/modernbert_large.ipynb",
+      "title": "ModernBERT-large",
+      "description": "Fine-tuning de ModernBERT y comparación con TF-IDF.",
+      "scope": "Referencia directa de la arquitectura preentrenada; no garantiza superioridad en este concurso.",
+      "paper_keys": [
+        "modernbert"
+      ],
+      "additional_keys": [],
+      "sha256": "7d4a49c61f6022f9c150ef6a2f7bd3e580aa158c0ab523df46e645ff85d6c55f"
+    },
+    {
+      "path": "notebooks/tfidf_tuning.ipynb",
+      "title": "Ajuste de TF-IDF + SVM",
+      "description": "Selecciona regularización y peso relativo de palabras y caracteres.",
+      "scope": "Baseline del proyecto, sin paper propio. N-gramas es una lectura contextual, no una reproducción exacta.",
+      "paper_keys": [
+        "ngrams"
+      ],
+      "additional_keys": [],
+      "sha256": "e2f7efe0eb19970f1af7aad85d2383e71bcabccfd55409509805a6a1fc9b4ac4"
+    },
+    {
+      "path": "notebooks/benchmark.ipynb",
+      "title": "Benchmark histórico de aumento",
+      "description": "Compara TF-IDF + SVM con y sin el primer lote experimental de Astra.",
+      "scope": "Experimento histórico del proyecto. Valla aporta contexto de evaluación; no describe esta colección concreta.",
+      "paper_keys": [
+        "valla"
+      ],
+      "additional_keys": [],
+      "sha256": "713682e9e1716406ade4bbcf07435dc6b09a4fdbc69454ae9506828ae178015f"
+    },
+    {
+      "path": "notebooks/eda.ipynb",
+      "title": "Análisis exploratorio",
+      "description": "Longitud, formato, similitud y variación entre respuestas al mismo prompt.",
+      "scope": "Análisis propio de datos; Eder es una lectura sobre límites de longitud, no el método de este notebook.",
+      "paper_keys": [
+        "eder"
+      ],
+      "additional_keys": [],
+      "sha256": "4d3ff852af98fe40cca8fd9fc37add2833e16451bb688e316cb3c12055432730"
+    },
+    {
+      "path": "notebooks/prompt_reconstruction.ipynb",
+      "title": "Reconstrucción de prompts",
+      "description": "Organiza hipótesis y métodos para inferir instrucciones a partir de respuestas.",
+      "scope": "Notebook exploratorio. Citar estos métodos no significa haber ejecutado sus inversores. Ninguno de estos siete artículos está incluido en las 47 páginas abiertas de estilometría.",
+      "paper_keys": [],
+      "additional_keys": [
+        "logit2prompt",
+        "dory",
+        "output2prompt",
+        "rpe",
+        "pils",
+        "inv2a",
+        "reverse_survey"
+      ],
+      "sha256": "713f43c064f2b71f755e9d5123eb51577915ad05ba67381773c76f7ba519d0ce"
+    }
+  ],
+  "references": [
+    {
+      "key": "survey",
+      "title": "A survey of modern authorship attribution methods",
+      "authors": "Stamatatos, Efstathios",
+      "year": 2009,
+      "url": "https://doi.org/10.1002/asi.21001",
+      "venue": "JASIST 60(3), 538–556",
+      "publication_type": "revisión revisada",
+      "consultation_depth": "resumen editorial",
+      "note": "Taxonomía clásica de tareas y familias de rasgos. La publicación online es de 2008; el volumen es de 2009. No establece un ganador universal para LLMs.",
+      "accessed": "2026-11-07",
+      "number": 1,
+      "group": "fundamentos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "delta",
+      "title": "Delta: a Measure of Stylistic Difference and a Guide to Likely Authorship",
+      "authors": "Burrows, John",
+      "year": 2002,
+      "url": "https://doi.org/10.1093/llc/17.3.267",
+      "venue": "Literary and Linguistic Computing 17(3), 267–287",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen editorial",
+      "note": "Comparación mediante frecuencias normalizadas de palabras comunes. Sus condiciones literarias y tamaños de muestra difieren de los del concurso.",
+      "accessed": "2026-11-07",
+      "number": 2,
+      "group": "fundamentos",
+      "related_notebooks": [
+        "notebooks/stylometry_tfidf.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "eder",
+      "title": "Does size matter? Authorship attribution, small samples, big problem",
+      "authors": "Eder, Maciej",
+      "year": 2015,
+      "url": "https://doi.org/10.1093/llc/fqt066",
+      "venue": "Digital Scholarship in the Humanities 30(2), 167–182",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen editorial",
+      "note": "Analiza estabilidad con longitud, idioma y muestreo. Los umbrales de miles de palabras observados en esos corpus no son una imposibilidad universal para textos cortos. Online desde 2013.",
+      "accessed": "2026-11-07",
+      "number": 3,
+      "group": "fundamentos",
+      "related_notebooks": [
+        "notebooks/eda.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "mattr",
+      "title": "Cutting the Gordian Knot: The Moving-Average Type–Token Ratio (MATTR)",
+      "authors": "Covington, Michael A. and McFall, Joe D.",
+      "year": 2010,
+      "url": "https://doi.org/10.1080/09296171003643098",
+      "venue": "Journal of Quantitative Linguistics 17(2), 94–100",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen editorial",
+      "note": "Motiva ventanas de longitud fija para comparar diversidad léxica. En nuestro extractor, el tratamiento de textos menores que la ventana debe auditarse por separado.",
+      "accessed": "2026-11-07",
+      "number": 4,
+      "group": "rasgos",
+      "related_notebooks": [
+        "notebooks/stylometry_tfidf.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "mtld",
+      "title": "MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches to lexical diversity assessment",
+      "authors": "McCarthy, Philip M. and Jarvis, Scott",
+      "year": 2010,
+      "url": "https://doi.org/10.3758/BRM.42.2.381",
+      "venue": "Behavior Research Methods 42, 381–392",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen editorial",
+      "note": "Compara validez de índices de diversidad en dos corpus. No convierte una medida de diversidad en un identificador suficiente de autor.",
+      "accessed": "2026-11-07",
+      "number": 5,
+      "group": "rasgos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "ngrams",
+      "title": "Not All Character N-grams Are Created Equal: A Study in Authorship Attribution",
+      "authors": "Sapkota, Upendra and Bethard, Steven and Montes, Manuel and Solorio, Thamar",
+      "year": 2015,
+      "url": "https://aclanthology.org/N15-1010/",
+      "venue": "NAACL-HLT, 93–102",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "metadatos y partes del PDF",
+      "note": "Descompone n-gramas según aspectos lingüísticos. Motiva separar señales de puntuación, frontera de palabra y contenido en lugar de llamar estilo a cualquier n-grama.",
+      "accessed": "2026-11-07",
+      "number": 6,
+      "group": "rasgos",
+      "related_notebooks": [
+        "notebooks/stylometry_tfidf.ipynb",
+        "notebooks/tfidf_tuning.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "distortion",
+      "title": "Authorship Attribution Using Text Distortion",
+      "authors": "Stamatatos, Efstathios",
+      "year": 2017,
+      "url": "https://aclanthology.org/E17-1107/",
+      "venue": "EACL, 1138–1149",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y partes del PDF",
+      "note": "Distorsiona texto antes de extraer rasgos para reducir dependencia temática. La mejora publicada bajo cambio de tema no garantiza mejora en nuestras 18 clases.",
+      "accessed": "2026-11-07",
+      "number": 7,
+      "group": "rasgos",
+      "related_notebooks": [
+        "notebooks/research_20261108/distortion.ipynb",
+        "notebooks/research_20261108/fusion.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "pos",
+      "title": "Authorship Attribution with Convolutional Neural Networks and POS-Eliding",
+      "authors": "Hitschler, Julian and van den Berg, Esther and Rehbein, Ines",
+      "year": 2017,
+      "url": "https://aclanthology.org/W17-4907/",
+      "venue": "Workshop on Stylistic Variation, 53–58",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "Sustituye vocabulario menos frecuente por etiquetas gramaticales en publicaciones científicas. Motiva un canal deslexicalizado; requiere controlar errores del parser.",
+      "accessed": "2026-11-07",
+      "number": 8,
+      "group": "rasgos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "syntax",
+      "title": "Syntax Encoding with Application in Authorship Attribution",
+      "authors": "Zhang, Richong and Hu, Zhiyuan and Guo, Hongyu and Mao, Yongyi",
+      "year": 2018,
+      "url": "https://aclanthology.org/D18-1294/",
+      "venue": "EMNLP, 2742–2753",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "Integra representaciones de caminos sintácticos con modelos a nivel de palabra. Es antecedente de un canal sintáctico, no de estilo puro automáticamente identificado.",
+      "accessed": "2026-11-07",
+      "number": 9,
+      "group": "rasgos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "wan",
+      "title": "Authorship Attribution through Function Word Adjacency Networks",
+      "authors": "Segarra, Santiago and Eisen, Mark and Ribeiro, Alejandro",
+      "year": 2014,
+      "url": "https://arxiv.org/abs/1406.4469",
+      "venue": "arXiv:1406.4469",
+      "publication_type": "preprint consultado",
+      "consultation_depth": "resumen y descripción matemática de los autores",
+      "note": "Representa relaciones ordenadas entre palabras funcionales como cadenas de Markov. La versión arXiv consultada se distingue de la comunicación ICASSP de 2013 y de publicaciones posteriores.",
+      "accessed": "2026-11-07",
+      "number": 10,
+      "group": "rasgos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "unmask",
+      "title": "Measuring Differentiability: Unmasking Pseudonymous Authors",
+      "authors": "Koppel, Moshe and Schler, Jonathan and Bonchek-Dokow, Elisheva",
+      "year": 2007,
+      "url": "https://www.jmlr.org/beta/papers/v8/koppel07a.html",
+      "venue": "JMLR 8, 1261–1276",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y partes del PDF",
+      "note": "Estudia cómo se degrada una separación al retirar rasgos. Se diseñó para verificación con textos largos; aplicarlo directamente a párrafos cortos sería otra hipótesis.",
+      "accessed": "2026-11-07",
+      "number": 11,
+      "group": "rasgos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "compression",
+      "title": "Text categorization using compression models",
+      "authors": "Frank, Eibe and Chui, Chang and Witten, Ian H.",
+      "year": 2000,
+      "url": "https://researchcommons.waikato.ac.nz/items/c5d87988-f831-43fe-8d60-8d0e4b6c68ff",
+      "venue": "University of Waikato, working paper",
+      "publication_type": "informe de autores",
+      "consultation_depth": "resumen institucional",
+      "note": "Antecedente de clasificación con modelos de compresión. Es categorización general y no evidencia directa de discriminación entre modelos de lenguaje.",
+      "accessed": "2026-11-07",
+      "number": 12,
+      "group": "generativos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "ncd",
+      "title": "The Similarity Metric",
+      "authors": "Li, Ming and Chen, Xin and Li, Xin and Ma, Bin and Vitanyi, Paul M. B.",
+      "year": 2004,
+      "url": "https://homepages.cwi.nl/~paulv/papers/similarity.pdf",
+      "venue": "IEEE Transactions on Information Theory 50(12), 3250–3264",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y definición de la medida",
+      "note": "La distancia de información teórica se aproxima mediante compresores. El resultado práctico hereda sus sesgos y restricciones, especialmente con textos muy cortos.",
+      "accessed": "2026-11-07",
+      "number": 13,
+      "group": "generativos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "valla",
+      "title": "Valla: Standardizing and Benchmarking Authorship Attribution and Verification Through Empirical Evaluation and Comparative Analysis",
+      "authors": "Tyo, Jacob and Dhingra, Bhuwan and Lipton, Zachary C.",
+      "year": 2023,
+      "url": "https://aclanthology.org/2023.ijcnlp-main.43/",
+      "venue": "IJCNLP-AACL, 649–660",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "metadatos y encabezado del PDF",
+      "note": "Referencia para estandarizar tareas, conjuntos y comparaciones de atribución/verificación. Importa el protocolo completo, no el nombre de la arquitectura.",
+      "accessed": "2026-11-07",
+      "number": 14,
+      "group": "fundamentos",
+      "related_notebooks": [
+        "notebooks/benchmark.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "kim",
+      "title": "Convolutional Neural Networks for Sentence Classification",
+      "authors": "Kim, Yoon",
+      "year": 2014,
+      "url": "https://arxiv.org/abs/1408.5882",
+      "venue": "EMNLP 2014",
+      "publication_type": "artículo revisado; versión arXiv",
+      "consultation_depth": "resumen",
+      "note": "Antecedente de filtros sobre secuencias de embeddings y pooling. Su tarea no es atribución entre LLMs.",
+      "accessed": "2026-11-07",
+      "number": 15,
+      "group": "arquitecturas",
+      "related_notebooks": [
+        "notebooks/cnn_embeddings.ipynb",
+        "notebooks/conv_transformer.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "shortcnn",
+      "title": "Convolutional Neural Networks for Authorship Attribution of Short Texts",
+      "authors": "Shrestha, Prasha and Sierra, Sebastian and Gonzalez, Fabio and Montes, Manuel and Rosso, Paolo and Solorio, Thamar",
+      "year": 2017,
+      "url": "https://aclanthology.org/E17-2106/",
+      "venue": "EACL, 669–674",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "CNN de n-gramas de caracteres para tweets, con interpretación de fragmentos. Apoya estudiar texto corto sin trasladar sus porcentajes al concurso.",
+      "accessed": "2026-11-07",
+      "number": 16,
+      "group": "arquitecturas",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "cnninterpret",
+      "title": "Understanding Convolutional Neural Networks for Text Classification",
+      "authors": "Jacovi, Alon and Shalom, Oren Sar and Goldberg, Yoav",
+      "year": 2018,
+      "url": "https://arxiv.org/abs/1809.08037",
+      "venue": "BlackboxNLP 2018; arXiv v3 de 2020",
+      "publication_type": "artículo de taller",
+      "consultation_depth": "resumen",
+      "note": "Los filtros pueden responder a varias clases de n-gramas. Una activación elevada no proporciona por sí sola una etiqueta semántica única.",
+      "accessed": "2026-11-07",
+      "number": 17,
+      "group": "arquitecturas",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "attention",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, Ashish and others",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1706.03762",
+      "venue": "NeurIPS 2017",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y mecanismo conocido contrastado con nuestro código",
+      "note": "Justifica la interacción por atención y posiciones, no una garantía de superioridad estilométrica.",
+      "accessed": "2026-11-07",
+      "number": 18,
+      "group": "arquitecturas",
+      "related_notebooks": [
+        "notebooks/conv_transformer.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "bert",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": "Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina",
+      "year": 2019,
+      "url": "https://aclanthology.org/N19-1423/",
+      "venue": "NAACL-HLT 2019",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "Antecedente del encoder contextual bidireccional. La distinción importante en el proyecto es ejecutar el encoder o consultar solo su tabla de tokens.",
+      "accessed": "2026-11-07",
+      "number": 19,
+      "group": "arquitecturas",
+      "related_notebooks": [
+        "notebooks/bert_lora.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "canine",
+      "title": "Canine: Pre-training an Efficient Tokenization-Free Encoder for Language Representation",
+      "authors": "Clark, Jonathan H. and Garrette, Dan and Turc, Iulia and Wieting, John",
+      "year": 2022,
+      "url": "https://aclanthology.org/2022.tacl-1.5/",
+      "venue": "TACL 10, 73–91",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y metadatos",
+      "note": "Antecedente de codificación a nivel de caracteres con reducción de longitud. No es un benchmark de atribución de los modelos del concurso.",
+      "accessed": "2026-11-07",
+      "number": 20,
+      "group": "arquitecturas",
+      "related_notebooks": [
+        "notebooks/conv_transformer.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "luar",
+      "title": "Learning Universal Authorship Representations",
+      "authors": "Rivera-Soto, Rafael A. and Miano, Olivia Elizabeth and Ordonez, Juanita and Chen, Barry Y. and Khan, Aleem and Bishop, Marcus and Andrews, Nicholas",
+      "year": 2021,
+      "url": "https://aclanthology.org/2021.emnlp-main.70/",
+      "venue": "EMNLP, 913–919",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y secciones de objetivo/arquitectura del PDF",
+      "note": "Representa colecciones de textos y estudia transferencia entre dominios. La transferencia es desigual: no hay universalidad garantizada para un solo párrafo de un LLM.",
+      "accessed": "2026-11-07",
+      "number": 21,
+      "group": "representaciones",
+      "related_notebooks": [
+        "notebooks/style_memory.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "cisr",
+      "title": "Same Author or Just Same Topic? Towards Content-Independent Style Representations",
+      "authors": "Wegmann, Anna and Schraagen, Marijn and Nguyen, Dong",
+      "year": 2022,
+      "url": "https://aclanthology.org/2022.repl4nlp-1.26/",
+      "venue": "RepL4NLP, 249–268",
+      "publication_type": "artículo de taller",
+      "consultation_depth": "resumen",
+      "note": "Controla contenido mediante conversación/dominio al entrenar verificación. Distingue buen rendimiento de autoría y una representación de estilo general.",
+      "accessed": "2026-11-07",
+      "number": 22,
+      "group": "representaciones",
+      "related_notebooks": [
+        "notebooks/siamese_hard_negatives.ipynb",
+        "notebooks/prompt_subspace.ipynb",
+        "notebooks/research_20261108/stability.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "stel",
+      "title": "Does It Capture STEL? A Modular, Similarity-based Linguistic Style Evaluation Framework",
+      "authors": "Wegmann, Anna and Nguyen, Dong",
+      "year": 2021,
+      "url": "https://aclanthology.org/2021.emnlp-main.569/",
+      "venue": "EMNLP, 7109–7130",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y descripción de la tarea",
+      "note": "Evalúa similitud de estilo controlando contenido. Sus dimensiones son acotadas: no equivalen a medir todo el estilo ni la clasificación de 18 autores.",
+      "accessed": "2026-11-07",
+      "number": 23,
+      "group": "representaciones",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "lisa",
+      "title": "Learning Interpretable Style Embeddings via Prompting LLMs",
+      "authors": "Patel, Ajay and Rao, Delip and Kothary, Ansh and McKeown, Kathleen and Callison-Burch, Chris",
+      "year": 2023,
+      "url": "https://aclanthology.org/2023.findings-emnlp.1020/",
+      "venue": "Findings of EMNLP, 15270–15290",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "Construye StyleGenome y aprende atributos de estilo interpretables a partir de anotación sintética. Las categorías y errores del anotador forman parte de lo aprendido.",
+      "accessed": "2026-11-07",
+      "number": 24,
+      "group": "representaciones",
+      "related_notebooks": [
+        "notebooks/style_memory.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "styledistance",
+      "title": "StyleDistance: Stronger Content-Independent Style Embeddings with Synthetic Parallel Examples",
+      "authors": "Patel, Ajay and Zhu, Jiacheng and Qiu, Justin and Horvitz, Zachary and Apidianaki, Marianna and McKeown, Kathleen and Callison-Burch, Chris",
+      "year": 2025,
+      "url": "https://aclanthology.org/2025.naacl-long.436/",
+      "venue": "NAACL, 8662–8685",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "secciones de método, evaluación y limitaciones del PDF",
+      "note": "Entrena RoBERTa con paráfrasis sintéticas y variaciones controladas de 40 atributos. Sus límites incluyen sesgo sintético y foco en frases; nuestra transferencia congelada no mejora el control.",
+      "accessed": "2026-11-07",
+      "number": 25,
+      "group": "representaciones",
+      "related_notebooks": [
+        "notebooks/style_memory.ipynb",
+        "notebooks/prompt_subspace.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "steb",
+      "title": "STEB: Style Text Embedding Benchmark",
+      "authors": "Rivera Soto, Rafael and Wegmann, Anna and Aggazzotti, Cristina",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2606.31741",
+      "venue": "arXiv:2606.31741v1",
+      "publication_type": "preprint",
+      "consultation_depth": "resumen y repositorio de autores",
+      "note": "Agrupa 96 datasets de siete lenguas y varias tareas; el resumen no identifica un embedding superior en todas. La diversidad de tareas impide una clasificación única de modelos.",
+      "accessed": "2026-11-07",
+      "number": 26,
+      "group": "fundamentos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "bagnall",
+      "title": "Author Identification using Multi-headed Recurrent Neural Networks",
+      "authors": "Bagnall, Douglas",
+      "year": 2016,
+      "url": "https://arxiv.org/abs/1506.04891v2",
+      "venue": "CLEF 2016 / arXiv v2; original de 2015",
+      "publication_type": "trabajo de evaluación; versión arXiv",
+      "consultation_depth": "resumen",
+      "note": "Comparte una RNN de caracteres y separa cabezas de predicción por autor. Es antecedente directo de una alternativa generativa pequeña, todavía no ensayada aquí.",
+      "accessed": "2026-11-07",
+      "number": 27,
+      "group": "generativos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "alm",
+      "title": "Attributing authorship via the perplexity of authorial language models",
+      "authors": "Huang, Weihang and Murakami, Akira and Grieve, Jack",
+      "year": 2025,
+      "url": "https://doi.org/10.1371/journal.pone.0327081",
+      "venue": "PLOS ONE, e0327081",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y descripción del método",
+      "note": "Adapta un modelo de lenguaje por autor y compara predictibilidad. Esa likelihood aprendida no es la probabilidad del generador original cerrado.",
+      "accessed": "2026-11-07",
+      "number": 28,
+      "group": "generativos",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "colbert",
+      "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+      "authors": "Khattab, Omar and Zaharia, Matei",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2004.12832",
+      "venue": "SIGIR 2020",
+      "publication_type": "artículo revisado; versión arXiv",
+      "consultation_depth": "resumen y definición del mecanismo de comparación",
+      "note": "Compara vectores de tokens después de codificar textos por separado. La tarea original es recuperación; la adaptación de autoría requiere su propia evaluación.",
+      "accessed": "2026-11-07",
+      "number": 29,
+      "group": "representaciones",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "scorer2026",
+      "title": "Where Does Authorship Signal Emerge in Encoder-Based Language Models?",
+      "authors": "Kulumba, Francis and Vimont, Guillaume and Romary, Laurent and Cafiero, Florian",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.19908v2",
+      "venue": "arXiv:2605.19908v2; under review según la ficha",
+      "publication_type": "preprint",
+      "consultation_depth": "resumen y lectura selectiva de secciones 2–4",
+      "note": "Distingue disponibilidad de rasgos y uso por el scorer en un corpus académico. Se examinan críticamente las generalizaciones sobre orden y gradientes; no es una mejora medida en nuestro concurso.",
+      "accessed": "2026-11-07",
+      "number": 30,
+      "group": "representaciones",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "triplet",
+      "title": "In Defense of the Triplet Loss for Person Re-Identification",
+      "authors": "Hermans, Alexander and Beyer, Lucas and Leibe, Bastian",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1703.07737",
+      "venue": "arXiv:1703.07737",
+      "publication_type": "preprint metodológico",
+      "consultation_depth": "resumen y mecanismo batch-hard",
+      "note": "Antecedente de minería métrica en visión. Nuestra restricción de positivos/negativos por prompt es una adaptación distinta.",
+      "accessed": "2026-11-07",
+      "number": 31,
+      "group": "representaciones",
+      "related_notebooks": [
+        "notebooks/siamese_hard_negatives.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "supcon",
+      "title": "Supervised Contrastive Learning",
+      "authors": "Khosla, Prannay and Teterwak, Piotr and Wang, Chen and Sarna, Aaron and Tian, Yonglong and Isola, Phillip and Maschinot, Aaron and Liu, Ce and Krishnan, Dilip",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2004.11362",
+      "venue": "NeurIPS 2020",
+      "publication_type": "artículo revisado; versión arXiv",
+      "consultation_depth": "resumen y objetivo",
+      "note": "Permite varios positivos por clase. Sus resultados visuales no demuestran que reemplazar CE por SupCon mejore la atribución textual.",
+      "accessed": "2026-11-07",
+      "number": 32,
+      "group": "representaciones",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "dann",
+      "title": "Domain-Adversarial Training of Neural Networks",
+      "authors": "Ganin, Yaroslav and Ustinova, Evgeniya and Ajakan, Hana and Germain, Pascal and Larochelle, Hugo and Laviolette, Francois and March, Mario and Lempitsky, Victor",
+      "year": 2016,
+      "url": "https://www.jmlr.org/papers/v17/15-239.html",
+      "venue": "JMLR 17(59), 1–35",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y mecanismo de inversión de gradiente",
+      "note": "Justifica un objetivo adversarial de dominio. Penalizar prompt en nuestro clasificador es una propuesta, no el experimento original del artículo.",
+      "accessed": "2026-11-07",
+      "number": 33,
+      "group": "representaciones",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "sae",
+      "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+      "authors": "Cunningham, Hoagy and Ewart, Aidan and Riggs, Logan and Huben, Robert and Sharkey, Lee",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2309.08600v3",
+      "venue": "arXiv:2309.08600v3",
+      "publication_type": "preprint consultado",
+      "consultation_depth": "resumen",
+      "note": "Aprende direcciones dispersas a partir de activaciones. No demuestra que un diccionario aprendido en nuestro corpus corresponda a rasgos puros de estilo.",
+      "accessed": "2026-11-07",
+      "number": 34,
+      "group": "representaciones",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "gltr",
+      "title": "GLTR: Statistical Detection and Visualization of Generated Text",
+      "authors": "Gehrmann, Sebastian and Strobelt, Hendrik and Rush, Alexander",
+      "year": 2019,
+      "url": "https://aclanthology.org/P19-3019/",
+      "venue": "ACL System Demonstrations, 111–116",
+      "publication_type": "demostración revisada",
+      "consultation_depth": "resumen",
+      "note": "Introduce visualización de predictibilidad y rangos de tokens para detectar generación. Detección humano/máquina y atribución del modelo son objetivos distintos.",
+      "accessed": "2026-11-07",
+      "number": 35,
+      "group": "deteccion",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "detectgpt",
+      "title": "DetectGPT: Zero-Shot Machine-Generated Text Detection using Probability Curvature",
+      "authors": "Mitchell, Eric and Lee, Yoonho and Khazatsky, Alexander and Manning, Christopher D. and Finn, Chelsea",
+      "year": 2023,
+      "url": "https://proceedings.mlr.press/v202/mitchell23a.html",
+      "venue": "ICML, PMLR 202, 24950–24962",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "Usa log-probabilidades y perturbaciones. El acceso requerido a una función probabilística no está disponible para todos nuestros generadores cerrados.",
+      "accessed": "2026-11-07",
+      "number": 36,
+      "group": "deteccion",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "fastdetect",
+      "title": "Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature",
+      "authors": "Bao, Guangsheng and Zhao, Yanbin and Teng, Zhiyang and Yang, Linyi and Zhang, Yue",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2310.05130v3",
+      "venue": "ICLR 2024 camera version según arXiv",
+      "publication_type": "artículo revisado; versión arXiv",
+      "consultation_depth": "resumen",
+      "note": "Acelera el contraste probabilístico y contempla modelos de referencia. Sigue siendo detección y no identificación garantizada de la procedencia original.",
+      "accessed": "2026-11-07",
+      "number": 37,
+      "group": "deteccion",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "binoculars",
+      "title": "Spotting LLMs With Binoculars: Zero-Shot Detection of Machine-Generated Text",
+      "authors": "Hans, Abhimanyu and Schwarzschild, Avi and Cherepanova, Valeriia and Kazemi, Hamid and Saha, Aniruddha and Goldblum, Micah and Geiping, Jonas and Goldstein, Tom",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2401.12070v3",
+      "venue": "arXiv:2401.12070v3",
+      "publication_type": "versión arXiv consultada",
+      "consultation_depth": "resumen",
+      "note": "Contrasta dos modelos relacionados para detectar texto generado. Dos modelos de referencia no equivalen a disponer de logits de los 18 generadores objetivo.",
+      "accessed": "2026-11-07",
+      "number": 38,
+      "group": "deteccion",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "raid",
+      "title": "RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors",
+      "authors": "Dugan, Liam and Hwang, Alyssa and Trhlik, Filip and Zhu, Andrew and Ludan, Josh Magnus and Xu, Hainiu and Ippolito, Daphne and Callison-Burch, Chris",
+      "year": 2024,
+      "url": "https://aclanthology.org/2024.acl-long.674/",
+      "venue": "ACL, 12463–12492",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen y descripción del benchmark",
+      "note": "Estudia dominios, ataques y estrategias de decodificación. Su advertencia sobre cambio de condiciones es relevante, pero no evalúa directamente nuestras 18 clases.",
+      "accessed": "2026-11-07",
+      "number": 39,
+      "group": "llm",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "semeval",
+      "title": "SemEval-2024 Task 8: Multidomain, Multimodel and Multilingual Machine-Generated Text Detection",
+      "authors": "Wang, Yuxia and Mansurov, Jonibek and Ivanov, Petar and Su, Jinyan and Shelmanov, Artem and Tsvigun, Akim and Afzal, Osama Mohammed and Mahmoud, Tarek and Puccetti, Giovanni and Arnold, Thomas",
+      "year": 2024,
+      "url": "https://aclanthology.org/2024.semeval-1.279/",
+      "venue": "SemEval, 2057–2079",
+      "publication_type": "informe de tarea compartida revisado",
+      "consultation_depth": "resumen",
+      "note": "Subtask B distingue fuentes específicas; A es binaria y C segmenta autoría mixta. No intercambiar métricas ni resultados entre esas tareas.",
+      "accessed": "2026-11-07",
+      "number": 40,
+      "group": "llm",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "fingerprints",
+      "title": "Detecting Stylistic Fingerprints of Large Language Models",
+      "authors": "Bitton, Yehonatan and Bitton, Elad and Nisan, Shai",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2503.01659",
+      "venue": "arXiv:2503.01659",
+      "publication_type": "preprint",
+      "consultation_depth": "resumen y comprobación del criterio de unanimidad",
+      "note": "Clasifica cuatro familias con unanimidad de un ensemble. La alta precisión de predicciones aceptadas debe leerse junto a cobertura; no es BA forzada de 18 modelos.",
+      "accessed": "2026-11-07",
+      "number": 41,
+      "group": "llm",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "trace",
+      "title": "Who Wrote the Book? Detecting and Attributing LLM Ghostwriters",
+      "authors": "Shetty, Anudeex and Xu, Qiongkai and Ohrimenko, Olga and Lau, Jey Han",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2603.28054v3",
+      "venue": "arXiv v3; ficha indica aceptación en EMNLP 2026",
+      "publication_type": "preprint consultado; aceptación declarada por autores",
+      "consultation_depth": "método TRACE, contexto del corpus y apéndice E",
+      "note": "Usa transiciones de rangos/entropía bajo un evaluador. El estudio es de libros; sus curvas de longitud no prueban utilidad con párrafos de cien palabras.",
+      "accessed": "2026-11-07",
+      "number": 42,
+      "group": "llm",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "forge",
+      "title": "Forging LLM Authorship Fingerprints with Targeted Rewriting",
+      "authors": "Yuan, Haohan and Chen, Simin and Niu, Xi and Guo, Hanqing and Xu, Depeng and Zhang, Haopeng",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2609.38831",
+      "venue": "arXiv:2609.38831v1",
+      "publication_type": "preprint",
+      "consultation_depth": "resumen",
+      "note": "Estudia reescritura dirigida que cambia la atribución en resumen. Una huella estadística detectable no es una firma criptográfica ni prueba definitiva de identidad.",
+      "accessed": "2026-11-07",
+      "number": 43,
+      "group": "llm",
+      "related_notebooks": [],
+      "association_scope": "Lectura de contexto o línea pendiente; sin implementación directa asociada en estos 15 notebooks."
+    },
+    {
+      "key": "calibration",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": "Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.",
+      "year": 2017,
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "venue": "ICML, PMLR 70, 1321–1330",
+      "publication_type": "artículo revisado",
+      "consultation_depth": "resumen",
+      "note": "Fundamenta separar probabilidades softmax y confianza calibrada. La calibración requiere datos de desarrollo propios, no reajuste sobre test.",
+      "accessed": "2026-11-07",
+      "number": 44,
+      "group": "calibracion",
+      "related_notebooks": [
+        "notebooks/research_20261108/fusion.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "modernbert",
+      "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+      "authors": "Warner, Benjamin and Chaffin, Antoine and Clavie, Benjamin and others",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2412.13663",
+      "venue": "arXiv:2412.13663",
+      "publication_type": "preprint consultado",
+      "consultation_depth": "resumen",
+      "note": "Referencia del encoder de varios estudios recientes. Una arquitectura contextual eficiente no constituye por sí misma una solución de estilometría.",
+      "accessed": "2026-11-07",
+      "number": 45,
+      "group": "arquitecturas",
+      "related_notebooks": [
+        "notebooks/modernbert_large.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "style2018",
+      "number": 46,
+      "title": "What represents “style” in authorship attribution?",
+      "authors": "Sundararajan, Kalaivani and Woodard, Damon",
+      "year": 2018,
+      "url": "https://aclanthology.org/C18-1238/",
+      "publication_type": "artículo revisado",
+      "note": "Antecedente para contrastar sintaxis, léxico y control de contenido.",
+      "group": "rasgos",
+      "related_notebooks": [
+        "notebooks/research_20261108/stability.ipynb",
+        "notebooks/research_20261108/distortion.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    },
+    {
+      "key": "atlas",
+      "number": 47,
+      "title": "Who’s Behind the Text? Robust Model Authorship Attribution",
+      "authors": "Ko, Minseok and others",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2610.19583",
+      "publication_type": "preprint",
+      "note": "Propone ATLAS. Hay una rama ATLAS en el ensemble histórico; citarlo no significa reproducir sus resultados publicados.",
+      "group": "generativos",
+      "related_notebooks": [
+        "notebooks/research_20261108/fusion.ipynb"
+      ],
+      "association_scope": "Ver alcance por notebook; una referencia puede ser contextual."
+    }
+  ],
+  "additional_references": [
+    {
+      "key": "lora",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "note": "Referencia complementaria añadida para BERT con LoRA; no incluida en las 47 páginas abiertas."
+    },
+    {
+      "key": "logit2prompt",
+      "title": "Language Model Inversion / logit2prompt",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/999fcab97007ebef0cda9949550b4a9e-Abstract-Conference.html"
+    },
+    {
+      "key": "dory",
+      "title": "DORY",
+      "url": "https://aclanthology.org/2024.findings-acl.631/"
+    },
+    {
+      "key": "output2prompt",
+      "title": "Output2Prompt",
+      "url": "https://aclanthology.org/2024.emnlp-main.819/"
+    },
+    {
+      "key": "rpe",
+      "title": "Reverse Prompt Engineering (RPE)",
+      "url": "https://aclanthology.org/2025.emnlp-main.1333/"
+    },
+    {
+      "key": "pils",
+      "title": "PILS",
+      "url": "https://papers.neurips.cc/paper_files/paper/2025/hash/0ccd06ff26fd6a7829293ce90e0e7f7d-Abstract-Conference.html"
+    },
+    {
+      "key": "inv2a",
+      "title": "Inv²A",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/40004"
+    },
+    {
+      "key": "reverse_survey",
+      "title": "Towards Reverse Engineering of Language Models",
+      "url": "https://aclanthology.org/2025.findings-emnlp.395/"
+    }
+  ],
+  "source_catalog": "reports/stylometry_research_20261107/references.json",
+  "excluded_from_experiment_count": [
+    "notebooks/kaggle/: copias de entrega",
+    "notebooks/artifacts/: copias de ejecución",
+    "outputs/: notebooks de terceros y ensemble histórico"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "scope": "CPU small encoder; compare archived vs reorganized notebook definitions; no full model training",
+  "checks": [
+    {
+      "arm": "control",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    },
+    {
+      "arm": "attention_pool",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    },
+    {
+      "arm": "layer_mix",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    },
+    {
+      "arm": "syntax_groups",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    },
+    {
+      "arm": "rdrop",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    },
+    {
+      "arm": "dilated_cnn",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    },
+    {
+      "arm": "label_dropout",
+      "initial_weights_equal": true,
+      "training_loss_equal": true,
+      "all_gradients_equal": true
+    }
+  ]
+}

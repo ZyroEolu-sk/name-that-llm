@@ -1,0 +1,115 @@
+{
+  "utc": "2026-11-15T17:02:26.713796+00:00",
+  "training_and_holdout_complete": true,
+  "original_audits_report_passed": true,
+  "interpretation_fully_valid": false,
+  "invalid_ig_cases": 4,
+  "cam_all_finite": true,
+  "branch_gradient_activation_all_finite": true,
+  "deletion_check": "Top-token ranking invalid where IG is nonfinite; do not interpret those deletion comparisons",
+  "records": [
+    {
+      "id": "02b9b5daabe6",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true,
+      "ig_finite": false,
+      "ig_diagnostics_finite": false,
+      "deletion_ranking_valid": false
+    },
+    {
+      "id": "0267628c9cfd",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true,
+      "ig_finite": false,
+      "ig_diagnostics_finite": false,
+      "deletion_ranking_valid": false
+    },
+    {
+      "id": "042f7900384b",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true,
+      "ig_finite": false,
+      "ig_diagnostics_finite": false,
+      "deletion_ranking_valid": false
+    },
+    {
+      "id": "030145156daf",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true,
+      "ig_finite": false,
+      "ig_diagnostics_finite": false,
+      "deletion_ranking_valid": false
+    },
+    {
+      "id": "0c5d4398a954",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "04ae94a1852c",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "08302d2966c2",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "05204897132f",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "010967f56aaf",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "050bfca264cc",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "00d3e8c92596",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "031b781f9e30",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "07f409f75b21",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "24d20a655ef7",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "1e99a2d3ab81",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "042bd88f9eeb",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "0319cf941fdc",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    },
+    {
+      "id": "0214afd14c11",
+      "cam_finite": true,
+      "branch_gradient_activation_finite": true
+    }
+  ],
+  "action": "Preserve original artifacts. Repair and rerun attribution separately; no training needed."
+}

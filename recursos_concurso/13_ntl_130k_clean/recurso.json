@@ -1,0 +1,66 @@
+{
+  "estado": "aprobado_y_guardado",
+  "url": "https://www.kaggle.com/datasets/nuridudak/ntl-130k-clean-passages",
+  "carpeta": "recursos_concurso/13_ntl_130k_clean",
+  "guardado_utc": "2026-11-17T20:21:16.135065+00:00",
+  "licencia_declarada": "CC BY-SA 4.0",
+  "archivos_verificados": {
+    "ntl_merged_external.parquet": {
+      "filas": 130863,
+      "columnas": [
+        "id",
+        "text",
+        "model",
+        "prompt_group",
+        "prompt",
+        "source",
+        "subset",
+        "setting",
+        "target_words",
+        "n_words",
+        "tier",
+        "style_ok",
+        "offstyle_origin",
+        "label_conflict",
+        "n_sources",
+        "neardup_cluster",
+        "neardup_drop",
+        "served_status",
+        "fam_pred_agree"
+      ]
+    },
+    "ntl_encoder_pool_122k.parquet": {
+      "filas": 122425,
+      "columnas": [
+        "id",
+        "text",
+        "model",
+        "grp",
+        "source"
+      ]
+    },
+    "official_folds.csv": {
+      "filas": 2699,
+      "columnas": [
+        "id",
+        "grp",
+        "fold"
+      ]
+    }
+  },
+  "notas": [
+    "Compilación de45+fuentes; no sumar sus filas a Open Pool como datos nuevos.",
+    "Open Pool guardado atribuye714 filas directamente a esta fuente; el solapamiento total puede ser mucho mayor al compartir fuentes originales.",
+    "Particiones official_folds.csv son las del autor; no sustituyen nuestras particiones congeladas.",
+    "fam_pred_agree se calculó con clasificador entrenado en train oficial según ficha; no usar como filtro independiente de nuestra reserva.",
+    "Licencia declarada permite uso comercial con atribución y condiciones aplicables; cadena de fuentes/proveedores pendiente de auditoría completa.",
+    "Descargado para investigación; no incorporado a entrenamiento."
+  ],
+  "archivos_sha256": {
+    "dataset-metadata.json": "c66201754fed9fad6092f184f70cffa58647a985c4e9b94774b52c3a97a29b81",
+    "ntl_merged_external.parquet": "e3ea9e27bbbd79b00cfef2faf84f34adccac2d843d417374d49a6674d56f8d67",
+    "sources.csv": "15916182ba20b7daadeb0d4a6253c0bda0a6a59264888c74949a2330dedb954c",
+    "ntl_encoder_pool_122k.parquet": "4e87d8b9ca64c405298e13a091c976cf17fda33f02e8348df66b722682765c0c",
+    "official_folds.csv": "c40ee6a4eda0fcd4c3747ecb2fecf8057207903337a5c56bbe5dfee88d3db18e"
+  }
+}

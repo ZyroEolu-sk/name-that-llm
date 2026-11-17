@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-11-17T18:48:39.447591+00:00",
+  "status": "declared_licenses_verified_full_upstream_review_incomplete",
+  "resources": [
+    {
+      "folder": "03_vertex_gemini_proxy_gpt",
+      "declared_license": "CC BY 4.0",
+      "upstream_declarations": [
+        {
+          "author": "seyitkaangunes",
+          "role": "prompt bank",
+          "license": "CC BY 4.0",
+          "url": "https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages"
+        },
+        {
+          "author": "abdullah1afify",
+          "role": "GPT generation template",
+          "license": "CC BY 4.0",
+          "url": "https://www.kaggle.com/datasets/abdullah1afify/ntl-generations"
+        }
+      ],
+      "attribution": "alperen5252525 — NTL Vertex Gemini + proxy GPT generations; prompts by seyitkaangunes; GPT task template by abdullah1afify. Original files preserved. Local resource notes and thematic comparison added separately.",
+      "source_url": "https://www.kaggle.com/datasets/alperen5252525/ntl-vertex-gemini-proxy-gpt-generations",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "remaining": "README explicitly retains provider output terms. Historical terms/agreements applicable to October 2026 generation via Vertex and Kaggle Benchmarks have not been established. Current Google service terms reviewed but not treated as proof of historical applicability or a determination that this classifier is prohibited."
+    },
+    {
+      "folder": "02_external_training_candidates",
+      "declared_license": "CC BY-SA 4.0",
+      "remaining": "Declaration recorded; full upstream chain and applicability to model artifacts not reviewed."
+    },
+    {
+      "folder": "01_read_the_fingerprints",
+      "declared_license": null,
+      "remaining": "Notebook license and individual attached dataset/model licenses not yet verified. Saved for reference, not executed."
+    }
+  ],
+  "competition_rules": "Section 6 permits external data subject to accessibility and other competition obligations; this does not resolve third-party rights. Official rules snapshot saved.",
+  "references": [
+    "https://creativecommons.org/licenses/by/4.0/",
+    "https://creativecommons.org/licenses/by-sa/4.0/",
+    "https://cloud.google.com/terms/service-terms",
+    "https://www.kaggle.com/competitions/name-that-llm/rules"
+  ],
+  "source_sha256": {
+    "recursos_concurso/03_vertex_gemini_proxy_gpt/dataset-metadata.json": "bb6cb5b364fd4d85c10593f80de7219e9174b2ac21d729b52d16ac0ce1e291a8",
+    "recursos_concurso/03_vertex_gemini_proxy_gpt/README.md": "50d3944465a6fd8e86878b112f45aa4ab514d440aa550609cb06cfca120135ee",
+    "research/20261117/resource_review/licenses/seyitkaangunes/dataset-metadata.json": "4a8d5c56d262a7f877c61c35419efe0f274bea7590da1d07fd626819f8db3505",
+    "research/20261117/resource_review/licenses/abdullah1afify/dataset-metadata.json": "4834cd4a8949a5cbe14b10a72b0e9b8e6c538d5c3b8c886c98d26e06a9e07285",
+    "research/20261117/resource_review/licenses/competition_rules.json": "b82ee9037cc1ed57c731c3ed88056d33ada82157403b4095ee97516a45707253"
+  },
+  "training_integration": "not performed; user asked to wait for license review",
+  "training_launched": false
+}

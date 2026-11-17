@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0039,Ideas históricas,StyleDistance / RoBERTa,Control propio de la fuente,33.00422570221228,30.228436490181448,-2.775789212030827,-4.51627009662724,-0.95937111608253,2.699 originales; 5 folds anidados,nan,outputs/style_memory/20261107T203556921818Z/comparison.json

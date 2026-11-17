@@ -1,0 +1,42 @@
+{
+  "titulo": "Name That LLM OpenRouter Harvest",
+  "autor": "Will Rice (willrice)",
+  "url": "https://www.kaggle.com/datasets/willrice/name-that-llm-openrouter-harvest",
+  "estado": "aprobado para conservar; uso en entrenamiento pendiente de revisión de derechos",
+  "guardado_utc": "2026-11-17T18:56:10.767073+00:00",
+  "respuestas_verificadas": 10772,
+  "etiquetas_verificadas": 13,
+  "conteos_por_etiqueta": {
+    "gemini-3.1-pro-preview": 20,
+    "gemini-3.6-flash": 776,
+    "gemini-3.7-flash": 772,
+    "gemini-3.8-flash": 838,
+    "glm-5.3": 975,
+    "glm-5.3-flash": 978,
+    "gpt-5.5": 1000,
+    "gpt-5.6-luna": 1000,
+    "gpt-5.6-sol": 1000,
+    "gpt-5.6-terra": 1000,
+    "gpt-6-astra": 1000,
+    "kimi-k3": 996,
+    "qwen3.8-max": 417
+  },
+  "nota_conteo": "La descripción anuncia 14 modelos, pero passages.csv contiene 13 etiquetas distintas.",
+  "licencia_declarada": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "atribucion": "Will Rice — Name That LLM OpenRouter Harvest. Prompts de seyitkaangunes/ntl-extra-api-passages (CC BY 4.0). Archivos originales conservados; esta ficha es una anotación local.",
+  "derechos_pendientes": "Revisar condiciones aplicables de proveedores y cadena de derechos antes de integrar. La licencia declarada no exige compartir el premio; no constituye verificación completa de terceros.",
+  "solapamiento": "Fuente incluida en el recopilatorio 02_external_training_candidates; comprobar duplicados antes de combinar. No contar todos estos textos como datos nuevos.",
+  "interes": "Incluye pruebas de configuración, razonamiento y fidelidad de estilo; no demuestra mejora al entrenar el clasificador.",
+  "entrenamiento_iniciado": false,
+  "archivos_sha256": {
+    "README.md": "40458cf11272441f636727b5f7ad75693df6da7b03502ddae8d5ac0b98e2bae3",
+    "calls.jsonl": "88ee2c08f4344d86d8f4a54c5ac977bc2f27f5363cd991fadf9411c121a4ea96",
+    "dataset-metadata.json": "7c993d2df91328be3d8fd25348cdc5ba9c8d460e39e7f113fae23fdea6acd61c",
+    "passages.csv": "3ce4b1b8f981215cd326973f2de4a06f0daba2e1d5a10ed50710b94a2e964486",
+    "pilot.jsonl": "92591800507eac2f01a464bfe57af2f3fa22188a72538e0e3d515adc99db6afc",
+    "prompts.csv": "2aceae228398d4b3c32b762e4d21c7af7a36b5079606d42553a01d78235ed43c",
+    "setting_trials.jsonl": "a38745dd0b648773204193d2a34a9b1ccd5ce9a41cfd01b51eea49ceed56d87e",
+    "trials.jsonl": "c78a370c3ab848804fc1f752325abe9e28ef683843f77e69afbe39e2d024fa1a"
+  }
+}

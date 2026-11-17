@@ -1,0 +1,35 @@
+{
+  "estado": "aprobado_y_guardado",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/752365",
+  "notebook_relacionado": "https://www.kaggle.com/code/locdunhat/sinkhorn-rebalancing-under-balanced-accuracy",
+  "fuente_discusion": "research/20261117/resource_review/next_discussions/752365.json",
+  "copia_revision": "research/20261117/resource_review/sinkhorn_balance",
+  "sha256_notebook": "49252cda1333057c92c713706c7d3e1801d05034730b15ce9e920cb9b7a1aa9c",
+  "interes": "Prueba de sensibilidad de Sinkhorn ante proporciones de clases desiguales y lotes pequeños; comparación con offsets aprendidos fuera de la partición evaluada.",
+  "notas": [
+    "Boris: OOF agrupado5folds;40 pools de2000 por configuración con muestreo por clase con reemplazo. No son40 conjuntos independientes de textos nuevos.",
+    "OOF completo:argmax0.6387,3iter0.6409,50iter0.6379. Dirichlet1:argmax0.6361,3iter0.6284,50iter0.5704. Cifras publicadas por autor; no reproducidas aquí.",
+    "Comentario GoPain: DeBERTa0.521→0.560 con offsets crossfit; Qwen0.595→0.599;ensemble0.626→0.621. No mejora universal.",
+    "Notebook relacionado mezcla simulación de clases gaussianas y cifras OOF comunicadas; descarga sin outputs. Código no ejecutado.",
+    "Ya hicimos umbrales por autor:la novedad potencial es prueba de sensibilidad a composición/tamaño del lote, no presentar offsets como idea nueva no probada.",
+    "No inferir composición real del test, ni que pequeña mejora pública demuestra equilibrio. Validez de offsets ante cambios de distribución tampoco garantizada.",
+    "Notebook declara fuente MIT/dataset CC0; licencias de archivos/repo pendientes de verificación antes de reutilización. Lectura metodológica autorizada."
+  ],
+  "carpeta": "recursos_concurso/12_equilibrio_predicciones",
+  "guardado_utc": "2026-11-17T19:53:51.372888+00:00",
+  "ejecutado": false,
+  "comprobaciones_propuestas": [
+    "Medir en desarrollo la sensibilidad del ensemble a proporciones de autores desiguales y a distintos tamaños del lote.",
+    "Comparar argmax, ajuste parcial y ajuste completo con parámetros prefijados; contrastar con los umbrales por autor ya evaluados.",
+    "Mantener separación por prompt, registrar muestreo con reemplazo y no interpretar réplicas como nuevos textos independientes.",
+    "Seleccionar cualquier configuración solo en desarrollo; no ajustar con la reserva ni con el resultado del test oculto."
+  ],
+  "estado_comprobaciones": "Propuestas conservadas; no se inicia ninguna ejecución.",
+  "archivos_sha256": {
+    "discusion.json": "8551c85c2a4fdeade7a636c0e7daa02ba96d40c55ab8247ee46dfcfb0f686b77",
+    "revision.json": "c7cc8f6868fb99c80570e98409d13e004cfe12987d9572936cd23f5f89eba5e1",
+    "kernel-metadata.json": "614e14ba6bd230da0c6d75c2b5bc86466d6e5827909ed1773b3005347a0b9f23",
+    "resultados_publicados.csv": "6b64f773a722d334c789219230f2b9582a4d9bd3c62e6a57fe2681c82a61b36c",
+    "sinkhorn-rebalancing-under-balanced-accuracy.ipynb": "49252cda1333057c92c713706c7d3e1801d05034730b15ce9e920cb9b7a1aa9c"
+  }
+}

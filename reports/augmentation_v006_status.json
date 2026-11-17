@@ -1,0 +1,389 @@
+{
+  "updated_utc": "2026-11-17T21:32:19.949721+00:00",
+  "new_accepted": 3332,
+  "previous_active": 812,
+  "combined_active": 4144,
+  "planned_unique_model_prompt_cells": 4320,
+  "fallback_note": "Poe reuses the v006 prompt IDs; its planned cells are alternatives, not additional unique cells.",
+  "per_model": [
+    {
+      "model": "claude-fable-5",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "claude-opus-4-6",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "claude-opus-4-8",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "claude-opus-5",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "claude-sonnet-5",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "planned_unique_cells": 240,
+      "new_accepted": 208,
+      "previous_active": 54,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 2,
+      "blocked_routes": 1
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 55,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "planned_unique_cells": 240,
+      "new_accepted": 190,
+      "previous_active": 55,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 2,
+      "blocked_routes": 2
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "planned_unique_cells": 240,
+      "new_accepted": 234,
+      "previous_active": 55,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 2,
+      "blocked_routes": 1
+    },
+    {
+      "model": "glm-5.3",
+      "planned_unique_cells": 240,
+      "new_accepted": 7,
+      "previous_active": 9,
+      "areas_covered": 6,
+      "distinct_subtopics": 7,
+      "pending": 2,
+      "blocked_routes": 2
+    },
+    {
+      "model": "glm-5.3-flash",
+      "planned_unique_cells": 240,
+      "new_accepted": 223,
+      "previous_active": 53,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 2,
+      "blocked_routes": 2
+    },
+    {
+      "model": "gpt-5.5",
+      "planned_unique_cells": 240,
+      "new_accepted": 0,
+      "previous_active": 0,
+      "areas_covered": 0,
+      "distinct_subtopics": 0,
+      "pending": 0,
+      "blocked_routes": 2
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "gpt-6-astra",
+      "planned_unique_cells": 240,
+      "new_accepted": 240,
+      "previous_active": 56,
+      "areas_covered": 6,
+      "distinct_subtopics": 60,
+      "pending": 0,
+      "blocked_routes": 0
+    },
+    {
+      "model": "kimi-k3",
+      "planned_unique_cells": 240,
+      "new_accepted": 0,
+      "previous_active": 3,
+      "areas_covered": 0,
+      "distinct_subtopics": 0,
+      "pending": 0,
+      "blocked_routes": 2
+    },
+    {
+      "model": "qwen3.8-max",
+      "planned_unique_cells": 240,
+      "new_accepted": 70,
+      "previous_active": 24,
+      "areas_covered": 6,
+      "distinct_subtopics": 57,
+      "pending": 1,
+      "blocked_routes": 1
+    }
+  ],
+  "issues": [
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "glm-5.3",
+      "reason": "Manual verification is required; preserve the pending request without resending.",
+      "submitted": true,
+      "pending_id": "glm-5.3__aug_v6_009",
+      "backend_completion_unknown": true,
+      "route": "zai-browser",
+      "conversation_url": "https://chat.z.ai/c/c35587d1-6ad7-4534-ac83-ab5d43d4b5db",
+      "updated_utc": "2026-11-16T11:17:23.895Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "qwen3.8-max",
+      "reason": "Timed out; request remains pending. Inspect the browser before any retry.",
+      "submitted": true,
+      "pending_id": "qwen3.8-max__aug_v6_077",
+      "backend_completion_unknown": true,
+      "route": "qwen-browser",
+      "conversation_url": "https://chat.qwen.ai/c/bebc4ba3-031e-44a4-a2d3-21e045c1b9af",
+      "updated_utc": "2026-11-17T14:20:58.136Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "gemini-3.1-pro-preview",
+      "reason": "Timed out; request remains pending. Inspect the browser before any retry.",
+      "submitted": true,
+      "pending_id": "gemini-3.1-pro-preview__aug_v6_210",
+      "backend_completion_unknown": true,
+      "route": "aistudio-browser",
+      "conversation_url": "https://aistudio.google.com/prompts/new_chat?model=gemini-3.1-pro-preview",
+      "updated_utc": "2026-11-16T14:34:55.522Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "gpt-5.5",
+      "reason": [
+        "turn_not_completed",
+        "agent_messages_0",
+        "missing_response_id",
+        "word_count_out_of_range"
+      ],
+      "failed_id": "gpt-5.5__aug_v6_001",
+      "provider_error": "{\"type\": \"item.completed\", \"item\": {\"id\": \"item_0\", \"type\": \"error\", \"message\": \"Model metadata for `gpt-5.5` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}\n{\"type\": \"error\", \"message\": \"The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account.\"}\n{\"type\": \"turn.failed\", \"error\": {\"message\": \"The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account.\"}}\nReading additional input from stdin...\n{\"type\": \"error\", \"message\": \"The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account.\"}\n{\"type\": \"turn.failed\", \"error\": {\"message\": \"The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account.\"}}",
+      "backend_completion_unknown": false,
+      "updated_utc": "2026-11-16T11:10:47.010365+00:00"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "kimi-k3",
+      "reason": "Tips\nToo many people are chatting with Kimi; a subscription will grant you priority access.\nGot it\nUpgrade",
+      "failed_id": "kimi-k3__aug_v6_001",
+      "backend_completion_unknown": false,
+      "route": "kimi-browser",
+      "updated_utc": "2026-11-17T21:19:03.742Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "gemini-3.8-flash",
+      "reason": "Timed out; request remains pending. Inspect the browser before any retry.",
+      "submitted": true,
+      "pending_id": "gemini-3.8-flash__aug_v6_003",
+      "backend_completion_unknown": true,
+      "route": "aistudio-browser",
+      "conversation_url": "https://aistudio.google.com/prompts/new_chat?model=gemini-3.8-flash",
+      "updated_utc": "2026-11-16T13:22:17.735Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "glm-5.3-flash",
+      "reason": "Manual verification is required; preserve the pending request without resending.",
+      "submitted": true,
+      "pending_id": "glm-5.3-flash__aug_v6_225",
+      "backend_completion_unknown": true,
+      "route": "zai-browser",
+      "conversation_url": "https://chat.z.ai/c/f8fb0cf7-023c-4436-bb90-7113509d249f",
+      "updated_utc": "2026-11-16T11:09:08.421Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "model": "gemini-3.7-flash",
+      "reason": "Genspark response uncertain; inspect pending request",
+      "submitted": true,
+      "pending_id": "gemini-3.7-flash__aug_v6_216",
+      "backend_completion_unknown": true,
+      "route": "genspark-browser",
+      "conversation_url": "https://www.genspark.ai/agents?type=ai_chat",
+      "updated_utc": "2026-11-17T14:57:01.262Z"
+    },
+    {
+      "collection": "pilot_v006_poe",
+      "model": "glm-5.3",
+      "reason": "Poe existing free points insufficient for this bot",
+      "failed_id": "glm-5.3__aug_v6_010",
+      "updated_utc": "2026-11-17T13:51:13.312Z"
+    },
+    {
+      "collection": "pilot_v006_poe",
+      "model": "gpt-5.5",
+      "reason": "Poe existing free points insufficient for this bot",
+      "failed_id": "gpt-5.5__aug_v6_001",
+      "updated_utc": "2026-11-17T13:50:12.214Z"
+    },
+    {
+      "collection": "pilot_v006_poe",
+      "model": "kimi-k3",
+      "reason": "Poe existing free points insufficient for this bot",
+      "failed_id": "kimi-k3__aug_v6_001",
+      "updated_utc": "2026-11-17T13:51:12.710Z"
+    },
+    {
+      "collection": "pilot_v006_poe",
+      "model": "glm-5.3-flash",
+      "reason": "Poe existing free points insufficient for this bot",
+      "failed_id": "glm-5.3-flash__aug_v6_226",
+      "updated_utc": "2026-11-17T13:55:29.185Z"
+    },
+    {
+      "collection": "pilot_v006_poe",
+      "model": "gemini-3.7-flash",
+      "reason": "Poe existing free points insufficient for this bot",
+      "failed_id": "gemini-3.7-flash__aug_v6_132",
+      "updated_utc": "2026-11-17T13:51:45.714Z"
+    }
+  ],
+  "pending": [
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "glm-5.3-flash__aug_v6_225",
+      "model": "glm-5.3-flash",
+      "requested_at": "2026-11-16T11:09:04.314Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "gemini-3.8-flash__aug_v6_063",
+      "model": "gemini-3.8-flash",
+      "requested_at": "2026-11-13T23:56:28.972Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "gemini-3.8-flash__aug_v6_003",
+      "model": "gemini-3.8-flash",
+      "requested_at": "2026-11-16T13:18:16.200Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "gemini-3.1-pro-preview__aug_v6_164",
+      "model": "gemini-3.1-pro-preview",
+      "requested_at": "2026-11-14T00:05:04.620Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "qwen3.8-max__aug_v6_077",
+      "model": "qwen3.8-max",
+      "requested_at": "2026-11-17T14:16:55.212Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "gemini-3.7-flash__aug_v6_216",
+      "model": "gemini-3.7-flash",
+      "requested_at": "2026-11-17T14:53:00.833Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "gemini-3.1-pro-preview__aug_v6_210",
+      "model": "gemini-3.1-pro-preview",
+      "requested_at": "2026-11-16T14:30:53.816Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "glm-5.3__aug_v6_008",
+      "model": "glm-5.3",
+      "requested_at": "2026-11-07T17:26:16.269Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "glm-5.3-flash__aug_v6_007",
+      "model": "glm-5.3-flash",
+      "requested_at": "2026-11-07T15:48:26.652Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "glm-5.3__aug_v6_009",
+      "model": "glm-5.3",
+      "requested_at": "2026-11-16T11:17:19.768Z"
+    },
+    {
+      "collection": "pilot_v006_six_areas",
+      "id": "gemini-3.7-flash__aug_v6_101",
+      "model": "gemini-3.7-flash",
+      "requested_at": "2026-11-08T17:06:22.373Z"
+    }
+  ],
+  "sources": [
+    "pilot_v006_six_areas",
+    "pilot_v006_poe"
+  ],
+  "evaluation_status": "Not evaluated; v005 results remain unchanged."
+}

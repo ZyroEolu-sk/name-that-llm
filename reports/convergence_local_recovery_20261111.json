@@ -1,0 +1,127 @@
+{
+  "created_utc": "2026-11-11T07:07:26.205979+00:00",
+  "reason": "Cancelled Kaggle outputs downloadable but invalid as kernel_sources; continuation probe stopped before training.",
+  "scope": "Only six unfinished original-data fits; completed remote results retained.",
+  "limitation": "Continuation moves Tesla T4 / torch 2.11 to RTX 5070 / torch 2.10. Same recorded BF16 recipe and checkpoints; cross-device results are exploratory, not exact single-host repetitions.",
+  "restored": {
+    "42": {
+      "step": 1200,
+      "selected_step": 840,
+      "cuda_rng_states": 2,
+      "source": "outputs/ideas_convergence_v1/remote_recovery/seed42/outputs/ideas_convergence_v1/originals/cnn_seed42",
+      "previous_environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "resume_sha256": "e91eca64456b7b049cbf1ff5858526bfbf4ffc30d4d2e375e61cbf4583191081",
+      "selected_sha256": "fb405dff9cc17bdb9b86bc251cba3b6aca87eed502277e0cde06223d67d08068"
+    },
+    "43": {
+      "step": 720,
+      "selected_step": 540,
+      "cuda_rng_states": 2,
+      "source": "outputs/ideas_convergence_v1/remote_recovery/seed43/outputs/ideas_convergence_v1/originals/cnn_seed43",
+      "previous_environment": {
+        "gpu": "Tesla T4",
+        "torch": "2.11.0+cu130",
+        "transformers": "4.57.6",
+        "python": "3.13.16",
+        "precision": "bf16",
+        "host": "kaggle"
+      },
+      "resume_sha256": "7b02c8fcb2a4057b1de4339fd0e272ee17387c5dd68127e400f223e9f872b0d2",
+      "selected_sha256": "7370a687c3e7dc417a61354b409959018db72bb24ab2c7d5c184ef6ebf8600ce"
+    }
+  },
+  "moved_jobs": [
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "recovered_pending_local",
+      "previous_host": "kaggle"
+    }
+  ],
+  "active_total_after_policy": 43,
+  "cancelled_unstarted_after_recovery": [
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "previous_host": "kaggle",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": -0.18518518518518268,
+      "paired_seed_gains_pp": {
+        "44": -0.18518518518518268
+      }
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 43,
+      "host": "local",
+      "notebook": "notebooks/convergencia/originales_recuperados.ipynb",
+      "status": "cancelled_small_observed_gain",
+      "previous_host": "kaggle",
+      "cancellation_reason": "User: do not repeat gains below 1 percentage point",
+      "mean_paired_accuracy_gain_pp": -0.18518518518518268,
+      "paired_seed_gains_pp": {
+        "44": -0.18518518518518268
+      }
+    }
+  ]
+}

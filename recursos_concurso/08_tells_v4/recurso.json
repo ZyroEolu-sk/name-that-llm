@@ -1,0 +1,119 @@
+{
+  "titulo": "NTL tells v4",
+  "autor": "elliotthankinson",
+  "url": "https://www.kaggle.com/datasets/elliotthankinson/ntl-tells-v4",
+  "estado": "aprobado para conservar; uso en entrenamiento pendiente de revisión",
+  "guardado_utc": "2026-11-17T19:14:17.678371+00:00",
+  "conteos_verificados": {
+    "prompts_v4.parquet": {
+      "filas": 1080
+    },
+    "tells_v4_all.parquet": {
+      "filas": 8515,
+      "modelos": 17,
+      "por_modelo": {
+        "claude-sonnet-5": 1200,
+        "gpt-5.6-luna": 1200,
+        "glm-5.3-flash": 1080,
+        "kimi-k3": 1080,
+        "glm-5.3": 1080,
+        "gpt-5.5": 768,
+        "gpt-5.6-terra": 438,
+        "claude-fable-5": 340,
+        "gemini-3.7-flash": 300,
+        "claude-opus-5": 262,
+        "gpt-6-astra": 120,
+        "claude-opus-4-8": 120,
+        "gemini-3.1-pro-preview": 120,
+        "gpt-5.6-sol": 120,
+        "gemini-3.6-flash": 120,
+        "gemini-3.8-flash": 120,
+        "claude-opus-4-6": 47
+      }
+    },
+    "tells_v4_filtered.parquet": {
+      "filas": 5962,
+      "modelos": 17,
+      "por_modelo": {
+        "gpt-5.6-luna": 1078,
+        "kimi-k3": 843,
+        "gpt-5.5": 716,
+        "glm-5.3-flash": 675,
+        "glm-5.3": 637,
+        "gpt-5.6-terra": 420,
+        "claude-sonnet-5": 350,
+        "gemini-3.7-flash": 271,
+        "claude-fable-5": 232,
+        "claude-opus-5": 166,
+        "gemini-3.1-pro-preview": 109,
+        "gpt-6-astra": 106,
+        "gpt-5.6-sol": 105,
+        "gemini-3.6-flash": 105,
+        "gemini-3.8-flash": 103,
+        "claude-opus-4-8": 37,
+        "claude-opus-4-6": 9
+      }
+    },
+    "tells_v4_pass.parquet": {
+      "filas": 4834,
+      "modelos": 11,
+      "por_modelo": {
+        "gpt-5.6-luna": 1078,
+        "kimi-k3": 843,
+        "gpt-5.5": 716,
+        "glm-5.3-flash": 675,
+        "glm-5.3": 637,
+        "gpt-5.6-terra": 354,
+        "claude-sonnet-5": 209,
+        "claude-opus-5": 166,
+        "gpt-6-astra": 106,
+        "gpt-5.6-sol": 41,
+        "claude-opus-4-6": 9
+      }
+    }
+  },
+  "licencia_declarada": "CC BY 4.0",
+  "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+  "atribucion": "elliotthankinson — NTL tells v4. Archivos originales sin modificar; ficha local añadida.",
+  "notas": [
+    "Los archivos all/filtered/pass son etapas anidadas: no sumarlos como ejemplos diferentes.",
+    "all contiene17 etiquetas, sin Qwen; pass conserva11 etiquetas: no incluye Fable, Opus4.8 ni ninguno de los cuatro Gemini.",
+    "El filtro final evalúa semejanza de estilo mediante un clasificador; un rechazo no demuestra etiqueta incorrecta.",
+    "Según README el gate usa train oficial y, para ciertas etiquetas, v3pool. Antes de validar, revisar implementación y recalcular usando solo FIT; conservar separación por prompts y temas.",
+    "Parte de GLM5.3Flash procede de GGUF cuantizado local: mantener tier/local_quant y no asumir equivalencia con API oficial.",
+    "Revisar términos de proveedores y uso de Kaggle Benchmarks proxy antes de entrenamiento. La licencia declarada no exige compartir premio, pero no certifica toda la cadena de derechos.",
+    "Open Pool guardado contiene ntl-exact-gens-v3 del mismo autor: comprobar solapamientos antes de combinar.",
+    "Scripts archivados sin ejecutar; guardar no autoriza gastar créditos ni reanudar generación."
+  ],
+  "entrenamiento_iniciado": false,
+  "generacion_iniciada": false,
+  "archivos_sha256": {
+    "README.md": "5658e94b80e9c3314ae35d1911a7cdc5e5e3fe7b3b19bfe88abd4ce21870669d",
+    "SPEND.md": "de17da3e2e50464d816e70123c6a3e640440f7c9e7e400f7bf1620bc812222f9",
+    "audit_recovered.py": "7d4852b6eba7f31cc117d4f587631a76785325e33f5d2c6b53bcea5741947e5b",
+    "build_prompts.py": "842dc9d5710de88dd3434d4078d8ad2dd32d8ea4451729d566012b296af67331",
+    "counts.csv": "c82f5a9d8c1d14e202f98eeb79d6bb4905d033a26dd7f33c508b1851019bfc8f",
+    "dataset-metadata.json": "5a2d14dba24b68bd9fdee7d33987040ede59ef42e3901e51883f1674fb307157",
+    "extend_prompts.py": "f6b886e255c75cfc6acec04b30066211c4ebbb5aa423e2db3710631c40e15d63",
+    "gate_cells.csv": "cab18f1ac7466908727e673dde6bfb37ca191e13c7178af1b9d2e1ef70310198",
+    "gen/make_task_resume.py": "bfcf2c3d18314c355a3e3537b37aa2c09a7af7fa08df579a353bed276945613d",
+    "gen/or_gen.py": "0cae43e18b527ef4c090a05bcfff1950ccd8081a1dbbb0cb769c4ca70856ed76",
+    "gen/task_template.py": "64d3c1286137395dc8e896135510bf67a64692f3e6884feae1e29cc8e355558b",
+    "gen/task_w1.py": "f2535504221b2a711f3bbca2aa14cae1168eaf148ee7f3615d5cdeb396a2d944",
+    "gen/task_w2.py": "ee578d273955ddfb2a09fed462e9f9327548d893b170bfc95278d0bf8be587d6",
+    "gen/task_w3.py": "696627bf75174c85f034cb998c21c339dcc75740bdf618304a334953318bc8bf",
+    "label_summary.csv": "4c33ea782c02b4807b74025960f2218b975883f21093184ee7de725f9ed2e602",
+    "make_teacher_inputs.py": "65c954af67294d05c477c281f0151aa8220618034b3c3d754b2b682f1f599101",
+    "modal/gen_flash_modal.py": "ebd607fed893a5e26d9ceab2a9ae19cea0bd174d1e35e5192f98c49ab4d359ff",
+    "postfilter.log": "def4af3b090d089a5624dad908d70d02980ab5c40b1e774c2acb8bc7bff6d7f3",
+    "postfilter_v4.py": "2fb720fd3b62fecfca801ef1459d4b5b5a0bcfbcd443c5054349a77a5b3be37e",
+    "prompts_v4.parquet": "d61f3282163d2cf338cb033fd755e8cc8ff029ea4d0d7cf10a45d44abd937fc7",
+    "summarize.py": "5c1d3a19d94151c5894b9b5e59da158a0deb197ce610eb6bca8b389caabcc3dc",
+    "teacher_input.csv": "8eeb3cc096d689a9915ddbde471832c4b9931305861918d425303aca03f0ab6d",
+    "teacher_input_labels.csv": "6af7e8fe88f84fe901db20a499b60dbd217ae45a4fc3fe791c5034ef7e532274",
+    "teacher_input_pairs.csv": "ec6dee6a8a264ea94ba12f7cd9751dc579b2f435cd0c1914e531900815a92fbf",
+    "tells_v4_all.parquet": "ff5a2d48a63df786408225da2af9b00197bfdc6a096b9846ad230f5610832747",
+    "tells_v4_filtered.parquet": "261238818e822affb47ca5f00456b4f09cb401952ceb4194c8f9463824cc8a16",
+    "tells_v4_pass.parquet": "81d25e652bed441144c44538cd7c33d9528955b824b3deb72a93148221c79b6b"
+  }
+}

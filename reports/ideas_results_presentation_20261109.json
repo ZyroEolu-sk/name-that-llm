@@ -1,0 +1,43 @@
+{
+  "status": "live_results_visible",
+  "backup": "outputs/notebook_backups/ideas_before_results_view_20261109.zip",
+  "changes": {
+    "notebooks/cnn_embeddings.ipynb": {
+      "before": "9a4118ba28e259a82a941868d1e71a3b05381f65202f79cdece1b50210bfbf78",
+      "after": "d6b68c9ef219406f324071a8780ce4c8ef1444898d5e702724f36ba9827233e7"
+    },
+    "notebooks/stylometry_tfidf.ipynb": {
+      "before": "283798b561ace888a2095f087b927f439970bd25d7dbebca8c07629238d65023",
+      "after": "ab97ead8fdbf6b0ceee7d51f2d0d42b945390d399a954fbccb6fe990bfe6b3d8"
+    },
+    "notebooks/siamese_hard_negatives.ipynb": {
+      "before": "985563f83d41add5491279033546f4576a22b80bb3d1dd072f2fc9a6b03ff39f",
+      "after": "2bd690fe68e66713d8a2f540ec08eae6cdd7be923b297daa33212faffd62301b"
+    },
+    "notebooks/conv_transformer.ipynb": {
+      "before": "b64d961f0ed70aa6b0ae249a471a0e488d6cb268da7ed8e4f63e3bfb6a902f5a",
+      "after": "768caf505df58940310f8ade9ee9e2ddee0c09bfc1ff2266b0d2396f6fbf2729"
+    },
+    "notebooks/style_memory.ipynb": {
+      "before": "44783cb4d176ef469ff33da5e900ee341ba96e8a8e2908f44968b4d855d8a932",
+      "after": "48e502019c2c7f77ab3c08b07208c00c7a47e3f483be11a4d464f93621ca906d"
+    },
+    "notebooks/prompt_subspace.ipynb": {
+      "before": "54988bdf91826c251b268de8250198626b5a0efaaf291630e8575fe1fd9a848c",
+      "after": "d2d09075b922ae522f347d9c99005e35f076aeaa4b7fe1fc84c39e8d7cfd4a32"
+    }
+  },
+  "training_algorithm_changed": false,
+  "common_notebook": "notebooks/validacion_ideas_modernbert.ipynb",
+  "verified_notebooks": [
+    "notebooks/cnn_embeddings.ipynb",
+    "notebooks/stylometry_tfidf.ipynb",
+    "notebooks/siamese_hard_negatives.ipynb",
+    "notebooks/conv_transformer.ipynb",
+    "notebooks/style_memory.ipynb",
+    "notebooks/prompt_subspace.ipynb"
+  ],
+  "training_execution": "reports/ideas_modernbert_validation_execution_20261109.json",
+  "refresh_execution": "outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/results_refresh.log",
+  "new_results_are_provisional": true
+}

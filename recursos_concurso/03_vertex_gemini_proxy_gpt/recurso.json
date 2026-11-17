@@ -1,0 +1,21 @@
+{
+  "titulo": "NTL Vertex Gemini + proxy GPT generations",
+  "autor": "alperen5252525",
+  "url": "https://www.kaggle.com/datasets/alperen5252525/ntl-vertex-gemini-proxy-gpt-generations",
+  "estado": "aprobado para conservar",
+  "guardado_utc": "2026-11-17T18:46:15.145980+00:00",
+  "respuestas": 3929,
+  "prompts": 840,
+  "entrenamiento_iniciado": false,
+  "nota": "Incluye muestras que pueden estar presentes en Open Pool y en el recurso 02; comprobar solapamientos antes de combinarlos.",
+  "archivos_sha256": {
+    "README.md": "50d3944465a6fd8e86878b112f45aa4ab514d440aa550609cb06cfca120135ee",
+    "code/build_release.py": "4c644f334416e309b96fba4bbebd2a09746fa0f21e6caba8cba12043e8d9f3cd",
+    "code/proxy_task_example_gpt-5.6-luna.py": "97d88e835c209e795b1cadec7dd847afbd00ba3bc9ac4bd97a6cb616d77c7441",
+    "code/vertex_gen.py": "483c2316e13db9f7a7c40a6a78dbe23c4c10dc067ff83229ff8e88ef17e55df9",
+    "comparacion_tematica.json": "ffb04a1522115f3e58f60200f812ca865ded0aac111db8648751c1e3722c51cf",
+    "dataset-metadata.json": "bb6cb5b364fd4d85c10593f80de7219e9174b2ac21d729b52d16ac0ce1e291a8",
+    "ntl_alp_generations.csv": "3b4a5868310495f74cd76890ddcd6cac3f4eb392bb1791aafb62362d332742a5",
+    "prompts.csv": "5f5eb39117c6c1d97b642c4730cb679180087cb1e1776381c177807acb07657c"
+  }
+}

@@ -1,0 +1,3328 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Ideas y aportaciones — Name That LLM</title>
+<style>body{font:16px/1.5 system-ui;margin:32px;color:#182330;max-width:1800px}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #ccd5df;padding:9px;text-align:left;vertical-align:top}th{background:#eaf0f7;position:sticky;top:0}
+tr:nth-child(even){background:#f7f9fc}h1,h2{color:#153e65}details{margin:20px 0}p{max-width:1100px}.scroll{overflow:auto;max-height:850px}</style>
+<h1>Ideas, aportaciones y propuesta de clasificación</h1>
+<p>Instantánea del 15 de noviembre de 2026. Las 36 secciones del inventario incluyen también metodología;
+no son 36 ensayos independientes. Se añaden 20 líneas de trabajo posteriores. La tabla numérica conserva controles,
+negativos y comparaciones repetidas entre campañas: sus filas tampoco son ensayos independientes.</p>
+<p><b>Una diferencia solo se interpreta frente al control y protocolo de su fila.</b> No sumar mejoras de
+arquitecturas distintas ni comparar OOF, medias de semillas, reserva histórica y leaderboard como si fueran iguales.
+La incertidumbre es condicional a las semillas/modelos seleccionados y no corrige todas las comparaciones.</p><h2>Comparación de ensembles que acabamos de ejecutar</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>correct</th>
+      <th>accuracy</th>
+      <th>balanced_accuracy</th>
+      <th>macro_f1</th>
+      <th>log_loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>clean_base</td>
+      <td>190</td>
+      <td>0.3519</td>
+      <td>0.3519</td>
+      <td>0.3292</td>
+      <td>1.8874</td>
+    </tr>
+    <tr>
+      <td>attention_pool</td>
+      <td>209</td>
+      <td>0.3870</td>
+      <td>0.3870</td>
+      <td>0.3777</td>
+      <td>1.8670</td>
+    </tr>
+    <tr>
+      <td>rdrop</td>
+      <td>196</td>
+      <td>0.3630</td>
+      <td>0.3630</td>
+      <td>0.3375</td>
+      <td>1.7958</td>
+    </tr>
+    <tr>
+      <td>historical_qwen_pair</td>
+      <td>270</td>
+      <td>0.5000</td>
+      <td>0.5000</td>
+      <td>0.4892</td>
+      <td>1.5253</td>
+    </tr>
+    <tr>
+      <td>clean_boosting</td>
+      <td>203</td>
+      <td>0.3759</td>
+      <td>0.3759</td>
+      <td>0.3597</td>
+      <td>1.8452</td>
+    </tr>
+    <tr>
+      <td>historical_qwen_pair_plus_clean_base</td>
+      <td>260</td>
+      <td>0.4815</td>
+      <td>0.4815</td>
+      <td>0.4694</td>
+      <td>1.5253</td>
+    </tr>
+    <tr>
+      <td>historical_qwen_pair_plus_attention_pool</td>
+      <td>271</td>
+      <td>0.5019</td>
+      <td>0.5019</td>
+      <td>0.4921</td>
+      <td>1.5098</td>
+    </tr>
+    <tr>
+      <td>historical_qwen_pair_plus_rdrop</td>
+      <td>262</td>
+      <td>0.4852</td>
+      <td>0.4852</td>
+      <td>0.4730</td>
+      <td>1.5093</td>
+    </tr>
+    <tr>
+      <td>historical_qwen_pair_plus_pool_and_rdrop</td>
+      <td>266</td>
+      <td>0.4926</td>
+      <td>0.4926</td>
+      <td>0.4815</td>
+      <td>1.5066</td>
+    </tr>
+    <tr>
+      <td>clean_boosting_plus_clean_base</td>
+      <td>201</td>
+      <td>0.3722</td>
+      <td>0.3722</td>
+      <td>0.3544</td>
+      <td>1.8503</td>
+    </tr>
+    <tr>
+      <td>clean_boosting_plus_attention_pool</td>
+      <td>208</td>
+      <td>0.3852</td>
+      <td>0.3852</td>
+      <td>0.3669</td>
+      <td>1.8026</td>
+    </tr>
+    <tr>
+      <td>clean_boosting_plus_rdrop</td>
+      <td>204</td>
+      <td>0.3778</td>
+      <td>0.3778</td>
+      <td>0.3579</td>
+      <td>1.8128</td>
+    </tr>
+    <tr>
+      <td>clean_boosting_plus_pool_and_rdrop</td>
+      <td>210</td>
+      <td>0.3889</td>
+      <td>0.3889</td>
+      <td>0.3711</td>
+      <td>1.8035</td>
+    </tr>
+    <tr>
+      <td>pool_rdrop_50_50</td>
+      <td>216</td>
+      <td>0.4000</td>
+      <td>0.4000</td>
+      <td>0.3798</td>
+      <td>1.7628</td>
+    </tr>
+  </tbody>
+</table><h2>Umbrales ajustados solo en desarrollo</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>shrinkage</th>
+      <th>development_inner_oof_before</th>
+      <th>development_inner_oof_after</th>
+      <th>before_correct</th>
+      <th>after_correct</th>
+      <th>before_ba</th>
+      <th>after_ba</th>
+      <th>delta_ba_pp</th>
+      <th>macro_f1</th>
+      <th>log_loss</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>base</td>
+      <td>0.0</td>
+      <td>0.3866</td>
+      <td>0.3866</td>
+      <td>190</td>
+      <td>190</td>
+      <td>0.3519</td>
+      <td>0.3519</td>
+      <td>0.0000</td>
+      <td>0.3292</td>
+      <td>1.8874</td>
+    </tr>
+    <tr>
+      <td>attention_pool</td>
+      <td>0.5</td>
+      <td>0.4097</td>
+      <td>0.4167</td>
+      <td>209</td>
+      <td>212</td>
+      <td>0.3870</td>
+      <td>0.3926</td>
+      <td>0.5556</td>
+      <td>0.3791</td>
+      <td>1.8535</td>
+    </tr>
+    <tr>
+      <td>rdrop</td>
+      <td>0.5</td>
+      <td>0.3889</td>
+      <td>0.4097</td>
+      <td>196</td>
+      <td>204</td>
+      <td>0.3630</td>
+      <td>0.3778</td>
+      <td>1.4815</td>
+      <td>0.3614</td>
+      <td>1.7888</td>
+    </tr>
+    <tr>
+      <td>pool_rdrop_50_50</td>
+      <td>0.0</td>
+      <td>0.4236</td>
+      <td>0.4236</td>
+      <td>216</td>
+      <td>216</td>
+      <td>0.4000</td>
+      <td>0.4000</td>
+      <td>0.0000</td>
+      <td>0.3798</td>
+      <td>1.7628</td>
+    </tr>
+  </tbody>
+</table><h2>Catálogo completo de ideas y estado</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>idea</th>
+      <th>estado</th>
+      <th>aportacion</th>
+      <th>fuente</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Idea de partida</td>
+      <td>Propuesta</td>
+      <td>DNA-GPT / continuaciones: sin ablación propia completa de esta receta.</td>
+      <td>ideas-name-that-llm.html#seccion-1</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Otras vías para aprovechar las continuaciones</td>
+      <td>Propuesta</td>
+      <td>Variantes de uso de continuaciones; ninguna ganancia aislada demostrada.</td>
+      <td>ideas-name-that-llm.html#seccion-2</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Decisiones donde hay libertad</td>
+      <td>Propuesta</td>
+      <td>Elegir puntos de corte con libertad de continuación; sin ensayo controlado.</td>
+      <td>ideas-name-that-llm.html#seccion-3</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Fragmentos distintivos frente a fragmentos genéricos</td>
+      <td>Propuesta</td>
+      <td>Ponderar fragmentos distintivos frente a genéricos; sin ensayo controlado.</td>
+      <td>ideas-name-that-llm.html#seccion-4</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Modelos de continuación por autor</td>
+      <td>Parcial / pendiente</td>
+      <td>Adaptador generativo por autor: componente likelihood heredado en Reliable; falta ablación propia independiente de esta propuesta.</td>
+      <td>ideas-name-that-llm.html#seccion-5</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Referencia local común</td>
+      <td>Propuesta</td>
+      <td>Sorpresa y continuaciones con referencias locales; sin ganancia propia medida.</td>
+      <td>ideas-name-that-llm.html#seccion-6</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Especialistas para confusiones concretas</td>
+      <td>Propuesta</td>
+      <td>Especialistas de confusiones: falta evaluar su aportación y errores hacia terceras clases.</td>
+      <td>ideas-name-that-llm.html#seccion-7</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Imitación del prefijo como señal</td>
+      <td>Propuesta</td>
+      <td>Medir imitación del prefijo mediante intervenciones; pendiente.</td>
+      <td>ideas-name-that-llm.html#seccion-8</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Contraejemplos para eliminar atajos</td>
+      <td>Propuesta</td>
+      <td>Contraejemplos contra atajos: pendiente de generación y comparación controlada.</td>
+      <td>ideas-name-that-llm.html#seccion-9</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Prioridades de experimentación</td>
+      <td>Metodología</td>
+      <td>Prioridades; no es una arquitectura independiente ni una ganancia medible.</td>
+      <td>ideas-name-that-llm.html#seccion-10</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Datos adicionales con contenido controlado</td>
+      <td>Parcial</td>
+      <td>Aumento de respuestas completas probado. Aumento por continuaciones bajo prefijo común, pendiente. Qwen v005 low: +1,30 pp; cambia el lote además del razonamiento.</td>
+      <td>ideas-name-that-llm.html#seccion-11</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Siamesa con negativos difíciles</td>
+      <td>Probada</td>
+      <td>Triplet con ModernBERT originales hasta meseta: +0,19 pp, media emparejada de 3 semillas; sin mejora convincente.</td>
+      <td>ideas-name-that-llm.html#seccion-12</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Compatibilidad con cada generador como variable adicional</td>
+      <td>Propuesta</td>
+      <td>Vector de compatibilidad con continuaciones de distintos generadores: pendiente.</td>
+      <td>ideas-name-that-llm.html#seccion-13</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Destilar la señal en un modelo barato</td>
+      <td>Propuesta</td>
+      <td>Destilar compatibilidad/generación a un clasificador: pendiente.</td>
+      <td>ideas-name-that-llm.html#seccion-14</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Separar el estilo del prefijo y del continuador</td>
+      <td>Propuesta</td>
+      <td>Factorizar autor del prefijo y autor de continuación: pendiente.</td>
+      <td>ideas-name-that-llm.html#seccion-15</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Piloto recomendado</td>
+      <td>Propuesta</td>
+      <td>Piloto de 480 continuaciones: propuesta concreta, no resultado ejecutado.</td>
+      <td>ideas-name-that-llm.html#seccion-16</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Validación y procedencia</td>
+      <td>Metodología</td>
+      <td>Partición por prompt y procedencia; requisito para interpretar las métricas, no una mejora aislada.</td>
+      <td>ideas-name-that-llm.html#seccion-17</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>Características de sintaxis y léxico</td>
+      <td>Probada en variantes</td>
+      <td>Estilometría + TF-IDF histórico +3,15 pp; rama explícita ModernBERT originales hasta meseta -2,16 pp. No trasladar una ganancia entre arquitecturas.</td>
+      <td>ideas-name-that-llm.html#seccion-18</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Representación gramatical del texto</td>
+      <td>Parcial</td>
+      <td>POS como entrada tiene ajuste detenido sin reserva. Las ramas gramaticales posteriores no aíslan esa prueba.</td>
+      <td>ideas-name-that-llm.html#seccion-19</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>Prioridad para las nuevas variables</td>
+      <td>Metodología</td>
+      <td>Selección de variables lingüísticas; sus aportaciones están en las ablaciones, no en este apartado por sí solo.</td>
+      <td>ideas-name-that-llm.html#seccion-20</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Evaluación de las características</td>
+      <td>Metodología</td>
+      <td>Normalización/selección solo fit; no representa un modelo adicional.</td>
+      <td>ideas-name-that-llm.html#seccion-21</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Transferencia secuencial y puente de dominio</td>
+      <td>Propuesta</td>
+      <td>Secuencia sintéticos → puente de dominio → oficiales no comparada íntegramente en nuestros experimentos.</td>
+      <td>ideas-name-that-llm.html#seccion-22</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>CNN sobre embeddings para capturar estilo</td>
+      <td>Probada</td>
+      <td>CNN sobre embeddings ModernBERT: +2,28 pp originales, +1,23 pp con augmentation5512; medias de 3 semillas hasta meseta.</td>
+      <td>ideas-name-that-llm.html#seccion-23</td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>Aumento mediante fragmentos del mismo modelo</td>
+      <td>Probada / extensión pendiente</td>
+      <td>163.970 recombinaciones: +2,04 pp en piloto de presupuesto emparejado. Extensión al ensemble Reliable aún sin ejecutar.</td>
+      <td>ideas-name-that-llm.html#seccion-24</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>Transformer con rama lingüística entrenable y memoria</td>
+      <td>Probada</td>
+      <td>Qwen congelado: rama lingüística -0,31 pp y memoria -0,80 pp, medias de 3 semillas; no mejora demostrada.</td>
+      <td>ideas-name-that-llm.html#seccion-25</td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td>Cómo decidir qué ideas continuar</td>
+      <td>Metodología</td>
+      <td>Regla de elegibilidad +1 pp para considerar repeticiones; no implica repetición automática.</td>
+      <td>ideas-name-that-llm.html#seccion-26</td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>Focal Categorical Cross Entropy para ejemplos difíciles</td>
+      <td>Propuesta</td>
+      <td>Focal loss: registrada, no implementada ni evaluada.</td>
+      <td>ideas-name-that-llm.html#seccion-27</td>
+    </tr>
+    <tr>
+      <td>28</td>
+      <td>GRAM MATRIX para representar la estilometría</td>
+      <td>Propuesta / relacionada</td>
+      <td>Gram completa con proyección entrenable pendiente. PCA/covarianzas evaluadas no equivalen a esta campaña.</td>
+      <td>ideas-name-that-llm.html#seccion-28</td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>Texto original junto con etiquetas gramaticales POS</td>
+      <td>Parcial detenido</td>
+      <td>Texto + POS: checkpoint1980, mejor desarrollo25,46%; sin reserva. POS-only cancelado.</td>
+      <td>ideas-name-that-llm.html#seccion-29</td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>Sintaxis jerárquica sumada a texto + POS</td>
+      <td>Parcial</td>
+      <td>Sintaxis cabeza profunda manual: parcial, sin comparación completa. Grupos explícitos posteriores: -3,15 pp individual, +0,56 pp frente al ensemble con control, pero -1,11 pp frente a Qwen solo.</td>
+      <td>ideas-name-that-llm.html#seccion-30</td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>Seis pruebas para complementar el ensemble de Qwen</td>
+      <td>Probada</td>
+      <td>Seis variantes ModernBERT: ninguna mezcla fija supera Qwen histórico solo (50%). Ver las siete filas, control incluido.</td>
+      <td>ideas-name-that-llm.html#seccion-31</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>PCA, ángulos y cabezas FC</td>
+      <td>Probada</td>
+      <td>PCA/ángulos/FC: 24 familias ModernBERT y 41 Qwen; resultados y controles por familia en la tabla detallada. Sin ganador universal.</td>
+      <td>ideas-name-that-llm.html#seccion-32</td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>Ensemble público 0,684: capas, tema, estilo y combinación</td>
+      <td>Referencia externa</td>
+      <td>Notebook público 0,684/0,687 inspeccionado, no reproducido íntegramente por nosotros. Su título no demuestra la ganancia de cada pieza.</td>
+      <td>ideas-name-that-llm.html#seccion-33</td>
+    </tr>
+    <tr>
+      <td>34</td>
+      <td>Boosting: AdaBoost, XGBoost, LightGBM y CatBoost</td>
+      <td>Referencia externa / pendiente</td>
+      <td>CatBoost/LightGBM/XGBoost y AdaBoost: sin ablación propia completa; no confundir con boosting neuronal.</td>
+      <td>ideas-name-that-llm.html#seccion-34</td>
+    </tr>
+    <tr>
+      <td>35</td>
+      <td>Boosting neuronal: cada modelo corrige el ensemble anterior</td>
+      <td>Probada</td>
+      <td>Boosting de cabezas ModernBERT congelado: +0,56 pp frente a base y +0,19 pp frente a promedio; intervalos incluyen cero.</td>
+      <td>ideas-name-that-llm.html#seccion-35</td>
+    </tr>
+    <tr>
+      <td>36</td>
+      <td>Boosting con modelos grandes ajustados mediante LoRA</td>
+      <td>Probada</td>
+      <td>Boosting con LLM LoRA completos: +2,41 pp frente a base, IC95[0,37;4,26]; +0,74 pp frente a promedio, IC95[-1,48;2,78].</td>
+      <td>ideas-name-that-llm.html#seccion-36</td>
+    </tr>
+    <tr>
+      <td>E1</td>
+      <td>Qwen: lectura lineal ocho capas</td>
+      <td>Probada</td>
+      <td>41,85% reserva; +4,63 pp frente a lineal última capa. Cambian cantidad y selección de capas.</td>
+      <td>outputs/pca_qwen_lora_v1/layer_comparisons.json</td>
+    </tr>
+    <tr>
+      <td>E2</td>
+      <td>Qwen: capas individuales y retirada de una capa</td>
+      <td>Probada</td>
+      <td>Ninguna capa individual supera ocho capas. Sin capa20:42,04%, +0,19 pp; no mejora convincente.</td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>E3</td>
+      <td>Qwen: mezcla aprendida de capas</td>
+      <td>Probada</td>
+      <td>40,00%; -1,85 pp frente a lineal ocho capas.</td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>E4</td>
+      <td>Qwen: dropout de capas</td>
+      <td>Probada</td>
+      <td>37,59%; -4,26 pp frente a lineal ocho capas.</td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>E5</td>
+      <td>Qwen: cuello de botella supervisado</td>
+      <td>Probada</td>
+      <td>34,81%; -7,04 pp frente a lineal ocho capas.</td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>E6</td>
+      <td>Qwen: PCA separado por capa</td>
+      <td>Probada</td>
+      <td>PCA32:-7,41 pp frente a conjunto32; PCA128:-9,26 pp frente a conjunto128.</td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>E7</td>
+      <td>Qwen: RepE y direcciones contrastivas</td>
+      <td>Probada</td>
+      <td>RepE31,11% frente a dirección media31,48% y ocho capas41,85%; adaptación supervisada por prompt.</td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>E8</td>
+      <td>Qwen LoRA: pooling aprendido</td>
+      <td>Probada</td>
+      <td>38,70% frente a35,19%: +3,52 pp (19 aciertos); IC95[-0,56;7,59].</td>
+      <td>outputs/qwen_followup_gpu_v1/attention_pool/results.json</td>
+    </tr>
+    <tr>
+      <td>E9</td>
+      <td>Qwen LoRA: CNN + atención</td>
+      <td>Probada</td>
+      <td>34,07%; -1,11 pp frente a base; log-loss peor.</td>
+      <td>outputs/qwen_followup_gpu_v1/cnn_attention/results.json</td>
+    </tr>
+    <tr>
+      <td>E10</td>
+      <td>Qwen LoRA: R-Drop</td>
+      <td>Probada</td>
+      <td>36,30%; +1,11 pp, IC95[-1,48;3,70]; mejora log-loss frente a base.</td>
+      <td>outputs/qwen_followup_gpu_v1/rdrop/results.json</td>
+    </tr>
+    <tr>
+      <td>E11</td>
+      <td>Perturbar palabras / frases</td>
+      <td>Probada</td>
+      <td>ModernBERT: permutar palabras+1,85 pp; frases+1,48 pp; omisión-1,11 pp; intervalos incluyen cero.</td>
+      <td>outputs/priority_word_perturbations_v1/resumen.csv</td>
+    </tr>
+    <tr>
+      <td>E12</td>
+      <td>Embeddings distorsionados y estabilidad</td>
+      <td>Probada</td>
+      <td>Distortion +3,76 pp; stability +0,35 pp en protocolo propio anidado; fusión con Qwen +0,37 pp.</td>
+      <td>reports/comparison_all_20261110/ideas_base_vs_variante.csv</td>
+    </tr>
+    <tr>
+      <td>E13</td>
+      <td>Más datos y Kimi ×2</td>
+      <td>Probada histórica</td>
+      <td>Más datos vs augmentation previo+0,37 pp; Kimi×2 vs mismos datos-3,15 pp. Kimi×2 retirado.</td>
+      <td>reports/comparison_all_20261110/ideas_base_vs_variante.csv</td>
+    </tr>
+    <tr>
+      <td>E14</td>
+      <td>CNN + sintaxis / alcance de ajuste</td>
+      <td>Manual pendiente</td>
+      <td>Campañas separadas sin ejecutar completas: full, last4 y head-only; no inferir efecto de resultados de otras arquitecturas.</td>
+      <td>reports/syntax_deep_execution_20261113.json</td>
+    </tr>
+    <tr>
+      <td>E15</td>
+      <td>Pooling + R-Drop, mezcla50/50</td>
+      <td>Probada exploratoria</td>
+      <td>40,00% (216/540); +1,30 pp y7 aciertos frente a pooling; IC95[-0,74;3,15].</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>E16</td>
+      <td>Pooling añadido a Qwen histórico80/20</td>
+      <td>Probada exploratoria</td>
+      <td>50,00%→50,19%: solo1 acierto más; IC95[-1,67;2,04]. No es Reliable completo.</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>E17</td>
+      <td>R-Drop añadido a Qwen histórico80/20</td>
+      <td>Probada exploratoria</td>
+      <td>50,00%→48,52%:8 aciertos menos; no promover esta mezcla.</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>E18</td>
+      <td>Boosting + pooling + R-Drop80/10/10</td>
+      <td>Probada exploratoria</td>
+      <td>37,59%→38,89%:7 aciertos más; intervalo toca cero.</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>E19</td>
+      <td>Umbrales por autor</td>
+      <td>Probada exploratoria</td>
+      <td>Ajustados solo en desarrollo con6 folds por prompt: pooling209→212; R-Drop196→204; mezcla50/50 sin cambios. IC incluyen cero.</td>
+      <td>outputs/qwen_thresholds_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>E20</td>
+      <td>Explicabilidad CAM / IG</td>
+      <td>Aplazada</td>
+      <td>CAM y gradiente×activación finitos; IG falló en4 casos. No es una mejora clasificatoria. Reparación aplazada por el usuario.</td>
+      <td>reports/qwen_followup_interpretation_issue_20261115.json</td>
+    </tr>
+  </tbody>
+</table><h2>Todas las comparaciones numéricas disponibles</h2><p>Los archivos de la columna fuente permiten recuperar el experimento exacto. IC vacío significa no importado/disponible, no ausencia de incertidumbre.</p><div class='scroll'><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>campana</th>
+      <th>idea</th>
+      <th>control</th>
+      <th>base_pct</th>
+      <th>resultado_pct</th>
+      <th>diferencia_pp</th>
+      <th>ic95_bajo_pp</th>
+      <th>ic95_alto_pp</th>
+      <th>contexto</th>
+      <th>nota</th>
+      <th>fuente</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ModernBERT: Originales</td>
+      <td>Rama estilométrica</td>
+      <td>Control propio de la fuente</td>
+      <td>22.5926</td>
+      <td>22.4691</td>
+      <td>-0.1235</td>
+      <td>-2.0386</td>
+      <td>1.6049</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Originales</td>
+      <td>Estilometría + memoria</td>
+      <td>Control propio de la fuente</td>
+      <td>22.5926</td>
+      <td>23.7037</td>
+      <td>1.1111</td>
+      <td>-0.7407</td>
+      <td>2.9630</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Originales</td>
+      <td>Pérdida triplet</td>
+      <td>Control propio de la fuente</td>
+      <td>22.5926</td>
+      <td>22.2222</td>
+      <td>-0.3704</td>
+      <td>-2.0988</td>
+      <td>1.3580</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Originales</td>
+      <td>CNN sobre embeddings</td>
+      <td>Control propio de la fuente</td>
+      <td>22.5926</td>
+      <td>23.0864</td>
+      <td>0.4938</td>
+      <td>-1.5432</td>
+      <td>2.4691</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Originales</td>
+      <td>CNN + atención</td>
+      <td>Control propio de la fuente</td>
+      <td>22.5926</td>
+      <td>19.0741</td>
+      <td>-3.5185</td>
+      <td>-5.3704</td>
+      <td>-1.6667</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Originales</td>
+      <td>Subespacio de prompt</td>
+      <td>Control propio de la fuente</td>
+      <td>22.5926</td>
+      <td>20.8025</td>
+      <td>-1.7901</td>
+      <td>-3.7654</td>
+      <td>0.0617</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 2.837 (25%)</td>
+      <td>Rama estilométrica</td>
+      <td>Control propio de la fuente</td>
+      <td>19.6296</td>
+      <td>20.6790</td>
+      <td>1.0494</td>
+      <td>-0.8025</td>
+      <td>2.8395</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 2.837 (25%)</td>
+      <td>Estilometría + memoria</td>
+      <td>Control propio de la fuente</td>
+      <td>19.6296</td>
+      <td>20.8025</td>
+      <td>1.1728</td>
+      <td>-0.9877</td>
+      <td>3.2099</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 2.837 (25%)</td>
+      <td>Pérdida triplet</td>
+      <td>Control propio de la fuente</td>
+      <td>19.6296</td>
+      <td>19.5062</td>
+      <td>-0.1235</td>
+      <td>-1.5432</td>
+      <td>1.4198</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 2.837 (25%)</td>
+      <td>CNN sobre embeddings</td>
+      <td>Control propio de la fuente</td>
+      <td>19.6296</td>
+      <td>17.7160</td>
+      <td>-1.9136</td>
+      <td>-3.5802</td>
+      <td>-0.2469</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 2.837 (25%)</td>
+      <td>CNN + atención</td>
+      <td>Control propio de la fuente</td>
+      <td>19.6296</td>
+      <td>18.2099</td>
+      <td>-1.4198</td>
+      <td>-3.0864</td>
+      <td>0.4321</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 2.837 (25%)</td>
+      <td>Subespacio de prompt</td>
+      <td>Control propio de la fuente</td>
+      <td>19.6296</td>
+      <td>20.6173</td>
+      <td>0.9877</td>
+      <td>-1.0494</td>
+      <td>3.0247</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 5.512 (50%)</td>
+      <td>Rama estilométrica</td>
+      <td>Control propio de la fuente</td>
+      <td>20.2469</td>
+      <td>19.8148</td>
+      <td>-0.4321</td>
+      <td>-2.3457</td>
+      <td>1.2346</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 5.512 (50%)</td>
+      <td>Estilometría + memoria</td>
+      <td>Control propio de la fuente</td>
+      <td>20.2469</td>
+      <td>18.8889</td>
+      <td>-1.3580</td>
+      <td>-2.8395</td>
+      <td>0.1235</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 5.512 (50%)</td>
+      <td>Pérdida triplet</td>
+      <td>Control propio de la fuente</td>
+      <td>20.2469</td>
+      <td>19.8765</td>
+      <td>-0.3704</td>
+      <td>-1.9753</td>
+      <td>1.2346</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 5.512 (50%)</td>
+      <td>CNN sobre embeddings</td>
+      <td>Control propio de la fuente</td>
+      <td>20.2469</td>
+      <td>19.1358</td>
+      <td>-1.1111</td>
+      <td>-3.0864</td>
+      <td>1.0494</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 5.512 (50%)</td>
+      <td>CNN + atención</td>
+      <td>Control propio de la fuente</td>
+      <td>20.2469</td>
+      <td>19.1975</td>
+      <td>-1.0494</td>
+      <td>-3.2114</td>
+      <td>1.1728</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Augmentation 5.512 (50%)</td>
+      <td>Subespacio de prompt</td>
+      <td>Control propio de la fuente</td>
+      <td>20.2469</td>
+      <td>19.1358</td>
+      <td>-1.1111</td>
+      <td>-2.9012</td>
+      <td>0.8025</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Más datos + Kimi ×2</td>
+      <td>Rama estilométrica</td>
+      <td>Control propio de la fuente</td>
+      <td>19.1975</td>
+      <td>19.0741</td>
+      <td>-0.1235</td>
+      <td>-1.6049</td>
+      <td>1.5432</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Más datos + Kimi ×2</td>
+      <td>Estilometría + memoria</td>
+      <td>Control propio de la fuente</td>
+      <td>19.1975</td>
+      <td>19.2593</td>
+      <td>0.0617</td>
+      <td>-2.0988</td>
+      <td>2.2222</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Más datos + Kimi ×2</td>
+      <td>Pérdida triplet</td>
+      <td>Control propio de la fuente</td>
+      <td>19.1975</td>
+      <td>19.0123</td>
+      <td>-0.1852</td>
+      <td>-2.0988</td>
+      <td>1.5432</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Más datos + Kimi ×2</td>
+      <td>CNN sobre embeddings</td>
+      <td>Control propio de la fuente</td>
+      <td>19.1975</td>
+      <td>16.8519</td>
+      <td>-2.3457</td>
+      <td>-4.1358</td>
+      <td>-0.6173</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Más datos + Kimi ×2</td>
+      <td>CNN + atención</td>
+      <td>Control propio de la fuente</td>
+      <td>19.1975</td>
+      <td>15.4321</td>
+      <td>-3.7654</td>
+      <td>-5.4938</td>
+      <td>-2.0370</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT: Más datos + Kimi ×2</td>
+      <td>Subespacio de prompt</td>
+      <td>Control propio de la fuente</td>
+      <td>19.1975</td>
+      <td>18.5185</td>
+      <td>-0.6790</td>
+      <td>-1.9753</td>
+      <td>0.6173</td>
+      <td>540 originales; 300 pasos; media de 3 semillas</td>
+      <td>IC recalculado por prompts; condicional a estas semillas, sin corrección por seleccionar la mejor idea</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/complete.json</td>
+    </tr>
+    <tr>
+      <td>Perturbaciones de palabras</td>
+      <td>Permutación parcial de palabras</td>
+      <td>Control propio de la fuente</td>
+      <td>25.9259</td>
+      <td>27.7778</td>
+      <td>1.8519</td>
+      <td>-2.0370</td>
+      <td>5.7407</td>
+      <td>540 originales intactos; semilla 44; ModernBERT hasta meseta; control reutilizado comparable</td>
+      <td>Perturbación de la misma mitad del ajuste; reserva histórica exploratoria; no añadir semillas por debajo de +1 pp</td>
+      <td>outputs/priority_word_perturbations_v1/word_permutation/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Perturbaciones de palabras</td>
+      <td>Omisión parcial de palabras</td>
+      <td>Control propio de la fuente</td>
+      <td>25.9259</td>
+      <td>24.8148</td>
+      <td>-1.1111</td>
+      <td>-4.4444</td>
+      <td>2.2222</td>
+      <td>540 originales intactos; semilla 44; ModernBERT hasta meseta; control reutilizado comparable</td>
+      <td>Perturbación de la misma mitad del ajuste; reserva histórica exploratoria; no añadir semillas por debajo de +1 pp</td>
+      <td>outputs/priority_word_perturbations_v1/word_omission/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Perturbaciones de palabras</td>
+      <td>Permutación de frases completas</td>
+      <td>Control propio de la fuente</td>
+      <td>25.9259</td>
+      <td>27.4074</td>
+      <td>1.4815</td>
+      <td>-2.0370</td>
+      <td>4.8148</td>
+      <td>540 originales intactos; semilla 44; ModernBERT hasta meseta; control reutilizado comparable</td>
+      <td>Perturbación de la misma mitad del ajuste; reserva histórica exploratoria; no añadir semillas por debajo de +1 pp</td>
+      <td>outputs/priority_word_perturbations_v1/sentence_permutation/comparison.json</td>
+    </tr>
+    <tr>
+      <td>TF-IDF + generaciones</td>
+      <td>astra</td>
+      <td>Control propio de la fuente</td>
+      <td>30.7059</td>
+      <td>30.3356</td>
+      <td>-0.3704</td>
+      <td>-1.0370</td>
+      <td>0.2593</td>
+      <td>5 folds agrupados; OOF</td>
+      <td>Selección de clases posterior en improved_classes; evidencia exploratoria</td>
+      <td>outputs/astra_augmentation/metrics.json</td>
+    </tr>
+    <tr>
+      <td>TF-IDF + generaciones</td>
+      <td>codex_v002</td>
+      <td>Control propio de la fuente</td>
+      <td>30.7059</td>
+      <td>30.2980</td>
+      <td>-0.4079</td>
+      <td>-1.3704</td>
+      <td>0.4815</td>
+      <td>5 folds agrupados; OOF</td>
+      <td>Selección de clases posterior en improved_classes; evidencia exploratoria</td>
+      <td>outputs/codex_v002_augmentation/metrics.json</td>
+    </tr>
+    <tr>
+      <td>TF-IDF + generaciones</td>
+      <td>claude_code_v002</td>
+      <td>Control propio de la fuente</td>
+      <td>30.7059</td>
+      <td>30.6694</td>
+      <td>-0.0365</td>
+      <td>-0.8889</td>
+      <td>0.8519</td>
+      <td>5 folds agrupados; OOF</td>
+      <td>Selección de clases posterior en improved_classes; evidencia exploratoria</td>
+      <td>outputs/claude_code_v002_augmentation/metrics.json</td>
+    </tr>
+    <tr>
+      <td>TF-IDF + generaciones</td>
+      <td>combined_v002</td>
+      <td>Control propio de la fuente</td>
+      <td>30.7059</td>
+      <td>30.9657</td>
+      <td>0.2598</td>
+      <td>-0.8143</td>
+      <td>1.3353</td>
+      <td>5 folds agrupados; OOF</td>
+      <td>Selección de clases posterior en improved_classes; evidencia exploratoria</td>
+      <td>outputs/combined_v002_augmentation/metrics.json</td>
+    </tr>
+    <tr>
+      <td>TF-IDF + generaciones</td>
+      <td>improved_classes_v002</td>
+      <td>Control propio de la fuente</td>
+      <td>30.7059</td>
+      <td>30.7422</td>
+      <td>0.0363</td>
+      <td>-0.8519</td>
+      <td>0.8889</td>
+      <td>5 folds agrupados; OOF</td>
+      <td>Selección de clases posterior en improved_classes; evidencia exploratoria</td>
+      <td>outputs/improved_classes_v002_augmentation/metrics.json</td>
+    </tr>
+    <tr>
+      <td>TF-IDF tuning</td>
+      <td>Ajustar C y peso de palabras</td>
+      <td>Control propio de la fuente</td>
+      <td>30.7059</td>
+      <td>31.0037</td>
+      <td>0.2978</td>
+      <td>—</td>
+      <td>—</td>
+      <td>OOF incluye fold de selección; no confirmación independiente</td>
+      <td>nan</td>
+      <td>notebooks/artifacts/tfidf_tuning/run/metrics.json</td>
+    </tr>
+    <tr>
+      <td>ModernBERT-large</td>
+      <td>Mezclar 75% neural + 25% TF-IDF</td>
+      <td>Control propio de la fuente</td>
+      <td>35.0926</td>
+      <td>39.4444</td>
+      <td>4.3519</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Media de selección y confirmación; no equiparar a reserva común</td>
+      <td>nan</td>
+      <td>notebooks/artifacts/modernbert/run_retry_v1/comparison.csv</td>
+    </tr>
+    <tr>
+      <td>Ideas históricas</td>
+      <td>CNN / promedio</td>
+      <td>Control propio de la fuente</td>
+      <td>27.5926</td>
+      <td>23.5185</td>
+      <td>-4.0741</td>
+      <td>-7.5926</td>
+      <td>-0.7361</td>
+      <td>540 originales; arquitectura histórica</td>
+      <td>nan</td>
+      <td>outputs/cnn_embeddings/20261107T145644557390Z/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Ideas históricas</td>
+      <td>Estilometría + TF-IDF</td>
+      <td>Control propio de la fuente</td>
+      <td>27.9630</td>
+      <td>31.1111</td>
+      <td>3.1481</td>
+      <td>0.0000</td>
+      <td>6.4815</td>
+      <td>540 originales; arquitectura histórica</td>
+      <td>nan</td>
+      <td>outputs/stylometry_tfidf/20261107T171128139203Z/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Ideas históricas</td>
+      <td>Tripletas / CE</td>
+      <td>Control propio de la fuente</td>
+      <td>23.3951</td>
+      <td>23.7654</td>
+      <td>0.3704</td>
+      <td>-0.9877</td>
+      <td>1.6667</td>
+      <td>540 originales; arquitectura histórica</td>
+      <td>nan</td>
+      <td>outputs/siamese_hard_negatives/20261107T172601035327Z/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Ideas históricas</td>
+      <td>CNN + Transformer</td>
+      <td>Control propio de la fuente</td>
+      <td>20.8642</td>
+      <td>22.9630</td>
+      <td>2.0988</td>
+      <td>0.1852</td>
+      <td>3.9506</td>
+      <td>540 originales; arquitectura histórica</td>
+      <td>nan</td>
+      <td>outputs/conv_transformer/20261107T175412242812Z/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Ideas históricas</td>
+      <td>StyleDistance / RoBERTa</td>
+      <td>Control propio de la fuente</td>
+      <td>33.0042</td>
+      <td>30.2284</td>
+      <td>-2.7758</td>
+      <td>-4.5163</td>
+      <td>-0.9594</td>
+      <td>2.699 originales; 5 folds anidados</td>
+      <td>nan</td>
+      <td>outputs/style_memory/20261107T203556921818Z/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Ideas históricas</td>
+      <td>Subespacio de prompt</td>
+      <td>Control propio de la fuente</td>
+      <td>33.0042</td>
+      <td>32.8188</td>
+      <td>-0.1854</td>
+      <td>-1.0762</td>
+      <td>0.7037</td>
+      <td>2.699 originales; 5 folds anidados</td>
+      <td>nan</td>
+      <td>outputs/prompt_subspace/20261107T204109691238Z/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Qwen augmentation</td>
+      <td>v004</td>
+      <td>Control propio de la fuente</td>
+      <td>46.1111</td>
+      <td>45.0000</td>
+      <td>-1.1111</td>
+      <td>-4.8148</td>
+      <td>2.5926</td>
+      <td>540 originales; una semilla</td>
+      <td>nan</td>
+      <td>outputs/augmentation_v004/kaggle_v3_results/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Qwen augmentation</td>
+      <td>v005 low</td>
+      <td>Control propio de la fuente</td>
+      <td>46.2963</td>
+      <td>47.5926</td>
+      <td>1.2963</td>
+      <td>-2.0370</td>
+      <td>4.6296</td>
+      <td>540 originales; una semilla</td>
+      <td>nan</td>
+      <td>outputs/augmentation_v005_low/kaggle_results/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Representaciones</td>
+      <td>distortion</td>
+      <td>Control propio de la fuente</td>
+      <td>31.0394</td>
+      <td>34.7993</td>
+      <td>3.7599</td>
+      <td>2.5180</td>
+      <td>5.0185</td>
+      <td>2 particiones × 5 folds anidados</td>
+      <td>nan</td>
+      <td>outputs/research_20261108/distortion/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Representaciones</td>
+      <td>stability</td>
+      <td>Control propio de la fuente</td>
+      <td>31.0394</td>
+      <td>31.3915</td>
+      <td>0.3521</td>
+      <td>-0.4256</td>
+      <td>1.1111</td>
+      <td>2 particiones × 5 folds anidados</td>
+      <td>nan</td>
+      <td>outputs/research_20261108/stability/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Fusión</td>
+      <td>Qwen + TF-IDF distorsionado</td>
+      <td>Control propio de la fuente</td>
+      <td>47.4074</td>
+      <td>47.7778</td>
+      <td>0.3704</td>
+      <td>-0.7407</td>
+      <td>1.4815</td>
+      <td>540 originales</td>
+      <td>No mejora respecto a la fusión con TF-IDF sin distorsión</td>
+      <td>outputs/research_20261108/fusion/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Qwen congelado + ramas</td>
+      <td>linguistic</td>
+      <td>Control propio de la fuente</td>
+      <td>46.9136</td>
+      <td>46.6049</td>
+      <td>-0.3086</td>
+      <td>-1.1127</td>
+      <td>0.4938</td>
+      <td>540 originales; desarrollo interno no independiente</td>
+      <td>nan</td>
+      <td>outputs/style_adapter_memory_20261108/training_results/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Qwen congelado + ramas</td>
+      <td>memory</td>
+      <td>Control propio de la fuente</td>
+      <td>46.9136</td>
+      <td>46.1111</td>
+      <td>-0.8025</td>
+      <td>-1.7284</td>
+      <td>0.1235</td>
+      <td>540 originales; desarrollo interno no independiente</td>
+      <td>nan</td>
+      <td>outputs/style_adapter_memory_20261108/training_results/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Ponderación ensemble sin</td>
+      <td>weighted_by_dev_ba</td>
+      <td>Control propio de la fuente</td>
+      <td>24.8148</td>
+      <td>24.6296</td>
+      <td>-0.1852</td>
+      <td>-0.5556</td>
+      <td>0.0000</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/ensemble_sin_augmentation_results.json</td>
+    </tr>
+    <tr>
+      <td>Ponderación ensemble sin</td>
+      <td>weighted_with_class_correction</td>
+      <td>Control propio de la fuente</td>
+      <td>24.8148</td>
+      <td>27.2222</td>
+      <td>2.4074</td>
+      <td>0.1852</td>
+      <td>4.6296</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/ensemble_sin_augmentation_results.json</td>
+    </tr>
+    <tr>
+      <td>Ponderación ensemble con</td>
+      <td>weighted_by_dev_ba</td>
+      <td>Control propio de la fuente</td>
+      <td>23.1481</td>
+      <td>23.1481</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/ensemble_con_augmentation_results.json</td>
+    </tr>
+    <tr>
+      <td>Ponderación ensemble con</td>
+      <td>weighted_with_class_correction</td>
+      <td>Control propio de la fuente</td>
+      <td>23.1481</td>
+      <td>22.2222</td>
+      <td>-0.9259</td>
+      <td>-2.9630</td>
+      <td>1.2963</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/ensemble_con_augmentation_results.json</td>
+    </tr>
+    <tr>
+      <td>Ensemble: datos y Kimi</td>
+      <td>more_data_minus_previous_augmentation</td>
+      <td>Control propio de la fuente</td>
+      <td>23.1481</td>
+      <td>23.5185</td>
+      <td>0.3704</td>
+      <td>-1.8519</td>
+      <td>2.5926</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Ensemble: datos y Kimi</td>
+      <td>more_data_kimi2_minus_more_data</td>
+      <td>Control propio de la fuente</td>
+      <td>23.5185</td>
+      <td>20.3704</td>
+      <td>-3.1481</td>
+      <td>-5.7407</td>
+      <td>-0.7407</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Ensemble: datos y Kimi</td>
+      <td>more_data_kimi2_minus_previous_augmentation</td>
+      <td>Control propio de la fuente</td>
+      <td>23.1481</td>
+      <td>20.3704</td>
+      <td>-2.7778</td>
+      <td>-6.2963</td>
+      <td>0.5556</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Ensemble: datos y Kimi</td>
+      <td>more_data_minus_original_only</td>
+      <td>Control propio de la fuente</td>
+      <td>24.6296</td>
+      <td>23.5185</td>
+      <td>-1.1111</td>
+      <td>-4.6296</td>
+      <td>2.2222</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Ensemble: datos y Kimi</td>
+      <td>more_data_kimi2_minus_original_only</td>
+      <td>Control propio de la fuente</td>
+      <td>24.6296</td>
+      <td>20.3704</td>
+      <td>-4.2593</td>
+      <td>-7.7778</td>
+      <td>-0.5556</td>
+      <td>540 originales</td>
+      <td>nan</td>
+      <td>outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>SVC de dominio</td>
+      <td>official4</td>
+      <td>Control propio de la fuente</td>
+      <td>46.4325</td>
+      <td>47.1137</td>
+      <td>0.6811</td>
+      <td>-0.0624</td>
+      <td>1.4370</td>
+      <td>3 particiones usadas para elegir candidato</td>
+      <td>IC condicionado a candidato seleccionado</td>
+      <td>outputs/reliable_augmentation_v1/domain_artifacts/domain_svc/experiment_report.json</td>
+    </tr>
+    <tr>
+      <td>SVC de dominio</td>
+      <td>official12</td>
+      <td>Control propio de la fuente</td>
+      <td>46.4325</td>
+      <td>47.3627</td>
+      <td>0.9302</td>
+      <td>0.0719</td>
+      <td>1.7256</td>
+      <td>3 particiones usadas para elegir candidato</td>
+      <td>IC condicionado a candidato seleccionado</td>
+      <td>outputs/reliable_augmentation_v1/domain_artifacts/domain_svc/experiment_report.json</td>
+    </tr>
+    <tr>
+      <td>SVC de dominio</td>
+      <td>official4_domain</td>
+      <td>Control propio de la fuente</td>
+      <td>46.4325</td>
+      <td>46.8689</td>
+      <td>0.4364</td>
+      <td>-0.3155</td>
+      <td>1.1856</td>
+      <td>3 particiones usadas para elegir candidato</td>
+      <td>IC condicionado a candidato seleccionado</td>
+      <td>outputs/reliable_augmentation_v1/domain_artifacts/domain_svc/experiment_report.json</td>
+    </tr>
+    <tr>
+      <td>Mezclas: presupuesto emparejado</td>
+      <td>163.970 recombinaciones</td>
+      <td>Control propio de la fuente</td>
+      <td>29.0741</td>
+      <td>31.1111</td>
+      <td>2.0370</td>
+      <td>—</td>
+      <td>—</td>
+      <td>540 originales; una semilla; 5.179 pasos</td>
+      <td>Intervalo completo en comparison.json</td>
+      <td>outputs/experiments/splice_originals_v001/comparison.json</td>
+    </tr>
+    <tr>
+      <td>Convergencia all_splices</td>
+      <td>control</td>
+      <td>control, mismas semillas</td>
+      <td>28.8889</td>
+      <td>28.8889</td>
+      <td>0.0000</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>cnn</td>
+      <td>control, mismas semillas</td>
+      <td>29.3827</td>
+      <td>30.6173</td>
+      <td>1.2346</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>control</td>
+      <td>control, mismas semillas</td>
+      <td>29.3827</td>
+      <td>29.3827</td>
+      <td>0.0000</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>conv_transformer</td>
+      <td>control, mismas semillas</td>
+      <td>29.3827</td>
+      <td>32.1605</td>
+      <td>2.7778</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>memory</td>
+      <td>control, mismas semillas</td>
+      <td>29.1667</td>
+      <td>27.2222</td>
+      <td>-1.9444</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 2 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>style</td>
+      <td>control, mismas semillas</td>
+      <td>29.3827</td>
+      <td>29.9383</td>
+      <td>0.5556</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>subspace</td>
+      <td>control, mismas semillas</td>
+      <td>29.1667</td>
+      <td>29.9074</td>
+      <td>0.7407</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 2 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia augmentation_5512</td>
+      <td>triplet</td>
+      <td>control, mismas semillas</td>
+      <td>29.1667</td>
+      <td>28.3333</td>
+      <td>-0.8333</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 2 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia matched_repeated_originals</td>
+      <td>control</td>
+      <td>control, mismas semillas</td>
+      <td>27.7160</td>
+      <td>27.7160</td>
+      <td>0.0000</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>cnn</td>
+      <td>control, mismas semillas</td>
+      <td>27.2222</td>
+      <td>29.5062</td>
+      <td>2.2840</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>control</td>
+      <td>control, mismas semillas</td>
+      <td>27.2222</td>
+      <td>27.2222</td>
+      <td>0.0000</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>conv_transformer</td>
+      <td>control, mismas semillas</td>
+      <td>27.2222</td>
+      <td>30.8642</td>
+      <td>3.6420</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>memory</td>
+      <td>control, mismas semillas</td>
+      <td>27.2222</td>
+      <td>26.8519</td>
+      <td>-0.3704</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>style</td>
+      <td>control, mismas semillas</td>
+      <td>27.2222</td>
+      <td>25.0617</td>
+      <td>-2.1605</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>subspace</td>
+      <td>control, mismas semillas</td>
+      <td>25.9259</td>
+      <td>25.7407</td>
+      <td>-0.1852</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 1 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>Convergencia originals</td>
+      <td>triplet</td>
+      <td>control, mismas semillas</td>
+      <td>27.2222</td>
+      <td>27.4074</td>
+      <td>0.1852</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Media emparejada de 3 semillas; no confundir con ensemble. Cambios de host en algunos originales.</td>
+      <td>reports/comparison_all_20261110/convergencia_por_semilla.csv</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_mean_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>27.7778</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.15%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_spectrum_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>16.1111</td>
+      <td>-11.6667</td>
+      <td>-15.1852</td>
+      <td>-8.1481</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 50.00%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_geometry_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>27.2222</td>
+      <td>-0.5556</td>
+      <td>-1.8519</td>
+      <td>0.7407</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.04%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_fused_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>27.5926</td>
+      <td>-0.1852</td>
+      <td>-1.4815</td>
+      <td>0.9259</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.70%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_angular_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>27.5926</td>
+      <td>-0.1852</td>
+      <td>-1.8519</td>
+      <td>1.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.11%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_mean_neighbors</td>
+      <td>last_mean_neighbors</td>
+      <td>27.2222</td>
+      <td>27.2222</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 47.22%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_centered_neighbors</td>
+      <td>last_mean_neighbors</td>
+      <td>27.2222</td>
+      <td>27.4074</td>
+      <td>0.1852</td>
+      <td>-0.3704</td>
+      <td>0.9259</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 47.04%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_local_neighbors</td>
+      <td>last_mean_neighbors</td>
+      <td>27.2222</td>
+      <td>27.5926</td>
+      <td>0.3704</td>
+      <td>-0.5556</td>
+      <td>1.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 47.41%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_pca_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>28.1481</td>
+      <td>0.3704</td>
+      <td>-0.5556</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.11%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_residual_fc</td>
+      <td>last_mean_fc</td>
+      <td>27.7778</td>
+      <td>24.2593</td>
+      <td>-3.5185</td>
+      <td>-6.2963</td>
+      <td>-0.9259</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.30%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last_pca_neighbors</td>
+      <td>last_centered_neighbors</td>
+      <td>27.4074</td>
+      <td>27.5926</td>
+      <td>0.1852</td>
+      <td>0.0000</td>
+      <td>0.5556</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 46.85%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_mean_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>26.6667</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.85%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_spectrum_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>25.0000</td>
+      <td>-1.6667</td>
+      <td>-4.8148</td>
+      <td>1.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_geometry_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>27.9630</td>
+      <td>1.2963</td>
+      <td>0.0000</td>
+      <td>2.5926</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.78%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_fused_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>27.2222</td>
+      <td>0.5556</td>
+      <td>-0.9259</td>
+      <td>2.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.81%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_angular_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>27.5926</td>
+      <td>0.9259</td>
+      <td>-0.9259</td>
+      <td>2.9630</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.85%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_mean_neighbors</td>
+      <td>last4_mean_neighbors</td>
+      <td>27.7778</td>
+      <td>27.7778</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 48.15%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_centered_neighbors</td>
+      <td>last4_mean_neighbors</td>
+      <td>27.7778</td>
+      <td>27.7778</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 47.78%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_local_neighbors</td>
+      <td>last4_mean_neighbors</td>
+      <td>27.7778</td>
+      <td>28.1481</td>
+      <td>0.3704</td>
+      <td>-0.5556</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 47.59%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_pca_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>27.2222</td>
+      <td>0.5556</td>
+      <td>-0.3704</td>
+      <td>1.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.85%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_residual_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>23.8889</td>
+      <td>-2.7778</td>
+      <td>-5.0000</td>
+      <td>-0.5556</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.11%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_pca_neighbors</td>
+      <td>last4_centered_neighbors</td>
+      <td>27.7778</td>
+      <td>28.3333</td>
+      <td>0.5556</td>
+      <td>0.0000</td>
+      <td>1.1111</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 47.41%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_trajectory_fc</td>
+      <td>last4_mean_fc</td>
+      <td>26.6667</td>
+      <td>23.7037</td>
+      <td>-2.9630</td>
+      <td>-6.1111</td>
+      <td>0.3704</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.67%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA ModernBERT</td>
+      <td>last4_fused_trajectory_fc</td>
+      <td>last4_fused_fc</td>
+      <td>27.2222</td>
+      <td>27.4074</td>
+      <td>0.1852</td>
+      <td>-1.2963</td>
+      <td>1.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 46.67%.</td>
+      <td>outputs/pca_geometry_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_mean_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>38.3333</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.41%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_spectrum_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>10.5556</td>
+      <td>-27.7778</td>
+      <td>-31.8519</td>
+      <td>-23.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.26%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_geometry_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>28.1481</td>
+      <td>-10.1852</td>
+      <td>-13.8889</td>
+      <td>-6.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_fused_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>38.8889</td>
+      <td>0.5556</td>
+      <td>-1.8519</td>
+      <td>2.9630</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.96%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_angular_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>31.2963</td>
+      <td>-7.0370</td>
+      <td>-10.3704</td>
+      <td>-3.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.78%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_mean_neighbors</td>
+      <td>last_mean_neighbors</td>
+      <td>33.1481</td>
+      <td>33.1481</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.44%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_centered_neighbors</td>
+      <td>last_mean_neighbors</td>
+      <td>33.1481</td>
+      <td>33.3333</td>
+      <td>0.1852</td>
+      <td>-2.2222</td>
+      <td>2.4074</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.44%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_local_neighbors</td>
+      <td>last_mean_neighbors</td>
+      <td>33.1481</td>
+      <td>30.1852</td>
+      <td>-2.9630</td>
+      <td>-7.4074</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 50.00%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_linear_normalized_mean</td>
+      <td>last_linear_normalized_mean</td>
+      <td>37.2222</td>
+      <td>37.2222</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.04%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_linear_normalized_pca</td>
+      <td>last_linear_normalized_mean</td>
+      <td>37.2222</td>
+      <td>38.1481</td>
+      <td>0.9259</td>
+      <td>-2.4074</td>
+      <td>4.0741</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.04%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_pca_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>36.8519</td>
+      <td>-1.4815</td>
+      <td>-4.2593</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.78%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_residual_fc</td>
+      <td>last_mean_fc</td>
+      <td>38.3333</td>
+      <td>24.6296</td>
+      <td>-13.7037</td>
+      <td>-17.7778</td>
+      <td>-10.1852</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.63%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last_pca_neighbors</td>
+      <td>last_centered_neighbors</td>
+      <td>33.3333</td>
+      <td>33.5185</td>
+      <td>0.1852</td>
+      <td>-0.9259</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.26%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_mean_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>39.2593</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.26%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_spectrum_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>16.4815</td>
+      <td>-22.7778</td>
+      <td>-27.5972</td>
+      <td>-18.1481</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_geometry_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>28.7037</td>
+      <td>-10.5556</td>
+      <td>-15.0000</td>
+      <td>-6.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_fused_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>37.9630</td>
+      <td>-1.2963</td>
+      <td>-3.7037</td>
+      <td>1.1111</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_angular_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>27.4074</td>
+      <td>-11.8519</td>
+      <td>-16.6667</td>
+      <td>-7.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_mean_neighbors</td>
+      <td>last4_mean_neighbors</td>
+      <td>35.0000</td>
+      <td>35.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.81%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_centered_neighbors</td>
+      <td>last4_mean_neighbors</td>
+      <td>35.0000</td>
+      <td>31.8519</td>
+      <td>-3.1481</td>
+      <td>-5.5556</td>
+      <td>-0.7407</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.26%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_local_neighbors</td>
+      <td>last4_mean_neighbors</td>
+      <td>35.0000</td>
+      <td>30.3704</td>
+      <td>-4.6296</td>
+      <td>-7.2222</td>
+      <td>-1.8519</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 50.00%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_linear_normalized_mean</td>
+      <td>last4_linear_normalized_mean</td>
+      <td>36.2963</td>
+      <td>36.2963</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 45.93%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_linear_normalized_pca</td>
+      <td>last4_linear_normalized_mean</td>
+      <td>36.2963</td>
+      <td>37.2222</td>
+      <td>0.9259</td>
+      <td>-1.8519</td>
+      <td>3.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.59%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_pca_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>37.9630</td>
+      <td>-1.2963</td>
+      <td>-4.2593</td>
+      <td>1.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.70%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_residual_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>23.7037</td>
+      <td>-15.5556</td>
+      <td>-20.9259</td>
+      <td>-10.1852</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.70%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_pca_neighbors</td>
+      <td>last4_centered_neighbors</td>
+      <td>31.8519</td>
+      <td>32.7778</td>
+      <td>0.9259</td>
+      <td>-0.1852</td>
+      <td>2.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.44%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_trajectory_fc</td>
+      <td>last4_mean_fc</td>
+      <td>39.2593</td>
+      <td>15.3704</td>
+      <td>-23.8889</td>
+      <td>-29.4444</td>
+      <td>-18.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 50.00%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>last4_fused_trajectory_fc</td>
+      <td>last4_fused_fc</td>
+      <td>37.9630</td>
+      <td>38.7037</td>
+      <td>0.7407</td>
+      <td>-1.1111</td>
+      <td>2.5926</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.59%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_mean_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>41.8519</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.78%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_spectrum_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>14.0741</td>
+      <td>-27.7778</td>
+      <td>-32.5926</td>
+      <td>-22.9630</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.89%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_geometry_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>25.5556</td>
+      <td>-16.2963</td>
+      <td>-20.1852</td>
+      <td>-12.4074</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.63%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_fused_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>42.0370</td>
+      <td>0.1852</td>
+      <td>-4.0741</td>
+      <td>4.2593</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.07%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_angular_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>25.3704</td>
+      <td>-16.4815</td>
+      <td>-20.9259</td>
+      <td>-12.2222</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.44%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_mean_neighbors</td>
+      <td>many8_mean_neighbors</td>
+      <td>24.4444</td>
+      <td>24.4444</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 50.00%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_centered_neighbors</td>
+      <td>many8_mean_neighbors</td>
+      <td>24.4444</td>
+      <td>21.6667</td>
+      <td>-2.7778</td>
+      <td>-5.7407</td>
+      <td>0.3704</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.63%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_local_neighbors</td>
+      <td>many8_mean_neighbors</td>
+      <td>24.4444</td>
+      <td>26.4815</td>
+      <td>2.0370</td>
+      <td>-1.6667</td>
+      <td>5.7407</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 50.00%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_linear_normalized_mean</td>
+      <td>many8_linear_normalized_mean</td>
+      <td>41.8519</td>
+      <td>41.8519</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_linear_normalized_pca</td>
+      <td>many8_linear_normalized_mean</td>
+      <td>41.8519</td>
+      <td>37.7778</td>
+      <td>-4.0741</td>
+      <td>-7.4074</td>
+      <td>-0.9259</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 48.33%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_pca_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>36.4815</td>
+      <td>-5.3704</td>
+      <td>-9.4444</td>
+      <td>-1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 47.78%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_residual_fc</td>
+      <td>many8_mean_fc</td>
+      <td>41.8519</td>
+      <td>30.9259</td>
+      <td>-10.9259</td>
+      <td>-14.8148</td>
+      <td>-7.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; development_plateau. Mezcla con Qwen: 49.26%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>PCA Qwen</td>
+      <td>many8_pca_neighbors</td>
+      <td>many8_centered_neighbors</td>
+      <td>21.6667</td>
+      <td>25.3704</td>
+      <td>3.7037</td>
+      <td>0.9259</td>
+      <td>6.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Familia seleccionada por desarrollo; closed_form. Mezcla con Qwen: 49.63%.</td>
+      <td>outputs/pca_qwen_lora_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>control_eight_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>41.8519</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_2_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>35.9259</td>
+      <td>-5.9259</td>
+      <td>-10.0000</td>
+      <td>-1.8519</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_2_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>39.6296</td>
+      <td>-2.2222</td>
+      <td>-5.5556</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_4_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>37.2222</td>
+      <td>-4.6296</td>
+      <td>-7.7778</td>
+      <td>-1.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_4_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>38.1481</td>
+      <td>-3.7037</td>
+      <td>-7.2269</td>
+      <td>-0.1852</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_6_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>36.8519</td>
+      <td>-5.0000</td>
+      <td>-9.0741</td>
+      <td>-0.7407</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_6_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>40.0000</td>
+      <td>-1.8519</td>
+      <td>-4.8148</td>
+      <td>1.1111</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_8_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>34.4444</td>
+      <td>-7.4074</td>
+      <td>-11.1111</td>
+      <td>-3.8889</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_8_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>38.1481</td>
+      <td>-3.7037</td>
+      <td>-6.4815</td>
+      <td>-0.9213</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_12_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>36.8519</td>
+      <td>-5.0000</td>
+      <td>-7.9630</td>
+      <td>-2.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_12_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>38.8889</td>
+      <td>-2.9630</td>
+      <td>-6.1111</td>
+      <td>0.1852</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_16_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>36.1111</td>
+      <td>-5.7407</td>
+      <td>-8.8935</td>
+      <td>-2.5926</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_16_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>39.6296</td>
+      <td>-2.2222</td>
+      <td>-5.0000</td>
+      <td>0.5556</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_20_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>40.5556</td>
+      <td>-1.2963</td>
+      <td>-3.8889</td>
+      <td>1.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_20_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>42.0370</td>
+      <td>0.1852</td>
+      <td>-2.7778</td>
+      <td>3.1481</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_24_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>36.4815</td>
+      <td>-5.3704</td>
+      <td>-9.0741</td>
+      <td>-2.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>without_24_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>36.2963</td>
+      <td>-5.5556</td>
+      <td>-8.5185</td>
+      <td>-2.5926</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>learned_layer_mix</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>40.0000</td>
+      <td>-1.8519</td>
+      <td>-4.8148</td>
+      <td>1.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>layer_dropout</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>37.5926</td>
+      <td>-4.2593</td>
+      <td>-7.7778</td>
+      <td>-0.9259</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>supervised_bottleneck</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>34.8148</td>
+      <td>-7.0370</td>
+      <td>-10.3704</td>
+      <td>-3.8889</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>shared_pca_32_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>27.2222</td>
+      <td>-14.6296</td>
+      <td>-18.3333</td>
+      <td>-11.2963</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>shared_pca_128_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>37.7778</td>
+      <td>-4.0741</td>
+      <td>-7.4074</td>
+      <td>-0.9259</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>shared_pca_144_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>37.0370</td>
+      <td>-4.8148</td>
+      <td>-7.9630</td>
+      <td>-1.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>separate_pca_32_linear</td>
+      <td>shared_pca_32_linear</td>
+      <td>27.2222</td>
+      <td>19.8148</td>
+      <td>-7.4074</td>
+      <td>-11.2963</td>
+      <td>-3.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>separate_pca_128_linear</td>
+      <td>shared_pca_128_linear</td>
+      <td>37.7778</td>
+      <td>28.5185</td>
+      <td>-9.2593</td>
+      <td>-12.7778</td>
+      <td>-5.7407</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>repe_contrast_pca_linear</td>
+      <td>contrast_mean_linear</td>
+      <td>31.4815</td>
+      <td>31.1111</td>
+      <td>-0.3704</td>
+      <td>-3.8889</td>
+      <td>3.1481</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen capas y RepE</td>
+      <td>contrast_mean_linear</td>
+      <td>control_eight_linear</td>
+      <td>41.8519</td>
+      <td>31.4815</td>
+      <td>-10.3704</td>
+      <td>-14.2593</td>
+      <td>-6.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/qwen_followup_v1/cpu/results.json</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>CNN + atención + POS/sintaxis, cabeza profunda</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>30.3704</td>
+      <td>0.0000</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 48.33%; diferencia frente a Qwen solo:-1.67pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>Pooling aprendido</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>32.4074</td>
+      <td>2.0370</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 48.15%; diferencia frente a Qwen solo:-1.85pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>Mezcla de capas</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>31.1111</td>
+      <td>0.7407</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 47.22%; diferencia frente a Qwen solo:-2.78pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>Grupos sintácticos explícitos</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>27.2222</td>
+      <td>-3.1481</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 48.89%; diferencia frente a Qwen solo:-1.11pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>R-Drop</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>32.7778</td>
+      <td>2.4074</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 48.15%; diferencia frente a Qwen solo:-1.85pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>CNN con dilatación</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>32.7778</td>
+      <td>2.4074</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 48.89%; diferencia frente a Qwen solo:-1.11pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Seis ideas ModernBERT</td>
+      <td>Dropout de etiquetas</td>
+      <td>CNN+atención+POS/sintaxis</td>
+      <td>30.3704</td>
+      <td>32.4074</td>
+      <td>2.0370</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ensemble80/20: 46.85%; diferencia frente a Qwen solo:-3.15pp.</td>
+      <td>outputs/ideas_qwen_complement_v1/summary.csv</td>
+    </tr>
+    <tr>
+      <td>Qwen LoRA nuevo</td>
+      <td>attention_pool</td>
+      <td>LoRA limpio media</td>
+      <td>35.1852</td>
+      <td>38.7037</td>
+      <td>3.5185</td>
+      <td>-0.5556</td>
+      <td>7.5926</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>600 pasos, sin confirmar meseta; seleccionado540</td>
+      <td>outputs/qwen_followup_gpu_v1/attention_pool/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen LoRA nuevo</td>
+      <td>cnn_attention</td>
+      <td>LoRA limpio media</td>
+      <td>35.1852</td>
+      <td>34.0741</td>
+      <td>-1.1111</td>
+      <td>-4.6296</td>
+      <td>2.2222</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>600 pasos, sin confirmar meseta; seleccionado540</td>
+      <td>outputs/qwen_followup_gpu_v1/cnn_attention/results.json</td>
+    </tr>
+    <tr>
+      <td>Qwen LoRA nuevo</td>
+      <td>rdrop</td>
+      <td>LoRA limpio media</td>
+      <td>35.1852</td>
+      <td>36.2963</td>
+      <td>1.1111</td>
+      <td>-1.4815</td>
+      <td>3.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>600 pasos, sin confirmar meseta; seleccionado540</td>
+      <td>outputs/qwen_followup_gpu_v1/rdrop/results.json</td>
+    </tr>
+    <tr>
+      <td>Boosting cabezas</td>
+      <td>boost_selected</td>
+      <td>base</td>
+      <td>27.7778</td>
+      <td>28.3333</td>
+      <td>0.5556</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/neural_boosting_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Boosting cabezas</td>
+      <td>independent_selected</td>
+      <td>base</td>
+      <td>27.7778</td>
+      <td>28.1481</td>
+      <td>0.3704</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/neural_boosting_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Boosting LLM</td>
+      <td>boost_selected</td>
+      <td>base_qwen14</td>
+      <td>35.1852</td>
+      <td>37.5926</td>
+      <td>2.4074</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/llm_boosting_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Boosting LLM</td>
+      <td>independent_selected</td>
+      <td>base_qwen14</td>
+      <td>35.1852</td>
+      <td>36.8519</td>
+      <td>1.6667</td>
+      <td>—</td>
+      <td>—</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td></td>
+      <td>outputs/llm_boosting_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_clean_base</td>
+      <td>historical_qwen_pair</td>
+      <td>50.0000</td>
+      <td>48.1481</td>
+      <td>-1.8519</td>
+      <td>-3.5185</td>
+      <td>-0.3704</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_attention_pool</td>
+      <td>historical_qwen_pair</td>
+      <td>50.0000</td>
+      <td>50.1852</td>
+      <td>0.1852</td>
+      <td>-1.6667</td>
+      <td>2.0370</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_rdrop</td>
+      <td>historical_qwen_pair</td>
+      <td>50.0000</td>
+      <td>48.5185</td>
+      <td>-1.4815</td>
+      <td>-3.1481</td>
+      <td>-0.1852</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_pool_and_rdrop</td>
+      <td>historical_qwen_pair</td>
+      <td>50.0000</td>
+      <td>49.2593</td>
+      <td>-0.7407</td>
+      <td>-2.4074</td>
+      <td>0.7407</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_attention_pool</td>
+      <td>historical_qwen_pair_plus_clean_base</td>
+      <td>48.1481</td>
+      <td>50.1852</td>
+      <td>2.0370</td>
+      <td>0.5556</td>
+      <td>3.7037</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_rdrop</td>
+      <td>historical_qwen_pair_plus_clean_base</td>
+      <td>48.1481</td>
+      <td>48.5185</td>
+      <td>0.3704</td>
+      <td>-1.1111</td>
+      <td>1.8519</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>historical_qwen_pair_plus_pool_and_rdrop</td>
+      <td>historical_qwen_pair_plus_clean_base</td>
+      <td>48.1481</td>
+      <td>49.2593</td>
+      <td>1.1111</td>
+      <td>-0.3704</td>
+      <td>2.5926</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>attention_pool</td>
+      <td>historical_qwen_pair</td>
+      <td>50.0000</td>
+      <td>38.7037</td>
+      <td>-11.2963</td>
+      <td>-14.8148</td>
+      <td>-7.7778</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>rdrop</td>
+      <td>historical_qwen_pair</td>
+      <td>50.0000</td>
+      <td>36.2963</td>
+      <td>-13.7037</td>
+      <td>-17.9630</td>
+      <td>-9.4444</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_clean_base</td>
+      <td>clean_boosting</td>
+      <td>37.5926</td>
+      <td>37.2222</td>
+      <td>-0.3704</td>
+      <td>-1.2963</td>
+      <td>0.5556</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_attention_pool</td>
+      <td>clean_boosting</td>
+      <td>37.5926</td>
+      <td>38.5185</td>
+      <td>0.9259</td>
+      <td>-0.9259</td>
+      <td>2.7778</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_rdrop</td>
+      <td>clean_boosting</td>
+      <td>37.5926</td>
+      <td>37.7778</td>
+      <td>0.1852</td>
+      <td>-1.1111</td>
+      <td>1.4815</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_pool_and_rdrop</td>
+      <td>clean_boosting</td>
+      <td>37.5926</td>
+      <td>38.8889</td>
+      <td>1.2963</td>
+      <td>-0.0000</td>
+      <td>2.7778</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_attention_pool</td>
+      <td>clean_boosting_plus_clean_base</td>
+      <td>37.2222</td>
+      <td>38.5185</td>
+      <td>1.2963</td>
+      <td>-0.7407</td>
+      <td>3.3333</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_rdrop</td>
+      <td>clean_boosting_plus_clean_base</td>
+      <td>37.2222</td>
+      <td>37.7778</td>
+      <td>0.5556</td>
+      <td>-0.7407</td>
+      <td>1.8519</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>clean_boosting_plus_pool_and_rdrop</td>
+      <td>clean_boosting_plus_clean_base</td>
+      <td>37.2222</td>
+      <td>38.8889</td>
+      <td>1.6667</td>
+      <td>0.0000</td>
+      <td>3.3333</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>attention_pool</td>
+      <td>clean_boosting</td>
+      <td>37.5926</td>
+      <td>38.7037</td>
+      <td>1.1111</td>
+      <td>-2.9630</td>
+      <td>5.1852</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>rdrop</td>
+      <td>clean_boosting</td>
+      <td>37.5926</td>
+      <td>36.2963</td>
+      <td>-1.2963</td>
+      <td>-4.0741</td>
+      <td>1.6667</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Complementariedad Qwen</td>
+      <td>pool_rdrop_50_50</td>
+      <td>attention_pool</td>
+      <td>38.7037</td>
+      <td>40.0000</td>
+      <td>1.2963</td>
+      <td>-0.7407</td>
+      <td>3.1481</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Pesos fijos; sin selección de ensemble por reserva</td>
+      <td>outputs/qwen_ensemble_complement_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Umbrales</td>
+      <td>base + umbrales</td>
+      <td>base</td>
+      <td>35.1852</td>
+      <td>35.1852</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo</td>
+      <td>outputs/qwen_thresholds_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Umbrales</td>
+      <td>attention_pool + umbrales</td>
+      <td>attention_pool</td>
+      <td>38.7037</td>
+      <td>39.2593</td>
+      <td>0.5556</td>
+      <td>-0.9259</td>
+      <td>2.2222</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo</td>
+      <td>outputs/qwen_thresholds_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Umbrales</td>
+      <td>rdrop + umbrales</td>
+      <td>rdrop</td>
+      <td>36.2963</td>
+      <td>37.7778</td>
+      <td>1.4815</td>
+      <td>-0.1852</td>
+      <td>3.1481</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo</td>
+      <td>outputs/qwen_thresholds_v1/results.json</td>
+    </tr>
+    <tr>
+      <td>Umbrales</td>
+      <td>pool_rdrop_50_50 + umbrales</td>
+      <td>pool_rdrop_50_50</td>
+      <td>40.0000</td>
+      <td>40.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>0.0000</td>
+      <td>Reserva histórica540, exploratoria</td>
+      <td>Ajuste en desarrollo;6folds por prompt; checkpoint ya seleccionado con desarrollo</td>
+      <td>outputs/qwen_thresholds_v1/results.json</td>
+    </tr>
+  </tbody>
+</table></div><h2>Arquitectura propuesta para discutir — todavía no entrenada</h2>
+<p>Objetivo: maximizar balanced accuracy con cómputo de entrenamiento sin limitar por ahora.
+La selección debe basarse en predicciones fuera de muestra por prompt. La reserva histórica
+ya ha orientado muchas decisiones; volver a repartirla no convierte esos textos en evidencia nueva.</p>
+<ol>
+<li><b>Datos y validación:</b> corpus equilibrado por autor, seis áreas y longitudes; verificar versiones reales,
+deduplicar y agrupar originales y derivados por prompt. Cinco folds exteriores por prompt con selección interior.
+Cada predicción exterior debe proceder de un modelo que no haya entrenado ni elegido checkpoint con ese prompt.
+Si se dispone de nuevos prompts independientes, mantenerlos como comprobación adicional de dominio.</li>
+<li><b>Backbones diversos:</b> comenzar con las familias que ya podemos reproducir (Qwen14B, Qwen8B y Llama),
+comparando modelos completos con los truncados actuales. Ampliar tamaño o familias mediante ablaciones OOF;
+no asumir que más parámetros garantizan más señal de autoría. Comparar LoRA con ajuste más amplio.</li>
+<li><b>Lecturas complementarias:</b> por backbone, media normalizada de varias capas con cabeza lineal,
+pooling aprendido y una variante R-Drop. Primera combinación nueva: lectura multicapa + pooling,
+con/sin R-Drop y controles separados. La suma de las mejoras individuales no está demostrada.</li>
+<li><b>Entrenamiento por etapas:</b> comparar datos oficiales solos, mezcla y preajuste externo → oficiales.
+Datos externos deben excluir ancestros de los prompts exteriores. Usar la misma receta dentro de cada fold.
+Ampliar presupuesto hasta una parada por desarrollo comparable: los LoRA actuales alcanzaron 600 sin meseta.</li>
+<li><b>Expertos de estilo:</b> TF-IDF de caracteres/palabras/forma, rasgos explícitos y distorsión;
+considerar ModernBERT CNN/atención como rama complementaria, no incorporar la CNN Qwen por defecto.
+Mantener solo componentes con contribución positiva en validación externa.</li>
+<li><b>Fusión:</b> calibrar probabilidades y aprender una mezcla regularizada con predicciones OOF del
+entrenamiento interior. Evaluar el ensamblador en folds exteriores intactos. Comparar mezcla convexa global
+con una fusión por clases regularizada; los umbrales se eligen en el nivel interior, nunca en reserva/test.</li>
+<li><b>Especialistas opcionales:</b> una segunda etapa para pares difíciles elegidos en datos interiores;
+evaluar también errores hacia terceras clases. Añadir likelihood por autor o nuevos correctores solo si
+mejoran el ensemble, no por su rendimiento aislado. Boosting LLM no ha superado claramente al promedio.</li>
+<li><b>Inferencia:</b> promedio de folds/semillas seleccionados antes del test. No imponer distribución
+uniforme de autores ni grupos de 18 por prompt sin pruebas. El cómputo de entrenamiento puede ampliarse,
+pero la implementación final debe verificar los límites reales de la ejecución de Kaggle.</li>
+</ol>
+<p>Decisión recomendada ahora: evaluar primero multicapa + pooling + R-Drop con un protocolo OOF completo,
+antes de ampliar un ensemble grande. Su combinación entrenada es una hipótesis; la mezcla de predicciones 50/50
+ya aporta 216/540 frente a 209/540 del pooling solo, con intervalo de mejora que incluye cero.</p>
+<p>Referencia de R-Drop: <a href="https://arxiv.org/abs/2106.14448">Liang et al., R-Drop (2021)</a>.
+Esta arquitectura es una propuesta basada en nuestros resultados, no una reproducción de un paper único.</p></html>

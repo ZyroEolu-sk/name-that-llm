@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "notebooks_relocated": 8,
+  "relocated_code_outputs_metadata_unchanged": true,
+  "frozen_notebook_sha256_verified": 9,
+  "working_notebooks": 23,
+  "archived_notebooks": 54,
+  "documentation_links_checked": 452,
+  "broken_documentation_links": 0,
+  "registry_rows": 42,
+  "source_comparisons_preserved": 232,
+  "kaggle_score_percentage_units_checked": true,
+  "gitignore_verified_by_git": true,
+  "ignore_test_paths": [
+    "notebooks/kaggle/baseline.ipynb",
+    "notebooks/kaggle/new/kernel-metadata.json",
+    "notebooks/archivo/20261117/test.ipynb",
+    "notebooks/analisis/eda.ipynb",
+    "notebooks/baselines/bert_lora.ipynb",
+    "notebooks/convergencia/qwen_generativo_por_autor.ipynb",
+    "reports/indice.csv",
+    "data/augmentation/releases/v005_low/active_samples.csv"
+  ],
+  "ignored_paths": [
+    "notebooks/kaggle/baseline.ipynb",
+    "notebooks/kaggle/new/kernel-metadata.json",
+    "notebooks/archivo/20261117/test.ipynb"
+  ],
+  "instructions_history_byte_identical": true,
+  "new_training_or_remote_publication": false,
+  "historical_builder_limitation": "Los constructores históricos conservan sus fuentes. Antes de reutilizarlos, resolver las rutas antiguas con organization_manifest.json."
+}

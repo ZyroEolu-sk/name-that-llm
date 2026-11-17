@@ -1,0 +1,120 @@
+{
+  "updated_utc": "2026-11-07T17:08:52.604917+00:00",
+  "six_area_candidate_rows": 3375,
+  "broad_review_rows": 209137,
+  "blocked_model_review_rows": 41189,
+  "per_model": [
+    {
+      "model": "claude-fable-5",
+      "six_area_candidates": 188,
+      "broad_review_only": 12603
+    },
+    {
+      "model": "claude-opus-4-6",
+      "six_area_candidates": 189,
+      "broad_review_only": 9533
+    },
+    {
+      "model": "claude-opus-4-8",
+      "six_area_candidates": 188,
+      "broad_review_only": 10707
+    },
+    {
+      "model": "claude-opus-5",
+      "six_area_candidates": 186,
+      "broad_review_only": 8154
+    },
+    {
+      "model": "claude-sonnet-5",
+      "six_area_candidates": 188,
+      "broad_review_only": 11413
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "six_area_candidates": 188,
+      "broad_review_only": 9681
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "six_area_candidates": 188,
+      "broad_review_only": 17327
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "six_area_candidates": 187,
+      "broad_review_only": 3357
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "six_area_candidates": 185,
+      "broad_review_only": 22297
+    },
+    {
+      "model": "glm-5.3",
+      "six_area_candidates": 186,
+      "broad_review_only": 11403
+    },
+    {
+      "model": "glm-5.3-flash",
+      "six_area_candidates": 189,
+      "broad_review_only": 11934
+    },
+    {
+      "model": "gpt-5.5",
+      "six_area_candidates": 189,
+      "broad_review_only": 12288
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "six_area_candidates": 187,
+      "broad_review_only": 16528
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "six_area_candidates": 187,
+      "broad_review_only": 13329
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "six_area_candidates": 187,
+      "broad_review_only": 14047
+    },
+    {
+      "model": "gpt-6-astra",
+      "six_area_candidates": 187,
+      "broad_review_only": 10395
+    },
+    {
+      "model": "kimi-k3",
+      "six_area_candidates": 188,
+      "broad_review_only": 9612
+    },
+    {
+      "model": "qwen3.8-max",
+      "six_area_candidates": 188,
+      "broad_review_only": 4529
+    }
+  ],
+  "source_sha256": {
+    "data/external/research_20261107/prvsiyan__prvsiyans-extended-name-that-llm-dataset/passages_clean.csv": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+    "data/external/research_20261107/crtproduction__name-that-llm-open-pool/ntl_open_pool.parquet": "1e4200aed80f52d655d4900a301cb427ca1341e06be31a8b7d5fde9ea3ef425f"
+  },
+  "source_urls": [
+    "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+    "https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool"
+  ],
+  "filters": [
+    "40-250 words, one paragraph",
+    "official and own exact normalized overlaps removed",
+    "strict set uses new/new2, declared six areas, no declared official ancestry, compatible served slug",
+    "broad pool excludes explicit regeneration, near-official-prompt and routing-risk flags",
+    "cross-source exact deduplication; no imported train-derived match weights"
+  ],
+  "limits": [
+    "Not newly generated calls; not included in own accepted generation counts.",
+    "Strict means filtering policy, not independently verified authorship.",
+    "Broad pool area is unreviewed; it is not a six-area accepted training set.",
+    "No exact overlap does not rule out shared prompts, paraphrases or undisclosed ancestry.",
+    "No training or performance claim; freeze and re-audit against each experiment split before use."
+  ]
+}

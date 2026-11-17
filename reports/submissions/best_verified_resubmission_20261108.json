@@ -1,0 +1,12 @@
+{
+  "requested_utc": "2026-11-08T19:41:21.060032+00:00",
+  "competition": "name-that-llm",
+  "kernel": "kai0806dr/name-that-llm-reliable-private-ensemble",
+  "version": 2,
+  "file": "submission.parquet",
+  "previous_best_submission": 57711301,
+  "previous_best_public_score": 0.632,
+  "message": "User-requested resubmission of our best verified pipeline: Reliable v2, previous public balanced accuracy 0.632. Fixed Target60 ensemble, uncertainty-weighted ATLAS and domain SVC 50/50. Offline inference; configuration unchanged.",
+  "response": "{\"message\": \"\", \"ref\": 58139404}",
+  "authorization": "User asked to make a Kaggle competition submission with our best work and confirmed using the verified ensemble."
+}

@@ -1,0 +1,7 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0405,outputs/priority_word_perturbations_v1/sentence_permutation/control_seed44/complete.json,/,27.407407407407412,Ver campo y fuente: desarrollo o reserva según artefacto,44,2220,development_plateau,27.40740740740741,,
+D0406,outputs/priority_word_perturbations_v1/sentence_permutation/control_seed44/complete.json,best_development_ba,31.712962962962965,Desarrollo: selección de checkpoint; no reserva,44,2220,development_plateau,,,
+D0407,outputs/priority_word_perturbations_v1/word_omission/control_seed44/complete.json,/,24.814814814814813,Ver campo y fuente: desarrollo o reserva según artefacto,44,1080,development_plateau,24.814814814814813,,
+D0408,outputs/priority_word_perturbations_v1/word_omission/control_seed44/complete.json,best_development_ba,27.314814814814813,Desarrollo: selección de checkpoint; no reserva,44,1080,development_plateau,,,
+D0409,outputs/priority_word_perturbations_v1/word_permutation/control_seed44/complete.json,/,27.77777777777778,Ver campo y fuente: desarrollo o reserva según artefacto,44,1860,development_plateau,27.77777777777778,,
+D0410,outputs/priority_word_perturbations_v1/word_permutation/control_seed44/complete.json,best_development_ba,30.555555555555557,Desarrollo: selección de checkpoint; no reserva,44,1860,development_plateau,,,

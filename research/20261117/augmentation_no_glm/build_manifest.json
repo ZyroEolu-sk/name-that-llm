@@ -1,0 +1,17 @@
+{
+  "historical_definitions_changed_in_copy": [
+    "train_encoder"
+  ],
+  "historical_source_modified": false,
+  "files_sha256": {
+    "research/20261115/screening/qwen_combo.py": "f30f0a68f270ff36bf89e2d2a798fadbcd1203681b04fccd4c9df90ddb30aa09",
+    "research/20261117/augmentation_no_glm/core.py": "9b6c86ef16febef3ab19e37b95618251813012f92a0874e7c4add2e0dfac19fc",
+    "research/20261117/augmentation_no_glm/recipe.py": "c1cb3f408c61582c55202131601c766c7afaa6beff491f94d2fa7873a37d43ea",
+    "research/20261117/augmentation_no_glm/build.py": "ac75a234d28dab43632f0a0230531d3f9a250e997ac36f37ed377f636119a7ce",
+    "research/20261117/augmentation_no_glm/prepare.py": "514aeaf8f755164475f8881c09662cba31bece191fe52edfb3f1c5f13871c8a0",
+    "research/20261117/augmentation_no_glm/execute.py": "3a44468427f859fe1afdee4da5f5240f8aa8b51e5d764f4b79bd910071acd51b",
+    "research/20261117/augmentation_no_glm/check.py": "1ebd1af2890bd6d9430cf20233fd00e04c92f67947c73a66c204125eacaf4852",
+    "research/20261117/augmentation_no_glm/finalize.py": "bb5afbc449d1e8832881ba3ca73c4fc5369c1a90a38b6e19c27528a9033cc539",
+    "notebooks/convergencia/qwen_augmentation_sin_glm.ipynb": "62ae55533ac79c18185988c77f64a6f20be4269a854782b176cc3f298985644b"
+  }
+}

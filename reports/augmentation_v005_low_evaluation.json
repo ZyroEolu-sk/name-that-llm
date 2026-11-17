@@ -1,0 +1,221 @@
+{
+  "balanced_accuracy": {
+    "previous_baseline": 0.46111111111111114,
+    "previous_augmented": 0.44999999999999996,
+    "new_baseline": 0.462962962962963,
+    "new_augmented": 0.4759259259259259
+  },
+  "low_vs_official_only": {
+    "delta": 0.012962962962962898,
+    "fixed": 56,
+    "broken": 49,
+    "paired_prompt_bootstrap_95_interval": [
+      -0.020370370370370372,
+      0.0462962962962963
+    ]
+  },
+  "low_vs_previous_augmentation": {
+    "delta": 0.025925925925925963,
+    "fixed": 52,
+    "broken": 38,
+    "paired_prompt_bootstrap_95_interval": [
+      -0.0018518518518518506,
+      0.053703703703703705
+    ]
+  },
+  "control_drift": {
+    "delta": 0.0018518518518518823,
+    "fixed": 1,
+    "broken": 0,
+    "paired_prompt_bootstrap_95_interval": [
+      0.0,
+      0.005555555555555556
+    ]
+  },
+  "surrogate_extra_rows": 0,
+  "scope": "Single-seed Qwen3-14B 27-layer component on the same 540 official prompt-held-out samples.",
+  "causal_limit": "Reasoning, newly sampled responses and removal of GPT-5.5 substitute targets change together; not a pure estimate of reasoning alone.",
+  "uncertainty": "Bootstrap conditional on the trained models, not training randomness or hidden-test shift.",
+  "per_class": [
+    {
+      "model": "claude-fable-5",
+      "support": 30,
+      "previous_baseline_recall": 0.4,
+      "previous_augmented_recall": 0.26666666666666666,
+      "new_baseline_recall": 0.4,
+      "new_augmented_recall": 0.2,
+      "low_minus_previous_augmented": -0.06666666666666665,
+      "low_minus_new_baseline": -0.2
+    },
+    {
+      "model": "claude-opus-4-6",
+      "support": 30,
+      "previous_baseline_recall": 0.6333333333333333,
+      "previous_augmented_recall": 0.7,
+      "new_baseline_recall": 0.6333333333333333,
+      "new_augmented_recall": 0.7333333333333333,
+      "low_minus_previous_augmented": 0.033333333333333326,
+      "low_minus_new_baseline": 0.09999999999999998
+    },
+    {
+      "model": "claude-opus-4-8",
+      "support": 30,
+      "previous_baseline_recall": 0.5333333333333333,
+      "previous_augmented_recall": 0.5,
+      "new_baseline_recall": 0.5333333333333333,
+      "new_augmented_recall": 0.4,
+      "low_minus_previous_augmented": -0.09999999999999998,
+      "low_minus_new_baseline": -0.1333333333333333
+    },
+    {
+      "model": "claude-opus-5",
+      "support": 30,
+      "previous_baseline_recall": 0.7666666666666667,
+      "previous_augmented_recall": 0.7333333333333333,
+      "new_baseline_recall": 0.7666666666666667,
+      "new_augmented_recall": 0.8333333333333334,
+      "low_minus_previous_augmented": 0.10000000000000009,
+      "low_minus_new_baseline": 0.06666666666666665
+    },
+    {
+      "model": "claude-sonnet-5",
+      "support": 30,
+      "previous_baseline_recall": 0.36666666666666664,
+      "previous_augmented_recall": 0.3,
+      "new_baseline_recall": 0.36666666666666664,
+      "new_augmented_recall": 0.5,
+      "low_minus_previous_augmented": 0.2,
+      "low_minus_new_baseline": 0.13333333333333336
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "support": 30,
+      "previous_baseline_recall": 0.6,
+      "previous_augmented_recall": 0.7,
+      "new_baseline_recall": 0.6,
+      "new_augmented_recall": 0.8333333333333334,
+      "low_minus_previous_augmented": 0.13333333333333341,
+      "low_minus_new_baseline": 0.2333333333333334
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "support": 30,
+      "previous_baseline_recall": 0.4666666666666667,
+      "previous_augmented_recall": 0.5,
+      "new_baseline_recall": 0.4666666666666667,
+      "new_augmented_recall": 0.4666666666666667,
+      "low_minus_previous_augmented": -0.033333333333333326,
+      "low_minus_new_baseline": 0.0
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "support": 30,
+      "previous_baseline_recall": 0.26666666666666666,
+      "previous_augmented_recall": 0.2,
+      "new_baseline_recall": 0.26666666666666666,
+      "new_augmented_recall": 0.3,
+      "low_minus_previous_augmented": 0.09999999999999998,
+      "low_minus_new_baseline": 0.033333333333333326
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "support": 30,
+      "previous_baseline_recall": 0.4666666666666667,
+      "previous_augmented_recall": 0.6,
+      "new_baseline_recall": 0.4666666666666667,
+      "new_augmented_recall": 0.6,
+      "low_minus_previous_augmented": 0.0,
+      "low_minus_new_baseline": 0.1333333333333333
+    },
+    {
+      "model": "glm-5.3",
+      "support": 30,
+      "previous_baseline_recall": 0.4666666666666667,
+      "previous_augmented_recall": 0.26666666666666666,
+      "new_baseline_recall": 0.4666666666666667,
+      "new_augmented_recall": 0.36666666666666664,
+      "low_minus_previous_augmented": 0.09999999999999998,
+      "low_minus_new_baseline": -0.10000000000000003
+    },
+    {
+      "model": "glm-5.3-flash",
+      "support": 30,
+      "previous_baseline_recall": 0.1,
+      "previous_augmented_recall": 0.16666666666666666,
+      "new_baseline_recall": 0.1,
+      "new_augmented_recall": 0.3,
+      "low_minus_previous_augmented": 0.13333333333333333,
+      "low_minus_new_baseline": 0.19999999999999998
+    },
+    {
+      "model": "gpt-5.5",
+      "support": 30,
+      "previous_baseline_recall": 0.5666666666666667,
+      "previous_augmented_recall": 0.5,
+      "new_baseline_recall": 0.5666666666666667,
+      "new_augmented_recall": 0.4,
+      "low_minus_previous_augmented": -0.09999999999999998,
+      "low_minus_new_baseline": -0.16666666666666663
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "support": 30,
+      "previous_baseline_recall": 0.43333333333333335,
+      "previous_augmented_recall": 0.36666666666666664,
+      "new_baseline_recall": 0.43333333333333335,
+      "new_augmented_recall": 0.5,
+      "low_minus_previous_augmented": 0.13333333333333336,
+      "low_minus_new_baseline": 0.06666666666666665
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "support": 30,
+      "previous_baseline_recall": 0.26666666666666666,
+      "previous_augmented_recall": 0.23333333333333334,
+      "new_baseline_recall": 0.3,
+      "new_augmented_recall": 0.1,
+      "low_minus_previous_augmented": -0.13333333333333333,
+      "low_minus_new_baseline": -0.19999999999999998
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "support": 30,
+      "previous_baseline_recall": 0.3333333333333333,
+      "previous_augmented_recall": 0.36666666666666664,
+      "new_baseline_recall": 0.3333333333333333,
+      "new_augmented_recall": 0.36666666666666664,
+      "low_minus_previous_augmented": 0.0,
+      "low_minus_new_baseline": 0.033333333333333326
+    },
+    {
+      "model": "gpt-6-astra",
+      "support": 30,
+      "previous_baseline_recall": 0.7666666666666667,
+      "previous_augmented_recall": 0.8333333333333334,
+      "new_baseline_recall": 0.7666666666666667,
+      "new_augmented_recall": 0.7666666666666667,
+      "low_minus_previous_augmented": -0.06666666666666665,
+      "low_minus_new_baseline": 0.0
+    },
+    {
+      "model": "kimi-k3",
+      "support": 30,
+      "previous_baseline_recall": 0.5333333333333333,
+      "previous_augmented_recall": 0.4666666666666667,
+      "new_baseline_recall": 0.5333333333333333,
+      "new_augmented_recall": 0.5,
+      "low_minus_previous_augmented": 0.033333333333333326,
+      "low_minus_new_baseline": -0.033333333333333326
+    },
+    {
+      "model": "qwen3.8-max",
+      "support": 30,
+      "previous_baseline_recall": 0.3333333333333333,
+      "previous_augmented_recall": 0.4,
+      "new_baseline_recall": 0.3333333333333333,
+      "new_augmented_recall": 0.4,
+      "low_minus_previous_augmented": 0.0,
+      "low_minus_new_baseline": 0.06666666666666671
+    }
+  ]
+}

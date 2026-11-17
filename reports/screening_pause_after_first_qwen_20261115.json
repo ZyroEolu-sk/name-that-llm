@@ -1,0 +1,28 @@
+{
+  "status": "paused_after_first_qwen",
+  "utc": "2026-11-15T22:25:52.021467+00:00",
+  "watcher_pid": 39423,
+  "training_pid": 36094,
+  "first_training_complete": true,
+  "training_steps": 300,
+  "selected_step": 240,
+  "best_development_ba": 0.3888888888888889,
+  "stop_reason": "max_budget_not_converged",
+  "selected_sha256": "ffb9b8ed70b15b7dfaf813d0a7faf9ba858180acce0d1fe44749a41035bd59f8",
+  "resume_sha256": "1bd6a202e08bb95703e93fbb96a3056c26f96d39487697ed847af96febf12225",
+  "optimizer_rng_verified": true,
+  "zero_dev_holdout_training_exposure": true,
+  "source_and_notebook_unchanged": true,
+  "heldout_evaluated": false,
+  "second_training_checkpoint_exists": false,
+  "released_locks": [
+    "outputs/screening_qwen_combo_v1/gpu.lock",
+    "outputs/ideas_convergence_v1/training.lock"
+  ],
+  "pending": [
+    "many8_pool training",
+    "seal both selections then holdout comparison",
+    "local reference extraction/classification"
+  ],
+  "resume_requires_explicit_user_instruction": true
+}

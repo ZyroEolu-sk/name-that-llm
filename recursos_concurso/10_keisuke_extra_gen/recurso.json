@@ -1,0 +1,27 @@
+{
+  "estado": "aprobado_y_guardado",
+  "url": "https://www.kaggle.com/datasets/keisukefujiwara/nlm-extra-gen",
+  "copia_revision": "research/20261117/resource_review/keisuke_extra_gen",
+  "filas_verificadas": 3840,
+  "modelos": 12,
+  "filas_por_modelo": 320,
+  "prompts": 320,
+  "licencia_declarada": "CC0-1.0",
+  "duplicados_internos_texto_espacios_normalizados": 0,
+  "coincidencias_exactas_open_pool_guardado": 0,
+  "notas": [
+    "Incluye320 GPT5.5, modelo sin generación propia disponible. Identidad basada en etiquetas/proxy_model declarados, sin respuestas API originales para verificar.",
+    "No hay mejora de clasificación publicada en la ficha.",
+    "Comparación exacta tras normalizar espacios solo contra Open Pool guardado; no prueba independencia temática ni ausencia de similares o de coincidencias con otras fuentes.",
+    "Generado con Kaggle Benchmarks proxy. Licencia CC0 declarada no impone reparto de premios; términos del proxy/reglas aplicables pendientes antes de entrenamiento.",
+    "Datos descargados solo para revisión; no integrados en entrenamiento."
+  ],
+  "sha256_own_gen": "9230a934b62d830a2c876cb4b07dff79003d6166a1b364f48e5e701774c79eb4",
+  "carpeta": "recursos_concurso/10_keisuke_extra_gen",
+  "guardado_utc": "2026-11-17T19:49:21.305036+00:00",
+  "archivos_sha256": {
+    "dataset-metadata.json": "1392604bff11cac9c90e71b607789263630c973cec98dc60f7e1bd800fad13cb",
+    "own_gen.parquet": "9230a934b62d830a2c876cb4b07dff79003d6166a1b364f48e5e701774c79eb4",
+    "revision.json": "057f5eae4f02d458945e1bb1a5c6ddc9244d21a34fc76d29123e379dda9fb193"
+  }
+}

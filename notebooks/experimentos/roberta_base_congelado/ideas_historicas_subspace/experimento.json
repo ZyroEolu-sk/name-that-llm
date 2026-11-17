@@ -1,0 +1,21 @@
+{
+  "baseline": "roberta_base_congelado",
+  "baseline_label": "RoBERTa-base congelado + cabeza lineal",
+  "family": "Ideas históricas: subspace",
+  "status": "Resultados registrados",
+  "controls": [
+    "RoBERTa + lineal",
+    "Control propio de la fuente"
+  ],
+  "results": 2,
+  "comparisons": 1,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "outputs/notebook_backups/ideas_before_common_modernbert_20261109.zip"
+  ],
+  "implementation_note": "Implementación histórica dentro del ZIP: notebooks/prompt_subspace.ipynb. La versión archivada posterior con el mismo nombre usa ModernBERT y no corresponde a esta ejecución.",
+  "sources": [
+    "outputs/prompt_subspace/20261107T204109691238Z/comparison.json"
+  ]
+}

@@ -1,5 +1,17 @@
 # Name That LLM
 
+## Experimentos y organización del workspace — 17 de noviembre
+
+- [Todos los experimentos por baseline](notebooks/experimentos/README.md): resultados, controles, variantes y semillas, incluidos negativos.
+- [Catálogo de notebooks fuente](docs/notebooks/README.md).
+- [Registro resumido de campañas](reports/indice.csv).
+- [Recursos externos y revisión de licencias](recursos_concurso/README.md).
+
+Esta actualización comparte código, cuadernos e informes. Los datos y checkpoints locales de outputs/, las descargas de datasets, el archivo de notebooks y nuevas entregas Kaggle quedan fuera. Las fuentes remotas anteriores y las releases publicadas se conservan. Algunos informes enlazan artefactos locales excluidos; consultar las fichas y sus hashes para reproducirlos.
+
+Los notebooks exportados conservan sus celdas de código; las salidas de ejecución se limpian en la copia publicada para no arrastrar textos de entrenamiento. Los originales locales y sus hashes permanecen intactos.
+
+
 Proyecto inicial para https://www.kaggle.com/competitions/name-that-llm.
 Datos y páginas oficiales consultados el 15 de octubre de 2026.
 

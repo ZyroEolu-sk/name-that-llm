@@ -1,0 +1,48 @@
+\section{Problema y datos}
+Sea $\mathcal{D}=\{(x_i,y_i,g_i)\}_{i=1}^{N}$ un conjunto de respuestas,
+donde $x_i$ es el texto, $y_i\in\{1,\ldots,C\}$ identifica al modelo generador
+y $g_i$ es el identificador del prompt. El objetivo es aprender una función
+$f(x)\in\R^{C}$ cuyos logits permitan obtener
+$\widehat{y}=\arg\max_c f_c(x)$. El prompt se utiliza para organizar la
+evaluación y determinados objetivos de entrenamiento, pero no es una entrada
+disponible para el clasificador durante la inferencia.
+
+El conjunto etiquetado oficial contiene $N=2\,699$ textos de $C=18$ modelos,
+correspondientes a 150 prompts \citep{kaggle2026data}. Las áreas descritas por
+el concurso son filosofía, física, matemáticas, biología, informática y prosa
+creativa \citep{kaggle2026overview}. El CSV incluye identificadores de texto y
+prompt, la respuesta y la clase; no proporciona el enunciado original del
+prompt ni una anotación de área para cada fila. Por ello, los identificadores
+de prompt no se interpretan como etiquetas temáticas.
+
+Las campañas principales aquí descritas utilizan la partición de la
+Tabla~\ref{tab:split}. Se reservan 30 prompts para evaluación local y se
+dividen los 120 restantes en 96 de ajuste y 24 de desarrollo. Los conjuntos
+son disjuntos por prompt. Desarrollo y reserva contienen, respectivamente,
+24 y 30 ejemplos por clase. Ajuste contiene 96 por clase, salvo una clase
+con 95 ejemplos. Estos recuentos se han contrastado con los identificadores
+guardados en los protocolos.
+
+\begin{table}[ht]
+\centering
+\caption{Partición de los datos originales para las campañas principales.}
+\label{tab:split}
+\begin{tabular}{lrr}
+\toprule
+Conjunto & Prompts & Textos \\
+\midrule
+Ajuste & 96 & 1\,727 \\
+Desarrollo & 24 & 432 \\
+Reserva local & 30 & 540 \\
+\midrule
+Total & 150 & 2\,699 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La reserva local procede del conjunto etiquetado y es distinta del test
+oculto de Kaggle. Los experimentos históricos con otras particiones o
+presupuestos deben conservar su identificación al compararlos. Asimismo,
+las generaciones adicionales y las transformaciones de textos se registran
+como condiciones separadas; su incorporación al catálogo del proyecto no
+implica que se hayan utilizado en todas las evaluaciones.

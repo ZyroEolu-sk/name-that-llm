@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "experimental": true,
+  "pid": 3104,
+  "notebook": "notebooks/experimento_mezclas_originales.ipynb",
+  "output": "outputs/experiments/splice_originals_v001",
+  "dataset": "data/experiments/splice_originals_v001",
+  "training_runs": 2,
+  "seed": 42,
+  "conditions": [
+    "all_splices",
+    "repeated_originals"
+  ],
+  "implementation_sha256": "191f4d61b6de1e4288e16f91f09ad15e9186a68fd312a680ef9bd80fddb6c8be",
+  "authorization": "User explicitly requested all 163970 original-only splices, isolated experimental storage and training; accepted pre-generation size estimate and said genial, adelante.",
+  "remote_upload": false,
+  "progress": "outputs/experiments/splice_originals_v001/state.json",
+  "updated_utc": "2026-11-10T09:20:29.290843+00:00",
+  "active_cell": 12,
+  "active_code": "display_results()",
+  "last_completed_cell": 12
+}

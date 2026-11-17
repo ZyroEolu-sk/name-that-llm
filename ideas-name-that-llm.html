@@ -1,0 +1,371 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ideas para Name That LLM</title><style>
+:root{color-scheme:light;--ink:#203047;--accent:#12645d;--muted:#5d6b7b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#f3f5f5;color:var(--ink);font:17px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#173f42;color:white;padding:52px max(24px,calc((100vw - 1240px)/2));}
+header p{max-width:760px;margin-bottom:0;color:#d6e7e4}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px}
+.layout{max-width:1288px;margin:auto;padding:32px 24px;display:grid;grid-template-columns:265px minmax(0,1fr);gap:32px}
+nav{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;font-size:13px;padding-right:10px}
+nav strong{display:block;margin-bottom:12px}nav a{display:block;text-decoration:none;color:var(--muted);padding:5px 0;line-height:1.45}
+nav a:hover{color:var(--accent);text-decoration:underline}nav .level-2{padding-left:14px}
+main{background:white;border:1px solid #e0e7e5;border-radius:12px;padding:36px 44px;min-width:0}
+main h1{font-size:27px;border-top:1px solid #e2e8e6;padding-top:30px;margin:40px 0 18px}
+main h2{font-size:21px;margin-top:30px;line-height:1.4}main p{margin:0 0 18px}
+a{color:var(--accent);text-underline-offset:3px}li{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;margin:24px 0}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #dce5e2;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eaf2ef}tbody tr:nth-child(even){background:#f8faf9}
+footer{font-size:13px;color:var(--muted);border-top:1px solid #e0e7e5;padding-top:24px;margin-top:36px}
+@media(max-width:850px){.layout{display:block;padding:16px}nav{position:static;max-height:280px;margin-bottom:20px;padding:16px;background:#e8efec;border-radius:8px}main{padding:24px 20px}header{padding:32px 24px}table{font-size:12px}td,th{padding:7px}}
+@media print{body{background:white;font-size:11pt}header{background:white;color:#203047;padding:0 0 24px}header p{color:#5d6b7b}.layout{display:block;padding:0}nav{display:none}main{padding:0;border:0}main h1{break-after:avoid}h2{break-after:avoid}tr{break-inside:avoid}a{color:inherit}}
+</style></head><body><header><div class="eyebrow">Name That LLM · Investigación y experimentos</div><h1>Ideas para Name That LLM</h1><p>Continuaciones de texto, señales de autoría y alternativas para mejorar el clasificador. Primero comprobar la señal; después elegir la arquitectura.</p></header><div class="layout"><aside><nav aria-label="Índice"><strong>Índice de ideas</strong><a class="level-1" href="#seccion-1">Idea de partida</a><a class="level-1" href="#seccion-2">Otras vías para aprovechar las continuaciones</a><a class="level-2" href="#seccion-3">Decisiones donde hay libertad</a><a class="level-2" href="#seccion-4">Fragmentos distintivos frente a fragmentos genéricos</a><a class="level-2" href="#seccion-5">Modelos de continuación por autor</a><a class="level-2" href="#seccion-6">Referencia local común</a><a class="level-2" href="#seccion-7">Especialistas para confusiones concretas</a><a class="level-2" href="#seccion-8">Imitación del prefijo como señal</a><a class="level-2" href="#seccion-9">Contraejemplos para eliminar atajos</a><a class="level-1" href="#seccion-10">Prioridades de experimentación</a><a class="level-1" href="#seccion-11">Datos adicionales con contenido controlado</a><a class="level-1" href="#seccion-12">Siamesa con negativos difíciles</a><a class="level-1" href="#seccion-13">Compatibilidad con cada generador como variable adicional</a><a class="level-1" href="#seccion-14">Destilar la señal en un modelo barato</a><a class="level-1" href="#seccion-15">Separar el estilo del prefijo y del continuador</a><a class="level-1" href="#seccion-16">Piloto recomendado</a><a class="level-1" href="#seccion-17">Validación y procedencia</a><a class="level-1" href="#seccion-18">Características de sintaxis y léxico</a><a class="level-2" href="#seccion-19">Representación gramatical del texto</a><a class="level-2" href="#seccion-20">Prioridad para las nuevas variables</a><a class="level-2" href="#seccion-21">Evaluación de las características</a><a href="#seccion-22">Transferencia y puente de dominio</a><a class="level-1" href="#seccion-23">CNN sobre embeddings</a><a class="level-1" href="#seccion-24">Mezclar fragmentos del mismo modelo</a><a class="level-1" href="#seccion-25">Transformer con rama y memoria</a><a class="level-1" href="#seccion-26">Cómo evaluar y priorizar las ideas</a><a class="level-1" href="#seccion-27">Focal Categorical Cross Entropy</a><a class="level-1" href="#seccion-28">Gram Matrix y estilometría</a><a class="level-1" href="#seccion-29">Texto + etiquetas POS</a><a class="level-1" href="#seccion-30">Sintaxis jerárquica sumada</a><a class="level-1" href="#seccion-31">Seis pruebas para complementar Qwen</a><a class="level-1" href="#seccion-32">PCA, ángulos y cabezas FC</a><a class="level-1" href="#seccion-33">Ensemble público 0,684 y 0,687</a><a class="level-2" href="#ensemble-684-centrado">Descontar el tema</a><a class="level-2" href="#ensemble-684-mezcla">Mezclas de expertos</a><a class="level-2" href="#ensemble-684-balanceo">Balanceo Sinkhorn</a><a class="level-1" href="#seccion-34">Boosting y árboles</a><a class="level-1" href="#seccion-35">Boosting neuronal secuencial</a><a class="level-1" href="#seccion-36">Boosting con LLM completos</a></nav></aside><main><p>Ideas para mejorar la atribución de modelos en Name That LLM mediante continuaciones de texto, señales de probabilidad, análisis de errores y entrenamiento auxiliar. La primera prioridad es comprobar qué información nueva aportan las continuaciones con medidas sencillas y validación por prompts; la arquitectura se decide después. Son hipótesis experimentales, no mejoras demostradas.</p>
+<h1 id="seccion-1">Idea de partida</h1>
+<p>El trabajo que encaja con la descripción es <a href="https://arxiv.org/abs/2305.17359">DNA-GPT</a>: corta un texto, genera varias continuaciones y compara esas continuaciones con el fragmento original. Estudia principalmente detección humano/LLM y también explora atribución.</p>
+<p>Una continuación no revela un estilo puro: depende del inicio recibido y puede imitar el estilo de su autor. Conviene medir por separado la influencia del prefijo y la del modelo continuador.</p>
+<h1 id="seccion-2">Otras vías para aprovechar las continuaciones</h1>
+<h2 id="seccion-3">Decisiones donde hay libertad</h2>
+<p>Seleccionar cortes donde existan varias continuaciones razonables: introducir un ejemplo o seguir explicando, añadir una advertencia o afirmar directamente, cerrar el argumento o abrir otra perspectiva, utilizar una analogía o una explicación técnica. Medir la distribución de esas decisiones además de las palabras. La hipótesis es que elegir puntos de corte informativos puede aportar más que generar muchas continuaciones arbitrarias.</p>
+<h2 id="seccion-4">Fragmentos distintivos frente a fragmentos genéricos</h2>
+<p>Comparar el final original con varias alternativas del mismo inicio. Una frase que todos reproducen puede aportar poca evidencia de autoría; una elección poco habitual puede merecer más peso. Usar estas comparaciones durante el entrenamiento para enseñar al clasificador dónde buscar evidencia: formulaciones, transiciones y cierres frente a definiciones obligadas por el tema. Controlar que la rareza no sea simplemente una diferencia de conocimientos o contenido.</p>
+<h2 id="seccion-5">Modelos de continuación por autor</h2>
+<p>Entrenar un modelo de lenguaje compartido con un adaptador por clase. Cada adaptador aprende las preferencias de continuación de un autor; para atribuir un texto, puntuar cuánto le cuesta predecir su continuación real. Las generaciones adicionales sirven como datos de entrenamiento.</p>
+<p>En inferencia se puntúa el texto observado, sin generar respuestas ni llamar a APIs. Comparar puntuaciones relativas frente al modelo común. Los riesgos son la escasez de datos por clase, aprender temas y el coste de evaluar varios adaptadores.</p>
+<h2 id="seccion-6">Referencia local común</h2>
+<p>Usar uno o dos modelos locales como referencias fijas, sin necesidad de acceder a los 18 candidatos. Comparar sus continuaciones con el final real mediante estructura, puntuación, conectores, vocabulario y longitud de frases. La hipótesis es que los autores se apartan de una referencia de maneras sistemáticas.</p>
+<p>Probar primero una variante sin generación: medir cómo cambia la sorpresa del modelo de referencia a lo largo del texto. Puede ser más barata y estable que muestrear continuaciones. Verificar si complementa al clasificador actual.</p>
+<h2 id="seccion-7">Especialistas para confusiones concretas</h2>
+<p>Partir de la matriz de confusión y seleccionar pares de modelos difíciles de separar. Generar continuaciones compartidas en contextos donde diverjan y entrenar clasificadores especialistas, activados cuando el sistema principal duda entre esas clases.</p>
+<p>Concentrar el presupuesto en errores observados. Evaluar también los casos donde el autor real pertenece a una tercera clase, para que el especialista no perjudique la decisión global.</p>
+<h2 id="seccion-8">Imitación del prefijo como señal</h2>
+<p>Dar a todos los modelos inicios con frases cortas, sintaxis elaborada, tono dubitativo o explicación directa. Medir cuánto conservan esos rasgos, cuándo los abandonan y hacia qué patrones convergen.</p>
+<p>Este perfil de adaptación puede revelar rasgos estables o mejorar los datos sintéticos. Su transferencia al concurso debe comprobarse: el texto de test no incluye una intervención controlada.</p>
+<h2 id="seccion-9">Contraejemplos para eliminar atajos</h2>
+<p>Detectar asociaciones frágiles del clasificador, como un conector o un formato de cierre, y generar ejemplos de otras clases donde aparezcan. Variar esas características dentro de cada clase para que el modelo deje de depender de ellas.</p>
+<p>Equilibrar las instrucciones entre autores para no crear nuevos atajos. Usar la generación para corregir debilidades observadas, además de aumentar el volumen.</p>
+<h1 id="seccion-10">Prioridades de experimentación</h1>
+<table>
+<thead>
+<tr>
+<th>Experimento</th>
+<th>Pregunta</th>
+<th>Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finales originales y generados con rasgos sencillos</td>
+<td>¿Completar aporta información adicional?</td>
+<td>Primera</td>
+</tr>
+<tr>
+<td>Especialistas para modelos confundidos</td>
+<td>¿Resuelve errores reales?</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Referencia local común</td>
+<td>¿Aporta señal barata durante inferencia?</td>
+<td>Alta</td>
+</tr>
+<tr>
+<td>Ponderación de fragmentos distintivos</td>
+<td>¿Enseña dónde buscar evidencia?</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Modelos de continuación por autor</td>
+<td>¿La atribución generativa complementa al clasificador?</td>
+<td>Media con más coste</td>
+</tr>
+<tr>
+<td>Perfil de imitación del prefijo</td>
+<td>¿Qué conducta es estable y cuál es inducida?</td>
+<td>Exploratoria</td>
+</tr>
+</tbody>
+</table>
+<p>La arquitectura se elige después de comprobar qué señal existe. La siamesa sigue siendo una alternativa contrastiva, pero no tiene prioridad automática frente a clasificación sencilla, atribución generativa o tareas auxiliares.</p>
+<h1 id="seccion-11">Datos adicionales con contenido controlado</h1>
+<p>Dividir cada texto en un inicio P y una continuación original S. Entregar exactamente P a distintos modelos y recoger sus continuaciones. Así se comparan decisiones bajo un contexto común y cercano al concurso.</p>
+<p>Usar únicamente la continuación generada como ejemplo etiquetado. Si GPT continúa un inicio de Claude, el texto concatenado tiene dos autores y no debe etiquetarse entero como GPT.</p>
+<p>Comparar dos estrategias:</p>
+<ul>
+<li>
+<p>Añadir continuaciones al entrenamiento con menos peso que los ejemplos oficiales.</p>
+</li>
+<li>
+<p>Preentrenar con continuaciones y terminar el ajuste con textos oficiales completos.</p>
+</li>
+</ul>
+<p>La segunda estrategia puede facilitar la adaptación al formato real del concurso. La ampliación anterior del proyecto no dio una mejora clara; el objetivo es comprobar si controlar el contexto aporta más que aumentar el volumen.</p>
+<h1 id="seccion-12">Siamesa con negativos difíciles</h1>
+<p>Entrenar un encoder compartido que acerque textos del mismo modelo y separe textos de modelos distintos. Combinar una pérdida contrastiva con una cabeza de clasificación de las 18 clases.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de pareja</th>
+<th>Selección</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positiva</td>
+<td>Mismo modelo continuando inicios de prompts distintos</td>
+<td>Reconocer el modelo aunque cambie el contenido</td>
+</tr>
+<tr>
+<td>Negativa difícil</td>
+<td>Modelos diferentes continuando exactamente el mismo inicio</td>
+<td>Distinguir autores con contenido controlado</td>
+</tr>
+<tr>
+<td>Positiva entre formatos</td>
+<td>Texto oficial y continuación del mismo modelo, de otro prompt</td>
+<td>Transferir a textos originales completos</td>
+</tr>
+</tbody>
+</table>
+<p>No construir todos los positivos a partir del mismo inicio: la red podría aprender proximidad temática. La motivación de controlar el contenido aparece en <a href="https://aclanthology.org/2022.repl4nlp-1.26/">Same Author or Just Same Topic?</a>; aplicarla a estas continuaciones es una propuesta propia.</p>
+<p>El control inicial debe usar exclusivamente los textos oficiales, que ya contienen respuestas de distintos modelos a los mismos prompts. Después se añade generación manteniendo la arquitectura para aislar su contribución.</p>
+<p>En inferencia solo se necesita el encoder y el clasificador, sin consultar a los generadores.</p>
+<h1 id="seccion-13">Compatibilidad con cada generador como variable adicional</h1>
+<p>Para un texto desconocido, reservar su final original y generar varias continuaciones de su inicio con cada modelo disponible. Construir un vector con la similitud del final original respecto a las continuaciones de cada generador.</p>
+<p>Probar solapamiento de n-gramas, distancia estilométrica y similitud con un encoder de autoría. Guardar la media y dispersión entre continuaciones. Entrenar un clasificador para interpretar el vector, en lugar de asumir que el generador más parecido siempre es el autor.</p>
+<p>Combinar esta señal con ModernBERT y TF-IDF. Según las condiciones recogidas en el proyecto, la inferencia de Kaggle funciona sin Internet: esta alternativa requeriría generadores locales o destilación. Ese requisito debe confirmarse antes de implementar la inferencia.</p>
+<h1 id="seccion-14">Destilar la señal en un modelo barato</h1>
+<p>Usar las llamadas a generadores durante el desarrollo:</p>
+<ol>
+<li>
+<p>Generar continuaciones para los textos de entrenamiento.</p>
+</li>
+<li>
+<p>Calcular los vectores de compatibilidad.</p>
+</li>
+<li>
+<p>Entrenar un encoder para predecir simultáneamente la etiqueta real y el vector.</p>
+</li>
+</ol>
+<p>En el concurso el encoder recibe únicamente el texto. La comparación entre generadores es una tarea auxiliar de entrenamiento. Probar primero que el vector aporta señal y después comparar la destilación con el mismo encoder entrenado solo con etiquetas.</p>
+<h1 id="seccion-15">Separar el estilo del prefijo y del continuador</h1>
+<p>Cruzar inicios escritos por A, B y C con continuaciones generadas por A, B y C. Equilibrar el autor del prefijo para cada continuador.</p>
+<p>Examinar qué rasgos se conservan del inicio y cuáles introduce cada continuador de manera consistente. Por ejemplo, vocabulario heredado frente a estructuras de contraste o cierres explicativos propios. Los rasgos estables pueden alimentar el clasificador estilométrico.</p>
+<p>Comparar cortes tempranos y tardíos. Un prefijo largo aporta contexto, pero puede imponer más estilo y deja menos continuación disponible. El punto de corte debe tratarse como una variable experimental.</p>
+<h1 id="seccion-16">Piloto recomendado</h1>
+<ol>
+<li>
+<p>Analizar los errores del sistema actual y fijar un control con rasgos sencillos para medir si las continuaciones aportan señal adicional.</p>
+</li>
+<li>
+<p>Seleccionar 30 contextos de entrenamiento y cuatro modelos, incluyendo dos que se confundan mucho.</p>
+</li>
+<li>
+<p>Generar dos continuaciones por modelo en dos puntos de corte: 30 × 4 × 2 × 2 = 480 continuaciones.</p>
+</li>
+<li>
+<p>Comparar rasgos de continuación, ampliación supervisada y especialistas para clases confundidas; comprobar si complementan al sistema actual. Elegir después si merece la pena desarrollar un encoder contrastivo u otra arquitectura.</p>
+</li>
+</ol>
+<p>Prioridad: demostrar señal adicional → comprobar mejoras en errores reales → elegir la arquitectura y combinar con ModernBERT y TF-IDF. Mejorar la precisión no demuestra por sí solo haber aislado el estilo inherente: también pueden contribuir preferencias léxicas, conocimientos y probabilidades de continuación.</p>
+<h1 id="seccion-17">Validación y procedencia</h1>
+<p>Todos los derivados de un texto deben permanecer en el mismo fold que su prompt_id. La validación debe usar textos oficiales completos de prompts reservados; las continuaciones de esos prompts no pueden entrar en entrenamiento.</p>
+<p>Conservar el texto de origen, punto de corte, generador, versión o evidencia de identidad disponible, parámetros y continuación. Equilibrar la procedencia de los prefijos y no atribuir al continuador los tokens del inicio.</p>
+<p>Comparar balanced accuracy con las mismas particiones, resultados por clase y errores complementarios respecto al sistema actual. Los datos generados deben aportar una mejora sobre textos oficiales reservados, no solo sobre continuaciones sintéticas.</p>
+<h1 id="seccion-18">Características de sintaxis y léxico</h1>
+<p>Representar cada respuesta mediante una huella de estilo, con nuevas variables que describan qué palabras utiliza y cómo construye las frases. Extraerlas de los textos existentes para comprobar si complementan al clasificador.</p>
+<table><thead><tr><th>Grupo</th><th>Variables que se pueden extraer</th></tr></thead><tbody>
+<tr><td>Diversidad léxica</td><td>Diversidad de vocabulario en ventanas de longitud fija (MATTR), proporción de palabras que aparecen una sola vez y repetición de palabras o expresiones.</td></tr>
+<tr><td>Preferencias léxicas</td><td>Frecuencia de artículos, preposiciones, pronombres, auxiliares y verbos modales como might, could o must.</td></tr>
+<tr><td>Conectores y matices</td><td>Conectores de contraste, causa y conclusión; expresiones de incertidumbre, énfasis y ejemplos como however, perhaps, clearly y for instance.</td></tr>
+<tr><td>Categorías gramaticales</td><td>Proporción de sustantivos, verbos, adjetivos y adverbios; relación entre sustantivos y verbos; secuencias como ADJ → NOUN o AUX → VERB.</td></tr>
+<tr><td>Complejidad sintáctica</td><td>Número de subordinadas, profundidad del árbol sintáctico, distancia entre palabras relacionadas y coordinación frente a subordinación.</td></tr>
+<tr><td>Construcciones preferidas</td><td>Voz pasiva, negaciones, preguntas retóricas, incisos, enumeraciones y estructuras como not only… but also.</td></tr>
+<tr><td>Ritmo</td><td>Longitud media de las oraciones y su variabilidad; alternancia entre frases cortas y largas.</td></tr>
+<tr><td>Puntuación y formato</td><td>Frecuencia de punto y coma, dos puntos, guiones largos, paréntesis, comillas y contracciones.</td></tr>
+<tr><td>Inicio y cierre</td><td>Cómo empieza y termina la respuesta: definición, afirmación directa, contextualización, conclusión o recomendación.</td></tr></tbody></table>
+<h2 id="seccion-19">Representación gramatical del texto</h2><p>Crear una versión gramatical de cada texto sustituyendo las palabras por sus categorías. Por ejemplo, «The remarkable discovery changed everything.» se convierte en «DET ADJ NOUN VERB PRON PUNCT». Extraer secuencias de dos o tres etiquetas para capturar patrones de construcción que puedan complementar el vocabulario.</p><p>La combinación de rasgos léxicos, sintácticos y estructurales tiene antecedentes en atribución de textos a LLMs; su utilidad para este concurso debe comprobarse. <a href="https://arxiv.org/abs/2308.07305">Neural Authorship Attribution: Stylometric Analysis on Large Language Models</a>.</p>
+<h2 id="seccion-20">Prioridad para las nuevas variables</h2><p>Empezar por palabras funcionales, conectores, puntuación, diversidad léxica y secuencias gramaticales. El baseline ya captura bastante vocabulario mediante TF-IDF, por lo que interesa buscar información complementaria.</p>
+<h2 id="seccion-21">Evaluación de las características</h2><p>Normalizar los recuentos por longitud y comprobar cada grupo por separado, manteniendo la validación por prompt_id: una variable puede distinguir temas sin distinguir realmente modelos. Ajustar vocabularios, escaladores y selección de variables únicamente con el entrenamiento de cada partición. Comparar las características por sí solas y combinadas con TF-IDF o ModernBERT usando las mismas particiones.</p>
+<h1 id="seccion-22">Transferencia secuencial y puente de dominio</h1>
+<p>Probar una adaptación por etapas para acercar el clasificador al dominio del concurso. La hipótesis es que los datos sintéticos pueden enseñar diferencias entre generadores, pero su distribución de temas, instrucciones y estilo puede diferir de la de los textos oficiales.</p>
+<p>Entrenar primero Qwen con LoRA con respuestas sintéticas equilibradas por modelo. Continuar con un conjunto puente de respuestas nuevas sobre temáticas y formatos similares a los del concurso. Terminar con un ajuste de menor tasa de aprendizaje usando únicamente los textos oficiales de entrenamiento.</p>
+<p>Comparar tres recetas con el mismo modelo, presupuesto de entrenamiento y particiones: solo datos oficiales, mezcla de oficiales y sintéticos, y transferencia secuencial sintéticos → puente → oficiales. Medir balanced accuracy y resultados por clase sobre textos oficiales reservados, además de la variación entre semillas. La mejora es una hipótesis pendiente de comprobar.</p>
+<p>Construir el puente sin consultar los textos de validación o test. Si un prompt sintético procede de un prompt oficial, conservar su grupo de origen y excluirlo del entrenamiento cuando ese grupo esté reservado. Mantener el generador real y el objetivo provisional separados en las muestras que sustituyan a GPT-5.5.</p>
+<h1 id="seccion-23">CNN sobre embeddings para capturar estilo</h1>
+<p>Representar cada texto como una matriz en la que cada fila contiene el embedding de una palabra o token, conservando el orden. Tratar esa matriz como una imagen y entrenar una CNN cuyos filtros aprendan patrones locales que ayuden a atribuir el texto a uno de los 18 modelos. Es una hipótesis para comprobar frente al clasificador actual.</p>
+<p>Usar embeddings estáticos o estados contextuales de Qwen; si se trabaja por palabras, agrupar primero los subtokenes de cada palabra. Mantener puntuación y palabras funcionales, fijar una longitud máxima y enmascarar el relleno tanto en convoluciones como en pooling para que la longitud añadida no se convierta en una señal artificial.</p>
+<p>Comparar dos variantes: una CNN 2D sobre la matriz completa y una CNN 1D sobre la secuencia, con ventanas de 2, 3, 4 y 5 tokens que abarcan todas las dimensiones del embedding. La CNN 1D es un punto de partida razonable porque las dimensiones vecinas del embedding no tienen una organización espacial natural como los píxeles de una fotografía. La variante 2D sigue siendo una alternativa experimental.</p>
+<p>Aplicar pooling máximo y medio sobre posiciones válidas y una cabeza de clasificación. Empezar congelando el encoder; después comparar el ajuste con LoRA. Evaluar la CNN sola y combinada con las probabilidades del ensemble actual para comprobar si corrige errores distintos.</p>
+<p>Separar entrenamiento y validación por prompt_id, incluyendo todos los derivados de cada grupo. Medir balanced accuracy, resultados por clase y coste de inferencia. Comparar con pooling medio más cabeza lineal sobre exactamente los mismos embeddings: una mejora global no demuestra por sí sola que la CNN haya aislado estilometría en vez de contenido temático.</p>
+
+<h1 id="seccion-24">Aumento mediante fragmentos del mismo modelo</h1>
+<p><strong>Idea añadida el 9 de noviembre de 2026.</strong> Construir ejemplos adicionales concatenando fragmentos literales de respuestas del mismo modelo generador. La etiqueta se conserva solo si todos los fragmentos tienen la misma identidad de autor compatible; no convertir sustitutos o atribuciones experimentales en ejemplos auténticos de otra clase.</p>
+<p>La hipótesis es que cambiar la combinación de contenido manteniendo la procedencia del autor sirva como regularización y fomente reconocer patrones locales. La recombinación reutiliza información existente: no equivale a obtener una respuesta independiente nueva del generador.</p>
+<p>Primer piloto propuesto: combinar dos fragmentos, cortando por límites de oración y conservando la puntuación original, sin reescribirlos con otro LLM. Empezar por fuentes temáticamente compatibles cuando exista una anotación revisada. Registrar por separado área y subtema de cada origen; el CSV oficial no ofrece áreas anotadas. Las seis áreas oficiales siguen siendo filosofía, física, matemáticas, biología, informática y prosa creativa. Las mezclas entre áreas serían una variante identificada y no una nueva área oficial.</p>
+<p>Conservar una longitud y un formato próximos a los párrafos autocontenidos del concurso, cuyas longitudes descritas en el overview son de 40–250 palabras. Revisar transiciones sin referente, repeticiones, citas y paréntesis abiertos. Una mezcla incoherente puede enseñar artefactos de montaje en lugar de ayudar a atribuir respuestas reales.</p>
+<p><strong>Validación:</strong> separar primero los prompts oficiales. Construir cada mezcla exclusivamente con fuentes del entrenamiento de ese fold. Si cualquiera de sus fuentes, o un ancestro de ellas, deriva de un prompt reservado, excluir la mezcla. Un nuevo prompt_id artificial no basta para evitar fuga. Guardar todos los source_ids, todos los source_prompt_groups, offsets, orden, modelo real y estado de identidad, áreas y subtemas revisados, semilla y versión del procedimiento.</p>
+<p>Comparar originales solos, originales repetidos, recortes de una sola fuente y mezclas de dos fuentes, con idéntico presupuesto de actualizaciones y muestreo por clase. Mantener las mezclas en un lote separado y empezar con una proporción moderada. Evaluar exclusivamente sobre originales completos de prompts reservados. No se ha generado un lote de mezclas ni se han modificado los datos activos.</p>
+<p><strong>Valoración:</strong> merece un piloto barato por su coste reducido y control de etiqueta. Su utilidad esperada es regularización, no conocimiento nuevo. Es más prometedora para patrones locales que para aprender coherencia o discurso global; requiere demostrar una ventaja frente a duplicar o recortar textos.</p>
+<h1 id="seccion-25">Transformer con rama lingüística entrenable y memoria</h1>
+<p>Combinar el contexto de Qwen con un encoder de características explícitas y secuencias gramaticales. Añadir una memoria con varios slots por clase, consultada para cada texto, y una puerta aprendida que regule su aportación. Entrenar la rama y la memoria con clasificación y contraste: positivos del mismo generador en prompts distintos y negativos de generadores distintos en el mismo prompt.</p>
+<p>La primera implementación conserva congelado nuestro Qwen con LoRA y ajusta el encoder lingüístico, la cabeza y los slots. Usa 129 variables y secuencias POS, forma del token y palabras funcionales; no implementa árboles de dependencias. La memoria permanece fija en inferencia.</p>
+<p><strong>Resultado de la primera prueba:</strong> sobre 540 originales reservados por prompt y tres semillas de cabeza, BA media del control 46,91 %, rama lingüística 46,60 % y memoria 46,11 %. Las diferencias frente al control son −0,31 pp y −0,80 pp; los intervalos pareados incluyen cero. Esta configuración no demuestra mejora. La memoria necesita un rediseño justificado antes de repetir el mismo experimento; el resultado no descarta todas las arquitecturas de memoria.</p>
+<p>El desarrollo interior de la cabeza ya fue visto por el Qwen en su ajuste anterior; la reserva exterior no. Se conservan esta limitación y el historial de consulta de la reserva. Ver <a href="docs/research_20261108/style_adapter_memory/arquitectura.pdf">documento de arquitectura</a>, <a href="notebooks/research_20261108/transformer_style_memory.ipynb">notebook</a> y <a href="reports/style_adapter_memory_results_20261108.json">auditoría independiente de resultados</a>. Es una comparación de componente, distinta del ensemble del concurso.</p>
+<h1 id="seccion-26">Cómo decidir qué ideas continuar</h1>
+<p>Usar un proceso escalonado. Fijar pregunta, control, particiones, regla de selección, presupuesto, semillas y mejora mínima de interés antes de cada prueba nueva. Una elección razonable inicial para el proyecto sería +0,5 puntos de BA o mantener BA reduciendo claramente el coste; es una decisión experimental, no un umbral prescrito por el concurso.</p>
+<ol>
+<li><strong>Prueba de señal barata.</strong> Extraer la señal o crear un piloto pequeño. Comparar con un control fuerte usando las mismas filas de validación y las mismas actualizaciones. Un buen resultado en entrenamiento o en textos mezclados no basta.</li>
+<li><strong>Comparación controlada.</strong> Separar por prompt, ajustar vocabularios y escalas dentro de entrenamiento y excluir todos los derivados de prompts reservados. Elegir pesos y épocas en desarrollo interior. Para mezclas, construirlas después de separar y registrar todos sus orígenes.</li>
+<li><strong>Confirmación.</strong> Repetir con varias semillas y cinco folds agrupados cuando el coste lo permita. Informar BA OOF, media entre semillas y BA del promedio de probabilidades por separado; añadir diferencia, intervalo pareado por prompt, errores por clase y análisis por longitud. Las áreas solo se analizan si hay anotaciones revisadas.</li>
+<li><strong>Complementariedad.</strong> Comprobar errores corregidos e introducidos. Una mejora de un componente no demuestra mejora del ensemble: evaluar la combinación completa con predicciones OOF compatibles, sin usar pesos que ya vieron las filas reservadas.</li>
+<li><strong>Decisión.</strong> Avanzar con una ganancia suficientemente grande y consistente o una ventaja clara de coste. Si el intervalo admite beneficios y perjuicios relevantes, considerarlo inconcluso y fijar una única confirmación. Si hay deterioro o redundancia, archivar la receta y exigir una modificación justificada antes de reabrirla.</li>
+</ol>
+<table><thead><tr><th>Familia de ideas</th><th>Primer experimento</th><th>Control principal</th></tr></thead><tbody>
+<tr><td>Mezclar fragmentos</td><td>Piloto por fold, dos fuentes del mismo modelo; distintas proporciones fijadas en desarrollo.</td><td>Originales, repetición y recortes individuales con mismo presupuesto.</td></tr>
+<tr><td>Generar continuaciones</td><td>Finales de contextos compartidos y diversidad de subtemas en las seis áreas.</td><td>Mismo clasificador con solo originales; excluir todos los grupos fuente reservados.</td></tr>
+<tr><td><a href="#seccion-29">Texto + etiquetas POS</a></td><td>ModernBERT con embeddings POS alineados; POS solo como diagnóstico. Semilla 44, parada por desarrollo.</td><td>Control original verificado; mismas particiones, inicialización compartida y receta. Resultado pendiente.</td></tr>
+<tr><td><a href="#seccion-30">Embeddings sintácticos jerárquicos</a></td><td>Texto + POS + cuatro ancestros, con tipos y límites BIES; suma normalizada y escala aprendida. Seed44.</td><td>Cabeza profunda 768→384→192→96→18, dropout 0,25; controles con la misma cabeza. Listo para ejecución manual.</td></tr>
+<tr><td>Rasgos lingüísticos y memoria</td><td>Retirar o añadir una familia; memoria como ablación separada.</td><td>Mismo Qwen, cabeza, datos y selección, con la rama o memoria desactivada.</td></tr>
+<tr><td>CNN sobre embeddings</td><td>Comparar filtros locales y su coste con pooling simple.</td><td>Mismos embeddings y cabeza comparable, sin CNN.</td></tr>
+<tr><td>Siamesa y negativos difíciles</td><td>Variar solo la pérdida contrastiva o el muestreo condicionado por prompt.</td><td>Mismo encoder y CE, sin contraste; nunca mezclar varios cambios sin controles.</td></tr>
+<tr><td>Puente de dominio</td><td>Comparar mezcla y entrenamiento secuencial con copia congelada de datos.</td><td>Solo originales y mismo presupuesto; no reutilizar épocas adicionales como supuesto efecto de datos.</td></tr>
+<tr><td>Especialistas y compatibilidad</td><td>Pares y puertas seleccionados solo en desarrollo; medir errores en terceras clases.</td><td>Clasificador completo sin especialista o sin la señal adicional.</td></tr>
+<tr><td>Destilación</td><td>Primero demostrar utilidad de la señal del profesor; luego medir su transferencia.</td><td>Alumno idéntico sin tarea auxiliar; comparar BA, tiempo y memoria.</td></tr>
+</tbody></table>
+<p>Las reservas históricas del proyecto ya han influido en decisiones. Un intervalo positivo sobre ellas es evidencia limitada, no confirmación independiente ni originalidad científica. Conservar experimentos fallidos y versiones anteriores sin sobrescribir sus muestras, etiquetas, métricas o hashes. Las pruebas baratas sirven para priorizar; el leaderboard no debe sustituir una selección local controlada.</p>
+<p>Fuentes de alcance: <a href="https://www.kaggle.com/competitions/name-that-llm/overview/abstract">overview oficial</a> y <a href="https://www.kaggle.com/competitions/name-that-llm/data">descripción oficial de datos</a>, consultados el 9 de noviembre de 2026.</p>
+
+<h1 id="seccion-27">Focal Categorical Cross Entropy para ejemplos difíciles</h1>
+<p><strong>Idea añadida el 9 de noviembre de 2026; pendiente de experimentar.</strong> Sustituir la entropía cruzada categórica por una variante focal en el clasificador neuronal de 18 autores. La hipótesis es que reducir la contribución de los ejemplos ya bien clasificados permita dedicar más aprendizaje a confusiones persistentes entre modelos.</p>
+<p>Para una etiqueta exclusiva y, logits z y probabilidades p = softmax(z), usar <code>FL = −α_y (1 − p_y)^γ log(p_y)</code>. Aquí p_y es la probabilidad de la clase correcta, γ ≥ 0 controla cuánto se atenúan los ejemplos fáciles y α_y es un peso opcional de clase. Con γ = 0 recuperamos la entropía cruzada ponderada para etiquetas duras. Esta formulación categórica corresponde a una sola clase por texto; no usar una pérdida binaria independiente por autor.</p>
+<p><strong>Qué cambia:</strong> focal pondera cada ejemplo según la confianza actual del modelo. No equivale a dar un peso fijo mayor a las clases que fallan. Empezar con α_y = 1 para aislar este mecanismo; estudiar los pesos por clase en una comparación adicional. Un error difícil puede deberse a ambigüedad, etiqueta dudosa o incoherencia de una mezcla, por lo que focal también puede amplificar ruido.</p>
+<p><strong>Prueba propuesta:</strong> mismo ModernBERT, partición por prompt, datos, inicialización, muestreo y presupuesto. Comparar CE sin suavizado con focal γ ∈ {1, 2}, eligiendo γ solo en desarrollo. Mantener además el control actual de CE con label smoothing 0,05 para distinguir la influencia de retirar el suavizado. Si se combina focal con etiquetas suavizadas, definir explícitamente la fórmula y evaluarlo como otra ablación; no asumir que γ = 0 reproduce un control que usa otra definición de pérdida.</p>
+<p>Medir balanced accuracy, recall y precisión por clase, calibración, diferencia e incertidumbre por prompt, sobre originales reservados. Repetir semillas si hay una señal favorable. Probar primero sin augmentation y después con un lote congelado para no cambiar dos factores a la vez. Una mejora en un clasificador no demuestra mejora del ensemble del concurso. Focal requiere reentrenamiento neuronal: no se aplica directamente al SVC, que usa otra pérdida.</p>
+<p><strong>Referencia primaria:</strong> Lin, Goyal, Girshick, He y Dollár, <a href="https://arxiv.org/abs/1708.02002">Focal Loss for Dense Object Detection</a> (2017). El trabajo original aborda detección de objetos y desequilibrio entre ejemplos fáciles y difíciles; su utilidad para atribución de LLM es una hipótesis del proyecto.</p>
+
+<h1 id="seccion-28">GRAM MATRIX para representar la estilometría</h1>
+<p><strong>Idea propuesta por el usuario el 10 de noviembre de 2026; registrada, pendiente de implementar.</strong> Añadir al clasificador una representación de segundo orden: en vez de resumir los embeddings de tokens solo con su media, medir qué dimensiones se activan conjuntamente a lo largo del texto. La hipótesis es que estas relaciones contengan hábitos de escritura útiles para atribuir el modelo generador; no se presupone que constituyan estilo puro ni que mejoren el accuracy.</p>
+<p><strong>Representación propuesta.</strong> Sea H una matriz de L tokens por d dimensiones del transformer. Proyectar Z = HW a r dimensiones, con W aprendido únicamente con entrenamiento. Para una máscara m de tokens válidos y n = Σ m_t, calcular <code>G = Zᵀ diag(m) Z / max(n, 1)</code>, de tamaño r × r. Se excluye el padding y se fija la misma política de tokens especiales para control y variante. G resume productos entre dimensiones: es un segundo momento no centrado, no una matriz de correlaciones de Pearson.</p>
+<p>Una variante separada usaría <code>μ = Σ m_t z_t / max(n,1)</code> y <code>C = (Z − μ)ᵀ diag(m) (Z − μ) / max(n,1)</code>, una covarianza con normalización poblacional. Comparar G y C permite comprobar si el efecto procede de la media o de las relaciones entre rasgos. La división por n evita el crecimiento lineal automático con la longitud, pero no garantiza independencia de longitud o tema.</p>
+<p><strong>Integración.</strong> Empezar con r = 32 o 64, extraer el triángulo superior y pasarlo a una MLP pequeña; concatenarlo con la representación media del texto. Son 528 o 2.080 valores, respectivamente. Se calcula entre canales del embedding, no entre posiciones de tokens, para obtener tamaño fijo. No hace falta convertir la matriz en una imagen ni aplicar una CNN para la primera prueba.</p>
+<p><strong>Controles y evaluación.</strong> Mismo ModernBERT, particiones por prompt, datos, semillas y parada por desarrollo. Comparar: (1) promedio de tokens + cabeza; (2) promedio + diagonal de G; (3) promedio + G completo; (4) promedio + covarianza centrada. Añadir un control con cabeza de capacidad comparable para separar el beneficio de los segundos momentos del de añadir parámetros. Elegir dimensión y variante solo en desarrollo. Informar accuracy, balanced accuracy, diferencia e intervalo pareado por prompt sobre originales; conservar semillas separadas y comprobar si aporta al ensemble después de demostrar señal individual.</p>
+<p><strong>Límites.</strong> Gram no conserva el orden de las filas de Z y no representa por sí sola la sintaxis secuencial. Esto no implica invariancia a reordenar el texto: un transformer contextual produce embeddings diferentes al cambiar el orden original. También puede capturar contenido, longitud o artefactos de generación. Las interacciones crecen cuadráticamente con r y pueden sobreajustar en un conjunto pequeño; proyectar y regularizar antes de ampliar la arquitectura.</p>
+<p><strong>Antecedente:</strong> Gatys, Ecker y Bethge, <a href="https://arxiv.org/html/1508.06576v2">A Neural Algorithm of Artistic Style</a> (2015), utiliza relaciones entre activaciones para representar estilo visual. Su traslado a estilometría textual es una hipótesis que debemos evaluar, no una mejora demostrada por ese trabajo. Esta propuesta no añade entrenamientos a la cola vigente.</p>
+
+<h1 id="seccion-29">Texto original junto con etiquetas gramaticales POS</h1>
+<p><strong>Solicitado el 13 de noviembre de 2026; prueba detenida por el usuario antes de evaluar reserva; checkpoint conservado.</strong> Combinar el texto original con categorías gramaticales predichas por un etiquetador POS. La aclaración del usuario es texto + etiquetas; POS no significa posición. ModernBERT ya codifica posiciones con RoPE. La hipótesis es facilitar información gramatical, no eliminar el aprendizaje de sintaxis.</p>
+<p>El piloto usa el etiquetador NLTK local y añade a cada embedding de subpalabra el embedding de su etiqueta alineada. No inserta palabras artificiales ni recorta texto adicional. Compara texto + POS con el control textual de semilla 44; añade POS sin embeddings léxicos de las palabras como diagnóstico. Este último conserva segmentación, longitud, espacios y especiales. Mismos 1.727 originales de ajuste, 432 de desarrollo y 540 de reserva, separados por prompt; misma receta y parada por desarrollo.</p>
+<p>El control se reutiliza tras verificar pesos iniciales, protocolo, entorno, hashes y predicciones. La tabla POS añade parámetros: una mejora por sí sola no demuestra causalidad gramatical. Los errores del etiquetador y las fórmulas o código son limitaciones. No se repiten mejoras menores de +1 pp; no se lanzan más semillas automáticamente. La reserva histórica y una semilla solo permiten conclusiones exploratorias.</p>
+<p><a href="notebooks/convergencia/texto_y_etiquetas_pos.ipynb">Notebook autosuficiente</a> · <a href="reports/pos_labels_execution_20261113.json">Estado y resultados</a>. Accuracy, BA, diferencias e IC95 por prompts; resultados negativos preservados en la auditoría.</p>
+<p>Referencias: <a href="https://huggingface.co/answerdotai/ModernBERT-base">ModernBERT</a> y <a href="https://www.nltk.org/api/nltk.tag.perceptron.html">etiquetador NLTK</a>.</p>
+
+<h1 id="seccion-30">Sintaxis jerárquica sumada a texto + POS</h1>
+<p><strong>Actualización posterior: ejecución manual con cabeza profunda.</strong> El usuario pidió parar POS, aumentar la cabeza a 768→384→192→96→18 con dropout 0,25 y abrir el notebook para ejecutarlo personalmente. Los árboles de 2.699 textos ya se extrajeron en GPU. Se ejecuta primero sintaxis, luego controles POS y texto con la misma cabeza, y sintaxis desordenada. No se ha lanzado automáticamente el entrenamiento v2.</p>
+<p><a href="notebooks/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb">Notebook vigente: sintaxis y cabeza profunda</a> · <a href="reports/syntax_deep_execution_20261113.json">Estado y resultados v2</a>. Verbose completo cada minuto dentro del notebook. El diseño v1 de abajo queda como antecedente y sus ajustes no se lanzaron.</p>
+<p><strong>Autorizado el 13 de noviembre de 2026; pendiente de resultado.</strong> Extraer árboles de constituyentes con benepar_en3 en GPU. Para cada palabra, sumar embeddings distintos por cada uno de sus cuatro ancestros más cercanos, codificando tipo y límite B/I/E/S. Promediar sobre niveles válidos y multiplicar por una escala aprendida inicial 0,1; sumar a texto + POS antes de ModernBERT. Los subtokenes reciben el recorrido alineado y RoPE permanece activo.</p>
+<p>Contraste principal frente a texto + POS, y control de igual capacidad con recorridos permutados entre palabras dentro de cada frase. Se preservan las estadísticas por frase a nivel de palabra, pero se rompe su correspondencia local. Comparación adicional con texto solo. Mismos datos, semilla 44, inicialización compartida y parada por desarrollo. No repetir semillas automáticamente. El parser y el resumen de cuatro niveles pueden perder o introducir información; la reserva histórica solo permite conclusiones exploratorias.</p>
+<p><a href="notebooks/convergencia/sintaxis_jerarquica.ipynb">Notebook autosuficiente</a> · <a href="reports/syntax_labels_execution_20261113.json">Estado y resultados</a>. Se extrae y entrena en GPU después de la cola POS activa, sin interrumpirla.</p>
+
+
+<h1 id="seccion-31">Seis pruebas para complementar el ensemble de Qwen</h1>
+<p><strong>Campaña iniciada en GPU el 13 de noviembre de 2026; resultados pendientes.</strong> Siete ajustes con semilla 44: un control común ModernBERT + CNN + atención + POS/sintaxis y seis variantes que cambian una cosa por vez. Cabeza profunda y datos originales compartidos; selección y parada por desarrollo. R-Drop duplica pasadas, por lo que el presupuesto de pasos no iguala el cómputo.</p>
+<table><thead><tr><th>Idea</th><th>Cambio respecto al control</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Pooling con atención</td><td>Aprender qué tokens pesan más en el resumen.</td><td>Pendiente</td></tr>
+<tr><td>Mezcla de capas</td><td>Combinar las capas 16, 18, 20 y 22 con pesos aprendidos.</td><td>Pendiente</td></tr>
+<tr><td>Grupos sintácticos</td><td>Promediar tokens por constituyente y propagar información entre padres e hijos.</td><td>Pendiente</td></tr>
+<tr><td>R-Drop</td><td>Dos pasadas con dropout y penalización de desacuerdo simétrica.</td><td>Pendiente</td></tr>
+<tr><td>CNN dilatada</td><td>Ampliar el contexto de los filtros con dilataciones 1/2/2/3.</td><td>Pendiente</td></tr>
+<tr><td>Dropout de etiquetas</td><td>Retirar conjuntamente POS y sintaxis en el 20% de ejemplos durante entrenamiento.</td><td>Pendiente</td></tr>
+</tbody></table>
+<p>Medir accuracy y balanced accuracy individuales, diferencia frente al control e incremento al combinar con Qwen. Referencia: promedio 50/50 de dos Qwen14B históricos; mezcla fija 80% referencia + 20% candidato, también para el control. Los pesos se fijaron antes de ver resultados: no hay predicciones Qwen de desarrollo fuera de su entrenamiento. Esta referencia no equivale al ensemble final. Informar intervalos por prompt y conservar negativos. Una semilla y reserva histórica: evidencia exploratoria; sin repeticiones automáticas.</p>
+<p><a href="notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb">Notebook autosuficiente</a> · <a href="reports/six_ideas_execution_20261113.json">Lanzamiento y protocolo</a>. Tras cada ajuste se actualizan <code>outputs/ideas_qwen_complement_v1/summary.csv</code> y <code>results.json</code>.</p>
+<h1 id="seccion-32">PCA, ángulos y cabezas FC</h1>
+<p><strong>Resultados exploratorios:</strong> PCA compartido + FC última capa, 28,15% frente a 27,78%
+(+0,37 pp). Geometría PCA + FC cuatro capas, 27,96% frente a 26,67% (+1,30 pp).
+PCA compartido + vecinos cuatro capas, 28,33% frente a 27,78% (+0,56 pp).
+Los intervalos por prompt incluyen cero. Ninguna mezcla supera la referencia Qwen sola (50%).
+No se lanzaron semillas adicionales.</p>
+
+<p><strong>Campaña completada el 14 de noviembre de 2026: 24 familias y 62 configuraciones.</strong> Encoder ModernBERT textual congelado,
+24 familias y 62 configuraciones sobre originales. Última capa y últimas cuatro (19–22).
+La selección usa desarrollo; reserva histórica exploratoria, una semilla.</p>
+<p>PCA compartido de embeddings medios con FC o vecinos; PCA por texto con características espectrales,
+proyectores y covarianzas truncadas para FC; comparación de subespacios entre respuestas; similitudes
+por clase como entrada a FC. Derivadas: residuo descartado por PCA, fusión promedio+geometría y cambios
+de subespacio entre capas. Controles sin PCA, mismo encoder y mismas particiones.</p>
+<p>Los ángulos internos de una base PCA son ortogonales. Se comparan bases de textos/capas diferentes,
+usando cosenos principales e invariancia al signo. Referencias de entrenamiento excluyen todo el mismo
+prompt. PCA y escaladores globales solo se ajustan con entrenamiento. No se reentrena ModernBERT.
+La geometría por covarianza truncada conecta con la idea Gram sin equivaler al diseño completo de aquella.</p>
+<p><a href="notebooks/convergencia/pca_angulos_fc.ipynb">Notebook autosuficiente</a> ·
+<a href="reports/pca_geometry_execution_20261114.json">Lanzamiento y comprobaciones</a> ·
+<a href="outputs/pca_geometry_v1/state.json">Estado vivo</a>.
+Resultados e intervalos por prompt en <code>outputs/pca_geometry_v1/results.json</code>;
+todos los negativos se conservan. No se añaden semillas automáticamente.</p>
+
+<h1 id="seccion-33">Ensemble público 0,684: capas, tema, estilo y combinación</h1>
+<p><strong>Ideas documentadas el 14 de noviembre de 2026; no ejecutadas por esta anotación.</strong> Análisis del código incluido en <a href="https://www.kaggle.com/code/pengyipeng1/0-687-it-actually-works">0.687 | IT ACTUALLY WORKS, de Pengyi Peng1</a>. El <a href="https://www.kaggle.com/competitions/name-that-llm/discussion/759102">hilo del autor</a> atribuye la base 0,684 a la receta pública v11 de Areeb Ali, con créditos al <a href="https://www.kaggle.com/code/lbjyang/ntl-684-ozertuu-mirror">mirror de lbjyang y al trabajo de ozertuu</a>. La descarga directa del mirror devolvió 403 y la de otro enlace de Areeb 404: se inspeccionó la base embebida, sin comprobar igualdad byte a byte con esas fuentes. El autor identifica el 0,687 con la entrega 58260754, versión 1, script 368656391; no se verificó independientemente esa entrega ni se reprodujo el resultado.</p>
+<p>La puntuación corresponde al conjunto de componentes. No hay una ablación controlada en este notebook que permita atribuir a cada pieza una ganancia. Las cifras públicas tampoco son directamente comparables con nuestra reserva de 540 textos. El markdown conserva descripciones heredadas: prevalecen las ramas y parámetros realmente activados en el código.</p>
+<h2 id="ensemble-684-capas">Modelos y lectura de varias capas</h2>
+<table><thead><tr><th>Miembro principal</th><th>Peso relativo</th><th>Detalle</th></tr></thead><tbody>
+<tr><td>Qwen3-14B base, adaptadores V5</td><td>3</td><td>Cinco folds y un ajuste adicional; primeras 27 capas del backbone.</td></tr>
+<tr><td>Qwen3-8B base, adaptadores V5</td><td>2</td><td>Cinco folds y un ajuste adicional; primeras 24 capas.</td></tr>
+<tr><td>Llama-3.1-8B base, adaptadores V5</td><td>1</td><td>Cinco folds y un ajuste adicional; primeras 24 capas.</td></tr>
+<tr><td>Qwen3-14B, adaptadores OQ4 y N14B</td><td>2,5</td><td>Combina sus predicciones con pesos internos 0,72 y 0,28.</td></tr>
+<tr><td>Qwen2.5-14B ajustado</td><td>1</td><td>Adaptador y configuración de lectura guardados.</td></tr>
+<tr><td>DeBERTa-v3-large ajustado</td><td>1</td><td>Promedio de tokens y cabeza guardada.</td></tr>
+</tbody></table>
+<p>Estos pesos no son porcentajes del ensemble final. Los tres miembros V5 leen las capas 2, 4, 6, 8, 12, 16, 20 y 24: promedio de tokens con máscara, LayerNorm por capa, concatenación y cabeza lineal de 18 clases. La suma de logprobabilidades incluye además cabezas centradas y gaussianas y clasificadores precalculados. El SVC de cuatro vistas recibe peso 12, TF-IDF 0,25 y texto distorsionado 0,10; las escalas impiden interpretar los pesos como aportaciones causales.</p>
+<p>Las vistas de estilo incluyen caracteres, palabras, mayúsculas/puntuación y palabras funcionales. En unas vistas se sustituyen las palabras de contenido por marcadores. La comprobación de procedencia de los clasificadores precalculados exige un pool de 190.588 filas, versión 13; esto no demuestra que todos los adaptadores usaran exactamente esas filas. No es una receta basada solo en los 2.699 originales. La preparación excluye filas marcadas como regeneraciones de prompts oficiales y utiliza match_weight para un muestreo adicional.</p>
+<p><strong>Derivada para nuestro proyecto:</strong> barrido con encoder congelado por las capas 4, 8, 12, 16 y 22, con el mismo clasificador sencillo y selección por desarrollo. Después comparar concatenación y mezcla de predicciones. Nuestro PCA reciente solo exploró la última y las últimas cuatro capas; la prueba layer_mix existente usa 16/18/20/22. Medir errores corregidos e introducidos al combinar con Qwen, no solo el resultado individual.</p>
+<p>Motivación adicional: <a href="https://www.kaggle.com/competitions/name-that-llm/discussion/751871">Daniel Andres Miranda</a>, en la copia del hilo guardada el 7 de noviembre, reportó aproximadamente 0,42 frente a 0,34 para las capas 18 y 32 de Qwen congelado. Dos lecturas de capas con resultados similares discrepaban en el 29% de los textos y mezclarlas aportaba unos 2 puntos. Discrepar no equivale a corregir: pueden acertar uno, otro o ninguno. Ejemplo ilustrativo: dos clasificadores que aciertan 60 de 100 pueden combinarse para acertar 62 si sus probabilidades resuelven algunos errores distintos. No es una garantía ni evidencia directa sobre ModernBERT.</p>
+<h2 id="ensemble-684-centrado">Paso 3: descontar lo compartido por el tema</h2>
+<p>Hipótesis aproximada: vector del texto = componente del tema + componente del autor + otras variaciones. Para un grupo g, calcular su vector medio y obtener <code>z_centrado = z_texto − media(z del grupo g)</code>. El encoder no separa explícitamente estos componentes; el centrado solo intenta reducir lo común al grupo.</p>
+<table><thead><tr><th>Texto sobre superconductividad</th><th>Vector ilustrativo</th><th>Tras restar [10, 1]</th></tr></thead><tbody>
+<tr><td>GPT</td><td>[10, 3]</td><td>[0, 2]</td></tr><tr><td>Claude</td><td>[10, −1]</td><td>[0, −2]</td></tr><tr><td>Gemini</td><td>[10, 1]</td><td>[0, 0]</td></tr>
+</tbody></table>
+<p>En este ejemplo artificial el 10 compartido representa el tema y desaparece. En los embeddings reales tema y estilo están mezclados entre dimensiones: no se extrae un estilo puro. La cabeza plain lee el vector original y la cabeza centered está entrenada para leer el centrado. En las especificaciones principales se usa twin=0,35 como peso adicional relativo al miembro; no es una mezcla aritmética 65/35 de probabilidades.</p>
+<p>En entrenamiento se conocen los grupos por prompt_id. En test se estiman por similitud: el motor principal intenta usar embeddings de Qwen3-Embedding, agrupación aglomerativa con similitud mínima 0,70 y tamaño máximo 18; si falla, conserva grupos TF-IDF. El bloque complementario tiene sus propias agrupaciones. Las ramas centradas se activan para grupos de varios textos. Hay además cabezas gaussianas que modelan variación de autor y prompt; no equivalen al PCA por texto de nuestra campaña.</p>
+<p><strong>Riesgos:</strong> agrupar temas parecidos no garantiza recuperar el prompt; una media dominada por un autor contiene también su estilo. Con todos los autores por prompt, el centrado puede parecer mejor que con uno o dos textos. Comparar texto individual, grupos estimados y grupos verdaderos solo como diagnóstico. Evaluar grupos de 1, 2–3, 6 y 18 textos, autores repetidos y proporciones desiguales; no utilizar etiquetas reservadas para formar los grupos operativos. Una predicción centrada puede depender de sus compañeros de lote.</p>
+<h2 id="ensemble-684-mezcla">Paso 5: mezclas sucesivas de expertos</h2>
+<p>Cada experto devuelve 18 probabilidades, una por autor. Primero el bloque principal agrega logprobabilidades ponderadas y normaliza; llamamos A a su distribución. El ensemble complementario B incluye estilo, LightGBM, varios embeddings/adaptadores, atención y UltraBERT. El clasificador de 27B cuantizado se denomina GSQ en los assets; el cargador emplea las clases Qwen3.5 y nombres de assets qwen38. No inferir una identidad adicional solo del título.</p>
+<ol>
+<li><strong>Complementario:</strong> <code>E1 = 0,85 A + 0,15 B</code>. Si A asigna [60%, 30%, 10%] a GPT/Claude/Gemini y B [20%, 70%, 10%], E1 da [54%, 36%, 10%].</li>
+<li><strong>GSQ:</strong> <code>E2 = 0,97 E1 + 0,03 C</code>, si este experto termina y pasa las comprobaciones. Tiene límite de tiempo y umbral de acuerdo con la base; puede omitirse. No conocemos qué ramas terminaron en la entrega oculta solo por leer el código.</li>
+<li><strong>Qwen3-Embedding-8B:</strong> para cada ajuste k, <code>E3_k ∝ E2^0,60 × D_k^0,40</code>, normalizado por fila. Es una mezcla geométrica: se suman logprobabilidades, no probabilidades. Una clase considerada muy improbable por un experto puede recibir una penalización importante. Ejemplo binario: [80%, 20%] y [20%, 80%] dan aproximadamente [57%, 43%] con pesos 60/40.</li>
+<li><strong>Folds y balanceo:</strong> aplicar el paso 6 a cada mezcla E3_k, convertirla en probabilidades y promediar entre los folds completados. Se prevén cinco; el plazo puede reducirlos. El código verifica alineación de IDs/clases y valores finitos.</li>
+</ol>
+<p>Los porcentajes 15%, 3% y 40% pertenecen a etapas distintas: no sumarlos como un reparto único. El experto Qwen3-Embedding usa LoRA de rango 16 y cinco estados, lee las profundidades 3/6/9/12/18/24/30/36, extrae el token final, aplica LayerNorm y concatena. Divide textos largos en ventanas de 512 tokens y agrega por longitud. Tiene cabezas plain y centered, con escalas y peso de centrado guardados por fold; la fracción centrada no supera 0,5 y solo actúa en grupos elegibles.</p>
+<p><strong>Derivada:</strong> comparar promedio aritmético y geométrico con probabilidades OOF alineadas. Seleccionar pesos y temperaturas únicamente dentro del desarrollo, comprobando calibración y complementariedad. No ajustar pesos con nuestro desarrollo histórico de Qwen si fue utilizado para entrenarlo. El módulo de likelihood ATLAS está presente en el archivo, pero atlas_mode queda off en esta llamada; su mera presencia no demuestra que contribuyera al resultado.</p>
+<h2 id="ensemble-684-balanceo">Paso 6: balanceo suave de probabilidades con Sinkhorn</h2>
+<p>Sea P la matriz de probabilidades, una fila por texto y 18 columnas. Calcular la media de cada columna <code>m = media_filas(P)</code>, que es masa esperada, no el recuento de etiquetas argmax. El objetivo es <code>t = 0,65 m + 0,35 π_train</code>, donde π_train son las proporciones del entrenamiento con suavizado +1 por clase. No impone el mismo número de predicciones por autor.</p>
+<p>Ejemplo ilustrativo con dos autores y 100 textos: P acumula masa 70 para GPT y 30 para Claude; entrenamiento 50/50. El objetivo queda en 63/37: <code>0,65 × 70 + 0,35 × 50 = 63</code>. No se intenta llegar directamente a 50/50.</p>
+<p>Inicializar Q=P y repetir 100 veces: multiplicar cada columna j por <code>N × t_j / suma_i(Q_ij)</code>; después dividir cada fila por su suma. Las operaciones alternadas aproximan las masas objetivo manteniendo probabilidades normalizadas por texto. La decisión usa <code>S = 0,70 log(P) + 0,30 log(Q)</code>. Se suaviza dos veces: objetivo parcialmente próximo a entrenamiento y corrección de fuerza 0,30. En la ruta native se aplica softmax(S) y se promedian los folds.</p>
+<p>Intención: reducir un sesgo global que dé demasiada probabilidad a ciertos autores. Riesgo: el desequilibrio puede ser real, pues el test no garantiza las proporciones del train. No aumenta necesariamente balanced accuracy y cambia la predicción según el lote. Comparar con fuerza cero, proporciones desiguales, sublotes y grupos escasos; fijar parámetros en desarrollo interior. La consulta al leaderboard no sustituye esta validación.</p>
+<h2 id="ensemble-687-residuo">La adición de 0,684 a 0,687</h2>
+<p>El autor añade official_style: regresiones logísticas por familia (Claude, GPT, Gemini y GLM), ajustadas con los textos oficiales, C=0,03, class_weight=balanced y variables de puntuación, palabras funcionales y forma. Redistribuye probabilidades dentro de cada familia preservando su masa total. La fuerza es como máximo 0,10 y cae a cero cuando el margen entre las dos clases líderes de esa familia alcanza 0,65. Kimi y Qwen, familias de una clase, permanecen intactas; la etiqueta global puede cambiar aunque las masas familiares se conserven.</p>
+<p>La cabecera declara mejora local de componente 0,385185→0,391204, intervalo corregido que cruza cero y regresiones con prompts escasos; el registro final marca <code>local_development_gate=FAILED</code> y <code>full_pipeline_gain=UNMEASURED</code>. El 0,687 público declarado no demuestra un efecto causal estable de +0,003. La vista rápida de tres filas usa etiquetas de relleno y no mide calidad ni duración de inferencia oculta. Una repetición puede cambiar por plazos o ramas fallidas.</p>
+<p><strong>Prioridad propuesta:</strong> lectura de capas intermedias y experto Qwen3-Embedding; después comparación de mezclas y especialistas familiares. Centrado y balanceo requieren pruebas específicas de composición de lote. Conservar todos los negativos e intervalos por prompt. La regla vigente de +1 pp solo permite considerar repeticiones; no autoriza semillas extra ni nuevos entrenamientos por esta anotación.</p>
+<p>Fuente inspeccionada: <a href="research/20261114/public_ensemble_review/0-687-it-actually-works.ipynb">copia del notebook descargado</a> y <a href="research/20261114/public_ensemble_review/kernel-metadata.json">metadatos de dependencias</a>. Funciones principales: l24_predict, run_l24, blend, native_stage y decide_scores en infer.py; calibrate y NativeQ8._features en native_q8.py; Residual/refine en pngy_residual.py.</p>
+<h1 id="seccion-34">Boosting: AdaBoost, XGBoost, LightGBM y CatBoost</h1>
+<p><strong>Evidencia consultada el 14 de noviembre de 2026.</strong> En <a href="https://www.kaggle.com/competitions/name-that-llm/discussion/757303">Can a CatBoost-based approach be competitive in this competition?</a>, Maxim Stepanov declaró el 9 de noviembre que un stack ligero de CatBoost, LightGBM, XGBoost y TF-IDF obtuvo 0,336 público, frente a 0,673 de su ensemble de transformers (unas seis horas de inferencia). Es el resultado comunicado por el participante, no una reproducción nuestra. El hilo no separa el rendimiento de cada algoritmo y no proporciona una ablación que descarte boosting con otras variables. La respuesta visible no añade otro resultado.</p>
+<p>El código de la base 0,684 sí implementa LightGBM en comp_stack.py: <code>LGBMClassifier(n_estimators=400, learning_rate=0.03, num_leaves=15, min_child_samples=10, subsample=0.8, subsample_freq=1, colsample_bytree=0.5, reg_lambda=1.0, random_state=0, n_jobs=4)</code>. Entrena con rasgos explícitos: longitud y variación de palabras/frases, diversidad léxica, puntuación, mayúsculas, dígitos, Unicode, sufijos y frecuencias de palabras funcionales. Su peso es 0,063 en la suma interna de logprobabilidades del ensemble complementario, que después entra al 15%; no equivale a un porcentaje final ni a una ganancia aislada demostrada.</p>
+<p>No se encontró una prueba concreta de AdaBoost en las fuentes revisadas; eso no prueba que nadie lo haya intentado. AdaBoost y los métodos de gradient boosting son enfoques distintos de combinación secuencial de modelos. El ensemble principal descrito arriba combina modelos ya entrenados: no es AdaBoost por sumar probabilidades.</p>
+<p><strong>Propuesta pendiente:</strong> comparar LightGBM/CatBoost/XGBoost sobre rasgos estilométricos y, por separado, sobre características compactas de embeddings/PCA frente a regresión logística y FC con idénticas particiones por prompt. Como otra prueba, usar probabilidades OOF de modelos base como entradas de un combinador; requiere OOF del encoder completo, no solo de la cabeza si el encoder vio esas filas. Empezar con pocos grados de libertad y selección interior. Medir balanced accuracy, errores por clase, complemento a Qwen y coste; no atribuir resultados del stack 0,336 a cada árbol individual. No se ha lanzado ningún ajuste de boosting.</p>
+<h1 id="seccion-35">Boosting neuronal: cada modelo corrige el ensemble anterior</h1>
+<p><strong>Petición aclarada y piloto ejecutado el 14 de noviembre de 2026.</strong> La propuesta no consiste en añadir XGBoost al promedio. Consiste en entrenar modelos sucesivos para corregir los fallos del conjunto anterior. AdaBoost puede hacerlo reponderando ejemplos; el piloto usa adición de logits y optimiza la entropía cruzada de la combinación con las etapas anteriores congeladas: <code>F_n = F_anterior + 0,25 h_n(x)</code>. Cada nueva cabeza comienza con salida cero. No es una regresión fija a residuos ni una implementación de AdaBoost.</p>
+<p>Se comparte un encoder ModernBERT-base congelado, control textual seed44. Cabeza inicial FC de última capa; cuatro correctores 128→64→18 con entradas alternas de promedios concatenados de capas19–22 (3072 variables) y52 variables de estilo. Son cabezas neuronales, no cuatro LLM reajustados. Controles independientes con iguales entradas, arquitectura y semillas por etapa, promediados con la base. Ajuste1727, desarrollo432, reserva540 separados por prompt; selección y escaladores sin usar reserva. CPU dos hilos, sin interferir con Qwen activo.</p>
+<table><thead><tr><th>Variante seleccionada por desarrollo</th><th>Reserva: accuracy y BA</th><th>Aciertos</th></tr></thead><tbody><tr><td>Base FC</td><td>27,78%</td><td>150/540</td></tr><tr><td>Boosting, dos correctores</td><td>28,33%</td><td>153/540</td></tr><tr><td>Promedio convencional, dos cabezas nuevas</td><td>28,15%</td><td>152/540</td></tr></tbody></table>
+<p>Boosting frente a base:+0,56pp, IC95 por prompt[−0,19;+1,30]; corrige5 errores e introduce2. Frente al promedio:+0,19pp, IC95[−0,93;+1,30]. No hay mejora confirmada ni umbral de+1pp; no se lanzan repeticiones. Mezcla fija Qwen80%+boosting20%:46,67%, frente a48,15% con la base y50% de Qwen solo. Qwen es una referencia posterior, no un miembro entrenado del boosting ni el ensemble final.</p>
+<p>Limitaciones: desarrollo y reserva históricos, encoder supervisado que ya vio ajuste, capacidad residual pequeña y pérdida de ajuste muy baja; no se ha probado boosting de varios backbones/LoRA. No extrapolar este resultado negativo o inconcluso a todas las formas de boosting. El comparador tiene el mismo presupuesto máximo, pero early stopping y escala del objetivo difieren. No se envió a Kaggle: estas cifras son reserva local, no test oculto.</p>
+<p><a href="notebooks/convergencia/boosting_neuronal_secuencial.ipynb">Notebook autosuficiente</a> · <a href="reports/neural_boosting_execution_20261114.json">Informe</a> · <a href="outputs/neural_boosting_v1/results.json">Resultados completos</a> · <a href="outputs/neural_boosting_v1/final_audit.json">Auditoría</a>.</p>
+<h1 id="seccion-36">Boosting con modelos grandes ajustados mediante LoRA</h1>
+<p><strong>Orden actualizado por petición del usuario:</strong> primero el trabajo Qwen ya activo, después prioridad para la campaña MiT-B2 de Solar Filament Segmentation, y boosting cuando ambas dependencias hayan terminado. El controlador comprueba la finalización de Solar y que haya liberado sus locks; un fallo no permite saltarse la prioridad.</p>
+<p><strong>Autorizado y puesto en cola el 14 de noviembre de 2026; resultados pendientes.</strong> El usuario pidió reemplazar los correctores FC pequeños por modelos fuertes. Base: Qwen3-14B-Base con 27 de 40 bloques y LoRA limpio de la campaña activa. Después, Qwen3-8B-Base completo (36 bloques) y Qwen2.5-7B-Instruct completo (28 bloques), descargados con versiones y hashes fijados. Los modelos nuevos reciben el texto original y entrenan adaptadores LoRA en atención y MLP; los pesos preentrenados cuantizados permanecen congelados. La cabeza FC solo lee sus representaciones.</p>
+<p>Cada corrector aprende minimizando <code>CE(F_anterior + 0,25 h_nuevo(texto), autor)</code>, con el ensemble anterior congelado. Control: los mismos dos modelos entrenados independientemente y promediados con la base. Son cuatro ajustes nuevos, con inicialización y ejemplos equivalentes. Se elige por desarrollo el prefijo de cero, una o dos correcciones, antes de calcular reserva.</p>
+<p>1727 textos de ajuste, 432 de desarrollo y 540 de reserva, separados por prompt; no se añaden generaciones. LoRA rango16, alpha32, dropout0,05, longitud384, lote efectivo16, máximo480 pasos por ajuste, mínimo180, evaluación cada60 y paciencia4. Los topes sin meseta se identifican como tales. Checkpoints reanudables con optimizador y RNG; no se programan semillas extra.</p>
+<p>La cola espera a que termine la campaña Qwen/PCA existente y a adquirir el lock global de GPU. Pruebas CPU pasadas; prueba GPU con modelos reales pendiente y obligatoria antes de entrenar. No se ha enviado a Kaggle ni se dispone aún de un resultado. Reserva histórica y una inicialización: evidencia exploratoria. Los residuos de ajuste se calculan sobre ejemplos vistos por la base, no son predicciones OOF.</p>
+<p><a href="notebooks/convergencia/boosting_llm_lora.ipynb">Notebook autosuficiente</a> · <a href="outputs/llm_boosting_v1/state.json">Estado vivo</a> · <a href="outputs/llm_boosting_v1/plan.json">Plan fijado</a> · <a href="reports/llm_boosting_execution_20261114.json">Informe</a>.</p>
+<footer>Propuestas experimentales · Copia HTML actualizada el 14 de noviembre de 2026 · <a href="https://chatgpt.com/space/page_18058385e0288191acfb2b5d7b04df07">Abrir la página de ideas</a></footer></main></div></body></html>

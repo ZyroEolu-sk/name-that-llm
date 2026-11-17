@@ -271,3 +271,25 @@ data/augmentation/releases/v005_low/*
 !data/augmentation/releases/v005_low/prompts.csv
 !data/augmentation/releases/v005_low/provenance.jsonl
 !data/augmentation/releases/v005_low/requirements.txt
+
+# Local workspace artifacts and notebook organization (2026-11-17)
+/notebooks/artifacts/
+/notebooks/archivo/
+/notebooks/kaggle/
+/notebooks/experimentos/kaggle/
+/.venv-qwen-augmentation/
+/.venv-syntax-parser/
+/recursos_concurso/revision/
+/recursos_concurso/**/*.parquet
+/recursos_concurso/**/*.csv
+/recursos_concurso/**/*.jsonl
+/recursos_concurso/**/*.zip
+/reports/repository_publication_20261117/
+
+# Publisher package templates, not local agent configuration
+!/research/20261116/publish_augmentation/templates/AGENTS.md
+!/research/20261116/publish_augmentation/v008/templates/AGENTS.md
+!/research/20261116/publish_augmentation/v009/templates/AGENTS.md
+
+# Local publication preparation, including private drafts
+/research/20261117/repository_publication/

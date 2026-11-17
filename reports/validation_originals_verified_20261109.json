@@ -1,0 +1,61 @@
+{
+  "checked_utc": "2026-11-09T16:33:17.219995+00:00",
+  "status": "verified",
+  "reference": "train.csv inside the original local Kaggle download data/name-that-llm.zip",
+  "original_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "execution_train_sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707",
+  "run": "20261109_validation_v1",
+  "augmentation_in_current_training": false,
+  "all_evaluation_rows_original": true,
+  "synthetic_development_rows": 0,
+  "synthetic_validation_rows": 0,
+  "shared_prompt_groups": 0,
+  "shared_row_ids": 0,
+  "identical_texts_between_partitions": 0,
+  "partitions": {
+    "fit": {
+      "rows": 1727,
+      "prompts": 96
+    },
+    "dev": {
+      "rows": 432,
+      "prompts": 24
+    },
+    "holdout": {
+      "rows": 540,
+      "prompts": 30
+    }
+  },
+  "frozen_evaluation_files": {
+    "development_originals.csv": "eebf6aefa5890eec44abc95595a5dc1a28fe1ae3fd7f32066ec1c98d004299b5",
+    "validation_originals.csv": "2e56203209588de02ee35eac8aa4d0eb313f31e367849e6b8245478f3b6483c4"
+  },
+  "verified_completed_evaluations": [
+    {
+      "modelo": "cnn",
+      "semilla": 42
+    },
+    {
+      "modelo": "control",
+      "semilla": 42
+    },
+    {
+      "modelo": "conv_transformer",
+      "semilla": 42
+    },
+    {
+      "modelo": "memory",
+      "semilla": 42
+    },
+    {
+      "modelo": "style",
+      "semilla": 42
+    },
+    {
+      "modelo": "triplet",
+      "semilla": 42
+    }
+  ],
+  "future_augmentation_constraint": "Augmentation may enter fit only; exclude all source/ancestor prompt groups from both dev and holdout. Validation remains exact originals.",
+  "limitation": "Verifies origin and split isolation against the archived download; does not make this historically reused validation an untouched test."
+}

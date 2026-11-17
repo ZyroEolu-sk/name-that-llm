@@ -1,0 +1,20 @@
+{
+  "baseline": "qwen3_14b_ensemble_historico",
+  "baseline_label": "Pareja histórica Qwen v005 como control de ensemble",
+  "family": "PCA Qwen · mezcla Qwen 80/20",
+  "status": "Resultados registrados",
+  "controls": [
+    "Qwen histórico solo · pareja v005"
+  ],
+  "results": 41,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/convergencia/qwen_pca_angulos_fc.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/pca_qwen_lora_v1/results.json"
+  ]
+}

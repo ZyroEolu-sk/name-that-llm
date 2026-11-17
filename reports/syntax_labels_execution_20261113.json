@@ -1,0 +1,27 @@
+{
+  "status": "waiting_for_pos",
+  "pid": 10804,
+  "device": "GPU",
+  "updated_utc": "2026-11-13T09:16:50.301425+00:00",
+  "pos_state": {
+    "status": "training",
+    "condition": "pos_labels",
+    "arm": "text_pos",
+    "seed": 44,
+    "step": 1760,
+    "best_development_ba": 0.2546296296296296,
+    "plateau": {
+      "anchor": 0.2546296296296296,
+      "bad": 6,
+      "reductions": 2
+    },
+    "completed": 0,
+    "total": 2,
+    "pid": 9257,
+    "updated_utc": "2026-11-13T09:16:04.394475+00:00",
+    "maximum_steps": 12000
+  },
+  "seed": 44,
+  "new_fits": 2,
+  "results": []
+}
