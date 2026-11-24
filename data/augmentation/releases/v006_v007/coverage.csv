@@ -72,6 +72,7 @@ gemini-3.6-flash,pilot_v006_six_areas,mathematics,40
 gemini-3.6-flash,pilot_v006_six_areas,philosophy,40
 gemini-3.6-flash,pilot_v006_six_areas,physics,40
 gemini-3.7-flash,pilot_v006_poe,computing,1
+gemini-3.7-flash,pilot_v006_poe,creative,1
 gemini-3.7-flash,pilot_v006_six_areas,biology,32
 gemini-3.7-flash,pilot_v006_six_areas,computing,30
 gemini-3.7-flash,pilot_v006_six_areas,creative,31
@@ -90,12 +91,12 @@ glm-5.3,pilot_v006_six_areas,creative,1
 glm-5.3,pilot_v006_six_areas,mathematics,1
 glm-5.3,pilot_v006_six_areas,philosophy,2
 glm-5.3,pilot_v006_six_areas,physics,1
-glm-5.3-flash,pilot_v006_poe,biology,36
-glm-5.3-flash,pilot_v006_poe,computing,36
-glm-5.3-flash,pilot_v006_poe,creative,36
-glm-5.3-flash,pilot_v006_poe,mathematics,37
-glm-5.3-flash,pilot_v006_poe,philosophy,36
-glm-5.3-flash,pilot_v006_poe,physics,37
+glm-5.3-flash,pilot_v006_poe,biology,39
+glm-5.3-flash,pilot_v006_poe,computing,39
+glm-5.3-flash,pilot_v006_poe,creative,39
+glm-5.3-flash,pilot_v006_poe,mathematics,39
+glm-5.3-flash,pilot_v006_poe,philosophy,38
+glm-5.3-flash,pilot_v006_poe,physics,39
 glm-5.3-flash,pilot_v006_six_areas,biology,1
 glm-5.3-flash,pilot_v006_six_areas,computing,1
 glm-5.3-flash,pilot_v006_six_areas,creative,1

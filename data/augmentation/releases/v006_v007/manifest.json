@@ -1,5 +1,5 @@
 {
-  "accepted_rows": 5492,
+  "accepted_rows": 5508,
   "class_labels": [
     "claude-fable-5",
     "claude-opus-4-6",
@@ -20,21 +20,21 @@
     "kimi-k3",
     "qwen3.8-max"
   ],
-  "content_digest": "bad31f8f21e3d92b7010157532691c07da7f475c0ab794be29a6b5e14eac4265",
-  "exported_utc": "2026-11-17T14:36:54.994231+00:00",
+  "content_digest": "919bd62e73096969283c39a3748241898b397ef078b24d6ab62bd549306ffb24",
+  "exported_utc": "2026-11-24T09:07:22.548777+00:00",
   "files_sha256": {
     "AGENTS.md": "a31cde2ecbce9473d9e664f7b5c1df0af90e484a91f943b362c5f0b402a575d7",
     "README.md": "a6ca0dba2c86827974db28c33312c3e74a01ec7da9c413291ab767a936418b14",
-    "coverage.csv": "5b9a338ebb05343df695daf1676a77fbcf3e902e5217e761862af50d31e64e67",
+    "coverage.csv": "f3568a72575b1d4d183481bed7483abd09acb8686be3e655a749483fe3778356",
     "load_data.py": "94c80bc2f3a4e6b33897fb8c18d973003761499242bfba33f2fff95e44f17659",
     "prompts.csv": "c2fb3ccbbe2fe9f9c181516af8d38759a1c3e0c1aa0c90553d24b79c538cf7c7",
-    "provenance.jsonl": "c3312e8a687836f945cbcbec107caae1ff4f063d8c4bffcc3140640faf017c36",
-    "samples.csv": "edda353ff91059c437140c9a629653f898579b90f63d285e0e4698d50c9466b5"
+    "provenance.jsonl": "085404708e9d482d54c78e4e3970a51ed041201c624cadbda5ff0743291f4e51",
+    "samples.csv": "f26a6346bf1b36a19f43a8ffd54628dde06459d264f9235a1f46f9e09d9221ca"
   },
   "frozen_evaluation_snapshot": false,
   "identity_statuses": {
     "experimental_configured_model": 1920,
-    "experimental_platform_selected_bot": 219,
+    "experimental_platform_selected_bot": 235,
     "experimental_platform_selected_model": 189,
     "experimental_ui_selected_model": 764,
     "provider_metadata_verified": 2400
@@ -62,10 +62,10 @@
     "claude-sonnet-5": 480,
     "gemini-3.1-pro-preview": 208,
     "gemini-3.6-flash": 240,
-    "gemini-3.7-flash": 190,
+    "gemini-3.7-flash": 191,
     "gemini-3.8-flash": 234,
     "glm-5.3": 7,
-    "glm-5.3-flash": 223,
+    "glm-5.3-flash": 238,
     "gpt-5.5": 0,
     "gpt-5.6-luna": 480,
     "gpt-5.6-sol": 480,
@@ -75,13 +75,13 @@
     "qwen3.8-max": 70
   },
   "rows_by_source_batch": {
-    "pilot_v006_poe": 219,
+    "pilot_v006_poe": 235,
     "pilot_v006_six_areas": 3113,
     "pilot_v007_six_areas_low": 2160
   },
   "schema_version": 1,
   "source_files_sha256": {
-    "data/augmentation/pilot_v006_poe/samples.csv": "b288cc5f1f0fc64ccae4def82407738de3b3d43c669f0a9322d2eb3ae417b16f",
+    "data/augmentation/pilot_v006_poe/samples.csv": "9b7f4291654fc0ecc8cba6ca3ca84e99bcd39ca46ba564a7644bed7ecea0f78a",
     "data/augmentation/pilot_v006_six_areas/prompts.csv": "c091e593c5d0e9bbb0bba064645198aec13ad9c84afa5e6d32717aa80e7e1e60",
     "data/augmentation/pilot_v006_six_areas/samples.csv": "8926a030cb71a9cb3429c22ccc69e9d1f56c8a6668bbb7c588f34674df6cf1f2",
     "data/augmentation/pilot_v007_six_areas_low/prompts.csv": "71bcd20704b6384f8e3e1c19e9f50af00b9db62a8d164fac119cb0714f470357",
