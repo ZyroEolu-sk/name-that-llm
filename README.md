@@ -5,6 +5,7 @@ Estudiamos si se puede identificar cuál de 18 modelos de lenguaje escribió una
 | Para | Punto de entrada |
 |---|---|
 | Leer o editar el artículo | [PDF](paper/overleaf_es/main.pdf) · [Fuente LaTeX](paper/overleaf_es/main.tex) · [Guía del manuscrito y su evidencia](paper/README.md) |
+| Consultar las atribuciones | [Autores del artículo, datos, modelos y cuadernos reproducidos](CREDITOS.md) |
 | Orientarse entre los notebooks | [Guía de notebooks](notebooks/README.md) · [Experimentos por tema y familia](notebooks/README.md#campañas-de-investigación) |
 | Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Notebook de preparación](notebooks/datos/03_preparacion_entrenamiento.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
 | Seguir el método | [Modelo contextual Qwen3-14B del artículo](research/modelo_propio_v1/01_entrenamiento.ipynb) |

@@ -93,6 +93,23 @@
         "sha256": "e1b34c06c2837f5275665bf9f829035391e3ae411160777be9f0d76ba7010e74",
         "disponibilidad": "repositorio"
       }
+    ],
+    "creditos_y_procedencia": [
+      {
+        "ruta": "CREDITOS.md",
+        "sha256": "8fa90892e39bf46309e025284ad62bc0273ca5d9956e255368644c5843a1e383",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/modelo_propio_v1/fuentes.csv",
+        "sha256": "ff1faa262bdbe5517d72f44095f51310458f58cc2438352ddc42dfb4f721ae85",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "recursos_concurso/05_all_public_what_failed/revision.json",
+        "sha256": "cbfe44a86f9efe779db18bd1c0823ffbf73a0829593d181e19554bb4e0f16f81",
+        "disponibilidad": "repositorio"
+      }
     ]
   }
 }

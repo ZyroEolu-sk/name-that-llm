@@ -2,6 +2,8 @@
 
 Artículo de Shengkai Zhu y Kaihao Wang sobre la atribución individual y contextual con Qwen3-14B. El artículo documenta el protocolo por prompt, las ablaciones, los intervalos de desarrollo, las limitaciones y el resultado público de Kaggle. [Leer el PDF](overleaf_es/main.pdf) · [Editar la fuente LaTeX](overleaf_es/main.tex).
 
+El artículo y sus materiales identifican a los autores del concurso, de los datos externos y de los métodos reproducidos. [Créditos y fuentes originales](../CREDITOS.md).
+
 ## Edición
 
 El artículo se compila desde `overleaf_es/main.tex`, que incluye las referencias en el propio documento. Para abrir esta versión en Overleaf, importa el ZIP y selecciona `main.tex` como documento principal. El archivo BibTeX sirve de copia para un futuro cambio de plantilla. [Paquete de Overleaf](name_that_llm_overleaf_es.zip) · [Instrucciones de compilación](overleaf_es/LEEME.txt) · [Validación del PDF y de las citas](overleaf_es/validation.json).

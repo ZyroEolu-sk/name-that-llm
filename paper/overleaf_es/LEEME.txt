@@ -11,3 +11,6 @@ del envío. evidence_manifest.json identifica las fuentes de sus cifras por
 ruta desde la raíz del repositorio y por huella SHA-256. validation.json
 recoge las comprobaciones del PDF generado. Los ficheros de evidencia
 se consultan en el repositorio que acompaña al manuscrito.
+
+CREDITOS.md identifica los autores de los recursos, sus publicaciones originales
+y las licencias declaradas de los corpus externos. Se incluye en este ZIP.

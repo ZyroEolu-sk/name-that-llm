@@ -2,6 +2,8 @@
 
 Material aprobado para conservar y estudiar. La aprobación para guardarlo no equivale a incorporarlo al entrenamiento ni a verificar toda la cadena de licencias.
 
+El registro de créditos identifica a los autores de cada recurso y las aportaciones que reconocen los cuadernos reproducidos. [Créditos y fuentes originales](../CREDITOS.md).
+
 | Carpeta | Contenido |
 |---|---|
 | [01_read_the_fingerprints](01_read_the_fingerprints/) | Notebook público de referencia y análisis de señales de estilo. |

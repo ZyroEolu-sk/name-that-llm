@@ -1,7 +1,7 @@
 {
   "compilador": "Tectonic 0.17.0 (XeTeX)",
   "paginas": 8,
-  "citas_resueltas": 9,
+  "citas_resueltas": 13,
   "referencias_internas_resueltas": true,
   "tabla_principal_contrastada_con_csv": true,
   "revision_visual_paginas": [
@@ -15,9 +15,9 @@
     8
   ],
   "sha256": {
-    "main.tex": "89a477b06bd5deb4f81a132393840fd42ba27e3e58dea0125d59f862182b3ff5",
-    "main.pdf": "468077abb083bc7f4e7edddc5e6c84d8e35a4c2dc84953cde0dfce996e4c0d2d",
-    "references.bib": "6a3fe269a610ceda084bc8c5ef923c2c7dc078ab05346ae1d5e1de2bd287ae34",
-    "evidence_manifest.json": "522e481b57d224b7e098499df43318f302e89eb052567feb4220af09c63e1c41"
+    "main.tex": "f25c9886a61efd608420303c72129c490a72f166802909774152cab590b5970c",
+    "main.pdf": "4e2c1972bdc0f534968b3f80d6b83de5e03287ae2404b1649dbac8fb9dd678a5",
+    "references.bib": "0ff9ba447abd20fd74c2e79c0a704854a8c7d9d0f35862c9463da2759e3322f8",
+    "evidence_manifest.json": "803107b607126685b823b7f4789ae065a2e30c09ed19940e40e5043d850da884"
   }
 }

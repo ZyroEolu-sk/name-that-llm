@@ -286,7 +286,11 @@ Reserva histórica & 30 & 540 \\
 Para la preparación adicional de las cabezas de clasificación admitimos
 16\,701 textos externos con fuente documentada. Destinamos otros dos
 conjuntos de 3\,000 textos cada uno a calibrar y medir el agrupamiento.
-La trazabilidad de los prompts externos depende de los metadatos de origen.
+Las tres particiones reúnen materiales de 27 colecciones publicadas por
+25 cuentas de Kaggle. El \href{https://github.com/ZyroEolu-sk/name-that-llm/blob/main/CREDITOS.md}{registro de créditos}
+identifica para cada colección su responsable, su licencia declarada y el
+número de textos utilizados en cada partición. La trazabilidad de los
+prompts externos depende de los metadatos de origen.
 El paquete de 44\,447 pasajes documentado en el repositorio corresponde a
 otra campaña con Qwen3-32B. Todas las cifras del modelo contextual que
 presentamos aquí corresponden a Qwen3-14B.
@@ -309,7 +313,8 @@ comparten ejemplos y no constituyen réplicas independientes.
 \section{Modelo y controles}
 \subsection{Representación individual y estimación del contexto}
 Usamos los primeros 27 bloques de Qwen3-14B Base, con pesos congelados
-y cuantización NF4. Limitamos cada entrada a 384 tokens. Leemos las capas
+del Qwen Team~\cite{qwen3base} y cuantización NF4 de Dettmers y
+colaboradores~\cite{dettmers2023qlora}. Limitamos cada entrada a 384 tokens. Leemos las capas
 2, 4, 6, 8, 12, 16, 20 y 24. En cada una aplicamos la normalización del
 modelo, promediamos las posiciones válidas y normalizamos el vector
 resultante. La concatenación produce 40\,960 coordenadas por respuesta.
@@ -400,7 +405,8 @@ usan una semilla y una reserva ya utilizada en el proyecto.
 \subsection{Evaluación pública de Kaggle}
 El envío del modelo contextual obtuvo 0,484 en la clasificación pública.
 En el mismo concurso, nuestras reproducciones de los cuadernos públicos
-de \emph{pengyipeng1} y \emph{alexchilton} obtuvieron 0,687 y 0,702,
+de pengyipeng1~\cite{pengyipeng2026} y de Alex Chilton
+(versión 30)~\cite{chilton2026} obtuvieron 0,687 y 0,702,
 respectivamente. Son referencias de sistemas de otros autores con
 componentes y ajustes diferentes. El registro de entregas permite
 distinguir la autoría de cada sistema y su puntuación. El resultado
@@ -435,10 +441,21 @@ de cada tabla y el cuaderno de entrenamiento. Las particiones se
 documentan por ID y grupo. Los textos del concurso y los pesos de los
 modelos se gestionan por separado.
 
+\section*{Agradecimientos}
+Agradecemos a Yao Yan, Martyna Plomecka y Ashley Oldacre el concurso y
+su corpus, y a quienes publicaron los datos externos que hicieron posible
+la comparación. El cuaderno de pengyipeng1 reconoce como antecedentes
+los de Areeb Ali, ozertuu y lbjyang. La versión de Alex Chilton reproduce
+el sistema de lightningv08, que incorpora contribuciones de lumibee,
+ozertuu y otros participantes. Sus ideas sobre contexto y combinación de
+predicciones sirvieron de antecedente para nuestro modelo. El
+\href{https://github.com/ZyroEolu-sk/name-that-llm/blob/main/CREDITOS.md}{registro de créditos y procedencia} detalla los
+componentes, sus autores y las publicaciones originales.
+
 % Bibliografía integrada: basta copiar este archivo completo en main.tex.
 % No hace falta subir references.bib ni ejecutar BibTeX.
 % Overleaf resuelve las citas al recompilar el documento.
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{wang2024semeval}
 Y. Wang, J. Mansurov, P. Ivanov, J. Su, A. Shelmanov, A. Tsvigun,
@@ -450,8 +467,8 @@ Evaluation}, pp.~2057--2079, 2024.
 \newblock \url{https://doi.org/10.18653/v1/2024.semeval-1.279}.
 
 \bibitem{kaggle2026overview}
-Kaggle.
-\newblock \emph{Name That LLM: Competition Overview}, 2026.
+Yao Yan, Martyna Plomecka y Ashley Oldacre.
+\newblock \emph{Name That LLM}. Kaggle, 2026.
 \newblock \url{https://www.kaggle.com/competitions/name-that-llm/overview/abstract}.
 \newblock Consultado el 14 de noviembre de 2026.
 
@@ -505,6 +522,26 @@ C. Callison-Burch.
 Synthetic Parallel Examples.
 \newblock En \emph{Proceedings of NAACL-HLT}, vol.~1, pp.~8662--8685, 2025.
 \newblock \url{https://doi.org/10.18653/v1/2025.naacl-long.436}.
+
+\bibitem{qwen3base}
+Qwen Team.
+\newblock \emph{Qwen3-14B-Base}. Hugging Face, 2025.
+\newblock \url{https://huggingface.co/Qwen/Qwen3-14B-Base}.
+
+\bibitem{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman y Luke Zettlemoyer.
+\newblock \emph{QLoRA: Efficient Finetuning of Quantized LLMs}. NeurIPS, 2023.
+\newblock \url{https://arxiv.org/abs/2305.14314}.
+
+\bibitem{pengyipeng2026}
+pengyipeng1.
+\newblock \emph{0.687: IT ACTUALLY WORKS}. Kaggle, 2026.
+\newblock \url{https://www.kaggle.com/code/pengyipeng1/0-687-it-actually-works}.
+
+\bibitem{chilton2026}
+Alex Chilton.
+\newblock \emph{Name That LLM 0.702: All Public + What Failed}. Kaggle, versión 30, 2026.
+\newblock \url{https://www.kaggle.com/code/alexchilton/name-that-llm-0-702-all-public-what-failed}.
 
 \end{thebibliography}
 \end{document}
