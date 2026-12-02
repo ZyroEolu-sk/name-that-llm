@@ -1,0 +1,24 @@
+{
+  "id": 753974,
+  "title": "New external dataset: 9,719 OpenAI responses with exact prompts and provenance",
+  "author": "Enai",
+  "post_date": "2026-10-29 23:25:13.996000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/753974",
+  "links": [
+    "https://www.kaggle.com/datasets/enaimaan/ntl-openai-generated-responses"
+  ],
+  "content_sha256": "a3ba645038c0c90aa4328e18d2523adeda0d527a9edc734d7cb2e74af8bc7e66",
+  "content_html": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F2630633%2F18084b750746f074599f44ce8248de5a%2Fname-that-llm-dataset-poster-landscape.png?generation=1793316136170612&amp;alt=media\" alt=\"poster\"></p>\n<p>New external dataset for NTL:</p>\n<p><a href=\"https://www.kaggle.com/datasets/enaimaan/ntl-openai-generated-responses\" target=\"_blank\">Name That LLM – OpenAI Generated Responses</a></p>\n<p>It contains 9,719 responses across four models:</p>\n<ul>\n<li>GPT-5.6 Luna: 2,341</li>\n<li>GPT-5.6 Sol: 2,338</li>\n<li>GPT-5.6 Terra: 2,336</li>\n<li>GPT-6 Astra: 2,704</li>\n</ul>\n<p>The collection includes 4,311 responses filling missing model coverage on existing community prompts, plus 5,408 responses forming additional prompt panels. Prompt sources include community banks and selected Dolly instructions.</p>\n<p>The release includes raw responses, exact system/user messages where supplied, generation settings, prompt provenance, source attribution, and license notices. Responses are available in CSV and Parquet, with prompts in JSONL.</p>\n<p>More data is coming soon!</p>",
+  "comments": [
+    {
+      "author": "bosprimigenious",
+      "date": "2026-11-02 10:42:50.537000",
+      "content_html": "<p>Hi Enai, I read your OpenAI response dataset release and appreciated the exact prompts, provenance, and missing-model coverage work. I'm looking for complementary teammates for a three-person Name That LLM team using free compute only; my current public score is 0.349 with a CPU text/style baseline. Would you be interested in contributing data-pipeline and coverage-validation experiments? Are you still competing solo, and roughly how much time could you contribute? I'm checking fit before sending formal team invitations.</p>"
+    },
+    {
+      "author": "Wilmer E. Henao",
+      "date": "2026-10-31 01:34:24.253000",
+      "content_html": "<p>upvoted. People need to upvote datasets more.</p>"
+    }
+  ]
+}

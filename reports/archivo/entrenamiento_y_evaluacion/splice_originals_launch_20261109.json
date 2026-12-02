@@ -1,0 +1,36 @@
+{
+  "launched_utc": "2026-11-09T21:07:51.853016+00:00",
+  "pid": 307825,
+  "experimental": true,
+  "data": "data/experiments/splice_originals_v001",
+  "preparation_notebook": "notebooks/preparacion_mezclas_originales.ipynb",
+  "training_notebook": "notebooks/experimento_mezclas_originales.ipynb",
+  "conditions": [
+    "all_splices",
+    "repeated_originals"
+  ],
+  "synthetic_rows": 163970,
+  "all_fit_rows": 165697,
+  "optimizer_steps_per_condition": 5179,
+  "seed": 42,
+  "planned_training_runs": 2,
+  "gpu_policy": "Wait for existing compute jobs, do not interrupt them.",
+  "remote_upload": false,
+  "disk_estimate_communicated_before_generation": {
+    "raw_text_MiB": 120,
+    "csv_with_metadata_MiB": [
+      160,
+      190
+    ],
+    "compressed_parquet_MiB": [
+      20,
+      60
+    ],
+    "training_working_space_GiB": [
+      6,
+      8
+    ]
+  },
+  "actual_data_audit": "reports/splice_originals_data_audit_20261109.json",
+  "implementation_location": "All data preparation, model, training, resume, evaluation and plots are embedded in the notebooks; Python launcher only runs nbclient."
+}

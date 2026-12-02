@@ -1,0 +1,17 @@
+escenario,real,predicho,errores_control,errores_variante
+individual,gemini-3.7-flash,gemini-3.8-flash,0,4
+individual,gemini-3.8-flash,gemini-3.7-flash,13,14
+individual,glm-5.3,glm-5.3-flash,4,3
+individual,glm-5.3-flash,glm-5.3,0,1
+individual,claude-fable-5,glm-5.3,0,5
+individual,glm-5.3,claude-fable-5,0,0
+individual,claude-fable-5,glm-5.3-flash,6,1
+individual,glm-5.3-flash,claude-fable-5,2,0
+mezcla_90_10,gemini-3.7-flash,gemini-3.8-flash,5,5
+mezcla_90_10,gemini-3.8-flash,gemini-3.7-flash,6,6
+mezcla_90_10,glm-5.3,glm-5.3-flash,5,5
+mezcla_90_10,glm-5.3-flash,glm-5.3,5,5
+mezcla_90_10,claude-fable-5,glm-5.3,3,3
+mezcla_90_10,glm-5.3,claude-fable-5,3,3
+mezcla_90_10,claude-fable-5,glm-5.3-flash,4,4
+mezcla_90_10,glm-5.3-flash,claude-fable-5,5,5

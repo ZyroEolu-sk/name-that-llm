@@ -1,0 +1,6 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0441,outputs/screening_focal_gram_v1/focal_gram/capacity32_seed44/complete.json,/,25.740740740740737,Ver campo y fuente: desarrollo o reserva según artefacto,,1140,,25.74074074074074,,
+D0442,outputs/screening_focal_gram_v1/focal_gram/ce_seed44/complete.json,/,23.703703703703706,Ver campo y fuente: desarrollo o reserva según artefacto,,1080,,23.703703703703706,,
+D0443,outputs/screening_focal_gram_v1/focal_gram/ce_smooth_seed44/complete.json,/,25.925925925925924,Ver campo y fuente: desarrollo o reserva según artefacto,,540,,25.925925925925924,,
+D0444,outputs/screening_focal_gram_v1/focal_gram/focal2_seed44/complete.json,/,26.851851851851848,Ver campo y fuente: desarrollo o reserva según artefacto,,900,,26.851851851851855,,
+D0445,outputs/screening_focal_gram_v1/focal_gram/gram32_seed44/complete.json,/,26.111111111111107,Ver campo y fuente: desarrollo o reserva según artefacto,,1140,,26.111111111111114,,

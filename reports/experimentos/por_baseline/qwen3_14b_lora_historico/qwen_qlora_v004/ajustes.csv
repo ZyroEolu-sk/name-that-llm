@@ -1,0 +1,3 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0004,outputs/augmentation_v004/kaggle_v3_results/ntl_augmentation_project/outputs/augmentation_v004/qwen14b_paired/augmented/complete.json,/,44.99999999999999,Ver campo y fuente: desarrollo o reserva según artefacto,,,,,,
+D0005,outputs/augmentation_v004/kaggle_v3_results/ntl_augmentation_project/outputs/augmentation_v004/qwen14b_paired/baseline/complete.json,/,46.111111111111114,Ver campo y fuente: desarrollo o reserva según artefacto,,,,,,

@@ -1,0 +1,4 @@
+variante,encoder,perdida,contraste
+congelado,congelado,CE,0.0
+qlora_ce,QLoRA r8,CE,0.0
+qlora_contrastiva,QLoRA r8,CE + SupCon,0.1

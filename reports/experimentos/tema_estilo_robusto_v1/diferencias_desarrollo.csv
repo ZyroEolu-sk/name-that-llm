@@ -1,0 +1,46 @@
+escenario,variante,control,diferencia_pp,ic95_inferior,ic95_superior
+18 por prompt,1 · Capa anterior rígida,0 · Sin centrar,16.435185185185187,11.805555555555557,20.839120370370342
+18 por prompt,2 · Capa nueva rígida,1 · Capa anterior rígida,1.8518518518518523,0.2314814814814816,3.9351851851851865
+18 por prompt,2b · Capa nueva umbral calibrado,2 · Capa nueva rígida,-18.287037037037038,-22.916666666666668,-13.42592592592593
+18 por prompt,3 · Vecinos ponderados,2b · Capa nueva umbral calibrado,0.0,0.0,0.0
+18 por prompt,4 · Mezcla por fiabilidad,3 · Vecinos ponderados,0.0,0.0,0.0
+18 por prompt,TF-IDF NFC,TF-IDF original,0.0,0.0,0.0
+18 por prompt,TF-IDF menos restrictivo,TF-IDF NFC,0.0,0.0,0.0
+18 por prompt,TF-IDF bigramas,TF-IDF menos restrictivo,0.0,0.0,0.0
+18 por prompt,TF-IDF conserva negación,TF-IDF bigramas,0.0,0.0,0.0
+2 por prompt,1 · Capa anterior rígida,0 · Sin centrar,6.712962962962963,3.819444444444445,9.606481481481481
+2 por prompt,2 · Capa nueva rígida,1 · Capa anterior rígida,-0.5787037037037034,-2.546296296296296,0.8101851851851856
+2 por prompt,2b · Capa nueva umbral calibrado,2 · Capa nueva rígida,-6.1342592592592595,-9.493634259259261,-2.4305555555555576
+2 por prompt,3 · Vecinos ponderados,2b · Capa nueva umbral calibrado,0.0,0.0,0.0
+2 por prompt,4 · Mezcla por fiabilidad,3 · Vecinos ponderados,0.0,0.0,0.0
+2 por prompt,TF-IDF NFC,TF-IDF original,0.0,0.0,0.0
+2 por prompt,TF-IDF menos restrictivo,TF-IDF NFC,0.0,0.0,0.0
+2 por prompt,TF-IDF bigramas,TF-IDF menos restrictivo,0.0,0.0,0.0
+2 por prompt,TF-IDF conserva negación,TF-IDF bigramas,0.0,0.0,0.0
+3 por prompt,1 · Capa anterior rígida,0 · Sin centrar,10.069444444444445,6.828703703703705,13.541666666666666
+3 por prompt,2 · Capa nueva rígida,1 · Capa anterior rígida,-0.23148148148148132,-1.3888888888888877,0.8101851851851848
+3 por prompt,2b · Capa nueva umbral calibrado,2 · Capa nueva rígida,-9.837962962962964,-13.541666666666666,-6.250000000000001
+3 por prompt,3 · Vecinos ponderados,2b · Capa nueva umbral calibrado,0.0,0.0,0.0
+3 por prompt,4 · Mezcla por fiabilidad,3 · Vecinos ponderados,0.0,0.0,0.0
+3 por prompt,TF-IDF NFC,TF-IDF original,0.0,0.0,0.0
+3 por prompt,TF-IDF menos restrictivo,TF-IDF NFC,0.0,0.0,0.0
+3 por prompt,TF-IDF bigramas,TF-IDF menos restrictivo,0.0,0.0,0.0
+3 por prompt,TF-IDF conserva negación,TF-IDF bigramas,0.0,0.0,0.0
+autor repetido (estrés),1 · Capa anterior rígida,0 · Sin centrar,0.46296296296296297,-0.4629629629629632,1.6203703703703705
+autor repetido (estrés),2 · Capa nueva rígida,1 · Capa anterior rígida,-0.8101851851851848,-3.127893518518518,0.9288194444444301
+autor repetido (estrés),2b · Capa nueva umbral calibrado,2 · Capa nueva rígida,0.3472222222222219,-1.620370370370371,2.8935185185185177
+autor repetido (estrés),3 · Vecinos ponderados,2b · Capa nueva umbral calibrado,0.0,0.0,0.0
+autor repetido (estrés),4 · Mezcla por fiabilidad,3 · Vecinos ponderados,0.0,0.0,0.0
+autor repetido (estrés),TF-IDF NFC,TF-IDF original,0.0,0.0,0.0
+autor repetido (estrés),TF-IDF menos restrictivo,TF-IDF NFC,0.0,0.0,0.0
+autor repetido (estrés),TF-IDF bigramas,TF-IDF menos restrictivo,0.0,0.0,0.0
+autor repetido (estrés),TF-IDF conserva negación,TF-IDF bigramas,0.0,0.0,0.0
+sin compañero real,1 · Capa anterior rígida,0 · Sin centrar,0.6944444444444445,0.0,2.0833333333333335
+sin compañero real,2 · Capa nueva rígida,1 · Capa anterior rígida,-1.273148148148148,-3.4722222222222214,0.0
+sin compañero real,2b · Capa nueva umbral calibrado,2 · Capa nueva rígida,0.5787037037037035,-1.7361111111111114,3.24074074074074
+sin compañero real,3 · Vecinos ponderados,2b · Capa nueva umbral calibrado,0.0,0.0,0.0
+sin compañero real,4 · Mezcla por fiabilidad,3 · Vecinos ponderados,0.0,0.0,0.0
+sin compañero real,TF-IDF NFC,TF-IDF original,0.0,0.0,0.0
+sin compañero real,TF-IDF menos restrictivo,TF-IDF NFC,0.0,0.0,0.0
+sin compañero real,TF-IDF bigramas,TF-IDF menos restrictivo,0.0,0.0,0.0
+sin compañero real,TF-IDF conserva negación,TF-IDF bigramas,0.0,0.0,0.0

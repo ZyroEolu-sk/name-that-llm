@@ -1,0 +1,26 @@
+{
+  "dispositivo": "cpu",
+  "modelo": "answerdotai/ModernBERT-base",
+  "revision": "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+  "textos": 4,
+  "prompts": 2,
+  "autores": 2,
+  "ids": [
+    "772f15243b18",
+    "c9fd72f99889",
+    "ec8229c85bc9",
+    "ff1b183efee9"
+  ],
+  "tokens": 233,
+  "logits": [
+    4,
+    18
+  ],
+  "ce": 2.802445888519287,
+  "contraste": 1.1522243022918701,
+  "intercambio": 0.6908400058746338,
+  "perdida_total": 2.9867522716522217,
+  "norma_gradientes": 7.856929302215576,
+  "estado": "backward verificado",
+  "pasos_optimizador": 0
+}

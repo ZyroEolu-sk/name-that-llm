@@ -2,7 +2,7 @@ import collections,csv,hashlib,html,json,os,re
 from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[3];os.chdir(ROOT)
-if Path('reports/repository_cleanup_20261117/archivo_manifest.json').exists():
+if Path('reports/archivo/organizacion/repository_cleanup_20261117/archivo_manifest.json').exists():
  import runpy
  runpy.run_path(str(Path(__file__).with_name('refresh_catalog.py')),run_name='__main__')
  raise SystemExit
@@ -140,16 +140,14 @@ for r in rows:
 assert len(rows)==82,len(rows)
 summary={'generado_utc':datetime.now(timezone.utc).isoformat(),'notebooks_de_trabajo':len(rows),'por_grupo':dict(collections.Counter(x['grupo'] for x in rows)),'por_funcion':dict(collections.Counter(x['funcion'] for x in rows)),'por_recomendacion':dict(collections.Counter(x['recomendacion'] for x in rows)),'alcance':'Archivos ipynb de notebooks, sin artefactos ni respaldos. Incluye2copias AAPI y copias de despliegue; no equivale a82experimentos independientes.'}
 intro='# Catálogo de notebooks\n\nHay **82 notebooks de trabajo**. Incluyen dos copias de presentación AAPI y copias de despliegue en Kaggle; no son 82 experimentos independientes. La función describe lo que hace cada cuaderno, no si su ejecución sigue activa. Consultar los estados de campaña antes de ejecutar.\n\n[Catálogo con búsqueda](catalogo.html) · [Tabla CSV](catalogo.csv) · [Resumen](resumen.json)\n\n'
-md=intro;sections=[{'cell_type':'markdown','id':'catalogo-intro','metadata':{},'source':intro.replace('(catalogo.html)','(../docs/notebooks/catalogo.html)').replace('(catalogo.csv)','(../docs/notebooks/catalogo.csv)').replace('(resumen.json)','(../docs/notebooks/resumen.json)')}]
+md=intro
 for group in sorted(summary['por_grupo']):
- section='## '+group+'\n\n| Notebook | Función | Propósito |\n|---|---|---|\n';index_section=section
+ section='## '+group+'\n\n| Notebook | Función | Propósito |\n|---|---|---|\n'
  for r in rows:
   if r['grupo']==group:
    section+=f"| [{r['ruta'].removeprefix('notebooks/')}]({'../../'+r['ruta']}) | {r['funcion']} | {r['proposito']} {r['notas']} |\n"
-   index_section+=f"| [{Path(r['ruta']).name}]({r['ruta'].removeprefix('notebooks/')}) | {r['funcion']} | {r['proposito']} |\n"
- md+=section+'\n';sections.append({'cell_type':'markdown','id':'grupo-'+str(len(sections)),'metadata':{},'source':index_section})
+ md+=section+'\n'
 (DEST/'README.md').write_text(md)
-index=Path('notebooks/indice.ipynb');old=json.loads(index.read_text());assert all(c['cell_type']=='markdown' for c in old['cells']);old['cells']=sections;index.write_text(json.dumps(old,ensure_ascii=False,indent=1)+'\n')
 for r in rows:
  if r['ruta']==str(index):r['sha256']=hashlib.sha256(index.read_bytes()).hexdigest()
 with (DEST/'catalogo.csv').open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)

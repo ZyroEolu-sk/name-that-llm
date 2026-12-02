@@ -1,12 +1,30 @@
 # Archivo de notebooks — 17 de noviembre
 
-54 notebooks íntegros en notebooks/archivo/20261117/. La carpeta notebooks/archivo/ está excluida de Git; sigue en el disco local. Archivar separa fuentes históricas de entradas de uso actual: no significa que una idea no funcione. Predicciones, checkpoints e informes permanecen en outputs/ y reports/.
+La revisión del 17 de noviembre archivó 54 notebooks en `notebooks/archivo/20261117/`. Otra carpeta conserva cuatro cuadernos preparatorios del contraste local. Las copias visibles usan las rutas actuales de datos. La carpeta notebooks/archivo/ está excluida de Git; sigue en el disco local. Archivar separa fuentes históricas de entradas de uso actual: no significa que una idea no funcione. Predicciones, checkpoints e informes permanecen en outputs/ y reports/.
 
-[Manifiesto y hashes](../../reports/repository_cleanup_20261117/archivo_manifest.json) · [Verificación](../../reports/repository_cleanup_20261117/archivo_verificacion.json) · [Catálogo anterior de 82](../../reports/repository_cleanup_20261117/catalogo_antes_archivo.csv) · [Respaldo de cinco copias y documentación anterior](../../notebooks/archivo/20261117/copias_y_documentacion_antes.zip)
+[Manifiesto y hashes](../../reports/archivo/organizacion/repository_cleanup_20261117/archivo_manifest.json) · [Verificación](../../reports/archivo/organizacion/repository_cleanup_20261117/archivo_verificacion.json) · Catálogo anterior de 82 (catálogo de la copia local) · [Respaldo de cinco copias y documentación anterior](../../notebooks/archivo/20261117/copias_y_documentacion_antes.zip)
+
+Los enlaces a cuadernos y respaldos de esta guía se abren en la copia local del proyecto. En una copia distribuida por Git, el [manifiesto del archivo](../../reports/archivo/organizacion/repository_cleanup_20261117/archivo_manifest.json) identifica cada versión por su ruta y su huella SHA-256. El [registro de campañas](../../reports/indice.md) permite consultar los informes.
 
 ## Recuperación
 
-Para usar un lanzador histórico que compruebe la ruta y el hash, copiar el notebook desde Archivo a Ruta original, creando las carpetas necesarias sin sobrescribir archivos existentes. Restaurar también los metadatos Kaggle indicados en el manifiesto cuando se necesiten. Las fuentes congeladas no se han reescrito. Restaurar no autoriza reanudar campañas pausadas. Los notebooks archivados se pueden consultar, pero su ruta nueva no garantiza ejecución directa.
+Para usar un lanzador histórico que compruebe la ruta y el hash, usar los bytes originales del [respaldo anterior a la migración de rutas](../../notebooks/archivo/originales_antes_migracion_rutas.zip) cuando el cuaderno figure en ese ZIP. Para el resto se usa directamente el cuaderno archivado. Copiar la versión original a la ruta indicada en el manifiesto, creando las carpetas necesarias sin sobrescribir archivos existentes. Restaurar también los metadatos Kaggle indicados en el manifiesto cuando se necesiten. El lanzador histórico presenta los cuadernos del respaldo en sus ubicaciones de trabajo y conserva sus huellas verificables. Para leer o editar la versión actual se abre directamente el archivo visible. Restaurar no autoriza reanudar campañas pausadas. Los notebooks archivados se pueden consultar, pero su ruta nueva no garantiza ejecución directa.
+
+Los cuadernos congelados y las herramientas históricas de `research/` y `tools/` pueden leer `data/train.csv`, `data/test.csv`, `data/name-that-llm.zip` o `data/catalog.csv`. Para abrirlos con el lanzador de la copia local en Linux o WSL, iniciamos Jupyter desde la raíz con `tools/con_datos_historicos.sh jupyter lab`. Para una herramienta de línea de comandos, anteponemos el mismo lanzador a su comando habitual.
+
+El lanzador también presenta los tres nombres antiguos de las listas de IDs, los dos archivos del maestro histórico, las alternativas v006 y los ocho archivos de `frozen_snapshots/` en sus rutas anteriores.
+
+Los once cuadernos de la antigua carpeta de convergencia se consultan en [sus campañas](../../reports/experimentos/por_baseline/README.md#cuadernos-de-campaña). Para trabajar con sus copias actuales y resolver sus referencias antiguas, abrimos Jupyter desde la raíz con `tools/con_datos_historicos.sh --cuadernos-actuales jupyter lab`. En el modo histórico predeterminado, el lanzador presenta las versiones congeladas del ZIP en ambas rutas.
+
+Los nombres anteriores de las fuentes externas y de la generación también están disponibles en esta vista. `data/generated/` muestra los cuatro lotes de su inventario histórico, y `data/experiments/` muestra los tres experimentos originales.
+
+El lanzador usa Bubblewrap (`bwrap`) para presentar las rutas históricas solo al proceso y a sus hijos. Incluye también los directorios `data/original`, `data/derived`, `data/cleaned`, `data/quarantine`, `data/catalog_manifests` y `data/splits`. Las lecturas y escrituras en las subcarpetas existentes del proyecto van a sus destinos habituales. Las entradas nuevas que un programa cree directamente en la raíz de `data/` dentro de esa sesión son temporales.
+
+## Análisis históricos
+
+- [auditoria epocas y parada](../../notebooks/archivo/analisis/auditoria_epocas_y_parada.ipynb).
+- [auditoria validacion original](../../notebooks/archivo/analisis/auditoria_validacion_original.ipynb).
+- [comparacion todos los experimentos](../../notebooks/archivo/analisis/comparacion_todos_los_experimentos.ipynb).
 
 ## Los 54 archivados
 
@@ -17,7 +35,7 @@ Para usar un lanzador histórico que compruebe la ruta y el hash, copiar el note
 | notebooks/convergencia/avisos_finalizacion.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/avisos_finalizacion.ipynb) | Observar ajustes terminados y emitir avisos sin entrenar. |
 | notebooks/convergencia/boosting_llm_lora.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/boosting_llm_lora.ipynb) | Comparar correctores Qwen con LoRA secuenciales con la combinación por promedio. |
 | notebooks/convergencia/boosting_neuronal_secuencial.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/boosting_neuronal_secuencial.ipynb) | Entrenar correctores FC sobre un encoder congelado y comparar con promedio. |
-| notebooks/convergencia/cnn_atencion_sintaxis.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/cnn_atencion_sintaxis.ipynb) | Comparar texto, POS y sintaxis con CNN y atención. |
+| notebooks/experimentos/bert/modernbert_base/modernbert_cnn_sintaxis/cnn_atencion_sintaxis.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/cnn_atencion_sintaxis.ipynb) | Comparar texto, POS y sintaxis con CNN y atención. |
 | notebooks/convergencia/cnn_embeddings.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/cnn_embeddings.ipynb) | Comparar CNN sobre estados ModernBERT con promedio de tokens. |
 | notebooks/convergencia/cnn_sintaxis_comparacion_capas.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/cnn_sintaxis_comparacion_capas.ipynb) | Comparar ajuste completo, últimos cuatro bloques y encoder congelado. |
 | notebooks/convergencia/comparacion_permutacion_omision.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/comparacion_permutacion_omision.ipynb) | Contrastar resultados pareados de permutar y omitir palabras. |
@@ -39,7 +57,7 @@ Para usar un lanzador histórico que compruebe la ruta y el hash, copiar el note
 | notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/seis_ideas_ensemble_qwen.ipynb) | Medir seis variantes ModernBERT y su complementariedad con Qwen. |
 | notebooks/convergencia/siamese_hard_negatives.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/siamese_hard_negatives.ipynb) | Comparar pérdida triplet y negativos difíciles con clasificación convencional. |
 | notebooks/convergencia/sintaxis_jerarquica.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/sintaxis_jerarquica.ipynb) | Comparar texto, POS, sintaxis y sintaxis desordenada. |
-| notebooks/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb) | Comparar vistas sintácticas con una cabeza profunda común. |
+| notebooks/experimentos/bert/modernbert_base/modernbert_sintaxis_profunda/sintaxis_jerarquica_cabeza_profunda.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb) | Comparar vistas sintácticas con una cabeza profunda común. |
 | notebooks/convergencia/style_memory.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/style_memory.ipynb) | Comparar memoria de prototipos estilométricos por autor con el control. |
 | notebooks/convergencia/stylometry_tfidf.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/stylometry_tfidf.ipynb) | Añadir características estilométricas explícitas al encoder ModernBERT. |
 | notebooks/convergencia/texto_y_etiquetas_pos.ipynb | [Abrir](../../notebooks/archivo/20261117/convergencia/texto_y_etiquetas_pos.ipynb) | Comparar texto original con texto más categorías gramaticales POS. |
@@ -73,8 +91,8 @@ Tres tenían código y salidas idénticos a su versión Kaggle; dos eran present
 
 | Copia retirada | Versión conservada |
 |---|---|
-| notebooks/convergencia/aapi/qwen_augmentation_controlado.ipynb | [notebooks/convergencia/qwen_augmentation_controlado.ipynb](../../notebooks/convergencia/qwen_augmentation_controlado.ipynb) |
-| notebooks/convergencia/aapi/qwen_augmentation_sin_glm.ipynb | [notebooks/convergencia/qwen_augmentation_sin_glm.ipynb](../../notebooks/convergencia/qwen_augmentation_sin_glm.ipynb) |
+| notebooks/convergencia/aapi/qwen_augmentation_controlado.ipynb | [notebooks/experimentos/qwen/qwen3_14b_lora_limpio/qwen_augmentation_controlado_7_322/qwen_augmentation_controlado.ipynb](../../notebooks/experimentos/qwen/qwen3_14b_lora_limpio/qwen_augmentation_controlado_7_322/qwen_augmentation_controlado.ipynb) |
+| notebooks/convergencia/aapi/qwen_augmentation_sin_glm.ipynb | [notebooks/experimentos/qwen/qwen3_14b_lora_limpio/augmentation_sin_glm/qwen_augmentation_sin_glm.ipynb](../../notebooks/experimentos/qwen/qwen3_14b_lora_limpio/augmentation_sin_glm/qwen_augmentation_sin_glm.ipynb) |
 | notebooks/ensemble_0632_augmentation_entrenamiento.ipynb | [notebooks/archivo/20261117/kaggle/reliable_splice_train/train.ipynb](../../notebooks/archivo/20261117/kaggle/reliable_splice_train/train.ipynb) |
 | notebooks/research_20261109/full_finetune_weighted_ensemble.ipynb | [notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/train.ipynb](../../notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/train.ipynb) |
 | notebooks/research_20261109/full_finetune_weighted_ensemble_inference.ipynb | [notebooks/archivo/20261117/kaggle/full_finetune_ensemble_inference/inference.ipynb](../../notebooks/archivo/20261117/kaggle/full_finetune_ensemble_inference/inference.ipynb) |

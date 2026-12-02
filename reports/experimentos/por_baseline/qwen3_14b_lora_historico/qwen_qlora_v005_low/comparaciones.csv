@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0042,Qwen augmentation,v005 low,Control propio de la fuente,46.296296296296305,47.592592592592595,1.2962962962962898,-2.037037037037037,4.62962962962963,540 originales; una semilla,nan,outputs/augmentation_v005_low/kaggle_results/comparison.json

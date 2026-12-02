@@ -1,0 +1,13 @@
+variante,retirar,cambio,hipotesis
+control,ninguno,Control público sin cambios numéricos,"Referencia emparejada; no presupone volver a puntuar 0,702"
+sin_q14v5,q14v5,Qwen3-14B v5 y su Gaussiana,Medir si este experto aporta sobre el otro Qwen14
+sin_q8v5,q8v5,Qwen3-8B v5 y su Gaussiana,Medir complementariedad del modelo pequeño
+sin_llama,ll8v5,Llama-3.1-8B v5,Comprobar si otra familia aporta diversidad útil
+sin_q14clean,n14b_clean,Qwen3-14B clean: mezcla de dos adaptadores,Medir redundancia con Qwen14-v5
+sin_qwen25,q25_14,Qwen2.5-14B,Comprobar si una generación anterior añade información
+sin_deberta,deb,DeBERTa,Medir la contribución del encoder bidireccional
+sin_native,native,Clasificador Qwen3-Embedding-8B de cinco folds,Medir su aporte; conservamos su encoder para agrupar temas
+sin_gsq,gsq,Qwen3.8-27B GSQ,"Medir si compensa su peso final de 0,03"
+sin_glm,glm,Likelihood GLM-5.3 y Flash,Medir el bloque conjunto de likelihood; mantenemos las 18 clases
+sin_gaussianas,gaussianas,Gaussianas q14v5 y q8v5,Aislar estas cabezas conservando sus encoders y cabezas discriminativas
+sin_apex,apex,Residual estilométrico y reglas tipográficas finales,"Medir el ajuste final completo, conservando likelihood GLM"

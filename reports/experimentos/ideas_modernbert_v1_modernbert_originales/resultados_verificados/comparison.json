@@ -1,0 +1,232 @@
+{
+  "status": "complete",
+  "scores": {
+    "control": {
+      "per_seed_ba": [
+        0.2296296296296296,
+        0.23703703703703705,
+        0.2111111111111111
+      ],
+      "per_seed_accuracy": [
+        0.22962962962962963,
+        0.23703703703703705,
+        0.2111111111111111
+      ],
+      "mean_seed_ba": 0.22592592592592595,
+      "mean_seed_accuracy": 0.22592592592592595,
+      "probability_ensemble_ba": 0.2444444444444444,
+      "probability_ensemble_accuracy": 0.24444444444444444,
+      "total_training_seconds": 545.6543260140024
+    },
+    "style": {
+      "per_seed_ba": [
+        0.2185185185185185,
+        0.22592592592592597,
+        0.22962962962962966
+      ],
+      "per_seed_accuracy": [
+        0.21851851851851853,
+        0.22592592592592592,
+        0.22962962962962963
+      ],
+      "mean_seed_ba": 0.2246913580246914,
+      "mean_seed_accuracy": 0.22469135802469134,
+      "probability_ensemble_ba": 0.23333333333333334,
+      "probability_ensemble_accuracy": 0.23333333333333334,
+      "total_training_seconds": 515.7332093239984
+    },
+    "memory": {
+      "per_seed_ba": [
+        0.22592592592592592,
+        0.25370370370370365,
+        0.2314814814814815
+      ],
+      "per_seed_accuracy": [
+        0.22592592592592592,
+        0.2537037037037037,
+        0.23148148148148148
+      ],
+      "mean_seed_ba": 0.23703703703703702,
+      "mean_seed_accuracy": 0.23703703703703705,
+      "probability_ensemble_ba": 0.2351851851851852,
+      "probability_ensemble_accuracy": 0.2351851851851852,
+      "total_training_seconds": 516.650102317999
+    },
+    "triplet": {
+      "per_seed_ba": [
+        0.22037037037037038,
+        0.23333333333333328,
+        0.21296296296296297
+      ],
+      "per_seed_accuracy": [
+        0.22037037037037038,
+        0.23333333333333334,
+        0.21296296296296297
+      ],
+      "mean_seed_ba": 0.2222222222222222,
+      "mean_seed_accuracy": 0.22222222222222224,
+      "probability_ensemble_ba": 0.22777777777777775,
+      "probability_ensemble_accuracy": 0.22777777777777777,
+      "total_training_seconds": 510.56552929899954
+    },
+    "cnn": {
+      "per_seed_ba": [
+        0.21851851851851856,
+        0.2222222222222222,
+        0.2518518518518518
+      ],
+      "per_seed_accuracy": [
+        0.21851851851851853,
+        0.2222222222222222,
+        0.2518518518518518
+      ],
+      "mean_seed_ba": 0.2308641975308642,
+      "mean_seed_accuracy": 0.2308641975308642,
+      "probability_ensemble_ba": 0.2518518518518518,
+      "probability_ensemble_accuracy": 0.2518518518518518,
+      "total_training_seconds": 533.4700729029992
+    },
+    "conv_transformer": {
+      "per_seed_ba": [
+        0.1611111111111111,
+        0.2111111111111111,
+        0.20000000000000004
+      ],
+      "per_seed_accuracy": [
+        0.16111111111111112,
+        0.2111111111111111,
+        0.2
+      ],
+      "mean_seed_ba": 0.19074074074074077,
+      "mean_seed_accuracy": 0.19074074074074074,
+      "probability_ensemble_ba": 0.22962962962962966,
+      "probability_ensemble_accuracy": 0.22962962962962963,
+      "total_training_seconds": 546.7394723999987
+    },
+    "subspace": {
+      "per_seed_ba": [
+        0.212962962962963,
+        0.19074074074074077,
+        0.22037037037037036
+      ],
+      "per_seed_accuracy": [
+        0.21296296296296297,
+        0.19074074074074074,
+        0.22037037037037038
+      ],
+      "mean_seed_ba": 0.2080246913580247,
+      "mean_seed_accuracy": 0.20802469135802468,
+      "probability_ensemble_ba": 0.25370370370370376,
+      "probability_ensemble_accuracy": 0.2537037037037037,
+      "total_training_seconds": 507.9704812969994
+    }
+  },
+  "comparisons": {
+    "style_minus_control": {
+      "delta": -0.0012345679012345512,
+      "paired_prompt_95_interval": [
+        -0.019135802469135803,
+        0.01604938271604935
+      ],
+      "per_seed_deltas": [
+        -0.0111111111111111,
+        -0.011111111111111072,
+        0.018518518518518545
+      ],
+      "decision": "inconcluso"
+    },
+    "memory_minus_control": {
+      "delta": 0.011111111111111072,
+      "paired_prompt_95_interval": [
+        -0.006790123456790115,
+        0.029645061728395143
+      ],
+      "per_seed_deltas": [
+        -0.0037037037037036813,
+        0.016666666666666607,
+        0.0203703703703704
+      ],
+      "decision": "inconcluso"
+    },
+    "triplet_minus_control": {
+      "delta": -0.003703703703703737,
+      "paired_prompt_95_interval": [
+        -0.020370370370370355,
+        0.014197530864197514
+      ],
+      "per_seed_deltas": [
+        -0.009259259259259217,
+        -0.0037037037037037646,
+        0.0018518518518518545
+      ],
+      "decision": "inconcluso"
+    },
+    "cnn_minus_control": {
+      "delta": 0.00493827160493826,
+      "paired_prompt_95_interval": [
+        -0.014212962962962986,
+        0.02469135802469134
+      ],
+      "per_seed_deltas": [
+        -0.011111111111111044,
+        -0.014814814814814836,
+        0.040740740740740716
+      ],
+      "decision": "inconcluso"
+    },
+    "conv_transformer_minus_control": {
+      "delta": -0.03518518518518518,
+      "paired_prompt_95_interval": [
+        -0.05371913580246915,
+        -0.016666666666666673
+      ],
+      "per_seed_deltas": [
+        -0.0685185185185185,
+        -0.025925925925925936,
+        -0.011111111111111072
+      ],
+      "decision": "sin_criterio_de_promocion"
+    },
+    "subspace_minus_control": {
+      "delta": -0.017901234567901242,
+      "paired_prompt_95_interval": [
+        -0.037654320987654304,
+        0.0012500000000000757
+      ],
+      "per_seed_deltas": [
+        -0.016666666666666607,
+        -0.04629629629629628,
+        0.009259259259259245
+      ],
+      "decision": "inconcluso"
+    },
+    "memory_minus_style": {
+      "delta": 0.012345679012345623,
+      "paired_prompt_95_interval": [
+        -0.0067901234567900965,
+        0.030246913580246938
+      ],
+      "per_seed_deltas": [
+        0.007407407407407418,
+        0.02777777777777768,
+        0.0018518518518518545
+      ],
+      "decision": "inconcluso"
+    },
+    "conv_transformer_minus_cnn": {
+      "delta": -0.04012345679012344,
+      "paired_prompt_95_interval": [
+        -0.05493827160493827,
+        -0.025925925925925925
+      ],
+      "per_seed_deltas": [
+        -0.05740740740740746,
+        -0.0111111111111111,
+        -0.05185185185185179
+      ],
+      "decision": "sin_criterio_de_promocion"
+    }
+  },
+  "protocol_sha256": "85518040efca5862977c4b44e523204baa81cd7a41c5a433d3c513a2f4a558c0",
+  "scope": "Three training seeds on 540 reserved original texts from 30 historical prompts. Selection uses other prompts. Means across seeds are not independent extra texts; not leaderboard scores."
+}

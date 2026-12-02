@@ -1,0 +1,18 @@
+{
+  "baseline": "bert_mini",
+  "baseline_label": "BERT Mini: google/bert_uncased_L-4_H-256_A-4",
+  "family": "Baselines neuronales",
+  "status": "Resultados registrados",
+  "controls": [],
+  "results": 1,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/baselines/bert_lora.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "notebooks/artifacts/bert_lora/full/metrics.json"
+  ]
+}

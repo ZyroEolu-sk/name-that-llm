@@ -1,0 +1,41 @@
+{
+  "status": "resumed",
+  "utc": "2026-11-16T10:25:25.125341+00:00",
+  "authorization": "continúa con los experimentos",
+  "first_qwen_preserved": true,
+  "first_qwen_steps": 300,
+  "selected_step": 240,
+  "selected_sha256": "ffb9b8ed70b15b7dfaf813d0a7faf9ba858180acce0d1fe44749a41035bd59f8",
+  "resume_sha256": "1bd6a202e08bb95703e93fbb96a3056c26f96d39487697ed847af96febf12225",
+  "optimizer_rng_verified": true,
+  "zero_dev_holdout_training_exposure": true,
+  "heldout_evaluated": false,
+  "hashes": {
+    "notebooks/convergencia/piloto_focal_gram.ipynb": "6cc5bb6dd20a3925f237e529c523f02d972ae15ee82c17329cca1c63ec11ae6f",
+    "notebooks/convergencia/piloto_ultimos_bloques.ipynb": "ef23b515f2c53499f80b990e6d6262fad048a63000939985dd4f4e4a862e0007",
+    "notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb": "76105a6906ffd283edcbc424d2417888d2f9d6258348973dcd712992d0c86cf1",
+    "research/20261115/screening/qwen_combo.py": "f30f0a68f270ff36bf89e2d2a798fadbcd1203681b04fccd4c9df90ddb30aa09",
+    "notebooks/convergencia/piloto_referencia_local.ipynb": "05a719fa54fbe1256f32d8ba78d0c11a701d28de7a4626c07b12ee7988343691",
+    "research/20261115/screening/local_reference.py": "892aa6d6d80107ef0ba0d3bc80e9ac28ba8ed0a24d2820cae53d867a0012c41d"
+  },
+  "solar_phases": {
+    "mitb2-20261114": "comparison_complete",
+    "augmentation43": "complete",
+    "gpu_priority46": "complete"
+  },
+  "gpu_free_gib": 6.748046875,
+  "locks_verified_free": true,
+  "remaining": [
+    "many8_pool up to 300 steps",
+    "seal both selections and evaluate holdout",
+    "local Qwen3-8B reference and classifiers"
+  ],
+  "automatic_expansion": false,
+  "pid": 3377,
+  "archives": [
+    "outputs/screening_v1/USER_PAUSED_archived_resume_20261116T102524Z.json",
+    "outputs/screening_qwen_combo_v1/USER_PAUSED_archived_resume_20261116T102524Z.json",
+    "outputs/screening_v1/stop_after_first_qwen_archived_resume_20261116T102524Z.json",
+    "outputs/screening_v1/launch_archived_resume_20261116T102524Z.json"
+  ]
+}

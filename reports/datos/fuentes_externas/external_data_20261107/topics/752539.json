@@ -1,0 +1,13 @@
+{
+  "id": 752539,
+  "title": "Dataset And Kaggle Benchmark",
+  "author": "WOOSUNG YOON",
+  "post_date": "2026-10-25 09:11:50.024000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/752539",
+  "links": [
+    "https://www.kaggle.com/benchmarks/woosungyoon/name-that-llm-benchmark/leaderboard"
+  ],
+  "content_sha256": "555033d0a9cbdc7e2cab5793a635926711313ecbaf80af14e77c2c7f2d110298",
+  "content_html": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F4808143%2Feef06026a5d0c6151a78173bd74b54e2%2Fabce.png?generation=1792919377944166&amp;alt=media\" alt=\"abce\"></p>\n<ul>\n<li><p><a href=\"https://www.kaggle.com/benchmarks/woosungyoon/name-that-llm-benchmark/leaderboard\" target=\"_blank\">https://www.kaggle.com/benchmarks/woosungyoon/name-that-llm-benchmark/leaderboard</a></p></li>\n<li><p>Kaggle Benchmarks could automatically generate tasks and allow users to select model suites.</p></li>\n<li><p>Building a solid \"LLM Classification Benchmark\" would help Kaggle users create transparent datasets.</p></li>\n<li><p>A proper and fair methodology is needed to build such a benchmark.</p></li>\n</ul>",
+  "comments": []
+}

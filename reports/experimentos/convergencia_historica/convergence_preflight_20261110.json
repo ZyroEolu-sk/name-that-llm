@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "created_utc": "2026-11-10T08:47:41.914739+00:00",
+  "core_sha256": "182cf76cb0f18d703fa2d264673b2738c2aa215122b04b381ed7ce968f37eaf3",
+  "engine_sha256": "4b9669c46f1dbe4d9a663bc61a35bd0f9487ebe184c3b5c3c8e2f242faf039e9",
+  "checks": [
+    "All seven architectures: finite gradients, all parameters trainable, real update, padding invariance, common initialization",
+    "Plateau minimum, improvements, three LR reductions and stop",
+    "Bitwise CPU AdamW/dropout serialized continuation",
+    "All six conditions: frozen snapshot identity, original partitions, no heldout ancestors, deterministic class schedules",
+    "Both splice conditions: identical class order for each seed"
+  ],
+  "coverage": [
+    {
+      "condition": "originals",
+      "rows": 2699,
+      "fit": 1727,
+      "dev": 432,
+      "holdout": 540,
+      "scheduled_rows": 1727
+    },
+    {
+      "condition": "augmentation_2837",
+      "rows": 5536,
+      "fit": 1727,
+      "dev": 432,
+      "holdout": 540,
+      "scheduled_rows": 1727
+    },
+    {
+      "condition": "augmentation_5512",
+      "rows": 8211,
+      "fit": 1727,
+      "dev": 432,
+      "holdout": 540,
+      "scheduled_rows": 1727
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "rows": 8211,
+      "fit": 1727,
+      "dev": 432,
+      "holdout": 540,
+      "scheduled_rows": 1727
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "rows": 166669,
+      "fit": 1727,
+      "dev": 432,
+      "holdout": 540,
+      "scheduled_rows": 165697
+    },
+    {
+      "condition": "all_splices",
+      "rows": 166669,
+      "fit": 1727,
+      "dev": 432,
+      "holdout": 540,
+      "scheduled_rows": 165697
+    }
+  ],
+  "plateau_flat_score_events": [
+    [
+      600,
+      "reduce_lr"
+    ],
+    [
+      1080,
+      "reduce_lr"
+    ],
+    [
+      1560,
+      "reduce_lr"
+    ],
+    [
+      2040,
+      "development_plateau"
+    ]
+  ],
+  "quality_evaluation": false
+}

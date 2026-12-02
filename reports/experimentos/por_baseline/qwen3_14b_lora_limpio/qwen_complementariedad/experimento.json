@@ -1,0 +1,23 @@
+{
+  "baseline": "qwen3_14b_lora_limpio",
+  "baseline_label": "Qwen3-14B LoRA limpio / representaciones fit-only (27 bloques)",
+  "family": "Qwen: complementariedad",
+  "status": "Resultados registrados",
+  "controls": [
+    "attention_pool",
+    "clean_boosting",
+    "clean_base",
+    "clean_boosting_plus_clean_base"
+  ],
+  "results": 9,
+  "comparisons": 10,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/experimentos/qwen/qwen3_14b_lora_limpio/diagnostico_de_metricas/qwen_diagnostico_metricas.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/qwen_ensemble_complement_v1/results.json"
+  ]
+}

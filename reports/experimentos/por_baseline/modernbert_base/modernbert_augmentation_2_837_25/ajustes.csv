@@ -1,0 +1,8 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0173,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed42/complete.json,/,20.370370370370374,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,20.37037037037037,,
+D0176,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/complete.json,/,21.296296296296298,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,21.296296296296298,,
+D0179,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed42/complete.json,/,15.92592592592593,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,15.925925925925927,,
+D0182,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed42/complete.json,/,20.370370370370374,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,20.37037037037037,,
+D0185,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed42/complete.json,/,20.74074074074074,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,20.74074074074074,,
+D0188,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed42/complete.json,/,19.25925925925926,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,19.25925925925926,,
+D0191,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed42/complete.json,/,20.555555555555554,Ver campo y fuente: desarrollo o reserva según artefacto,42,,,20.555555555555554,,

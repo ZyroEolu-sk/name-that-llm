@@ -54,6 +54,7 @@ def prepare():
                 })
     assert len(prompts) == len({p['prompt'] for p in prompts}) == 240
     assert Counter(p['domain'] for p in prompts) == {d: 40 for d in collector.DOMAINS}
+    # Contrastamos las instrucciones nuevas con las de los dos lotes anteriores.
     old_prompts = set()
     for batch in ['pilot_v006_six_areas', 'pilot_v007_six_areas_low']:
         old_prompts.update(pd.read_csv(ROOT / 'data/augmentation' / batch / 'prompts.csv').prompt)

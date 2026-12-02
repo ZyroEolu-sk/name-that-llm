@@ -1,12 +1,13 @@
 """Materialize the complete recorded classification evidence, grouped by baseline.
 Reads existing evidence only; never runs training, inference or submission.
 """
-import collections,csv,hashlib,html,json,os,re,unicodedata,zipfile
+import collections,csv,hashlib,json,os,re,unicodedata,zipfile
 from pathlib import Path
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[3];os.chdir(ROOT)
 DEST=Path('notebooks/experimentos')
-AUDIT=Path('reports/repository_cleanup_20261117/baseline_organization')
+REPORTS=Path('reports/experimentos/por_baseline')
+AUDIT=Path('reports/archivo/organizacion/repository_cleanup_20261117/baseline_organization')
 AUDIT.mkdir(exist_ok=True)
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def slug(s):return re.sub(r'[^a-z0-9]+','_',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('_')
@@ -23,7 +24,7 @@ def notebook(p,sections,baseline,family):
 def table(rows,fields):
  escape=lambda v:str(v).replace('|','&#124;').replace('\n',' ')
  return '| '+' | '.join(fields)+' |\n|'+ '|'.join('---' for _ in fields)+'|\n'+''.join('| '+' | '.join(escape(r.get(k,'')) for k in fields)+' |\n' for r in rows)
-BASE=Path('reports/classification_results_20261117')
+BASE=Path('reports/experimentos/sintesis_historicas/classification_results_20261117')
 inputs={name:BASE/name for name in ['resultados_completos.csv','comparaciones_completas.csv','detalle_ajustes_y_desarrollo.csv']}
 R=readcsv(inputs['resultados_completos.csv']);C=readcsv(inputs['comparaciones_completas.csv']);D=readcsv(inputs['detalle_ajustes_y_desarrollo.csv'])
 assert (len(R),len(C),len(D))==(432,232,470)
@@ -129,13 +130,13 @@ for i,d in enumerate(D,1):
  chosen['details'].append({'registro_id':f'D{i:04}',**d})
 # Current or interrupted work is visible, explicitly separated from completed results.
 extras=[
-('qwen3_8b_generativo','Generativos por autor','outputs/generative_authors_v1','reports/generative_authors_plan_20261117.json','notebooks/convergencia/qwen_generativo_por_autor.ipynb'),
-('qwen3_14b_lora_limpio','Augmentation sin GLM','outputs/augmentation_no_glm_v1','reports/augmentation_no_glm_pause_20261117.json','notebooks/convergencia/qwen_augmentation_sin_glm.ipynb'),
+('qwen3_8b_generativo','Generativos por autor','outputs/generative_authors_v1','reports/experimentos/generative_authors_v1/generative_authors_plan_20261117.json','notebooks/experimentos/qwen/qwen3_8b_generativo/generativos_por_autor/qwen_generativo_por_autor.ipynb'),
+('qwen3_14b_lora_limpio','Augmentation sin GLM','outputs/augmentation_no_glm_v1','reports/experimentos/augmentation_no_glm_v1/augmentation_no_glm_pause_20261117.json','notebooks/experimentos/qwen/qwen3_14b_lora_limpio/augmentation_sin_glm/qwen_augmentation_sin_glm.ipynb'),
 ('qwen3_14b_lora_limpio','Diagnóstico de gradientes sin GLM','outputs/augmentation_no_glm_diagnostic_v1','outputs/augmentation_no_glm_diagnostic_v1/result.json',''),
 ('modernbert_base','POS interrumpido','outputs/pos_labels_v1','outputs/pos_labels_v1/state.json','notebooks/archivo/20261117/convergencia/texto_y_etiquetas_pos.ipynb'),
 ('encoders_alternativos','Ettin: descarga interrumpida','outputs/encoder_alternatives_v1','outputs/encoder_alternatives_v1/error.json',''),
-('modernbert_large','Ensemble de fine-tuning: seguimiento remoto','outputs/full_finetune_ensemble_20261109','reports/full_finetune_ensemble_execution_20261109.json','notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/train.ipynb'),
-('kaggle/ensemble_publico','Reproducción 0,702: estado','outputs/public_notebook_submission_0702_20261117','reports/public_notebook_submission_0702_20261117.json','')]
+('modernbert_large','Ensemble de fine-tuning: seguimiento remoto','outputs/full_finetune_ensemble_20261109','reports/experimentos/full_finetune_ensemble/full_finetune_ensemble_execution_20261109.json','notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/train.ipynb'),
+('kaggle/ensemble_publico','Reproducción 0,702: estado','outputs/public_notebook_submission_0702_20261117','reports/kaggle/public_notebook_submission_0702_20261117.json','')]
 for b,f,folder,report,nb in extras:
  g=group(b,f);g['extra']=[{'folder':folder,'report':report,'notebook':nb}]
 # Index every completion marker without interpreting snapshots/copies as new training runs.
@@ -144,12 +145,18 @@ for p in sorted(Path('outputs').rglob('complete.json')):
  b=classify({'fuente':str(p)})
  group(b,'Registro de ejecuciones y checkpoints')['markers'].append({'ruta':str(p),'tipo':'Marcador complete.json; puede ser copia/control reutilizado','sha256':sha(p)})
 # Original implementations; keep frozen source paths and distinguish pre-ModernBERT recipes.
-arch=json.loads(Path('reports/repository_cleanup_20261117/archivo_manifest.json').read_text())
-org=json.loads(Path('reports/repository_cleanup_20261117/organization_manifest.json').read_text())
+arch=json.loads(Path('reports/archivo/organizacion/repository_cleanup_20261117/archivo_manifest.json').read_text())
+org=json.loads(Path('reports/archivo/organizacion/repository_cleanup_20261117/organization_manifest.json').read_text())
 relocations={r['original']:r['destino'] for r in org['moves']}
-canonical=[relocations.get(r['ruta'],r['ruta']) for r in arch['retained']]+[r['archivo'] for r in arch['archived']]
+relocations.update({
+ 'notebooks/eda.ipynb': 'notebooks/analisis/eda_datos_oficiales.ipynb',
+ 'notebooks/benchmark.ipynb': 'notebooks/baselines/benchmark_ampliacion_datos.ipynb',
+})
+with (REPORTS/'rutas_de_implementacion.csv').open(newline='') as stream:
+ relocations.update({r['ruta_anterior']: r['cuaderno'] for r in csv.DictReader(stream)})
+canonical=[relocations.get(r['ruta'],r['ruta']) for r in arch['retained'] if r['ruta'] != 'notebooks/indice.ipynb']+[r['archivo'] for r in arch['archived']]
 stem_map={
-'TF-IDF inicial':'baseline','TF-IDF tuning':'tfidf_tuning','TF-IDF + generaciones':'benchmark','Baselines neuronales':'bert_lora','ModernBERT-large':'modernbert_large',
+'TF-IDF inicial':'baseline','TF-IDF tuning':'tfidf_tuning','TF-IDF + generaciones':'benchmark_ampliacion_datos','Baselines neuronales':'bert_lora','ModernBERT-large':'modernbert_large',
 'distortion':'distortion','stability':'stability','Diagnóstico externo 9 clases':'distortion','Fusión Qwen + TF-IDF':'fusion',
 'Qwen congelado + ramas':'transformer_style_memory','PCA ModernBERT':'pca_angulos_fc','PCA Qwen':'qwen_pca_angulos_fc',
 'Qwen: capas / RepE':'qwen_capas_contrastes_interpretacion','Qwen: LoRA nuevo':'qwen_lora_interpretacion','Qwen: umbrales por autor':'qwen_diagnostico_metricas',
@@ -168,7 +175,8 @@ def sources_for(g):
   return [str(oldzip)],'Implementación histórica dentro del ZIP: notebooks/'+historical[f]+'.ipynb. La versión archivada posterior con el mismo nombre usa ModernBERT y no corresponde a esta ejecución.'
  if f.startswith('Convergencia:'):stem='modelo_base'
  else:stem=stem_map.get(f.removesuffix(' · mezcla Qwen 80/20').removesuffix(' · mezcla Qwen'))
- if stem:found=[p for p in canonical if Path(p).stem==stem][:1]
+ if stem:
+  found=[p for p in relocations.values() if p.startswith('notebooks/experimentos/') and Path(p).stem==stem][:1] or [p for p in canonical if Path(p).stem==stem][:1]
  extra_sources={
  'Etiquetas POS: ModernBERT':['notebooks/archivo/20261117/convergencia/texto_y_etiquetas_pos.ipynb'],
  'Ensemble: datos y Kimi':['research/20261109/augmentation_kimi/core.py'],
@@ -183,7 +191,7 @@ def sources_for(g):
  'Qwen QLoRA v005 low':['notebooks/kaggle/augmentation_v005_low/run_experiment.py'],
  'SVC de dominio':['outputs/reliable_augmentation_v1/domain_reference/name-that-llm-private-domain-svc.ipynb'],
  'Target60':['research/20261109/reliable_splice/reference_target60_features.py'],
- 'Kaggle: reproducción pública':['notebooks/kaggle/ntl_public_0687_reproduction/0-687-it-actually-works.ipynb']}
+ 'Kaggle: reproducción pública':['research/20261115/public_notebook_submission/upstream/0-687-it-actually-works.ipynb']}
  if f in extra_sources:found.extend(extra_sources[f])
  if f=='Kaggle: historial registrado':
   candidates={'kaggle/tfidf_svm':'notebooks/kaggle/baseline.ipynb','kaggle/bert_mini':'notebooks/kaggle/bert/bert_submission.ipynb','kaggle/modernbert_large':'notebooks/kaggle/modernbert/modernbert_submission.ipynb','kaggle/qwen_linguistico':'notebooks/kaggle/style_adapter_memory_inference/inference.py','kaggle/reliable':'outputs/reliable_augmentation_v1/reference_source/name-that-llm-reliable-private-ensemble.ipynb'}
@@ -194,23 +202,33 @@ def sources_for(g):
  return list(dict.fromkeys(found)),note
 # Snapshot existing sources before generating anything.
 preexisting={str(p):sha(p) for p in Path('notebooks').rglob('*.ipynb') if 'artifacts' not in p.parts and 'experimentos' not in p.parts}
-before_files=['README.md','AGENTS.md','docs/estructura.md','notebooks/README.md','notebooks/indice.ipynb','notebooks/experimentos/README.md','.gitignore','research/20261117/repository_cleanup/refresh_catalog.py']
+before_files=['README.md','AGENTS.md','docs/estructura.md','notebooks/README.md','reports/experimentos/por_baseline/README.md','.gitignore','research/20261117/repository_cleanup/refresh_catalog.py']
 backup=AUDIT/'before.zip'
 if not backup.exists():
  with zipfile.ZipFile(backup,'x',zipfile.ZIP_DEFLATED) as z:
   for f in before_files:z.write(f,f)
 generated=[];catalog=[];mapping=[];state_snapshots={}
 for (b,f),g in sorted(groups.items()):
- folder=DEST/b/slug(f);folder.mkdir(parents=True,exist_ok=True)
+ # Keep the evidence tables keyed by baseline and group the notebooks by model family.
+ if b.startswith('qwen3_'):
+  parent=DEST/'qwen'
+ elif b in ('tfidf_mlp','tfidf_svm'):
+  parent=DEST/'tfidf'
+ elif b in ('bert_mini','modernbert_base','modernbert_large','roberta_base_congelado'):
+  parent=DEST/'bert'
+ else:
+  parent=DEST
+ folder=parent/b/slug(f);folder.mkdir(parents=True,exist_ok=True)
+ evidence=REPORTS/b/slug(f);evidence.mkdir(parents=True,exist_ok=True)
  for key,filename in [('results','resultados.csv'),('comparisons','comparaciones.csv'),('details','ajustes.csv'),('markers','ejecuciones.csv')]:
-  if g[key]:writecsv(folder/filename,g[key]);generated.append(str(folder/filename))
+  if g[key]:writecsv(evidence/filename,g[key]);generated.append(str(evidence/filename))
  controls=list(dict.fromkeys(r.get('modelo_base','') for r in g['results'] if r.get('modelo_base')))
  controls+=list(dict.fromkeys(r['control'] for r in g['comparisons'] if r['control'] not in controls))
  status='Resultados registrados' if g['results'] or g['comparisons'] else 'Detalle de ejecución; no implica resultado final'
  intro=f'# {f}\n\n**Baseline:** {LABELS[b]}.\n\n{NOTES.get(b,"El baseline exacto se conserva en las columnas modelo_base/control. No mezclar evaluaciones de protocolos diferentes.")}\n\n'
  if controls:intro+='**Controles registrados:** '+ '; '.join(controls)+'.\n\n'
  intro+='Este cuaderno reúne evidencia existente: no entrena, no evalúa modelos y no envía a Kaggle. Una fila de resultado, una comparación y un checkpoint no equivalen a tres experimentos independientes. Se conservan también resultados negativos y controles.\n\n'
- intro+=link(DEST/'README.md',folder,'Todos los experimentos por baseline')+' · '+link(BASE/'tabla_completa.html',folder,'Tabla histórica completa')+'\n'
+ intro+=link(REPORTS/'README.md',folder,'Todos los experimentos por baseline')+' · '+link(BASE/'resultados_completos.csv',folder,'Tabla histórica completa')+'\n'
  sections=[intro]
  for e in g['extra']:
   status='Seguimiento; consultar estado vivo'
@@ -239,36 +257,40 @@ for (b,f),g in sorted(groups.items()):
   assert Path(p).exists(),p
   links+='- '+link(p,folder)+'.\n'
  for key,filename in [('results','resultados.csv'),('comparisons','comparaciones.csv'),('details','ajustes.csv'),('markers','ejecuciones.csv')]:
-  if g[key]:links+='\n'+link(folder/filename,folder,filename)+'.\n'
+  if g[key]:links+='\n'+link(evidence/filename,folder,filename)+'.\n'
  sections.append(links)
  notebook(folder/'resultados.ipynb',sections,b,f);generated.append(str(folder/'resultados.ipynb'))
  meta={'baseline':b,'baseline_label':LABELS[b],'family':f,'status':status,'controls':controls,'results':len(g['results']),'comparisons':len(g['comparisons']),'details':len(g['details']),'completion_markers':len(g['markers']),'original_implementations':impl,'implementation_note':implnote,'sources':sourcepaths}
- (folder/'experimento.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n');generated.append(str(folder/'experimento.json'))
+ (evidence/'experimento.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2)+'\n');generated.append(str(evidence/'experimento.json'))
  catalog.append({'baseline':b,'baseline_descripcion':LABELS[b],'campana':f,'estado':status,'notebook':str(folder/'resultados.ipynb'),'resultados':len(g['results']),'comparaciones':len(g['comparisons']),'detalle_ajustes':len(g['details']),'marcadores_complete':len(g['markers']),'controles':'; '.join(controls)})
  for key in ['results','comparisons','details']:
   for r in g[key]:mapping.append({'registro_id':r['registro_id'],'baseline':b,'campana':f,'notebook':str(folder/'resultados.ipynb'),'fuente':r['fuente']})
-writecsv(DEST/'catalogo.csv',catalog);writecsv(DEST/'cobertura.csv',mapping)
+writecsv(REPORTS/'catalogo.csv',catalog);writecsv(REPORTS/'cobertura.csv',mapping)
 for b in sorted(set(r['baseline'] for r in catalog)):
  a=[r for r in catalog if r['baseline']==b]
  md='# '+LABELS[b]+'\n\n'+NOTES.get(b,'Cada ficha conserva su control y protocolo específicos.')+'\n\n| Campaña | Resultados | Comparaciones | Estado |\n|---|---|---|---|\n'
- for r in a:md+='| '+link(r['notebook'],DEST/b,r['campana'])+f" | {r['resultados']} | {r['comparaciones']} | {r['estado']} |\n"
- (DEST/b/'README.md').write_text(md);generated.append(str(DEST/b/'README.md'))
-md='# Todos los experimentos, por baseline\n\nAquí están las 432 filas de resultados, las 232 comparaciones y los 470 registros de ajustes/desarrollo del histórico, más las campañas en curso/interrumpidas y el inventario de checkpoints. Las variantes y semillas se muestran dentro de cada campaña, sin filtrar resultados negativos. Estas cantidades se solapan y no deben sumarse como entrenamientos independientes.\n\nCada carpeta contiene un resultados.ipynb de consulta, sus CSV, el control exacto y enlaces a la implementación/evidencia original. Los cuadernos ejecutables congelados conservan sus rutas. Los intentos sin entrenamiento y las auditorías externas están identificados como tales.\n\n[Catálogo con búsqueda](indice.html) · [CSV de campañas](catalogo.csv) · [Cobertura de cada registro](cobertura.csv)\n\n| Baseline | Fichas | Resultados | Comparaciones |\n|---|---|---|---|\n'
+ for r in a:md+='| '+link(r['notebook'],REPORTS/b,r['campana'])+f" | {r['resultados']} | {r['comparaciones']} | {r['estado']} |\n"
+ (REPORTS/b/'README.md').write_text(md);generated.append(str(REPORTS/b/'README.md'))
+md='# Todos los experimentos, por baseline\n\nAquí están las 432 filas de resultados, las 232 comparaciones y los 470 registros de ajustes/desarrollo del histórico, más las campañas en curso/interrumpidas y el inventario de checkpoints. Las variantes y semillas se muestran dentro de cada campaña, sin filtrar resultados negativos. Estas cantidades se solapan y no deben sumarse como entrenamientos independientes.\n\nConsultamos los cuadernos en `notebooks/experimentos/`. En este informe conservamos las tablas por campaña, el control de cada comparación y las rutas a sus fuentes. Los cuadernos ejecutables congelados conservan sus rutas. Los intentos sin entrenamiento y las auditorías externas están identificados como tales.\n\n[CSV de campañas](catalogo.csv) · [Cobertura de cada registro](cobertura.csv)\n\n| Baseline | Fichas | Resultados | Comparaciones |\n|---|---|---|---|\n'
 for b in sorted(set(r['baseline'] for r in catalog)):
  a=[r for r in catalog if r['baseline']==b]
- md+=f"| [{LABELS[b]}]({b}/README.md) | {len(a)} | {sum(r['resultados'] for r in a)} | {sum(r['comparaciones'] for r in a)} |\n"
-md+='\nLos experimentos históricos con CNN sobre embeddings Qwen estáticos, tripletas sobre TF-IDF reducido y RoBERTa congelado se separan de sus reimplementaciones ModernBERT. Los originales antiguos siguen íntegros en el ZIP enlazado; no atribuirles la receta posterior.\n\nKaggle permanece excluido de Git, incluida su nueva sección aquí. Las fichas son instantáneas de evidencia guardada; los estados vivos pueden cambiar. Una cifra DEV o una reserva histórica no equivale a una puntuación del concurso.\n'
-(DEST/'README.md').write_text(md)
+ label = LABELS[b] + (" (copia local)" if b.startswith("kaggle/") else "")
+ md+=f"| [{label}]({b}/README.md) | {len(a)} | {sum(r['resultados'] for r in a)} | {sum(r['comparaciones'] for r in a)} |\n"
+md+='\nLos experimentos históricos con CNN sobre embeddings Qwen estáticos, tripletas sobre TF-IDF reducido y RoBERTa congelado se separan de sus reimplementaciones ModernBERT. Los originales antiguos siguen íntegros en el ZIP enlazado; no atribuirles la receta posterior.\n\nLas fichas y cuadernos de Kaggle requieren la copia local. Para consultar las puntuaciones está disponible el [registro de entregas](../sintesis_combinaciones_20261121/entregas_kaggle.csv). Las fichas son instantáneas de evidencia guardada; los estados vivos pueden cambiar. Una cifra DEV o una reserva histórica no equivale a una puntuación del concurso.\n'
+campanas = []
+with (REPORTS/'rutas_de_implementacion.csv').open(newline='') as stream:
+ for row in csv.DictReader(stream):
+  book=Path(row['cuaderno'])
+  campanas.append(f"| {row['campana']} | [{book.stem}]({os.path.relpath(book,REPORTS)}) |")
+md += '\n## Cuadernos de campaña\n\nLos cuadernos que antes estaban en `notebooks/convergencia/` se abren junto a la ficha de su campaña. El diagnóstico de Qwen reúne mediciones de varias pruebas. Para ejecutar las copias con referencias internas antiguas, usamos `tools/con_datos_historicos.sh --cuadernos-actuales jupyter lab` desde la raíz. [Rutas anteriores y huellas](rutas_de_implementacion.csv)\n\n| Campaña | Cuaderno |\n|---|---|\n' + '\n'.join(campanas) + '\n'
+(REPORTS/'README.md').write_text(md)
 # Kaggle has nested baseline groups and keeps its own local navigation.
 kaggle_groups=sorted({r['baseline'] for r in catalog if r['baseline'].startswith('kaggle/')})
 if kaggle_groups:
  text='# Kaggle, por baseline\n\nEntregas y reproducciones, separadas de la evaluación local. Toda esta carpeta está ignorada por Git.\n\n'
- for b in kaggle_groups:text+='- '+link(DEST/b/'README.md',DEST/'kaggle',LABELS[b])+'.\n'
- (DEST/'kaggle'/'README.md').write_text(text)
- generated.append(str(DEST/'kaggle'/'README.md'))
-tr=''.join('<tr><td>'+html.escape(r['baseline_descripcion'])+'</td><td><a href="'+os.path.relpath(r['notebook'],DEST)+'">'+html.escape(r['campana'])+'</a></td><td>'+html.escape(r['estado'])+'</td><td>'+str(r['resultados'])+'</td><td>'+str(r['comparaciones'])+'</td><td>'+html.escape(r['controles'])+'</td></tr>' for r in catalog)
-page='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experimentos por baseline</title><style>body{font:16px system-ui;max-width:1450px;margin:35px auto;padding:0 20px;color:#18313c}td,th{padding:12px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}table{border-collapse:collapse}input{padding:10px;width:70%;font:inherit}a{color:#075d8c}</style><h1>Todos los experimentos, por baseline</h1><p>432 resultados · 232 comparaciones · 470 registros de ajustes/desarrollo. No son cantidades de entrenamientos independientes. Se incluyen controles, negativos y campañas interrumpidas. Cada ficha contiene todas sus variantes y enlaces a evidencia e implementación.</p><p><a href="README.md">Organización</a> · <a href="catalogo.csv">CSV</a> · <a href="cobertura.csv">Cobertura registro a registro</a></p><label for="q">Buscar baseline, idea, control o estado</label><br><input id="q"><p id="n">'+str(len(catalog))+' fichas</p><table><thead><tr><th>Baseline</th><th>Campaña</th><th>Estado</th><th>Resultados</th><th>Comparaciones</th><th>Controles exactos</th></tr></thead><tbody>'+tr+'</tbody></table><script>const q=document.querySelector("#q"),rows=[...document.querySelectorAll("tbody tr")];q.addEventListener("input",()=>{let n=0;for(const r of rows){r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase());n+=!r.hidden}document.querySelector("#n").textContent=n+" fichas"});</script></html>'
-(DEST/'indice.html').write_text(page)
+ for b in kaggle_groups:text+='- '+link(REPORTS/b/'README.md',REPORTS/'kaggle',LABELS[b])+'.\n'
+ (REPORTS/'kaggle'/'README.md').write_text(text)
+ generated.append(str(REPORTS/'kaggle'/'README.md'))
 # Completeness is checked against stable source row IDs, including repeated evaluations.
 for prefix,total in [('R',432),('C',232),('D',470)]:
  ids=[r['registro_id'] for r in mapping if r['registro_id'].startswith(prefix)]

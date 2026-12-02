@@ -1,0 +1,21 @@
+{
+  "baseline": "qwen3_14b_ensemble_historico",
+  "baseline_label": "Pareja histórica Qwen v005 como control de ensemble",
+  "family": "Qwen: complementariedad",
+  "status": "Resultados registrados",
+  "controls": [
+    "historical_qwen_pair",
+    "historical_qwen_pair_plus_clean_base"
+  ],
+  "results": 5,
+  "comparisons": 9,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/experimentos/qwen/qwen3_14b_lora_limpio/diagnostico_de_metricas/qwen_diagnostico_metricas.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/qwen_ensemble_complement_v1/results.json"
+  ]
+}

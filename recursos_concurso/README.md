@@ -20,6 +20,10 @@ Material aprobado para conservar y estudiar. La aprobación para guardarlo no eq
 
 [Conclusiones prácticas](conclusiones_practicas_20261117.md) · [Seguimiento de decisiones](seguimiento_revision.json) · [Criterio de licencias](criterio_licencias.json).
 
-`revision/` contiene material inspeccionado, incluidas propuestas descartadas o pendientes. No es una selección de datos aptos para entrenar. Algunas copias históricas son enlaces a los recursos anteriores; realizar nuevas descargas en carpetas nuevas.
+La carpeta local `revision/`, excluida de Git, contiene material inspeccionado, incluidas propuestas descartadas o pendientes. No es una selección de datos aptos para entrenar. Algunas copias históricas son enlaces a los recursos anteriores; realizar nuevas descargas en carpetas nuevas.
 
 Los corpus se solapan: deduplicar por texto y procedencia antes de combinarlos, conservando las restricciones de grupos de cada experimento. Las particiones de un autor externo no sustituyen las particiones congeladas del proyecto.
+
+## Ubicación de datasets
+
+Las fichas y la documentación de procedencia se pueden consultar desde las carpetas de la tabla. En los recursos 02, 03, 04, 06, 07, 08, 10 y 13, los accesos a archivos CSV, JSONL y Parquet apuntan a datasets de la copia local, bajo `data/raw/external/<fuente>/<snapshot>/raw/`. Para revisar la selección sin los corpus, consulta las [conclusiones por recurso](conclusiones_practicas_20261117.md) y la [guía de datos](../docs/datos.md). El [catálogo de archivos](../data/interim/catalog.csv) requiere la copia local.

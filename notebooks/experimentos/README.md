@@ -4,7 +4,7 @@ Aquí están las 432 filas de resultados, las 232 comparaciones y los 470 regist
 
 Cada carpeta contiene un resultados.ipynb de consulta, sus CSV, el control exacto y enlaces a la implementación/evidencia original. Los cuadernos ejecutables congelados conservan sus rutas. Los intentos sin entrenamiento y las auditorías externas están identificados como tales.
 
-[Catálogo con búsqueda](indice.html) · [CSV de campañas](catalogo.csv) · [Cobertura de cada registro](cobertura.csv)
+[Catálogo con búsqueda](../../reports/experimentos/por_baseline/README.md) · [CSV de campañas](catalogo.csv) · [Cobertura de cada registro](cobertura.csv)
 
 | Baseline | Fichas | Resultados | Comparaciones |
 |---|---|---|---|

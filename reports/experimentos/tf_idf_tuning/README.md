@@ -4,7 +4,7 @@ No mejoró los folds de confirmación; no promover la receta.
 
 Estado: resultados registrados. Las 1 filas son comparaciones, no ensayos independientes; una misma ejecución puede aportar varias filas. No seleccionar variantes por la reserva histórica.
 
-[Notebook](../../../notebooks/baselines/tfidf_tuning.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.html)
+[Notebook](../../../notebooks/baselines/tfidf_tuning.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.md)
 
 | Variante | Control | Resultado (%) | Diferencia (pp) | IC95 (pp) | Contexto |
 |---|---|---|---|---|---|

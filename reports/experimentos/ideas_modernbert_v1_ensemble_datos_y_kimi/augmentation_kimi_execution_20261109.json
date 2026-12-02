@@ -1,0 +1,22 @@
+{
+  "status": "complete",
+  "pid": 284856,
+  "output": "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1",
+  "training_runs": 42,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "conditions": [
+    "more_data",
+    "more_data_kimi2"
+  ],
+  "authorization": "User requested more augmentation and extra Kimi weight; explicitly selected the recommended ModernBERT ensemble.",
+  "remote_upload": false,
+  "updated_utc": "2026-11-09T21:22:15.156149+00:00",
+  "protocol_sha256": "e659f01994cc77fcb80c6024bb238a6686637409013059ed609f0abf4e1f09a9",
+  "completed_training_runs": 42,
+  "results": "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json",
+  "verification": "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/verification.json"
+}

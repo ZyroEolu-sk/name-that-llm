@@ -106,6 +106,7 @@ def prepare(out):
 
 
 def make_plan(frame, steps, cfg=CFG):
+    # Fijamos la semilla para reproducir el muestreo del entrenamiento.
     rng = np.random.RandomState(cfg['seed'])
     groups = [np.array(idx, dtype=int) for idx in frame.groupby('sampling_group', sort=True).indices.values()]
     assert all(len(g) >= cfg['group'] for g in groups), 'Need at least three distinct labels per sampling group'
@@ -177,9 +178,9 @@ def train(out, arm, model_dir, steps, smoke=False):
     assert not loading['missing_keys'] and not loading['unexpected_keys'] and not loading['mismatched_keys'], loading
     assert len(base.layers) == CFG['keep']
     base.norm = nn.Identity()
-    # Lookup-only embedding can stay in RAM without changing its values. This
-    # releases ~1.5 GiB of VRAM; the transformer and every trainable parameter
-    # remain on CUDA. Inherit Embedding to preserve the HF/PEFT embedding API.
+    # Guardamos la tabla de embeddings en memoria principal para liberar memoria de la GPU.
+    # El transformador y los parámetros que ajustamos permanecen en la GPU.
+    # Heredamos de la capa de embeddings para conservar su interfaz.
     class FrozenCPUEmbedding(nn.Embedding):
         def forward(self, ids):
             return nn.functional.embedding(ids.cpu(), self.weight, self.padding_idx,
@@ -202,7 +203,7 @@ def train(out, arm, model_dir, steps, smoke=False):
     plain = nn.Linear(5120 * len(CFG['layers']), len(LABELS)).to(dev).float()
     centered = nn.Linear(5120 * len(CFG['layers']), len(LABELS)).to(dev).float()
     drop = nn.Dropout(CFG['head_drop'])
-    # Save evidence that both arms really start from identical trainable parameters.
+    # Guardamos una huella para comprobar que ambos ajustes parten de los mismos pesos.
     initial = hashlib.sha256()
     for name, p in list(model.named_parameters()) + list(norms.named_parameters()) + list(plain.named_parameters()) + list(centered.named_parameters()):
         if p.requires_grad:

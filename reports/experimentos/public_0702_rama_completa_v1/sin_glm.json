@@ -1,0 +1,18 @@
+{
+  "etapa": "enviado",
+  "sha256": "31ed81a7b8a7816b99547f791d377994fb55ea3dc4699aa12b5a3b1f0a899ebb",
+  "utc": "2026-11-22T00:22:17.229329+00:00",
+  "push": {
+    "ref": "/code/shengkaizhu/ntl-var-sin-glm",
+    "url": "https://www.kaggle.com/code/shengkaizhu/ntl-var-sin-glm",
+    "versionNumber": 1,
+    "kernelId": 146519567
+  },
+  "estado_kernel": "COMPLETE",
+  "filas_muestra": 3,
+  "mensaje": "NTL-0702-20261122 sin_glm v1. Single ablation of the reproduced public 0.702 ensemble.",
+  "ref": 58693220,
+  "estado_kaggle": "PENDING",
+  "score_publico": "",
+  "error": ""
+}

@@ -1,0 +1,2 @@
+peso_lora,peso_generativo_en_control,combinacion,principal,secundarios,remuestreos,unidad
+0.1,0.24367821789209337,media aritmética de probabilidades,reserva con 18 respuestas por prompt,"desarrollo y reserva con 1, 3, 6, 18",10000,prompt

@@ -1,0 +1,145 @@
+{
+  "meaning": "Five fixed-budget epochs do not establish a development plateau; last-best is a diagnostic only, not proof of benefit from more training.",
+  "conditions": [
+    {
+      "condition": "Originales",
+      "fits": 21,
+      "best_checkpoint_last_epoch": 15,
+      "best_checkpoint_earlier": 6,
+      "strict_ba_improvement_last_epoch": 13,
+      "per_arm": {
+        "cnn": {
+          "selected_earlier": 2,
+          "selected_last": 1
+        },
+        "control": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "conv_transformer": {
+          "selected_last": 3
+        },
+        "memory": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "style": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "subspace": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "triplet": {
+          "selected_last": 3
+        }
+      }
+    },
+    {
+      "condition": "Augmentation 2837",
+      "fits": 21,
+      "best_checkpoint_last_epoch": 14,
+      "best_checkpoint_earlier": 7,
+      "strict_ba_improvement_last_epoch": 14,
+      "per_arm": {
+        "cnn": {
+          "selected_last": 1,
+          "selected_earlier": 2
+        },
+        "control": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "conv_transformer": {
+          "selected_earlier": 1,
+          "selected_last": 2
+        },
+        "memory": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "style": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "subspace": {
+          "selected_last": 3
+        },
+        "triplet": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        }
+      }
+    },
+    {
+      "condition": "Augmentation 5512",
+      "fits": 21,
+      "best_checkpoint_last_epoch": 16,
+      "best_checkpoint_earlier": 5,
+      "strict_ba_improvement_last_epoch": 16,
+      "per_arm": {
+        "cnn": {
+          "selected_last": 3
+        },
+        "control": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "conv_transformer": {
+          "selected_last": 3
+        },
+        "memory": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "style": {
+          "selected_earlier": 1,
+          "selected_last": 2
+        },
+        "subspace": {
+          "selected_last": 1,
+          "selected_earlier": 2
+        },
+        "triplet": {
+          "selected_last": 3
+        }
+      }
+    },
+    {
+      "condition": "5512 + Kimi x2",
+      "fits": 21,
+      "best_checkpoint_last_epoch": 15,
+      "best_checkpoint_earlier": 6,
+      "strict_ba_improvement_last_epoch": 14,
+      "per_arm": {
+        "cnn": {
+          "selected_last": 3
+        },
+        "control": {
+          "selected_last": 3
+        },
+        "conv_transformer": {
+          "selected_last": 1,
+          "selected_earlier": 2
+        },
+        "memory": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "style": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        },
+        "subspace": {
+          "selected_earlier": 1,
+          "selected_last": 2
+        },
+        "triplet": {
+          "selected_last": 2,
+          "selected_earlier": 1
+        }
+      }
+    }
+  ]
+}

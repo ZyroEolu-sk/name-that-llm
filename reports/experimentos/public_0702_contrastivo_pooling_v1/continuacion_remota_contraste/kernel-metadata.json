@@ -1,0 +1,24 @@
+{
+  "id": "shengkaizhu/ntl-contraste-continuacion",
+  "id_no": 146412078,
+  "title": "NTL Contraste Continuacion",
+  "code_file": "ntl-contraste-continuacion.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "shengkaizhu/ntl-own-qwen-base-assets-v1",
+    "shengkaizhu/ntl-contrastive-training-v1"
+  ],
+  "kernel_sources": [
+    "shengkaizhu/ntl-contraste-entrenamiento"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "",
+  "machine_shape": "NvidiaTeslaT4"
+}

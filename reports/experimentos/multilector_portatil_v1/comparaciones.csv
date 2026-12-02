@@ -1,0 +1,11 @@
+brazo,control,delta_pp,ic_bajo,ic_alto,ganados_por_escenario,perdidos_por_escenario
+capas/14B/media/lineal,capas/14B/ultima/lineal,0.7523148148148148,-1.1574074074074072,2.662037037037037,25.0,21.75
+capas/14B/aprendida/lineal,capas/14B/ultima/lineal,-0.1736111111111111,-2.199074074074074,1.9675925925925926,22.5,23.25
+cabeza/14B/media/mlp,lectores/14B/media/lineal,0.11574074074074073,-2.8356481481481484,3.18287037037037,44.0,43.5
+lectores/14B/media/lineal/glm,lectores/14B/media/lineal,2.256944444444444,0.34722222222222215,4.2824074074074066,19.25,9.5
+cabeza/14B/media/mlp/glm,cabeza/14B/media/mlp,1.3310185185185186,0.2314814814814815,2.604166666666667,10.75,5.0
+lectores/14B/media/lineal/glm/lora14,lectores/14B/media/lineal/glm,0.5787037037037037,-0.5208333333333333,1.736111111111111,7.75,5.25
+lectores/14B/media/lineal/glm/experto_solo_oficiales,lectores/14B/media/lineal/glm,1.099537037037037,0.0578703703703704,2.083333333333333,11.0,6.25
+lectores/14B/media/lineal/glm/experto_externos_y_oficiales,lectores/14B/media/lineal/glm,2.662037037037037,1.3888888888888888,4.050925925925926,15.25,3.75
+lectores/14B/media/lineal/glm/experto_externos_y_oficiales,lectores/14B/media/lineal/glm/experto_solo_oficiales,1.5625,0.6944444444444444,2.604166666666667,9.5,2.75
+lectores/14B/media/lineal/glm/experto_externos_y_oficiales,experto_14b_individual/externos_y_oficiales,-2.662037037037037,-6.712962962962964,1.1574074074074074,56.0,67.5

@@ -1,0 +1,14 @@
+recurso,ruta,url,contenido,archivos_analizados
+01_read_the_fingerprints,recursos_concurso/01_read_the_fingerprints,https://www.kaggle.com/code/areebbb/0-702-read-the-fingerprints,"Notebook, documento o referencia; no tabla de respuestas propia",0
+02_external_training_candidates,recursos_concurso/02_external_training_candidates,https://www.kaggle.com/datasets/liuyihuileo/ntl-external-training-candidates-18,Tablas incluidas en auditoría,3
+03_vertex_gemini_proxy_gpt,recursos_concurso/03_vertex_gemini_proxy_gpt,https://www.kaggle.com/datasets/alperen5252525/ntl-vertex-gemini-proxy-gpt-generations,Tablas incluidas en auditoría,1
+04_openrouter_harvest,recursos_concurso/04_openrouter_harvest,https://www.kaggle.com/datasets/willrice/name-that-llm-openrouter-harvest,Tablas incluidas en auditoría,5
+05_all_public_what_failed,recursos_concurso/05_all_public_what_failed,,"Notebook, documento o referencia; no tabla de respuestas propia",0
+06_prvsiyan_extended,recursos_concurso/06_prvsiyan_extended,https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset,Tablas incluidas en auditoría,3
+07_open_pool,recursos_concurso/07_open_pool,https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool,Tablas incluidas en auditoría,2
+08_tells_v4,recursos_concurso/08_tells_v4,https://www.kaggle.com/datasets/elliotthankinson/ntl-tells-v4,Tablas incluidas en auditoría,5
+09_validacion_ensemble,recursos_concurso/09_validacion_ensemble,https://www.kaggle.com/competitions/name-that-llm/discussion/753177,"Notebook, documento o referencia; no tabla de respuestas propia",0
+10_keisuke_extra_gen,recursos_concurso/10_keisuke_extra_gen,https://www.kaggle.com/datasets/keisukefujiwara/nlm-extra-gen,Tablas incluidas en auditoría,1
+11_mapa_errores_llm,recursos_concurso/11_mapa_errores_llm,https://www.kaggle.com/code/asteriospanoras/0-702-which-llms-look-alike-error-map-and-ideas,"Notebook, documento o referencia; no tabla de respuestas propia",0
+12_equilibrio_predicciones,recursos_concurso/12_equilibrio_predicciones,https://www.kaggle.com/competitions/name-that-llm/discussion/752365,"Notebook, documento o referencia; no tabla de respuestas propia",0
+13_ntl_130k_clean,recursos_concurso/13_ntl_130k_clean,https://www.kaggle.com/datasets/nuridudak/ntl-130k-clean-passages,Tablas incluidas en auditoría,2

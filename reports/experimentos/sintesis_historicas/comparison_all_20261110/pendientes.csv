@@ -1,0 +1,6 @@
+trabajo,estado
+Convergencia: 43 ajustes,Consultar outputs/ideas_convergence_v1/queue_state.json y remote_state.json
+"Reliable 0,632 + mezclas",Borrador; no entrenado ni evaluado
+Full fine-tuning remoto anterior,KERNELWORKERSTATUS.QUEUED
+Focal Categorical Cross Entropy,Idea registrada; no implementada
+Transferencia secuencial / puente de dominio,Idea registrada; no confundir con ponderación del SVC de dominio

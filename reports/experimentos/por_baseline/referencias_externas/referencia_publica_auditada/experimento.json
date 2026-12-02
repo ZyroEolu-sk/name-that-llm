@@ -1,0 +1,16 @@
+{
+  "baseline": "referencias_externas",
+  "baseline_label": "Predicciones públicas auditadas; no entrenamiento propio",
+  "family": "Referencia pública auditada",
+  "status": "Resultados registrados",
+  "controls": [],
+  "results": 1,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [],
+  "implementation_note": "No se ha localizado en esta ficha una implementación exacta independiente; se enlazan las fuentes verificables del resultado. No se inventa una receta ni se atribuye un entrenamiento propio a una auditoría externa.",
+  "sources": [
+    "outputs/research_20261108/public_oof_review/audit.json"
+  ]
+}

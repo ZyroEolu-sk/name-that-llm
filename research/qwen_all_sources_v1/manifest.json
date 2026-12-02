@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "research/qwen_all_sources_v1/check.py": "36b527137bb74f90f045dde627bacc57185074b92d2bc2f4f618b425ab8c50ab",
+    "research/qwen_all_sources_v1/run.py": "ed70ba49a9b6ff99c5232bbb018ed8f1126bb10a55804fac94365bf8c3f5f187",
+    "research/qwen_all_sources_v1/orchestrate.py": "88c611afe974723a2acffd414adddb413316f1070c6b65d40e595bfb2cef8a84",
+    "research/qwen_all_sources_v1/prepare.py": "d126254ce83c35b480633f1b19712928b0b2a22f502d7aa297a543ae3763610d",
+    "research/qwen_all_sources_v1/base.py": "4e632b454c1387064e0daef0db37eaba6e69c73ff41b955673c9aa640a55b379"
+  },
+  "historical_base": "research/20261116/augmentation_effect/core.py",
+  "base_changes": "Development evaluation at steps60/300 and epoch end; runtime overrides documented in run.py. Historical file untouched."
+}

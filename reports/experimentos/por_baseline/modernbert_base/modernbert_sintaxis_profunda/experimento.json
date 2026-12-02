@@ -1,0 +1,28 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: sintaxis profunda",
+  "status": "Resultados registrados",
+  "controls": [
+    "text_control",
+    "outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json",
+    "outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json",
+    "outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json",
+    "outputs/ideas_convergence_v1/originals/control_seed44/complete.json"
+  ],
+  "results": 4,
+  "comparisons": 9,
+  "details": 8,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json",
+    "outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json",
+    "outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json",
+    "outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json",
+    "outputs/syntax_deep_v2/results.json"
+  ]
+}

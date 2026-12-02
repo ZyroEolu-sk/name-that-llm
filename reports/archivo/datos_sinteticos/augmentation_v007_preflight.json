@@ -1,0 +1,33 @@
+{
+  "utc": "2026-11-09T16:41:45.069301+00:00",
+  "planned": 2160,
+  "models": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra"
+  ],
+  "areas": 6,
+  "distinct_subtopics": 60,
+  "prompts": 240,
+  "new_subtopics_disjoint_from_v006": true,
+  "requested_lengths": [
+    60,
+    100,
+    150,
+    200
+  ],
+  "coverage_rows_reviewed": 54,
+  "ambiguous_topic_review": {
+    "ship_of_theseus_artifacts": "philosophy: conceptual identity, distinct from v006 personal memory identity",
+    "noncommutative_operations": "mathematics: order of transformations, not dynamics",
+    "digital_signatures": "computing: verification mechanism, distinct from encryption secrecy",
+    "creative_settings": "creative: task requests narrative even when setting is scientific"
+  },
+  "plan_sha256": "fe22e32434b3249c6e88b569390308c443a2b2651dbcf74d2c4144381a41a37c"
+}

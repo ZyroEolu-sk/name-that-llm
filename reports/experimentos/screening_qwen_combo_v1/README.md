@@ -4,7 +4,7 @@ Atención8 no mejora a media8 en este piloto de 300 pasos; no alcanzó convergen
 
 Estado: resultados registrados. Las 1 filas son comparaciones, no ensayos independientes; una misma ejecución puede aportar varias filas. No seleccionar variantes por la reserva histórica.
 
-[Notebook](../../../notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.html)
+[Notebook](../../../notebooks/experimentos/qwen/qwen3_14b_lora_limpio/qwen_piloto_multicapa_300_pasos/piloto_qwen_multicapa_pooling.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.md)
 
 | Variante | Control | Resultado (%) | Diferencia (pp) | IC95 (pp) | Contexto |
 |---|---|---|---|---|---|

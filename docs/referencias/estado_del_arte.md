@@ -29,7 +29,7 @@ La investigación también explora **combinar información de varias capas del t
 
 Para avanzar en el proyecto se propone la siguiente comparación:
 
-1. **Mantener el benchmark actual**, implementado en [tools/baseline.py](tools/baseline.py), que combina TF-IDF de palabras y caracteres con un SVM lineal.
+1. **Mantener el benchmark actual**, implementado en [tools/baseline.py](../../tools/baseline.py), que combina TF-IDF de palabras y caracteres con un SVM lineal.
 2. **Añadir un modelo de rasgos explícitos:** longitud y variación de las frases, puntuación normalizada, conectores, palabras funcionales, diversidad léxica y patrones sintácticos.
 3. **Probar LUAR y STAR sin reajustarlos inicialmente**, usando sus vectores con un clasificador sencillo. Ambos ofrecen recursos públicos: [repositorio de LUAR](https://github.com/LLNL/LUAR) y [modelo STAR](https://huggingface.co/AIDA-UPM/star).
 4. **Combinar las predicciones** si los métodos cometen errores diferentes y la combinación mejora la validación.

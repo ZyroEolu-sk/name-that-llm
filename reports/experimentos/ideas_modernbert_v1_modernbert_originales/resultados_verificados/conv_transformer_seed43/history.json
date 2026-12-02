@@ -1,0 +1,47 @@
+[
+  {
+    "arm": "conv_transformer",
+    "seed": 43,
+    "epoch": 1,
+    "loss": 2.949617518809881,
+    "dev_ba": 0.06712962962962964,
+    "dev_ce": 2.880815267562866,
+    "elapsed_seconds": 37.98167841799841
+  },
+  {
+    "arm": "conv_transformer",
+    "seed": 43,
+    "epoch": 2,
+    "loss": 2.8191222127076165,
+    "dev_ba": 0.12037037037037036,
+    "dev_ce": 2.6876718997955322,
+    "elapsed_seconds": 79.92633024699899
+  },
+  {
+    "arm": "conv_transformer",
+    "seed": 43,
+    "epoch": 3,
+    "loss": 2.5438180549612746,
+    "dev_ba": 0.19675925925925922,
+    "dev_ce": 2.4009900093078613,
+    "elapsed_seconds": 117.62666905599872
+  },
+  {
+    "arm": "conv_transformer",
+    "seed": 43,
+    "epoch": 4,
+    "loss": 2.282352706912493,
+    "dev_ba": 0.19675925925925924,
+    "dev_ce": 2.2670397758483887,
+    "elapsed_seconds": 157.78070998399926
+  },
+  {
+    "arm": "conv_transformer",
+    "seed": 43,
+    "epoch": 5,
+    "loss": 2.139931653094002,
+    "dev_ba": 0.20833333333333334,
+    "dev_ce": 2.2260563373565674,
+    "elapsed_seconds": 199.13562888899833
+  }
+]

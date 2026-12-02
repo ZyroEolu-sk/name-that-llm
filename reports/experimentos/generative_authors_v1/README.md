@@ -1,11 +1,9 @@
 # Generativos por autor (18 adaptadores)
 
-Sin conclusión final de clasificación en este índice. Comparar solo tras la selección y evaluación previstas.
+Los 18 adaptadores acertaron 166/432 en desarrollo (38,43 %) y 210/540 en la reserva histórica (38,89 %). Cada texto se atribuye al adaptador que le asigna la mayor log-probabilidad media por token.
 
-Estado registrado al actualizar el índice: En curso. Consultar los archivos vivos para cambios posteriores.
+[Resultados y auditoría](generative_authors_results_20261117.json) · [Plan de entrenamiento](generative_authors_plan_20261117.json) · [Registro general](../../indice.md)
 
-[Evidencia](../../generative_authors_plan_20261117.json) · [Registro general](../../indice.html)
-
-[Notebook](../../../notebooks/convergencia/qwen_generativo_por_autor.ipynb).
+[Notebook](../../../notebooks/experimentos/qwen/qwen3_8b_generativo/generativos_por_autor/qwen_generativo_por_autor.ipynb).
 
 [Artefactos y estado](../../../outputs/generative_authors_v1).

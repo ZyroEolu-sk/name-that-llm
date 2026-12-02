@@ -1,0 +1,242 @@
+{
+  "status": "complete",
+  "policy": {
+    "models": [
+      "base",
+      "attention_pool",
+      "rdrop",
+      "pool_rdrop_50_50"
+    ],
+    "rule": "argmax(log(p_class)+bias_class) = argmax(p_class / exp(-bias_class))",
+    "bias_grid": [
+      -1,
+      -0.75,
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "coordinate_passes": 3,
+    "shrinkage": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "inner_folds": 6,
+    "group": "prompt_id",
+    "selection": "inner development OOF balanced accuracy; ties prefer lower shrinkage",
+    "bootstrap": "3000 paired prompt resamples, seed20261115",
+    "scope": "Exploratory: development already selected checkpoints, historical holdout reused; no independent confirmation",
+    "historical_qwen_excluded": "Development was part of encoder training; no valid development predictions for threshold selection",
+    "no_training": true,
+    "no_holdout_tuning": true
+  },
+  "selection_sha256": "60da65c6d84cd078e2c30600c143bf282f38919cca47d3ce84ecda619b5bbce7",
+  "summary": [
+    {
+      "model": "base",
+      "shrinkage": 0,
+      "development_inner_oof_before": 0.3865740740740741,
+      "development_inner_oof_after": 0.3865740740740741,
+      "before_correct": 190,
+      "after_correct": 190,
+      "before_ba": 0.35185185185185186,
+      "after_ba": 0.35185185185185186,
+      "delta_ba_pp": 0.0,
+      "macro_f1": 0.3292227216550672,
+      "log_loss": 1.8874117280216927
+    },
+    {
+      "model": "attention_pool",
+      "shrinkage": 0.5,
+      "development_inner_oof_before": 0.4097222222222222,
+      "development_inner_oof_after": 0.41666666666666674,
+      "before_correct": 209,
+      "after_correct": 212,
+      "before_ba": 0.387037037037037,
+      "after_ba": 0.3925925925925926,
+      "delta_ba_pp": 0.5555555555555591,
+      "macro_f1": 0.3790901162131126,
+      "log_loss": 1.853533605024557
+    },
+    {
+      "model": "rdrop",
+      "shrinkage": 0.5,
+      "development_inner_oof_before": 0.38888888888888895,
+      "development_inner_oof_after": 0.4097222222222222,
+      "before_correct": 196,
+      "after_correct": 204,
+      "before_ba": 0.362962962962963,
+      "after_ba": 0.37777777777777777,
+      "delta_ba_pp": 1.481481481481478,
+      "macro_f1": 0.36142285111673944,
+      "log_loss": 1.7887660678974588
+    },
+    {
+      "model": "pool_rdrop_50_50",
+      "shrinkage": 0,
+      "development_inner_oof_before": 0.4236111111111111,
+      "development_inner_oof_after": 0.4236111111111111,
+      "before_correct": 216,
+      "after_correct": 216,
+      "before_ba": 0.4,
+      "after_ba": 0.4,
+      "delta_ba_pp": 0.0,
+      "macro_f1": 0.37978610444363947,
+      "log_loss": 1.762831059193539
+    }
+  ],
+  "comparisons": {
+    "base": {
+      "before": {
+        "accuracy": 0.35185185185185186,
+        "balanced_accuracy": 0.35185185185185186,
+        "macro_f1": 0.3292227216550672,
+        "log_loss": 1.8874117280216924
+      },
+      "after": {
+        "accuracy": 0.35185185185185186,
+        "balanced_accuracy": 0.35185185185185186,
+        "macro_f1": 0.3292227216550672,
+        "log_loss": 1.8874117280216927
+      },
+      "strength": 0,
+      "corrected": 0,
+      "introduced": 0,
+      "ci95": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.0,
+          0.0
+        ],
+        "macro_f1": [
+          0.0,
+          0.0
+        ],
+        "log_loss": [
+          -4.440892098500626e-16,
+          2.220446049250313e-16
+        ]
+      }
+    },
+    "attention_pool": {
+      "before": {
+        "accuracy": 0.387037037037037,
+        "balanced_accuracy": 0.387037037037037,
+        "macro_f1": 0.37770461104524355,
+        "log_loss": 1.8669528154726962
+      },
+      "after": {
+        "accuracy": 0.3925925925925926,
+        "balanced_accuracy": 0.3925925925925926,
+        "macro_f1": 0.3790901162131126,
+        "log_loss": 1.853533605024557
+      },
+      "strength": 0.5,
+      "corrected": 13,
+      "introduced": 10,
+      "ci95": {
+        "accuracy": [
+          -0.0092592592592593,
+          0.0222222222222222
+        ],
+        "balanced_accuracy": [
+          -0.0092592592592593,
+          0.0222222222222222
+        ],
+        "macro_f1": [
+          -0.015692110556399633,
+          0.019290391944061958
+        ],
+        "log_loss": [
+          -0.024329734946972468,
+          -0.0023373744951718225
+        ]
+      }
+    },
+    "rdrop": {
+      "before": {
+        "accuracy": 0.362962962962963,
+        "balanced_accuracy": 0.362962962962963,
+        "macro_f1": 0.3375063113310751,
+        "log_loss": 1.795819100378123
+      },
+      "after": {
+        "accuracy": 0.37777777777777777,
+        "balanced_accuracy": 0.37777777777777777,
+        "macro_f1": 0.36142285111673944,
+        "log_loss": 1.7887660678974588
+      },
+      "strength": 0.5,
+      "corrected": 17,
+      "introduced": 9,
+      "ci95": {
+        "accuracy": [
+          -0.0018518518518518268,
+          0.0314814814814815
+        ],
+        "balanced_accuracy": [
+          -0.0018518518518518268,
+          0.0314814814814815
+        ],
+        "macro_f1": [
+          0.004979684760459283,
+          0.04350025076801165
+        ],
+        "log_loss": [
+          -0.015830290130945168,
+          0.0032259723150816337
+        ]
+      }
+    },
+    "pool_rdrop_50_50": {
+      "before": {
+        "accuracy": 0.4,
+        "balanced_accuracy": 0.4,
+        "macro_f1": 0.37978610444363947,
+        "log_loss": 1.762831059193539
+      },
+      "after": {
+        "accuracy": 0.4,
+        "balanced_accuracy": 0.4,
+        "macro_f1": 0.37978610444363947,
+        "log_loss": 1.762831059193539
+      },
+      "strength": 0,
+      "corrected": 0,
+      "introduced": 0,
+      "ci95": {
+        "accuracy": [
+          0.0,
+          0.0
+        ],
+        "balanced_accuracy": [
+          0.0,
+          0.0
+        ],
+        "macro_f1": [
+          0.0,
+          0.0
+        ],
+        "log_loss": [
+          -2.220446049250313e-16,
+          2.220446049250313e-16
+        ]
+      }
+    }
+  },
+  "validation": {
+    "prompt_disjoint_inner_folds": true,
+    "selection_sealed_before_holdout": true,
+    "prediction_sha256": "cbac3c43a192be08bd96dd0ecbf1ab71e73b0c1253cc87a1f74d7860810d8c1e"
+  },
+  "utc": "2026-11-15T17:17:52.758952+00:00"
+}

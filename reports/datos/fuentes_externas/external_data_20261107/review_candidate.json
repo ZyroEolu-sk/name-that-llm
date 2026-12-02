@@ -1,0 +1,27 @@
+{
+  "candidate": "data/external/research_20261107/review_candidate_prvsiyan_six_areas.csv",
+  "rows": 1080,
+  "source": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+  "source_file_sha256": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+  "candidate_sha256": "7718d86c5f6127262fa7f8d286d07aac92912104b2b79c1e3100bc23b179e74d",
+  "prompts": 60,
+  "models": 18,
+  "rows_per_model": 60,
+  "prompts_per_official_area": 10,
+  "rows_per_official_area": 180,
+  "seed": 20261107,
+  "filters": [
+    "split=new only",
+    "six official areas only",
+    "complete 18-label prompt panels",
+    "40-250 words, one paragraph",
+    "no normalized exact official overlaps",
+    "unique normalized texts"
+  ],
+  "in_current_training": false,
+  "limitations": [
+    "This is a review candidate, not an established performance gain.",
+    "Served labels are publisher records, not our independent API verification.",
+    "Exact overlap absence does not rule out semantic prompt overlap."
+  ]
+}

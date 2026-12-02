@@ -1,0 +1,12 @@
+,GPU local,Kaggle (2 × T4)
+textos_test,3,3
+textos_control,432,144
+gpus,1,2
+lote,4,16
+pasadas,7830,2646
+segundos_gpu_por_pasada,0.1345838354334608,0.1995894208499622
+repetidas_float32,0,0
+diferencia_float16_float32,0.0002071857452392,0.0003254413604736
+diferencia_maxima_control,0.0388543605804443,0.0326967239379882
+mismo_autor_control,0.8125,0.7916666666666666
+huella_adaptadores,2e07ba9cf571ae3c1422cd32977722b9f6a77cdacbcb8d67ba2b69a8be28bc18,2e07ba9cf571ae3c1422cd32977722b9f6a77cdacbcb8d67ba2b69a8be28bc18

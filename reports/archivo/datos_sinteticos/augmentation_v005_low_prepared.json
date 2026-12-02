@@ -1,0 +1,60 @@
+{
+  "phase": "training_remote",
+  "updated_utc": "2026-11-07T12:39:23.823988+00:00",
+  "deleted_active_cli_rows": 560,
+  "new_direct_rows": 504,
+  "new_rows_by_model": {
+    "claude-fable-5": 56,
+    "claude-opus-4-6": 56,
+    "claude-opus-4-8": 56,
+    "claude-opus-5": 56,
+    "claude-sonnet-5": 56,
+    "gpt-5.6-luna": 56,
+    "gpt-5.6-sol": 56,
+    "gpt-5.6-terra": 56,
+    "gpt-6-astra": 56
+  },
+  "requested_effort": "low",
+  "codex_observed_low_rows": 224,
+  "claude_explicit_low_requested_identity_verified_rows": 280,
+  "surrogate_rows": 0,
+  "pending_generation_calls": [],
+  "browser_rows_in_active_collection": 308,
+  "browser_rows_frozen_for_evaluation": 296,
+  "evaluation_cohort": {
+    "original_fit_rows": 2159,
+    "validation_rows": 540,
+    "extra_fit_rows": 654,
+    "excluded_rows": 146
+  },
+  "new_samples_file": "data/augmentation/pilot_v005_low/samples.csv",
+  "new_samples_sha256": "c0023a8fa83731d7a16f9550e2907747293b3459fb248feee1898229aeaabce5",
+  "payload": "outputs/augmentation_v005_low/kaggle_input/experiment_payload.zip",
+  "payload_bytes": 2364160,
+  "payload_sha256": "da022c1a67321afbc251d6ff612b4472583ae7b6d0031d3043d9361e7aa4fd16",
+  "remote_upload_performed": true,
+  "remote_training_started": true,
+  "comparison_results_available": false,
+  "checks": {
+    "shared_prompts_unchanged": true,
+    "no_substitute_labels": true,
+    "original_train_and_test_hashes_preserved": true,
+    "provider_identity_or_configured_id_validated": true,
+    "held_out_source_groups_excluded": true,
+    "python_unit_tests_passed": 20
+  },
+  "remote_execution_status": "RUNNING",
+  "canonical_kernel": "shengkaizhu/ntl-qwen14b-augmentation-v005-low-reasoning",
+  "canonical_url": "https://www.kaggle.com/code/shengkaizhu/ntl-qwen14b-augmentation-v005-low-reasoning",
+  "kernel_version": 2,
+  "remote_smoke_passed": true,
+  "remote_training_workers_started": [
+    "baseline",
+    "augmented"
+  ],
+  "remote_gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "successful_updates_target_per_arm": 300
+}

@@ -26,6 +26,7 @@ def download(item):
     dest = OUT / ref.replace('/', '__')
     dest.mkdir(parents=True, exist_ok=True)
     records = []
+    # Descargamos únicamente los archivos seleccionados de cada fuente.
     for name in files:
         target = dest / name
         if not target.exists():
@@ -44,7 +45,7 @@ def download(item):
 
 
 def main():
-    # Fix metadata wrappers in inventories already collected.
+    # Normalizamos los metadatos de los inventarios anteriores.
     inventory = json.loads((REPORT / 'dataset_inventory.json').read_text())
     for r in inventory['sources']:
         if r['status'] == 'readable':

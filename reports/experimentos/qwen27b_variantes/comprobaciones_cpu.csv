@@ -1,0 +1,10 @@
+,correcto
+Solo difiere la celda de nombre y coeficiente,True
+Las restantes decisiones son idénticas,True
+Ambos notebooks compilan,True
+Misma secuencia de 4.800 exposiciones,True
+No hay IDs ni prompts de desarrollo en el muestreo,True
+Cada microbatch tiene dos autores y dos temas cruzados,True
+El contraste favorece agrupar al mismo autor,True
+La pérdida no depende del orden del lote,True
+El contraste propaga gradientes finitos no nulos,True

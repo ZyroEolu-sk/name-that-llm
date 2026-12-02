@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0044,Representaciones,stability,Control propio de la fuente,31.039398458861537,31.39149888143177,0.3521004225702229,-0.4255623912503108,1.1111111111111112,2 particiones × 5 folds anidados,nan,outputs/research_20261108/stability/comparison.json

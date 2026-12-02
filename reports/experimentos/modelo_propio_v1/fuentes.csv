@@ -1,0 +1,28 @@
+source_dataset,source_license,textos
+abdullah1afify/ntl-generations,Attribution 4.0 International (CC BY 4.0),1256
+adurey/ntl-proxy-gen-20261031,Attribution 4.0 International (CC BY 4.0),730
+alperen5252525/ntl-vertex-gemini-proxy-gpt-generations,Attribution 4.0 International (CC BY 4.0),994
+aniruduh9/ntl-hard-supplement,Attribution 4.0 International (CC BY 4.0),12
+arxitekton/ntl-claude-gen-v1,Attribution 4.0 International (CC BY 4.0),1687
+arxitekton/ntl-claude-gen-v2,Attribution 4.0 International (CC BY 4.0),1227
+carlosoponce/ntl-own-proxy-passages,Attribution 4.0 International (CC BY 4.0),81
+chosunghwan/ntl-gemini-new-prompts,Attribution 4.0 International (CC BY 4.0),414
+darragh1walsh/ntl-kaggle-ai-gen-run-1,CC0-1.0,1004
+dedruck/ntl-proxy-gen,Attribution 4.0 International (CC BY 4.0),505
+drjcfmd/ntl-generated-v2,CC-BY-SA-4.0,2229
+haileycheng/name-that-llm-same-prompt-passages,Attribution 4.0 International (CC BY 4.0),115
+kaplinskiy/ntl-gpt-proxy-passages,Attribution 4.0 International (CC BY 4.0),289
+kilupy/ntl-18-model-corpus,CC BY 4.0 (stated in the dataset README; Kaggle licence field unset),445
+kilupy/ntl-claude-family-passages,CC BY 4.0 (stated in the dataset README; Kaggle licence field unset),4999
+lucasboesen/ntl-free-proxy-generations,Attribution 4.0 International (CC BY 4.0),104
+parkjinsu1/ntl-kb-proxy-panels,CC-BY-SA-4.0,70
+prvsiyan/ntl-own-prompt-generations-v1,CC-BY-SA-4.0,103
+rainycloudss/ntl-free-proxy-fresh-prompts,Attribution 4.0 International (CC BY 4.0),70
+seyitkaangunes/ntl-extra-api-passages,Attribution 4.0 International (CC BY 4.0),683
+toanplam/ntl-fresh-generation-pilot-nov08,CC0-1.0,15
+trnhip/ntl-api-gen,Attribution 4.0 International (CC BY 4.0),3294
+willrice/name-that-llm-openrouter-harvest,Attribution 4.0 International (CC BY 4.0),1435
+zbigniewkirchner/ntl-extra-gpt-passages,Attribution 4.0 International (CC BY 4.0),474
+zeminglii/ntl-own-exact-route-generations,Attribution 4.0 International (CC BY 4.0),146
+zitaoxu2002/ntl-proxy-passages-pre-ruling,Attribution 4.0 International (CC BY 4.0),164
+ziyuzhou1207/ntl-zz-proxy-generations,Attribution 4.0 International (CC BY 4.0),156

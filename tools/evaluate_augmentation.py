@@ -87,8 +87,8 @@ def evaluate(extra_path, output_dir):
         "broken": int((correct_before & ~correct_after).sum()),
         "changed_predictions": int((oof.baseline != oof.augmented).sum()),
     }
-    # Resample whole original prompts, preserving the paired model predictions.
-    # This describes uncertainty for these OOF predictions, not retraining variability.
+    # Remuestreamos instrucciones completas con las predicciones de ambos modelos.
+    # El intervalo mide la incertidumbre de estas predicciones ya calculadas.
     prompt_codes, prompts = pd.factorize(oof.prompt_id, sort=True)
     class_codes, labels = pd.factorize(oof.model, sort=True)
     counts = np.zeros((len(prompts), len(labels)))

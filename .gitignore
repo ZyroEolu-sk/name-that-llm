@@ -293,3 +293,30 @@ data/augmentation/releases/v005_low/*
 
 # Local publication preparation, including private drafts
 /research/20261117/repository_publication/
+
+# Material de trabajo excluido de la publicación del artículo.
+*.html
+*.drawio
+/docs/historial/esquemas/
+/entrega/
+/reports/archivo/organizacion/repository_publication_20261117/
+/notebooks/fuentes_externas/
+/research/multilector_portatil_v1/datos/
+/recursos_concurso/notebooks_publicos/*/*.ipynb
+*.safetensors
+*.pt
+/models/qwen_embedding_contrastivo/base_original/
+/models/qwen_embedding_contrastivo/base_nf4/
+/research/experto_bytes_v1/experto_bytes_0702.zip
+/reports/augmentation/seguimiento/augmentation_resume_*/*pilot_v006_*_samples.csv
+/reports/augmentation/seguimiento/augmentation_resume_20261109/reports_augmentation_v006_status.json
+/reports/augmentation/seguimiento/augmentation_resume_20261113/closed_restored_automation_tabs.json
+/reports/augmentation/seguimiento/augmentation_resume_20261113/reports_augmentation_v006_status.json
+/reports/augmentation/seguimiento/augmentation_resume_20261113/restored_tabs.json
+/reports/augmentation/seguimiento/augmentation_resume_20261114/before_augmentation_v006_status.json
+/reports/augmentation/seguimiento/augmentation_resume_20261114/browser_inspection.json
+/reports/augmentation/seguimiento/augmentation_resume_20261116/reports_augmentation_v006_status.json
+/research/arquitectura_completa_local/arquitectura_para_otro_equipo.zip
+/reports/archivo/organizacion/repository_cleanup_20261117/organization_before.zip
+/reports/archivo/diseno_y_cuadernos/notebook_paper_originals_20261107.zip
+/research/20261117/notebook_aapi/originals.zip

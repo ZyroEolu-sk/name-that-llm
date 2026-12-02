@@ -1,0 +1,618 @@
+{
+  "status": "complete",
+  "status_at_write": {
+    "phase": "lora_training",
+    "pid": 11516,
+    "utc": "2026-11-14T11:33:40.369618+00:00",
+    "step": 20,
+    "max_steps": 600,
+    "loss": 2.754195362329483,
+    "session_seconds": 199.23471881599926,
+    "peak_gib": 5.73474645614624
+  },
+  "live_state": "outputs/pca_qwen_lora_v1/state.json",
+  "notebook": "notebooks/convergencia/qwen_pca_angulos_fc.ipynb",
+  "campaign": "outputs/pca_qwen_lora_v1",
+  "authorization": "User explicitly selected a new clean-split LoRA, then requested eight layers and clarified Qwen only.",
+  "launch": {
+    "pid": 11516,
+    "started_utc": "2026-11-14T11:30:01.924057+00:00",
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "research/20261114/pca_qwen/execute.py"
+    ],
+    "detached": true,
+    "protocol_sha256": "3d47aebac29547718010a53068b1be38cdc80403543ec1408efa74b5cc692e33",
+    "families": 41,
+    "trials": 101,
+    "stages": [
+      "fresh fit-only QLoRA",
+      "frozen encoder extraction of 11 layers",
+      "PCA/MLP/linear/neighbor comparisons"
+    ]
+  },
+  "base_model": "Qwen3-14B-Base, first 27 of 40 blocks, NF4/BF16",
+  "old_adapters_used": false,
+  "partitions": {
+    "fit": 1727,
+    "development": 432,
+    "holdout": 540
+  },
+  "layer_groups": {
+    "last": [
+      27
+    ],
+    "last4": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "many8": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      16,
+      20,
+      24
+    ]
+  },
+  "families": 41,
+  "trials": 101,
+  "head_fits": 38,
+  "neighbor_configurations": 63,
+  "lora": {
+    "seed": 44,
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "microbatch": 2,
+    "accumulation": 8,
+    "effective_batch": 16,
+    "adapter_lr": 5e-05,
+    "head_lr": 0.0005,
+    "weight_decay": 0.01,
+    "warmup_steps": 20,
+    "max_steps": 600,
+    "minimum_steps": 180,
+    "evaluation_steps": 60,
+    "patience_evaluations": 4,
+    "minimum_delta": 0.002,
+    "checkpoint_steps": 15,
+    "max_length": 384,
+    "readout": "masked mean of final-normalized block 27 -> FC 128/64/18",
+    "loss": "frequency-weighted categorical cross entropy",
+    "selection": "development BA then CE; plateau monitored with 0.2 pp minimum gain",
+    "optimizer": "PagedAdamW8bit",
+    "training_ids": "only 1727 fit IDs",
+    "prior_task_adapters": false
+  },
+  "code_sha256": "97adfb421308a3f2618d06c81fb5e828f4b0d5a74198fbcf5dea4d28004bf788",
+  "automatic_extra_seeds": false,
+  "checks": {
+    "implementation_checks": {
+      "passed": true,
+      "exact_geometry": true,
+      "same_prompt_excluded": true,
+      "deterministic_checkpoint_resume": true,
+      "fc_backward_update": true,
+      "fit_only_preprocessing": true,
+      "feature_sign_invariance": true
+    },
+    "pipeline_checks": {
+      "passed": true,
+      "families": 41,
+      "trials": 101,
+      "all_feature_routes": true,
+      "development_selection": true,
+      "holdout_alignment": "deferred to final audit",
+      "paired_intervals": "tested in previous campaign; final Qwen audit pending",
+      "scope": "Synthetic orchestration; does not replace real training or holdout results."
+    },
+    "qwen_cpu_checks": {
+      "passed": true,
+      "exact_dual_pca_vs_svd": true,
+      "full_600_step_sampler_checked": true,
+      "development_training_exposure": 0,
+      "holdout_training_exposure": 0
+    },
+    "lora_preflight": {
+      "passed": true,
+      "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "backward": true,
+      "lora_optimizer_rng_resume": true,
+      "maximum_resume_weight_difference": 0.0,
+      "optimizer_update_discarded": true,
+      "frozen_embedding": true,
+      "sample_ids": [
+        "7af979f083f5",
+        "021df3a2e5c6"
+      ],
+      "microbatch": 2,
+      "max_tokens": 381,
+      "peak_allocated_gib": 5.417836666107178,
+      "seconds": 12.024116276999393,
+      "trainable_adapter_parameters": 43352064,
+      "protocol_sha256": "3d47aebac29547718010a53068b1be38cdc80403543ec1408efa74b5cc692e33"
+    },
+    "extraction_preflight_untrained": {
+      "passed": true,
+      "real_gpu": true,
+      "texts": 4,
+      "frozen_encoder": true,
+      "encoder_sha256": "c02af6db2634e11fb5c2526d312dd6548e33a1428bec81e989a7add7434ea8d4",
+      "layers": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        24,
+        25,
+        26,
+        27
+      ],
+      "hidden_size": 5120,
+      "final_layer_verified": true,
+      "exact_cpu_svd_verified": true,
+      "allocated_peak_gib": 5.73474645614624,
+      "scope": "Fresh untrained LoRA, discarded; selected encoder extraction is checked again after training.",
+      "requested_layers": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "all_extracted_layers": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        24,
+        25,
+        26,
+        27
+      ],
+      "linear_18_outputs_verified": true,
+      "per_layer_normalization_verified": true
+    }
+  },
+  "interpretation": [
+    "No final metrics yet; training loss is not development or holdout accuracy.",
+    "Many8 ends at block 24 while last/last4 include block 27; selection and number of layers both differ.",
+    "Same PCA32/128 dimension and linear output head enable matched head-capacity comparisons across layer groups.",
+    "Qwen vs ModernBERT changes encoder, tokenizer and fitting; use each own control.",
+    "Prior preflight attempts were archived before any production training; deterministic GPU settings resolved restart differences."
+  ],
+  "launch_audit": {
+    "passed": true,
+    "live_checkpoint_step": 30,
+    "observed_training_examples": 480,
+    "no_development_training": true,
+    "no_holdout_training": true,
+    "optimizer_rng_present": true,
+    "notebook_source_identical": true,
+    "families": 41,
+    "trials": 101,
+    "scope": "Launch/checkpoint audit, not final evaluation"
+  },
+  "current_state_at_audit": {
+    "phase": "lora_training",
+    "pid": 11516,
+    "utc": "2026-11-14T11:36:53.619130+00:00",
+    "step": 40,
+    "max_steps": 600,
+    "loss": 2.778401404619217,
+    "session_seconds": 390.1644078239997,
+    "peak_gib": 5.73474645614624
+  },
+  "completion_auditor": {
+    "pid": 12223,
+    "waits_for": "execution.lock",
+    "does_not_train": true
+  },
+  "completed_state": {
+    "phase": "complete",
+    "pid": 11516,
+    "utc": "2026-11-14T13:44:35.616247+00:00",
+    "families": 41,
+    "total_trials": 101
+  },
+  "final_audit": {
+    "passed": true,
+    "families": 41,
+    "trials": 101,
+    "head_fits": 38,
+    "neighbor_configurations": 63,
+    "selected_encoder": {
+      "status": "complete",
+      "protocol_sha256": "3d47aebac29547718010a53068b1be38cdc80403543ec1408efa74b5cc692e33",
+      "selected_step": 540,
+      "optimizer_steps": 600,
+      "stop_reason": "max_budget_not_converged",
+      "best_development_ba": 0.3865740740740741,
+      "training_rows": 1727,
+      "training_examples_seen": 9600,
+      "dev_training_exposures": 0,
+      "holdout_training_exposures": 0,
+      "checkpoint_sha256": "02cfc682d4b0c41aed747b7ba248b020f52e71efb9fa629e29a679e1648217f4",
+      "historical_adapters_used": false
+    },
+    "zero_development_training_exposure": true,
+    "zero_holdout_training_exposure": true,
+    "predictions_aligned": true,
+    "holdout_metrics_recomputed": true,
+    "all_feature_hashes_verified": true,
+    "max_probability_sum_error": 2.8759904857622587e-07,
+    "code_unchanged": true
+  },
+  "results": "outputs/pca_qwen_lora_v1/results.json",
+  "layer_comparisons": {
+    "comparisons": {
+      "many8_mean_fc vs last_mean_fc": {
+        "delta_accuracy_pp": 3.5185185185185155,
+        "delta_ba_pp": 3.5185185185185155,
+        "paired_prompt_ci95_pp": [
+          -0.18518518518518526,
+          7.407407407407408
+        ],
+        "interval_includes_zero": true,
+        "corrected": 81,
+        "introduced": 62,
+        "next_seed_eligible": true
+      },
+      "many8_mean_fc vs last4_mean_fc": {
+        "delta_accuracy_pp": 2.592592592592591,
+        "delta_ba_pp": 2.592592592592591,
+        "paired_prompt_ci95_pp": [
+          -0.7407407407407407,
+          6.115740740740758
+        ],
+        "interval_includes_zero": true,
+        "corrected": 73,
+        "introduced": 59,
+        "next_seed_eligible": true
+      },
+      "many8_spectrum_fc vs last_spectrum_fc": {
+        "delta_accuracy_pp": 3.5185185185185195,
+        "delta_ba_pp": 3.5185185185185195,
+        "paired_prompt_ci95_pp": [
+          -0.18518518518518517,
+          7.222222222222223
+        ],
+        "interval_includes_zero": true,
+        "corrected": 65,
+        "introduced": 46,
+        "next_seed_eligible": true
+      },
+      "many8_spectrum_fc vs last4_spectrum_fc": {
+        "delta_accuracy_pp": -2.407407407407405,
+        "delta_ba_pp": -2.407407407407405,
+        "paired_prompt_ci95_pp": [
+          -6.666666666666665,
+          1.6712962962963134
+        ],
+        "interval_includes_zero": true,
+        "corrected": 57,
+        "introduced": 70,
+        "next_seed_eligible": false
+      },
+      "many8_geometry_fc vs last_geometry_fc": {
+        "delta_accuracy_pp": -2.592592592592596,
+        "delta_ba_pp": -2.592592592592596,
+        "paired_prompt_ci95_pp": [
+          -6.666666666666667,
+          1.296296296296296
+        ],
+        "interval_includes_zero": true,
+        "corrected": 70,
+        "introduced": 84,
+        "next_seed_eligible": false
+      },
+      "many8_geometry_fc vs last4_geometry_fc": {
+        "delta_accuracy_pp": -3.1481481481481497,
+        "delta_ba_pp": -3.1481481481481497,
+        "paired_prompt_ci95_pp": [
+          -7.407407407407408,
+          1.1111111111111107
+        ],
+        "interval_includes_zero": true,
+        "corrected": 66,
+        "introduced": 83,
+        "next_seed_eligible": false
+      },
+      "many8_fused_fc vs last_fused_fc": {
+        "delta_accuracy_pp": 3.1481481481481497,
+        "delta_ba_pp": 3.1481481481481497,
+        "paired_prompt_ci95_pp": [
+          -0.7407407407407407,
+          7.037037037037036
+        ],
+        "interval_includes_zero": true,
+        "corrected": 77,
+        "introduced": 60,
+        "next_seed_eligible": true
+      },
+      "many8_fused_fc vs last4_fused_fc": {
+        "delta_accuracy_pp": 4.074074074074074,
+        "delta_ba_pp": 4.074074074074074,
+        "paired_prompt_ci95_pp": [
+          0.7407407407407406,
+          7.962962962962962
+        ],
+        "interval_includes_zero": false,
+        "corrected": 68,
+        "introduced": 46,
+        "next_seed_eligible": true
+      },
+      "many8_angular_fc vs last_angular_fc": {
+        "delta_accuracy_pp": -5.925925925925924,
+        "delta_ba_pp": -5.925925925925924,
+        "paired_prompt_ci95_pp": [
+          -9.62962962962963,
+          -2.217592592592575
+        ],
+        "interval_includes_zero": false,
+        "corrected": 68,
+        "introduced": 100,
+        "next_seed_eligible": false
+      },
+      "many8_angular_fc vs last4_angular_fc": {
+        "delta_accuracy_pp": -2.037037037037037,
+        "delta_ba_pp": -2.037037037037037,
+        "paired_prompt_ci95_pp": [
+          -6.85185185185185,
+          2.777777777777778
+        ],
+        "interval_includes_zero": true,
+        "corrected": 74,
+        "introduced": 85,
+        "next_seed_eligible": false
+      },
+      "many8_mean_neighbors vs last_mean_neighbors": {
+        "delta_accuracy_pp": -8.703703703703706,
+        "delta_ba_pp": -8.703703703703706,
+        "paired_prompt_ci95_pp": [
+          -13.33333333333333,
+          -4.074074074074074
+        ],
+        "interval_includes_zero": false,
+        "corrected": 56,
+        "introduced": 103,
+        "next_seed_eligible": false
+      },
+      "many8_mean_neighbors vs last4_mean_neighbors": {
+        "delta_accuracy_pp": -10.555555555555554,
+        "delta_ba_pp": -10.555555555555554,
+        "paired_prompt_ci95_pp": [
+          -14.819444444444445,
+          -5.9259259259259265
+        ],
+        "interval_includes_zero": false,
+        "corrected": 47,
+        "introduced": 104,
+        "next_seed_eligible": false
+      },
+      "many8_centered_neighbors vs last_centered_neighbors": {
+        "delta_accuracy_pp": -11.666666666666664,
+        "delta_ba_pp": -11.666666666666664,
+        "paired_prompt_ci95_pp": [
+          -16.111111111111107,
+          -7.407407407407408
+        ],
+        "interval_includes_zero": false,
+        "corrected": 33,
+        "introduced": 96,
+        "next_seed_eligible": false
+      },
+      "many8_centered_neighbors vs last4_centered_neighbors": {
+        "delta_accuracy_pp": -10.185185185185187,
+        "delta_ba_pp": -10.185185185185187,
+        "paired_prompt_ci95_pp": [
+          -14.629629629629628,
+          -6.111111111111112
+        ],
+        "interval_includes_zero": false,
+        "corrected": 29,
+        "introduced": 84,
+        "next_seed_eligible": false
+      },
+      "many8_local_neighbors vs last_local_neighbors": {
+        "delta_accuracy_pp": -3.7037037037037033,
+        "delta_ba_pp": -3.7037037037037033,
+        "paired_prompt_ci95_pp": [
+          -8.333333333333332,
+          0.5555555555555554
+        ],
+        "interval_includes_zero": true,
+        "corrected": 72,
+        "introduced": 92,
+        "next_seed_eligible": false
+      },
+      "many8_local_neighbors vs last4_local_neighbors": {
+        "delta_accuracy_pp": -3.888888888888886,
+        "delta_ba_pp": -3.888888888888886,
+        "paired_prompt_ci95_pp": [
+          -8.518518518518519,
+          0.37037037037037024
+        ],
+        "interval_includes_zero": true,
+        "corrected": 68,
+        "introduced": 89,
+        "next_seed_eligible": false
+      },
+      "many8_linear_normalized_mean vs last_linear_normalized_mean": {
+        "delta_accuracy_pp": 4.629629629629628,
+        "delta_ba_pp": 4.629629629629628,
+        "paired_prompt_ci95_pp": [
+          0.185185185185185,
+          9.444444444444446
+        ],
+        "interval_includes_zero": false,
+        "corrected": 88,
+        "introduced": 63,
+        "next_seed_eligible": true
+      },
+      "many8_linear_normalized_mean vs last4_linear_normalized_mean": {
+        "delta_accuracy_pp": 5.555555555555553,
+        "delta_ba_pp": 5.555555555555553,
+        "paired_prompt_ci95_pp": [
+          0.9212962962962975,
+          10.37037037037037
+        ],
+        "interval_includes_zero": false,
+        "corrected": 91,
+        "introduced": 61,
+        "next_seed_eligible": true
+      },
+      "many8_linear_normalized_pca vs last_linear_normalized_pca": {
+        "delta_accuracy_pp": -0.3703703703703709,
+        "delta_ba_pp": -0.3703703703703709,
+        "paired_prompt_ci95_pp": [
+          -2.962962962962963,
+          2.2222222222222223
+        ],
+        "interval_includes_zero": true,
+        "corrected": 69,
+        "introduced": 71,
+        "next_seed_eligible": false
+      },
+      "many8_linear_normalized_pca vs last4_linear_normalized_pca": {
+        "delta_accuracy_pp": 0.5555555555555536,
+        "delta_ba_pp": 0.5555555555555536,
+        "paired_prompt_ci95_pp": [
+          -2.037037037037037,
+          3.148148148148148
+        ],
+        "interval_includes_zero": true,
+        "corrected": 64,
+        "introduced": 61,
+        "next_seed_eligible": false
+      },
+      "many8_pca_fc vs last_pca_fc": {
+        "delta_accuracy_pp": -0.3703703703703709,
+        "delta_ba_pp": -0.3703703703703709,
+        "paired_prompt_ci95_pp": [
+          -4.2592592592592595,
+          3.703703703703703
+        ],
+        "interval_includes_zero": true,
+        "corrected": 56,
+        "introduced": 58,
+        "next_seed_eligible": false
+      },
+      "many8_pca_fc vs last4_pca_fc": {
+        "delta_accuracy_pp": -1.4814814814814836,
+        "delta_ba_pp": -1.4814814814814836,
+        "paired_prompt_ci95_pp": [
+          -5.000000000000001,
+          2.2222222222222223
+        ],
+        "interval_includes_zero": true,
+        "corrected": 56,
+        "introduced": 64,
+        "next_seed_eligible": false
+      },
+      "many8_residual_fc vs last_residual_fc": {
+        "delta_accuracy_pp": 6.296296296296294,
+        "delta_ba_pp": 6.296296296296294,
+        "paired_prompt_ci95_pp": [
+          2.5925925925925926,
+          10.185185185185185
+        ],
+        "interval_includes_zero": false,
+        "corrected": 92,
+        "introduced": 58,
+        "next_seed_eligible": true
+      },
+      "many8_residual_fc vs last4_residual_fc": {
+        "delta_accuracy_pp": 7.222222222222219,
+        "delta_ba_pp": 7.222222222222219,
+        "paired_prompt_ci95_pp": [
+          3.5185185185185186,
+          10.555555555555554
+        ],
+        "interval_includes_zero": false,
+        "corrected": 83,
+        "introduced": 44,
+        "next_seed_eligible": true
+      },
+      "many8_pca_neighbors vs last_pca_neighbors": {
+        "delta_accuracy_pp": -8.148148148148149,
+        "delta_ba_pp": -8.148148148148149,
+        "paired_prompt_ci95_pp": [
+          -12.407407407407407,
+          -3.8888888888888884
+        ],
+        "interval_includes_zero": false,
+        "corrected": 52,
+        "introduced": 96,
+        "next_seed_eligible": false
+      },
+      "many8_pca_neighbors vs last4_pca_neighbors": {
+        "delta_accuracy_pp": -7.4074074074074066,
+        "delta_ba_pp": -7.4074074074074066,
+        "paired_prompt_ci95_pp": [
+          -11.666666666666666,
+          -3.148148148148148
+        ],
+        "interval_includes_zero": false,
+        "corrected": 48,
+        "introduced": 88,
+        "next_seed_eligible": false
+      }
+    },
+    "groups": {
+      "last": [
+        27
+      ],
+      "last4": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "many8": [
+        2,
+        4,
+        6,
+        8,
+        12,
+        16,
+        20,
+        24
+      ]
+    },
+    "scope": "Many8 ends at block 24; last/last4 include block 27. Layer selection and count both differ."
+  },
+  "clean_qwen_head": {
+    "metrics": {
+      "accuracy": 0.35185185185185186,
+      "balanced_accuracy": 0.35185185185185186,
+      "cross_entropy": 1.8874117280216924
+    },
+    "selected_step": 540,
+    "scope": "Original clean LoRA head; not the PCA/FC controls"
+  }
+}

@@ -4,7 +4,7 @@ Resultados exploratorios registrados; revisar controles, diferencias e intervalo
 
 Estado: resultados registrados. Las 1 filas son comparaciones, no ensayos independientes; una misma ejecución puede aportar varias filas. No seleccionar variantes por la reserva histórica.
 
-[Notebook](../../../notebooks/archivo/20261117/research_20261108/fusion.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.html)
+[Notebook en la copia local](../../../notebooks/archivo/20261117/research_20261108/fusion.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.md)
 
 | Variante | Control | Resultado (%) | Diferencia (pp) | IC95 (pp) | Contexto |
 |---|---|---|---|---|---|

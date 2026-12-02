@@ -1,9 +1,7 @@
 # Kaggle: reproducción 0,702
 
-Envío aceptado; sin puntuación registrada todavía. El título 0,702 no acredita el resultado.
+La reproducción del notebook de alexchilton obtuvo **0,702** en la clasificación pública de Kaggle. El [registro de entregas](../../kaggle/entregas_kaggle.csv) identifica la entrega `58480871` como completada.
 
-Estado registrado al actualizar el índice: SubmissionStatus.PENDING. Consultar los archivos vivos para cambios posteriores.
+[Recibo inicial](../../kaggle/public_notebook_submission_0702_20261117.json) · [Registro general](../../indice.md)
 
-[Evidencia](../../public_notebook_submission_0702_20261117.json) · [Registro general](../../indice.html)
-
-[Notebook](../../../outputs/public_notebook_submission_0702_20261117/kernel/name-that-llm-0-702-all-public-what-failed.ipynb).
+[Notebook en la copia local](../../../outputs/public_notebook_submission_0702_20261117/kernel/name-that-llm-0-702-all-public-what-failed.ipynb).

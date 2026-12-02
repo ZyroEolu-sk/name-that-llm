@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "sources_checked": 116,
+  "rows_checked": 1498285,
+  "fields": [
+    "text",
+    "model",
+    "fila_origen"
+  ],
+  "method": "Todas las filas comparadas directamente con cada snapshot original; nulos y vac\u00edos distinguidos."
+}

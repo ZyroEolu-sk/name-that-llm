@@ -1,0 +1,17 @@
+{
+  "id": 756294,
+  "title": "Looking to merge: unique Mistral/OLMo LoRAs with full OOF + fresh Gemini data (public 0.663)",
+  "author": "Emmanuel Ocheme",
+  "post_date": "2026-11-05 22:00:51.316000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/756294",
+  "links": [],
+  "content_sha256": "960c33090802c9d62cbacf9dc4d7334315d7581ee36764511c7da6f4941bdce9",
+  "content_html": "<p>Hi! I'm Emmanuel (public 0.663). I'd like to propose a team merge for Name That LLM.</p>\n<p>What I'd bring:</p>\n<ul>\n<li>Two LoRA members no public notebook uses: Mistral-7B and OLMo-2-7B two-stage, trained on an expanded pool, with full 5-fold OOF predictions on all 2,699 train rows (0.60 balanced accuracy, leak-free). You can weight them against your stack straight away.</li>\n<li>A per-pair error map of the weak classes (claude-fable-5 vs glm-5.3, glm-5.3 vs flash, gpt-5.6-sol vs luna, gemini 3.7 vs 3.8 flash) and what did and didn't work on them.</li>\n<li>Fresh Gemini flash passages I'm generating now for the Gemini confusions.</li>\n<li>Spare GPU hours every week for training runs you don't have time for.</li>\n</ul>\n<p>I'm happy to take on whatever experiments you need. Open to a quick chat? Reply here or send a merge request to team \"Emmanuel Ocheme\".</p>\n<p>Emmanuel</p>",
+  "comments": [
+    {
+      "author": "Anto Pil",
+      "date": "2026-11-06 14:50:01.370000",
+      "content_html": "<p>Hi Emmanuel,</p>\n<p>I'm Antonin (team Anto Pil, public 0.666). Our stack is Qwen3-14B, Qwen3-8B and Llama-8B LoRAs plus an SVM, so no Mistral or OLMo. Your two members could be complementary.</p>\n<p>Before talking about a merge, I'd suggest a quick check on both sides:</p>\n<ul>\n<li>Could you share the OOF predictions of your two members? A CSV with the train id and the 18 probabilities is enough.</li>\n<li>How are your folds split? Grouped by prompt_id?</li>\n</ul>\n<p>I'll add them to our blend on our prompt-grouped validation and tell you the gain, if any. If it helps, I can send you our OOF in return so you can run the same check on your side.</p>\n<p>Antonin</p>"
+    }
+  ]
+}

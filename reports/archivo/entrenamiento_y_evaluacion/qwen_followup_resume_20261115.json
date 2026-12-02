@@ -1,0 +1,23 @@
+{
+  "status": "launched",
+  "utc": "2026-11-15T10:45:13.331884+00:00",
+  "user_authorized": true,
+  "gpu_pid": 5867,
+  "finalizer_pid": 5868,
+  "resume_step": 330,
+  "checkpoint_sha256": "af3afded91ec33baeb9c86f2477f7c94d18956ae72d128ef79395e39f282d216",
+  "source_sha256": "769b5cacd1f4e232f36ef857e4af47236faed0ed4535fce532ec1773f86647cb",
+  "protocol_sha256": "eb7c58ec848a4152e4b5d63075e253c759c428364318151cfcde3ae2fe673e31",
+  "optimizer_rng_verified": true,
+  "gpu_free_mib": 7756,
+  "pause_archive": "outputs/qwen_followup_gpu_v1/user_pause_resumed_20261115T104513Z.json",
+  "pending": [
+    "finish attention_pool",
+    "cnn_attention",
+    "rdrop",
+    "holdout evaluation",
+    "interpretation",
+    "independent final audit"
+  ],
+  "training_source_unchanged": true
+}

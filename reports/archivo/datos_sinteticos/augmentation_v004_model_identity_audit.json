@@ -1,0 +1,402 @@
+{
+  "checked_utc": "2026-11-07T11:29:02.401515+00:00",
+  "scope": "pilot_v004 evaluated batch, exact fitted extra subset and current accepted rows",
+  "official_classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "official_data_source": "https://www.kaggle.com/competitions/name-that-llm/data",
+  "current_rows_checked": 868,
+  "evaluated_batch_rows": 856,
+  "fit_extra_rows": 700,
+  "fit_extra_hash_matches_remote_experiment": true,
+  "metadata_or_selector_mismatches": [],
+  "plan_prompt_mismatches": [],
+  "known_substitution": {
+    "target": "gpt-5.5",
+    "actual_generators": [
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra"
+    ],
+    "current_rows": 56,
+    "fit_rows": 46,
+    "note": "Source model retained; training target differs explicitly. These are not genuine GPT-5.5 generations."
+  },
+  "limitations": [
+    "Claude identities checked against saved provider metadata; other identities confirmed only as configured IDs or visible UI/bot selections.",
+    "Same model name does not establish identical server snapshot or generation conditions to official corpus.",
+    "Known substitutes entered training and may affect attribution; this audit does not establish the cause of score differences."
+  ],
+  "per_target": [
+    {
+      "training_target": "claude-fable-5",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "claude-fable-5": 56
+      },
+      "actual_generators_fit": {
+        "claude-fable-5": 46
+      },
+      "identity_status": {
+        "provider_metadata_verified": 56
+      },
+      "interfaces_or_hosts": {
+        "claude-code-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "claude-opus-4-6",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "claude-opus-4-6": 56
+      },
+      "actual_generators_fit": {
+        "claude-opus-4-6": 46
+      },
+      "identity_status": {
+        "provider_metadata_verified": 56
+      },
+      "interfaces_or_hosts": {
+        "claude-code-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "claude-opus-4-8",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "claude-opus-4-8": 56
+      },
+      "actual_generators_fit": {
+        "claude-opus-4-8": 46
+      },
+      "identity_status": {
+        "provider_metadata_verified": 56
+      },
+      "interfaces_or_hosts": {
+        "claude-code-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "claude-opus-5",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "claude-opus-5": 56
+      },
+      "actual_generators_fit": {
+        "claude-opus-5": 46
+      },
+      "identity_status": {
+        "provider_metadata_verified": 56
+      },
+      "interfaces_or_hosts": {
+        "claude-code-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "claude-sonnet-5",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "claude-sonnet-5": 56
+      },
+      "actual_generators_fit": {
+        "claude-sonnet-5": 46
+      },
+      "identity_status": {
+        "provider_metadata_verified": 56
+      },
+      "interfaces_or_hosts": {
+        "claude-code-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gemini-3.1-pro-preview",
+      "current_rows": 54,
+      "evaluated_batch_rows": 50,
+      "actually_fit_rows": 41,
+      "actual_generators_current": {
+        "gemini-3.1-pro-preview": 54
+      },
+      "actual_generators_fit": {
+        "gemini-3.1-pro-preview": 41
+      },
+      "identity_status": {
+        "experimental_ui_selected_model": 54
+      },
+      "interfaces_or_hosts": {
+        "aistudio.google.com": 50,
+        "aistudio-browser": 4
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gemini-3.6-flash",
+      "current_rows": 55,
+      "evaluated_batch_rows": 54,
+      "actually_fit_rows": 44,
+      "actual_generators_current": {
+        "gemini-3.6-flash": 55
+      },
+      "actual_generators_fit": {
+        "gemini-3.6-flash": 44
+      },
+      "identity_status": {
+        "experimental_ui_selected_model": 55
+      },
+      "interfaces_or_hosts": {
+        "aistudio.google.com": 54,
+        "aistudio-browser": 1
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gemini-3.7-flash",
+      "current_rows": 55,
+      "evaluated_batch_rows": 55,
+      "actually_fit_rows": 45,
+      "actual_generators_current": {
+        "gemini-3.7-flash": 55
+      },
+      "actual_generators_fit": {
+        "gemini-3.7-flash": 45
+      },
+      "identity_status": {
+        "experimental_platform_selected_model": 55
+      },
+      "interfaces_or_hosts": {
+        "www.genspark.ai": 55
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gemini-3.8-flash",
+      "current_rows": 55,
+      "evaluated_batch_rows": 51,
+      "actually_fit_rows": 41,
+      "actual_generators_current": {
+        "gemini-3.8-flash": 55
+      },
+      "actual_generators_fit": {
+        "gemini-3.8-flash": 41
+      },
+      "identity_status": {
+        "experimental_ui_selected_model": 55
+      },
+      "interfaces_or_hosts": {
+        "aistudio.google.com": 51,
+        "aistudio-browser": 4
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "glm-5.3",
+      "current_rows": 9,
+      "evaluated_batch_rows": 9,
+      "actually_fit_rows": 7,
+      "actual_generators_current": {
+        "glm-5.3": 9
+      },
+      "actual_generators_fit": {
+        "glm-5.3": 7
+      },
+      "identity_status": {
+        "experimental_ui_selected_model": 9
+      },
+      "interfaces_or_hosts": {
+        "chat.z.ai": 9
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "glm-5.3-flash",
+      "current_rows": 53,
+      "evaluated_batch_rows": 50,
+      "actually_fit_rows": 41,
+      "actual_generators_current": {
+        "glm-5.3-flash": 53
+      },
+      "actual_generators_fit": {
+        "glm-5.3-flash": 41
+      },
+      "identity_status": {
+        "experimental_ui_selected_model": 41,
+        "experimental_platform_selected_bot": 12
+      },
+      "interfaces_or_hosts": {
+        "chat.z.ai": 38,
+        "zai-browser": 3,
+        "poe-browser": 12
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gpt-5.5",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "gpt-5.6-luna": 19,
+        "gpt-5.6-sol": 19,
+        "gpt-5.6-terra": 18
+      },
+      "actual_generators_fit": {
+        "gpt-5.6-luna": 16,
+        "gpt-5.6-sol": 16,
+        "gpt-5.6-terra": 14
+      },
+      "identity_status": {
+        "experimental_surrogate": 56
+      },
+      "interfaces_or_hosts": {
+        "codex-cli": 56
+      },
+      "known_substitution": true
+    },
+    {
+      "training_target": "gpt-5.6-luna",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "gpt-5.6-luna": 56
+      },
+      "actual_generators_fit": {
+        "gpt-5.6-luna": 46
+      },
+      "identity_status": {
+        "experimental_configured_model": 56
+      },
+      "interfaces_or_hosts": {
+        "codex-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gpt-5.6-sol",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "gpt-5.6-sol": 56
+      },
+      "actual_generators_fit": {
+        "gpt-5.6-sol": 46
+      },
+      "identity_status": {
+        "experimental_configured_model": 56
+      },
+      "interfaces_or_hosts": {
+        "codex-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gpt-5.6-terra",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "gpt-5.6-terra": 56
+      },
+      "actual_generators_fit": {
+        "gpt-5.6-terra": 46
+      },
+      "identity_status": {
+        "experimental_configured_model": 56
+      },
+      "interfaces_or_hosts": {
+        "codex-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "gpt-6-astra",
+      "current_rows": 56,
+      "evaluated_batch_rows": 56,
+      "actually_fit_rows": 46,
+      "actual_generators_current": {
+        "gpt-6-astra": 56
+      },
+      "actual_generators_fit": {
+        "gpt-6-astra": 46
+      },
+      "identity_status": {
+        "experimental_configured_model": 56
+      },
+      "interfaces_or_hosts": {
+        "codex-cli": 56
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "kimi-k3",
+      "current_rows": 3,
+      "evaluated_batch_rows": 3,
+      "actually_fit_rows": 2,
+      "actual_generators_current": {
+        "kimi-k3": 3
+      },
+      "actual_generators_fit": {
+        "kimi-k3": 2
+      },
+      "identity_status": {
+        "experimental_platform_selected_model": 3
+      },
+      "interfaces_or_hosts": {
+        "genspark-browser": 3
+      },
+      "known_substitution": false
+    },
+    {
+      "training_target": "qwen3.8-max",
+      "current_rows": 24,
+      "evaluated_batch_rows": 24,
+      "actually_fit_rows": 19,
+      "actual_generators_current": {
+        "qwen3.8-max": 24
+      },
+      "actual_generators_fit": {
+        "qwen3.8-max": 19
+      },
+      "identity_status": {
+        "experimental_ui_selected_model": 24
+      },
+      "interfaces_or_hosts": {
+        "chat.qwen.ai": 17,
+        "qwen-browser": 7
+      },
+      "known_substitution": false
+    }
+  ]
+}

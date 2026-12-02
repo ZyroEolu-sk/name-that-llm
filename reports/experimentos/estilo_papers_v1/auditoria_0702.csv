@@ -1,0 +1,2 @@
+modelo,estado,razon,accuracy_por_autor_disponible
+público 0.702,sin validación independiente disponible,Componentes ajustados con todo train oficial; sin OOF completo verificado,False

@@ -1,0 +1,26 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: focal / Gram",
+  "status": "Resultados registrados",
+  "controls": [
+    "ce",
+    "ce_smooth"
+  ],
+  "results": 5,
+  "comparisons": 5,
+  "details": 5,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/experimentos/bert/modernbert_base/modernbert_focal_gram/piloto_focal_gram.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/screening_focal_gram_v1/focal_gram/focal2_seed44/complete.json",
+    "outputs/screening_focal_gram_v1/focal_gram/gram32_seed44/complete.json",
+    "outputs/screening_focal_gram_v1/focal_gram/ce_smooth_seed44/complete.json",
+    "outputs/screening_focal_gram_v1/focal_gram/capacity32_seed44/complete.json",
+    "outputs/screening_focal_gram_v1/focal_gram/ce_seed44/complete.json",
+    "outputs/screening_focal_gram_v1/results.json"
+  ]
+}

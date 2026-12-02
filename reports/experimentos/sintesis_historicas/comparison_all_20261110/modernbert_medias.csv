@@ -1,0 +1,29 @@
+condicion,brazo,modelo,accuracy,balanced_accuracy
+Originales,control,Modelo base,0.22592592592592595,0.22592592592592595
+Originales,style,Rama estilométrica,0.22469135802469134,0.2246913580246914
+Originales,memory,Estilometría + memoria,0.23703703703703705,0.23703703703703702
+Originales,triplet,Pérdida triplet,0.22222222222222224,0.2222222222222222
+Originales,cnn,CNN sobre embeddings,0.2308641975308642,0.2308641975308642
+Originales,conv_transformer,CNN + atención,0.19074074074074074,0.19074074074074077
+Originales,subspace,Subespacio de prompt,0.20802469135802468,0.2080246913580247
+Augmentation 2.837 (25%),control,Modelo base,0.1962962962962963,0.1962962962962963
+Augmentation 2.837 (25%),style,Rama estilométrica,0.20679012345679013,0.20679012345679013
+Augmentation 2.837 (25%),memory,Estilometría + memoria,0.20802469135802468,0.2080246913580247
+Augmentation 2.837 (25%),triplet,Pérdida triplet,0.19506172839506175,0.19506172839506172
+Augmentation 2.837 (25%),cnn,CNN sobre embeddings,0.17716049382716048,0.17716049382716048
+Augmentation 2.837 (25%),conv_transformer,CNN + atención,0.18209876543209877,0.18209876543209877
+Augmentation 2.837 (25%),subspace,Subespacio de prompt,0.20617283950617282,0.20617283950617282
+Augmentation 5.512 (50%),control,Modelo base,0.20246913580246914,0.20246913580246914
+Augmentation 5.512 (50%),style,Rama estilométrica,0.19814814814814816,0.1981481481481481
+Augmentation 5.512 (50%),memory,Estilometría + memoria,0.18888888888888888,0.18888888888888888
+Augmentation 5.512 (50%),triplet,Pérdida triplet,0.19876543209876543,0.19876543209876543
+Augmentation 5.512 (50%),cnn,CNN sobre embeddings,0.19135802469135801,0.191358024691358
+Augmentation 5.512 (50%),conv_transformer,CNN + atención,0.19197530864197532,0.19197530864197532
+Augmentation 5.512 (50%),subspace,Subespacio de prompt,0.19135802469135801,0.19135802469135801
+Más datos + Kimi ×2,control,Modelo base,0.19197530864197532,0.19197530864197532
+Más datos + Kimi ×2,style,Rama estilométrica,0.19074074074074074,0.19074074074074074
+Más datos + Kimi ×2,memory,Estilometría + memoria,0.19259259259259257,0.19259259259259257
+Más datos + Kimi ×2,triplet,Pérdida triplet,0.19012345679012344,0.19012345679012346
+Más datos + Kimi ×2,cnn,CNN sobre embeddings,0.1685185185185185,0.1685185185185185
+Más datos + Kimi ×2,conv_transformer,CNN + atención,0.15432098765432098,0.15432098765432098
+Más datos + Kimi ×2,subspace,Subespacio de prompt,0.1851851851851852,0.1851851851851852

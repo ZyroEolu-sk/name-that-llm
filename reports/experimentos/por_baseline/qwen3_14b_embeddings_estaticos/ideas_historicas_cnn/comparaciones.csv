@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0035,Ideas históricas,CNN / promedio,Control propio de la fuente,27.59259259259259,23.51851851851852,-4.074074074074072,-7.592592592592593,-0.7361111111111359,540 originales; arquitectura histórica,nan,outputs/cnn_embeddings/20261107T145644557390Z/comparison.json

@@ -1,0 +1,20 @@
+{
+  "baseline": "roberta_base_congelado",
+  "baseline_label": "RoBERTa-base congelado + cabeza lineal",
+  "family": "Variantes secundarias históricas",
+  "status": "Resultados registrados",
+  "controls": [
+    "roberta_linear"
+  ],
+  "results": 4,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "outputs/notebook_backups/ideas_before_common_modernbert_20261109.zip"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/style_memory/20261107T203556921818Z/scores.csv"
+  ]
+}

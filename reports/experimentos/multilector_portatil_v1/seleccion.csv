@@ -1,0 +1,13 @@
+,0
+modo,cpu
+capas seleccionadas,media
+lectores seleccionados,14B
+BA lineal (%),40.1
+BA MLP (%),40.22
+peso GLM,0.25
+BA lineal + GLM (%),42.36
+BA MLP + GLM (%),41.55
+BA lineal + GLM + experto LoRA (%),42.94
+BA lineal + GLM + experto una etapa (%),43.46
+BA lineal + GLM + experto dos etapas (%),45.02
+prompts de desarrollo,24

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "synthetic_rows": 163970,
+  "unique_normalized_texts": 163970,
+  "exact_all_ordered_pairs_verified": true,
+  "data_folder_bytes": 11695496,
+  "synthetic_parquet_bytes": 9983600
+}

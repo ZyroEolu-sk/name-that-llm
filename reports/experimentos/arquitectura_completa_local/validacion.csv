@@ -1,0 +1,19 @@
+comprobacion,correcto,detalle
+Estructura nbformat,True,108 celdas
+Compilación de notebook y módulos,True,16 módulos
+Componentes originales conservados,True,"pinned_assets.py, pngy_residual.py, pipe.py, gauss.py, atlas_infer.py, native_q8.py, ntl660_readout.py, gsq_infer_model.py, gsq_infer_layers.py, delta_turing.py, adapter.py"
+52 rasgos finitos en casos límite,True,"Vacío, ASCII, puntuación, mayúsculas, Unicode"
+Marcador vacío documentado,True,"count("""") = longitud+1; sin corrección oculta"
+Conservación de masa por familia,True,"Claude, GPT, Gemini y GLM"
+Refinamiento cero es identidad,True,Fuerza cero
+Agrupación equivalente a referencia,True,"Seis tamaños, incluido singleton"
+Agrupación respeta tope18,True,40 textos idénticos
+Contrastiva: backward finito,True,Positivos mismo prompt y autor diferente
+Contrastiva rechaza anclas sin positivo,True,Sin enmascarar una pérdida inválida
+Tipografía coincide con original,True,20 textos y logits aleatorios; etapa GLM ausente
+GSQ una GPU cubre todas las filas,True,Sin conservar el stride2 del original
+Workers ZIP preservan argumentos,True,"Proceso independiente real, sin GPU"
+Limpieza elimina solo copia propia,True,Caché temporal de prueba
+Limpieza rechaza directorio externo,True,Original intacto
+Limpieza rechaza escape por ancestro symlink,True,Sin seguir enlaces fuera de caché
+No incorpora GLM likelihood,True,Mantiene las 18 etiquetas

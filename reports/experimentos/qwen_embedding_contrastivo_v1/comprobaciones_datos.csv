@@ -1,0 +1,8 @@
+,correcto
+148.651 textos elegibles para contraste,True
+IDs y textos de entrenamiento únicos,True
+Cada prompt de entrenamiento tiene al menos dos autores,True
+Tres cohortes sin prompts compartidos,True
+Entrenamiento sin respuestas de elección o medida,True
+Ancestros oficiales reservados excluidos,True
+No se entrenan prompts oficiales DEV o reserva,True

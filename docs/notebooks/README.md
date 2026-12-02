@@ -2,7 +2,7 @@
 
 **23 notebooks fuente seleccionados**, **54 archivados** y **5 copias retiradas con respaldo**. Conservamos comparaciones favorables y desfavorables, controles y campañas pendientes. Algunos archivos son auditorías, navegación o inferencia: no son 23 ensayos independientes.
 
-[Todos los experimentos por baseline](../../notebooks/experimentos/README.md) · [Catálogo de fuentes con búsqueda](catalogo.html) · [CSV](catalogo.csv) · [Archivo y recuperación](archivo.md) · [Registro de experimentos](../../reports/indice.html) · [Resultados completos del 17 de noviembre](../../reports/classification_results_20261117/tabla_completa.html)
+[Todos los experimentos por baseline](../../notebooks/experimentos/README.md) · [Catálogo de fuentes con búsqueda](catalogo.csv) · [CSV](catalogo.csv) · [Archivo y recuperación](archivo.md) · [Registro de experimentos](../../reports/indice.md) · [Resultados completos del 17 de noviembre](../../reports/experimentos/sintesis_historicas/classification_results_20261117/resultados_completos.csv)
 
 Reserva local y Kaggle son evaluaciones distintas. Los pilotos cortos no prueban convergencia; una diferencia observada no implica mejora demostrada. Los estados corresponden a la revisión del 17 de noviembre: consultar estados vivos antes de ejecutar. Resultados, predicciones y checkpoints permanecen en outputs/ y reports/.
 

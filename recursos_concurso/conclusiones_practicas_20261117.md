@@ -6,7 +6,7 @@ Notas del 17 de noviembre de 2026. La prioridad es mejorar la clasificación con
 
 Nuestro piloto Qwen de 300 pasos obtuvo 39,44 % de balanced accuracy en la reserva con el control, 35,37 % con augmentation natural y 35,74 % con augmentation equilibrado. Los intervalos de las diferencias incluyen cero y los ajustes alcanzaron el límite de pasos sin demostrar convergencia. No hubo mejora demostrada en este piloto; tampoco demuestra que cualquier augmentation sea inútil. Desarrollo ya daba resultados inferiores al control, por lo que la reserva no debe usarse para elegir una nueva receta.
 
-Fuente: [resultados propios](../reports/augmentation_effect_results_20261116.json).
+Fuente: [resultados propios](../reports/experimentos/augmentation_effect_v1/augmentation_effect_results_20261116.json).
 
 ## La alternativa de entrenar en dos etapas
 
@@ -52,7 +52,7 @@ Alex Chilton registra puntuaciones de 0,682 a 0,694 con el mismo código de una 
 
 Su cuenta alcanzó 0,702 en el leaderboard consultado; la atribución a su versión 30 procede de su explicación. Nuestra reproducción 0,702 está preparada pero no enviada: sigue sin aclararse la licencia del adaptador activo ntl-q14-lora-v4. La reproducción anterior sí obtuvo 0,687. La autorización para enviar la nueva permanece registrada; no hay monitor ni envío automático en marcha.
 
-Fuentes: [20 comparaciones de Chilton](05_all_public_what_failed/experimentos_del_autor.csv), [revisión y evidencia](05_all_public_what_failed/revision.json), [estado de la reproducción](../reports/public_notebook_submission_0702_20261117.json).
+Fuentes: [20 comparaciones de Chilton](05_all_public_what_failed/experimentos_del_autor.csv), [revisión y evidencia](05_all_public_what_failed/revision.json), [estado de la reproducción](../reports/kaggle/public_notebook_submission_0702_20261117.json).
 
 ## Criterio para conservar y usar recursos
 

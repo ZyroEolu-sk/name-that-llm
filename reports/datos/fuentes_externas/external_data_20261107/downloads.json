@@ -1,0 +1,197 @@
+[
+  {
+    "ref": "crtproduction/name-that-llm-open-pool",
+    "files": [
+      {
+        "file": "ntl_open_pool.parquet",
+        "bytes": 105708387,
+        "sha256": "1e4200aed80f52d655d4900a301cb427ca1341e06be31a8b7d5fde9ea3ef425f"
+      },
+      {
+        "file": "sources.csv",
+        "bytes": 4779,
+        "sha256": "0eb725083d61073afb459d4cd9190062388938c370b65c0d642d89550e9b7950"
+      },
+      {
+        "file": "per_model.csv",
+        "bytes": 683,
+        "sha256": "0cbef1f199849fb3424c52575dacdb2eb1376e8afffb4d5017ba685d64bc18b0"
+      },
+      {
+        "file": "panel_gaps.csv",
+        "bytes": 1165961,
+        "sha256": "f28baaeb50f04ee0adea19ef3cb11344ec1d8ed7c1d6509f4beb5ba8bf2f58bb"
+      }
+    ]
+  },
+  {
+    "ref": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 34507,
+        "sha256": "97b2b115857fee8a37b3cffec34a227943b4884fb88bed0d38d3f3a48dae1060"
+      },
+      {
+        "file": "passages_clean.csv",
+        "bytes": 7519791,
+        "sha256": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9"
+      },
+      {
+        "file": "provenance_summary.json",
+        "bytes": 23125,
+        "sha256": "a3d76b7edeb8e35ac89c754ec4bab935df668b1a6da6549075b3835be2e59f4d"
+      },
+      {
+        "file": "label_summary.csv",
+        "bytes": 14325,
+        "sha256": "e176c6307a7092fa176bc7d06fc9852a6e93c23aa2213bbe4c4c619628666eb6"
+      }
+    ]
+  },
+  {
+    "ref": "enaimaan/ntl-openai-generated-responses",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 4735,
+        "sha256": "8b95cf141a91593856b83b2bec5968e8f5a85e001cddc508176d34b742aa02c7"
+      },
+      {
+        "file": "LICENSE.md",
+        "bytes": 1818,
+        "sha256": "2e59b4158f4f024416630807e7b2d6a8d4ab02616d6b12c6924fca26ec68fa29"
+      },
+      {
+        "file": "train.parquet",
+        "bytes": 5555757,
+        "sha256": "c32483bc5bd17f926313c17e382efb6bfe3001737f7f45632cf884f56a6dbe68"
+      },
+      {
+        "file": "attribution.json",
+        "bytes": 5547,
+        "sha256": "e7ff01517c033779765a1e38eaf9a61a106b40a4a8e1414872a381dfa2b18d87"
+      }
+    ]
+  },
+  {
+    "ref": "danielandresmiranda/ntl-openrouter-glm-kimi",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 3419,
+        "sha256": "3060741c504aff4570a4a02c77bf9b9edde67cb51c2697edc30f5b3333be44f5"
+      },
+      {
+        "file": "ntl_openrouter_glm_kimi.csv",
+        "bytes": 1276893,
+        "sha256": "06a9fa2d3be95e228fb85ccc29d5ca5a966b4c21512a1ee701cf2125a2fc5ba1"
+      }
+    ]
+  },
+  {
+    "ref": "zakirkhanaleemi/name-that-llm-benchmarks-proxy-generations",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 2287,
+        "sha256": "f3fcb7159573d80b144d3e48aaa9532c121ff9b8b9774300eaed25ca12b0bc1b"
+      },
+      {
+        "file": "ntl_proxy_generations.csv",
+        "bytes": 928623,
+        "sha256": "a8f61b647b5f2b2f99b73f083b7358445d93c3ebbff8607b44423850e9fb5583"
+      }
+    ]
+  },
+  {
+    "ref": "kilupy/ntl-claude-family-passages",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 4198,
+        "sha256": "1fc356fdba63aaa16403b71913fb81c155606683cbc556ed190fce0ad9b3fb4f"
+      },
+      {
+        "file": "ntl_claude_family_passages.parquet",
+        "bytes": 6549734,
+        "sha256": "b5165302c35b73c4dbc4ba214ec39b49433d41c0d4b3ac67ac0119f0494d0a30"
+      },
+      {
+        "file": "stats.json",
+        "bytes": 211,
+        "sha256": "12d4a6cad6d95e879dc8de3b49e61157567e74f8760c367c2ba48c325a81dabe"
+      }
+    ]
+  },
+  {
+    "ref": "kilupy/ntl-18-model-corpus",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 3567,
+        "sha256": "07279c4963166a35cb0b8a91b35d0bc7e52291cbac54717f04a1496dae61b4c0"
+      },
+      {
+        "file": "ntl_18model_passages.parquet",
+        "bytes": 7844470,
+        "sha256": "e975ee3460463194f4baa7359b934614f83eeac88bbe5d04a70f94fd3e4d4286"
+      },
+      {
+        "file": "stats.json",
+        "bytes": 559,
+        "sha256": "4aa733d4576a7f0653ed001ddc1ef70bc903d5beef597e9b71dd34372394e876"
+      }
+    ]
+  },
+  {
+    "ref": "zeminglii/ntl-own-exact-route-generations",
+    "files": [
+      {
+        "file": "README.md",
+        "bytes": 1912,
+        "sha256": "198c5fabb7e80754fb9efc8741530bb3925a57c52757e87974e53ef64071f899"
+      },
+      {
+        "file": "passages.csv",
+        "bytes": 1812600,
+        "sha256": "4ff8c42f3c26b8ee0cfd1552253c3b7faa2ad4d111a8f8781a292e8d41e62afe"
+      }
+    ]
+  },
+  {
+    "ref": "olegzholobov/name-that-llm-response-corpus",
+    "files": [
+      {
+        "file": "README.txt",
+        "bytes": 6198,
+        "sha256": "b9ebb20075b68db741693b306d86bfaffb92885dc371f9643a23e14188abd5bd"
+      },
+      {
+        "file": "external_short_wide.parquet",
+        "bytes": 14149789,
+        "sha256": "15a67d022315b2508af8edd749a7c041d42cc37e266106028c73e405659c400f"
+      },
+      {
+        "file": "manifest.json",
+        "bytes": 2428,
+        "sha256": "276d8f9442de9da2d4c55f8ba80f52ff59ae1a82dabdf942ae015139ee80276a"
+      },
+      {
+        "file": "validation.json",
+        "bytes": 5619,
+        "sha256": "fd0fbb3307a12fe47852e84086275f74a82744776bcc5912f0c219b1820da17e"
+      },
+      {
+        "file": "data_dictionary.json",
+        "bytes": 3182,
+        "sha256": "2faffbc7f2485fa20a3dcce6ae52ff9c12d1c3d99df644cf196c79dab8ddd60d"
+      },
+      {
+        "file": "source_catalog.csv",
+        "bytes": 7151,
+        "sha256": "c1033245fa80f8c0ca01104c8aeb2a76be0b823aec111f0c77d04345faec53d3"
+      }
+    ]
+  }
+]

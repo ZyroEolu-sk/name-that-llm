@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "source_tables": 116,
+  "output_files_verified": 123,
+  "kept_appearances": 1451270,
+  "unique_kept_texts": 492685,
+  "removed_appearances": 8805,
+  "sentence_rows_excluded_from_training": 20000,
+  "postcards_false_positive_preserved": true,
+  "exact_source_text_and_label_match": true,
+  "known_reserved_lineage_absent": true,
+  "other_two_notebooks_empty": true
+}

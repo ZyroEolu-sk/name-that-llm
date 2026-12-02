@@ -1,0 +1,5 @@
+papel,admitido,textos,temas
+elegir umbral,True,3000,1000
+entrenar,False,2324,664
+entrenar,True,16701,4336
+medir,True,3000,1000

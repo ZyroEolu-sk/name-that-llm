@@ -1,0 +1,342 @@
+{
+  "fecha_utc": "2026-11-17T19:02:53.428042+00:00",
+  "version_notebook": 30,
+  "fuente": "https://www.kaggle.com/code/alexchilton/name-that-llm-0-702-all-public-what-failed",
+  "puntuacion_autor_verificada_en_leaderboard": {
+    "Rank": "226",
+    "TeamId": "17135534",
+    "TeamName": "alex chilton",
+    "LastSubmissionDate": "2026-11-17 09:04:23",
+    "Score": "0.702",
+    "SubmissionCount": "111",
+    "TeamMemberUserNames": "alexchilton"
+  },
+  "limite_verificacion": "La cuenta tiene 0.702. La atribución a la versión 30 procede de la introducción del autor; no tenemos recibo privado de su envío.",
+  "experimentos_registrados": 20,
+  "conclusiones": [
+    "La validación local 0.6865 del ensemble de cinco backbones cayó a 0.559–0.560 en leaderboard; no comparar CV y leaderboard como ablation pareada.",
+    "Hungarian sobre grupos inferidos empeoró 0.588→0.579, 0.541→0.524 y 0.542→0.525.",
+    "Añadir backbones o miembros no produjo una mejora consistente en sus comparaciones.",
+    "Dos fallos de ejecución no son resultados negativos de precisión.",
+    "Mismo código versión26: 0.682–0.694 según autor; no tratar pequeños cambios aislados como prueba causal.",
+    "Algunas filas de la tabla del autor sí mejoran otras configuraciones; no marcarlas todas como fracasos."
+  ],
+  "datasets": [
+    {
+      "referencia": "jamesliebel/glm53-iq3xxs-segs-a-mirror",
+      "url": "https://www.kaggle.com/datasets/jamesliebel/glm53-iq3xxs-segs-a-mirror",
+      "titulo": "GLM-5.3 IQ3_XXS layer segments A (mirror)",
+      "tipo": "pesos",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "other",
+      "nota": "Segmentos GLM-5.3 A para likelihood.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "jamesliebel/glm53-iq3xxs-segs-b-mirror",
+      "url": "https://www.kaggle.com/datasets/jamesliebel/glm53-iq3xxs-segs-b-mirror",
+      "titulo": "GLM-5.3 IQ3_XXS layer segments B (mirror)",
+      "tipo": "pesos",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "other",
+      "nota": "Segmentos GLM-5.3 B para likelihood.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "jamesliebel/glm53-flash-iq3xxs-segs-mirror",
+      "url": "https://www.kaggle.com/datasets/jamesliebel/glm53-flash-iq3xxs-segs-mirror",
+      "titulo": "GLM-5.3-Flash IQ3_XXS layer segments (mirror)",
+      "tipo": "pesos",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "other",
+      "nota": "Segmentos GLM-5.3-Flash para likelihood.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "dhruvtibarewal/nlm-l24-adapters",
+      "url": "https://www.kaggle.com/datasets/dhruvtibarewal/nlm-l24-adapters",
+      "titulo": "Identify the model behind text",
+      "tipo": "adaptadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "MIT",
+      "nota": "La ejecución selecciona los adaptadores v5.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "url": "https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets",
+      "titulo": "Name That LLM Artifacts",
+      "tipo": "paquete_mixto",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "other",
+      "nota": "Embeddings nativos cinco folds, cachés prefit, GSQ27B y dependencias; contiene otros componentes no usados. Licencias por componente.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "crtproduction/name-that-llm-open-pool",
+      "url": "https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool",
+      "titulo": "Name That LLM Open Pool: 224k Clean Passages",
+      "tipo": "textos",
+      "uso_estatico_v30": "preparacion",
+      "licencia_declarada": "CC-BY-SA-4.0",
+      "nota": "Lee ntl_open_pool.parquet, excluye flag_train_prompt_regen; prepara POOL/EXTRA. El comando actual no pasa --pool ni --extra y usa cachés prefit.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "seyitkaangunes/ntl-extra-api-passages",
+      "url": "https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages",
+      "titulo": "Name That LLM: Extra API Passages",
+      "tipo": "textos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "Attribution 4.0 International (CC BY 4.0)",
+      "nota": "Generaciones Claude; ruta declarada en tabla de resolución.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "abdullah1afify/ntl-generations",
+      "url": "https://www.kaggle.com/datasets/abdullah1afify/ntl-generations",
+      "titulo": "Name That LLM: extra GPT and Gemini generations",
+      "tipo": "textos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "Attribution 4.0 International (CC BY 4.0)",
+      "nota": "Generaciones GPT/Gemini; ruta declarada.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "dophuchung/ntl-proxy-generations",
+      "url": "https://www.kaggle.com/datasets/dophuchung/ntl-proxy-generations",
+      "titulo": "Name That LLM: free-proxy generations",
+      "tipo": "textos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "Attribution 4.0 International (CC BY 4.0)",
+      "nota": "Generaciones proxy; ruta declarada.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "zbigniewkirchner/ntl-qwen3-8b-lora-claude-head",
+      "url": "https://www.kaggle.com/datasets/zbigniewkirchner/ntl-qwen3-8b-lora-claude-head",
+      "titulo": "Name That LLM: Qwen3-8B LoRA + Claude Head",
+      "tipo": "adaptadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "apache-2.0",
+      "nota": "Adaptador y cabeza auxiliar Claude; ruta declarada.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "dhruvtibarewal/nlm-matched-clean",
+      "url": "https://www.kaggle.com/datasets/dhruvtibarewal/nlm-matched-clean",
+      "titulo": "nlm-matched-clean",
+      "tipo": "textos",
+      "uso_estatico_v30": "preparacion",
+      "licencia_declarada": "MIT",
+      "nota": "Lee solo conteos por modelo para muestrear Open Pool; no toma sus textos en este bloque.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "dhruvtibarewal/nlm-offline-wheels",
+      "url": "https://www.kaggle.com/datasets/dhruvtibarewal/nlm-offline-wheels",
+      "titulo": "nlm-offline-wheels",
+      "tipo": "dependencias",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "other",
+      "nota": "Instala wheel bitsandbytes.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "josephadamski91/ntl-atlas-qwen3-8b-v1",
+      "url": "https://www.kaggle.com/datasets/josephadamski91/ntl-atlas-qwen3-8b-v1",
+      "titulo": "NTL ATLAS Qwen3 8B v1",
+      "tipo": "adaptadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "other",
+      "nota": "ATLAS; CC BY-SA pesos y Apache código según ficha.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "lucasboesen/ntl-free-proxy-generations",
+      "url": "https://www.kaggle.com/datasets/lucasboesen/ntl-free-proxy-generations",
+      "titulo": "NTL free-proxy GPT and Gemini generations",
+      "tipo": "textos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "Attribution 4.0 International (CC BY 4.0)",
+      "nota": "Generaciones proxy; ruta declarada.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "nuridudak/ntl-q14-lora",
+      "url": "https://www.kaggle.com/datasets/nuridudak/ntl-q14-lora",
+      "titulo": "NTL Ours Qwen3-14B LoRA",
+      "tipo": "adaptadores",
+      "uso_estatico_v30": "ruta_resuelta_no_seleccionada",
+      "licencia_declarada": "other",
+      "nota": "OQ1 se resuelve, pero MODELS selecciona OQ4.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "nuridudak/ntl-q14-lora-v4",
+      "url": "https://www.kaggle.com/datasets/nuridudak/ntl-q14-lora-v4",
+      "titulo": "NTL Ours Qwen3-14B LoRA v4",
+      "tipo": "adaptadores",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "other",
+      "nota": "OQ4 aporta 0.72 al miembro n14b_clean; LICENSE ausente en listado completo de 4 archivos, metadata Other sin explicación.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "kirilltym/ntl-spectral-style-heads-paired-4404",
+      "url": "https://www.kaggle.com/datasets/kirilltym/ntl-spectral-style-heads-paired-4404",
+      "titulo": "NTL Spectral Style Heads - Paired 4404",
+      "tipo": "clasificadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "unknown",
+      "nota": "Licencia unknown; trabajador complementario desactivado.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "nuridudak/ntl-svc-prefit-pool-v4n",
+      "url": "https://www.kaggle.com/datasets/nuridudak/ntl-svc-prefit-pool-v4n",
+      "titulo": "NTL SVC Prefit Pool v4n and Top34",
+      "tipo": "clasificadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "CC-BY-SA-4.0",
+      "nota": "El PREFIT activo proviene del paquete de lightningv08.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "dhruvtibarewal/nlm-enc-v5",
+      "url": "https://www.kaggle.com/datasets/dhruvtibarewal/nlm-enc-v5",
+      "titulo": "NTL Two-Stage Encoders (120k pool)",
+      "tipo": "clasificadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "other",
+      "nota": "La ruta DEB activa apunta a ntl-handwriting-blend.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "nuridudak/ntl-two-stage-encoders",
+      "url": "https://www.kaggle.com/datasets/nuridudak/ntl-two-stage-encoders",
+      "titulo": "NTL Two-Stage Encoders: ModernBERT + DeBERTa",
+      "tipo": "clasificadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "apache-2.0",
+      "nota": "ModernBERT y DeBERTa entrenados.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "nishantdahal/ntl-two-stage-lora",
+      "url": "https://www.kaggle.com/datasets/nishantdahal/ntl-two-stage-lora",
+      "titulo": "NTL two-stage LoRA checkpoints and public pool",
+      "tipo": "pesos_y_textos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "CC-BY-SA-4.0",
+      "nota": "Adaptadores y pool_v1 de 34940 textos según ficha.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "nishantdahal/ntl-handwriting-blend",
+      "url": "https://www.kaggle.com/datasets/nishantdahal/ntl-handwriting-blend",
+      "titulo": "NTL two-stage LoRA part two",
+      "tipo": "pesos_y_textos",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "CC-BY-SA-4.0",
+      "nota": "Adaptadores lora_qwen3_14b/lora_qwen25_14b y DeBERTa; también contiene pool_v4, sin lectura activa identificada de ese pool.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "dhruvtibarewal/nlm-l24-adapters-v5",
+      "url": "https://www.kaggle.com/datasets/dhruvtibarewal/nlm-l24-adapters-v5",
+      "titulo": "NTL Two-Stage LoRA24 Adapters (120k pool)",
+      "tipo": "adaptadores",
+      "uso_estatico_v30": "activo",
+      "licencia_declarada": "MIT",
+      "nota": "q8v5/q14v5/ll8v5 finales y cinco folds.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "url": "https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+      "titulo": "prvsiyan's Extended Name That LLM Dataset",
+      "tipo": "textos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "Attribution 4.0 International (CC BY 4.0)",
+      "nota": "Textos de 18 autores en prompts compartidos; ruta passages_clean declarada.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "bbucxi/qwen35-9b-safetensors",
+      "url": "https://www.kaggle.com/datasets/bbucxi/qwen35-9b-safetensors",
+      "titulo": "Qwen3.5-9B safetensors",
+      "tipo": "pesos",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "unknown",
+      "nota": "Licencia unknown.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    },
+    {
+      "referencia": "pjmathematician/ultrabert-380m-ntl",
+      "url": "https://www.kaggle.com/datasets/pjmathematician/ultrabert-380m-ntl",
+      "titulo": "UltraBERT-380M Name That LLM 5-fold",
+      "tipo": "clasificadores",
+      "uso_estatico_v30": "adjunto_sin_lectura_activa_identificada",
+      "licencia_declarada": "apache-2.0",
+      "nota": "Cinco folds; rutas declaradas, no seleccionado en MODELS.",
+      "contenido_completo_descargado": false,
+      "revision_derechos": "declaración verificada; no autorización completa de cadena de terceros"
+    }
+  ],
+  "notebooks_adjuntos": [
+    "lucasboesen/name-that-llm-glm4-9b-trunc25",
+    "lucasboesen/name-that-llm-extract-encoders2",
+    "lucasboesen/name-that-llm-electra-large-weights",
+    "lucasboesen/name-that-llm-desklib-weights",
+    "lucasboesen/name-that-llm-train-lora24-s7",
+    "lucasboesen/name-that-llm-train-tokattn",
+    "lucasboesen/name-that-llm-train-tokattn2",
+    "vnton37nguyn/ntl-train-lora-qwen25-instyle",
+    "estopadilla/ntl-glm-likelihood-train"
+  ],
+  "modelos_adjuntos": [
+    "alexchilton/llama-3-1-8b-base/Transformers/default/1",
+    "qwen-lm/qwen-3/Transformers/8b-base/1",
+    "qwen-lm/qwen-3/Transformers/4b-base/1",
+    "qwen-lm/qwen-3/Transformers/14b-base/1",
+    "qwen-lm/qwen-3/Transformers/14b/1",
+    "qwen-lm/qwen-3/Transformers/8b/1",
+    "qwen-lm/qwen-3-embedding/Transformers/8b/1",
+    "qwen-lm/qwen2.5/Transformers/7b/1",
+    "qwen-lm/qwen2.5/Transformers/14b/1"
+  ],
+  "alcance": "Inventario completo de adjuntos directos v30. Análisis estático, sin ejecutar. No es inventario recursivo completo de fuentes de entrenamiento de todos los pesos.",
+  "licencia_bloqueo": "ntl-q14-lora-v4 es activo y no tiene licencia explícita en metadata/listado. Paquete lightning mezcla licencias; revisar componentes activos.",
+  "estado_envio": "autorizado_por_usuario_pendiente_revision_licencias",
+  "archivos_sha256": {
+    "name-that-llm-0-702-all-public-what-failed.ipynb": "f480228d2e7d119599305090264223f6948b40141d1be261cd5c6cb55677b863",
+    "kernel-metadata.json": "092f77fe1a91ad15f93d2b81e89d0ad2cee6f4c98dc2336ac8165978356bd5ca",
+    "leaderboard_evidencia.zip": "b305da660e056a6ccd72e6e02f1be628d18ac98c4c51fecd65f5e090e9f2f3d0"
+  }
+}

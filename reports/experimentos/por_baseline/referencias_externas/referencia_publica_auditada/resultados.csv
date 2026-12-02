@@ -1,0 +1,2 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0051,Referencia pública auditada,LoRA24 público,Referencia / diagnóstico externo,2.699 filas OOF públicas; alineación y folds verificados,48.04424558786976,,,,,,,,,,OOF; No entrenado por nosotros en este experimento,outputs/research_20261108/public_oof_review/audit.json,Inventario histórico: reports/experimentos/sintesis_historicas/comparison_all_20261110/todos_los_resultados.csv

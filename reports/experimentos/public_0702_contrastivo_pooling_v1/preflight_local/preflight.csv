@@ -1,0 +1,2 @@
+estado,gpu,lote_extraccion,textos,segundos,segundos_por_texto,pendientes,horas_estimadas_extraccion,memoria_pico_gib
+PASSED,NVIDIA GeForce RTX 5070 Laptop GPU,1,32,9.040982221995364,0.2825306944373551,76191,5.979526705521257,6.10239839553833

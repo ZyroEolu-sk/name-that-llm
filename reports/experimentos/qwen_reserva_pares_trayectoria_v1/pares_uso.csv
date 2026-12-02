@@ -1,0 +1,5 @@
+a,b,prompts,fuentes,enrutados
+gemini-3.7-flash,gemini-3.8-flash,132,1,21
+glm-5.3,glm-5.3-flash,242,6,18
+claude-fable-5,glm-5.3,60,3,7
+claude-fable-5,glm-5.3-flash,66,3,15

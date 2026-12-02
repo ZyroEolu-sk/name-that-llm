@@ -1,0 +1,103 @@
+{
+  "sin_q14v5": {
+    "fase": "enviada",
+    "kernel": "shengkaizhu/ntl-720-sin-q14v5",
+    "version": 1,
+    "recibo": 58878134,
+    "estado": "PENDING",
+    "score": "",
+    "detalle": ""
+  },
+  "sin_q8v5": {
+    "fase": "enviada",
+    "kernel": "shengkaizhu/ntl-720-sin-q8v5",
+    "version": 1,
+    "recibo": 58878492,
+    "estado": "PENDING",
+    "score": "",
+    "detalle": ""
+  },
+  "sin_ll8v5": {
+    "fase": "enviada",
+    "kernel": "shengkaizhu/ntl-720-sin-ll8v5",
+    "version": 1,
+    "recibo": 58878755,
+    "estado": "PENDING",
+    "score": "",
+    "detalle": ""
+  },
+  "sin_n14b_clean": {
+    "fase": "enviada",
+    "kernel": "shengkaizhu/ntl-720-sin-n14b-clean",
+    "version": 1,
+    "recibo": 58879110,
+    "estado": "PENDING",
+    "score": "",
+    "detalle": ""
+  },
+  "sin_q25_14": {
+    "fase": "en_kernel",
+    "kernel": "shengkaizhu/ntl-720-sin-q25-14",
+    "version": 1
+  },
+  "sin_deb": {
+    "fase": "preparada"
+  },
+  "sin_svc4": {
+    "fase": "preparada"
+  },
+  "sin_tfidf": {
+    "fase": "preparada"
+  },
+  "sin_distort": {
+    "fase": "preparada"
+  },
+  "sin_twin": {
+    "fase": "preparada"
+  },
+  "sin_gauss": {
+    "fase": "preparada"
+  },
+  "grupos_tfidf": {
+    "fase": "preparada"
+  },
+  "grupos_individuales": {
+    "fase": "preparada"
+  },
+  "sin_stack_complementario": {
+    "fase": "preparada"
+  },
+  "sin_gsq": {
+    "fase": "preparada"
+  },
+  "sin_nativo": {
+    "fase": "preparada"
+  },
+  "sin_centrado_nativo": {
+    "fase": "preparada"
+  },
+  "sin_sinkhorn": {
+    "fase": "preparada"
+  },
+  "sin_evidencia_glm": {
+    "fase": "preparada"
+  },
+  "cola_glm_aleatoria": {
+    "fase": "preparada"
+  },
+  "sin_residual_estilo": {
+    "fase": "preparada"
+  },
+  "sin_proteccion_fable": {
+    "fase": "preparada"
+  },
+  "sin_proteccion_glm": {
+    "fase": "preparada"
+  },
+  "sin_sibling_odds": {
+    "fase": "preparada"
+  },
+  "sin_tipografia": {
+    "fase": "preparada"
+  }
+}

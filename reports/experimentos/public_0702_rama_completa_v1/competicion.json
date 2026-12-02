@@ -1,0 +1,6 @@
+{
+  "title": "Name That LLM",
+  "deadline": "2027-01-14T23:59:00.817Z",
+  "maxDailySubmissions": 5,
+  "evaluationMetric": "Balanced Accuracy Score"
+}

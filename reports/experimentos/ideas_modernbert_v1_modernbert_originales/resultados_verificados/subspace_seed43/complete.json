@@ -1,0 +1,14 @@
+{
+  "arm": "subspace",
+  "seed": 43,
+  "accuracy": 0.19074074074074074,
+  "balanced_accuracy": 0.19074074074074077,
+  "correct": 103,
+  "rows": 540,
+  "epoch": 3,
+  "elapsed_seconds": 188.7479971419998,
+  "protocol_sha256": "85518040efca5862977c4b44e523204baa81cd7a41c5a433d3c513a2f4a558c0",
+  "checkpoint_sha256": "13bbbb8ac7a283020d3c3331c11aec9a039481bc01015b035ee164c88e9b0d73",
+  "heldout_sha256": "80bcfcb67f3c13267f4961de7f7ea13280baf0af950c74512ec0c102f4584115",
+  "scope": "One seed; fully trained and evaluated on reserved prompts"
+}

@@ -1,0 +1,44 @@
+{
+  "matched_pairs": 504,
+  "summary": [
+    {
+      "group": "four_gpt_models",
+      "previous": {
+        "rows": 224,
+        "mean_words": 114.86607142857143,
+        "emdash_fraction": 0.20089285714285715,
+        "curly_apostrophe_fraction": 0.41964285714285715,
+        "semicolon_fraction": 0.36160714285714285,
+        "colon_fraction": 0.41964285714285715
+      },
+      "low": {
+        "rows": 224,
+        "mean_words": 114.83928571428571,
+        "emdash_fraction": 0.17857142857142858,
+        "curly_apostrophe_fraction": 0.45535714285714285,
+        "semicolon_fraction": 0.33482142857142855,
+        "colon_fraction": 0.4732142857142857
+      }
+    },
+    {
+      "group": "five_claude_models",
+      "previous": {
+        "rows": 280,
+        "mean_words": 115.93214285714286,
+        "emdash_fraction": 0.675,
+        "curly_apostrophe_fraction": 0.0,
+        "semicolon_fraction": 0.24642857142857144,
+        "colon_fraction": 0.4142857142857143
+      },
+      "low": {
+        "rows": 280,
+        "mean_words": 115.02142857142857,
+        "emdash_fraction": 0.6071428571428571,
+        "curly_apostrophe_fraction": 0.0,
+        "semicolon_fraction": 0.26071428571428573,
+        "colon_fraction": 0.4142857142857143
+      }
+    }
+  ],
+  "scope": "Descriptive matched-prompt surface-style comparison, not classifier accuracy or proof of reasoning causality; official reasoning and prior Claude effort unknown."
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checkpoint_step": 25,
+  "finite_weights": true,
+  "optimizer_rng_present": true,
+  "exposure_matches_schedule": true,
+  "zero_dev_holdout_exposure": true,
+  "sources_unchanged": true,
+  "controller_pid": 7680,
+  "training_pid": 7946
+}

@@ -1,0 +1,2 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0230,Qwen multicapa,many8_pool,many8_mean,39.444444444444436,36.29629629629629,-3.1481481481481444,-7.222222222222221,0.925925925925926,Reserva histórica 540; exploratoria,,outputs/screening_qwen_combo_v1/results.json

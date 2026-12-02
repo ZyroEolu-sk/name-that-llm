@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-09T16:42:50.304511+00:00",
+  "v006_baseline_rows_unchanged": 2905,
+  "v006_new_accepted_since_resume": 2,
+  "v007_accepted_at_check": 20,
+  "no_duplicate_model_prompt_pairs": true,
+  "no_duplicate_texts_or_train_test_prior_batch_overlap": true,
+  "target_labels_match_generators": true,
+  "explicit_low_requested": true,
+  "codex_low_verified_in_rollout": true,
+  "tests_passed": {
+    "python_expansion": 3,
+    "python_retry": 4,
+    "browser": 16
+  },
+  "scope": "Data integrity and generator checks only; no evaluation of model accuracy."
+}

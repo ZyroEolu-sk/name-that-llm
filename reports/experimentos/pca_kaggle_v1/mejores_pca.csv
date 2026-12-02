@@ -1,0 +1,3 @@
+variante,alpha,accuracy,balanced_accuracy,macro_f1,control,diferencia_pp,inferior_pp,superior_pp,representacion
+residual_sin_pca,1.0,0.5138888888888888,0.5138888888888888,0.4974925175144611,residual_sin_pca,0.0,0.0,0.0,residual
+original_pca_256,1.0,0.3912037037037037,0.3912037037037037,0.3542637318391257,original_sin_pca,0.6944444444444444,-1.851851851851852,3.009259259259259,original

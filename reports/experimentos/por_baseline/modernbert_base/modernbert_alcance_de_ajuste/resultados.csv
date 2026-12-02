@@ -1,0 +1,2 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0177,ModernBERT: alcance de ajuste,last4,Modelo / configuración individual,Reserva histórica · 540 textos,33.7037037037037,CNN+sintaxis · ajuste completo,30.000000000000004,3.703703703703699,34.72222222222222,,,44,3480,2040,development_plateau,outputs/syntax_cnn_finetune_v1/finetune_scope/last4_seed44/complete.json,

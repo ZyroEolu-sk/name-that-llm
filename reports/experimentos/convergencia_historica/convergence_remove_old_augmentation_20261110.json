@@ -1,0 +1,40 @@
+{
+  "cancelled_utc": "2026-11-10T09:23:11.116964+00:00",
+  "reason": "User explicitly requested removing augmentation anterior (2837 samples) from current experiments.",
+  "active_job_before_stop": {
+    "status": "executing_notebook",
+    "job": {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 42,
+      "host": "local",
+      "notebook": "notebooks/convergencia/modelo_base.ipynb",
+      "status": "prepared"
+    },
+    "number": 1,
+    "local_jobs": 76,
+    "pid": 4790,
+    "updated_utc": "2026-11-10T09:20:54.157009+00:00"
+  },
+  "training_state_before_stop": {
+    "status": "training",
+    "condition": "augmentation_2837",
+    "arm": "control",
+    "seed": 42,
+    "step": 220,
+    "best_development_ba": 0.18055555555555552,
+    "plateau": {
+      "anchor": 0.18055555555555552,
+      "bad": 0,
+      "reductions": 0
+    },
+    "completed": 0,
+    "total": 90,
+    "pid": 9245,
+    "updated_utc": "2026-11-10T09:23:02.200174+00:00",
+    "maximum_steps": 12000
+  },
+  "dispatcher_pid": 4790,
+  "kernel_pid": 9245,
+  "preserve_existing_artifacts": true
+}

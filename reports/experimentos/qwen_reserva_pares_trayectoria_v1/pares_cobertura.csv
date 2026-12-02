@@ -1,0 +1,14 @@
+a,b,fuente,prompts,pares_por_brazo
+gemini-3.7-flash,gemini-3.8-flash,alperen5252525/ntl-vertex-gemini-proxy-gpt-generations,132,66
+glm-5.3,glm-5.3-flash,abdullah1afify/ntl-generations,34,17
+glm-5.3,glm-5.3-flash,arxitekton/ntl-claude-gen-v1,46,23
+glm-5.3,glm-5.3-flash,drjcfmd/ntl-generated-v2,10,5
+glm-5.3,glm-5.3-flash,kilupy/ntl-18-model-corpus,6,3
+glm-5.3,glm-5.3-flash,trnhip/ntl-api-gen,124,62
+glm-5.3,glm-5.3-flash,willrice/name-that-llm-openrouter-harvest,22,11
+claude-fable-5,glm-5.3,abdullah1afify/ntl-generations,12,6
+claude-fable-5,glm-5.3,arxitekton/ntl-claude-gen-v1,28,14
+claude-fable-5,glm-5.3,drjcfmd/ntl-generated-v2,20,10
+claude-fable-5,glm-5.3-flash,abdullah1afify/ntl-generations,12,6
+claude-fable-5,glm-5.3-flash,arxitekton/ntl-claude-gen-v1,34,17
+claude-fable-5,glm-5.3-flash,drjcfmd/ntl-generated-v2,20,10

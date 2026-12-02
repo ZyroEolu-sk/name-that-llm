@@ -1,0 +1,9 @@
+[
+  {
+    "duplicate": "data/external/prvsiyan__prvsiyans-extended-name-that-llm-dataset/snapshot_20261107/raw/passages_clean.csv",
+    "canonical": "data/external/prvsiyan__prvsiyans-extended-name-that-llm-dataset/snapshot_20261117/raw/passages_clean.csv",
+    "sha256": "502653b8cc053bc1ef08920d0ddda892e8b656f14229e38e0755d8a2f079eaf9",
+    "bytes_redundant_removed": 7519791,
+    "recovery": "copy canonical bytes back to duplicate path after removing its symlink"
+  }
+]

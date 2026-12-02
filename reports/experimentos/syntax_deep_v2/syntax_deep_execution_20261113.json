@@ -1,0 +1,263 @@
+{
+  "status": "complete",
+  "head": {
+    "widths": [
+      768,
+      384,
+      192,
+      96,
+      18
+    ],
+    "dropout": 0.25,
+    "order": "per-token Linear768-384, LayerNorm, GELU, dropout; masked mean; Linear384-192, LayerNorm, GELU, dropout; Linear192-96, LayerNorm, GELU, dropout; Linear96-18"
+  },
+  "summary": [
+    {
+      "arm": "syntax",
+      "accuracy": 0.28703703703703703,
+      "balanced_accuracy": 0.287037037037037,
+      "stop_reason": "development_plateau",
+      "optimizer_steps": 3960,
+      "selected_step": 3480
+    },
+    {
+      "arm": "pos_control",
+      "accuracy": 0.2851851851851852,
+      "balanced_accuracy": 0.2851851851851852,
+      "stop_reason": "development_plateau",
+      "optimizer_steps": 3720,
+      "selected_step": 1800
+    },
+    {
+      "arm": "text_control",
+      "accuracy": 0.2814814814814815,
+      "balanced_accuracy": 0.28148148148148144,
+      "stop_reason": "development_plateau",
+      "optimizer_steps": 2940,
+      "selected_step": 1020
+    },
+    {
+      "arm": "syntax_shuffled",
+      "accuracy": 0.3074074074074074,
+      "balanced_accuracy": 0.3074074074074074,
+      "stop_reason": "development_plateau",
+      "optimizer_steps": 4140,
+      "selected_step": 2700
+    }
+  ],
+  "matched_comparisons": [
+    {
+      "comparison": "syntax_vs_pos_control",
+      "seed": 44,
+      "control_accuracy": 0.2851851851851852,
+      "variant_accuracy": 0.28703703703703703,
+      "control_balanced_accuracy": 0.2851851851851852,
+      "variant_balanced_accuracy": 0.287037037037037,
+      "delta_accuracy_pp": 0.18518518518518268,
+      "delta_balanced_accuracy_pp": 0.18518518518517713,
+      "paired_prompt_95_interval_pp": [
+        -4.25925925925926,
+        4.444444444444444
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 63,
+      "introduced_errors": 62,
+      "next_seed_eligible": false,
+      "control_result": "outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json",
+      "scope": "Single seed, historical holdout, exploratory; no ensemble/leaderboard improvement claimed"
+    },
+    {
+      "comparison": "syntax_vs_text_control",
+      "seed": 44,
+      "control_accuracy": 0.2814814814814815,
+      "variant_accuracy": 0.28703703703703703,
+      "control_balanced_accuracy": 0.28148148148148144,
+      "variant_balanced_accuracy": 0.287037037037037,
+      "delta_accuracy_pp": 0.5555555555555536,
+      "delta_balanced_accuracy_pp": 0.5555555555555536,
+      "paired_prompt_95_interval_pp": [
+        -2.962962962962963,
+        4.074074074074074
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 61,
+      "introduced_errors": 58,
+      "next_seed_eligible": false,
+      "control_result": "outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json",
+      "scope": "Single seed, historical holdout, exploratory; no ensemble/leaderboard improvement claimed"
+    },
+    {
+      "comparison": "pos_control_vs_text_control",
+      "seed": 44,
+      "control_accuracy": 0.2814814814814815,
+      "variant_accuracy": 0.2851851851851852,
+      "control_balanced_accuracy": 0.28148148148148144,
+      "variant_balanced_accuracy": 0.2851851851851852,
+      "delta_accuracy_pp": 0.3703703703703709,
+      "delta_balanced_accuracy_pp": 0.37037037037037646,
+      "paired_prompt_95_interval_pp": [
+        -3.5185185185185186,
+        4.444444444444444
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 74,
+      "introduced_errors": 72,
+      "next_seed_eligible": false,
+      "control_result": "outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json",
+      "scope": "Single seed, historical holdout, exploratory; no ensemble/leaderboard improvement claimed"
+    },
+    {
+      "comparison": "syntax_shuffled_vs_text_control",
+      "seed": 44,
+      "control_accuracy": 0.2814814814814815,
+      "variant_accuracy": 0.3074074074074074,
+      "control_balanced_accuracy": 0.28148148148148144,
+      "variant_balanced_accuracy": 0.3074074074074074,
+      "delta_accuracy_pp": 2.592592592592591,
+      "delta_balanced_accuracy_pp": 2.592592592592596,
+      "paired_prompt_95_interval_pp": [
+        -1.6666666666666667,
+        6.85185185185185
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 74,
+      "introduced_errors": 60,
+      "next_seed_eligible": true,
+      "control_result": "outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json",
+      "scope": "Single seed, historical holdout, exploratory; no ensemble/leaderboard improvement claimed"
+    },
+    {
+      "comparison": "syntax_vs_syntax_shuffled",
+      "seed": 44,
+      "control_accuracy": 0.3074074074074074,
+      "variant_accuracy": 0.28703703703703703,
+      "control_balanced_accuracy": 0.3074074074074074,
+      "variant_balanced_accuracy": 0.287037037037037,
+      "delta_accuracy_pp": -2.037037037037037,
+      "delta_balanced_accuracy_pp": -2.0370370370370425,
+      "paired_prompt_95_interval_pp": [
+        -5.740740740740741,
+        1.851851851851852
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 52,
+      "introduced_errors": 63,
+      "next_seed_eligible": false,
+      "control_result": "outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json",
+      "scope": "Single seed, historical holdout, exploratory; no ensemble/leaderboard improvement claimed"
+    }
+  ],
+  "historical_comparisons": [
+    {
+      "comparison": "syntax_vs_historical_text",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.28703703703703703,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.287037037037037,
+      "delta_accuracy_pp": 2.777777777777779,
+      "delta_balanced_accuracy_pp": 2.7777777777777732,
+      "paired_prompt_95_interval_pp": [
+        -1.2962962962962963,
+        6.481481481481481
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 79,
+      "introduced_errors": 64,
+      "next_seed_eligible": true,
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/syntax_seed44/complete.json",
+      "scope": "Different classifier heads; total recipe difference, not an isolated POS or syntax effect"
+    },
+    {
+      "comparison": "pos_control_vs_historical_text",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.2851851851851852,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.2851851851851852,
+      "delta_accuracy_pp": 2.592592592592596,
+      "delta_balanced_accuracy_pp": 2.592592592592596,
+      "paired_prompt_95_interval_pp": [
+        -0.925925925925926,
+        6.1111111111111125
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 84,
+      "introduced_errors": 70,
+      "next_seed_eligible": true,
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/pos_control_seed44/complete.json",
+      "scope": "Different classifier heads; total recipe difference, not an isolated POS or syntax effect"
+    },
+    {
+      "comparison": "text_control_vs_historical_text",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.2814814814814815,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.28148148148148144,
+      "delta_accuracy_pp": 2.2222222222222254,
+      "delta_balanced_accuracy_pp": 2.2222222222222197,
+      "paired_prompt_95_interval_pp": [
+        -1.6666666666666663,
+        6.111111111111112
+      ],
+      "interval_includes_zero": true,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 79,
+      "introduced_errors": 67,
+      "next_seed_eligible": true,
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/text_control_seed44/complete.json",
+      "scope": "Different classifier heads; total recipe difference, not an isolated POS or syntax effect"
+    },
+    {
+      "comparison": "syntax_shuffled_vs_historical_text",
+      "seed": 44,
+      "control_accuracy": 0.25925925925925924,
+      "variant_accuracy": 0.3074074074074074,
+      "control_balanced_accuracy": 0.25925925925925924,
+      "variant_balanced_accuracy": 0.3074074074074074,
+      "delta_accuracy_pp": 4.814814814814817,
+      "delta_balanced_accuracy_pp": 4.814814814814817,
+      "paired_prompt_95_interval_pp": [
+        0.3703703703703704,
+        9.259259259259258
+      ],
+      "interval_includes_zero": false,
+      "variant_stop_reason": "development_plateau",
+      "control_stop_reason": "development_plateau",
+      "corrected_errors": 91,
+      "introduced_errors": 65,
+      "next_seed_eligible": true,
+      "control_result": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json",
+      "variant_result": "outputs/syntax_deep_v2/deep_head/syntax_shuffled_seed44/complete.json",
+      "scope": "Different classifier heads; total recipe difference, not an isolated POS or syntax effect"
+    }
+  ],
+  "seed": 44,
+  "new_fits": 4,
+  "automatic_extra_seeds": false,
+  "updated_utc": "2026-11-15T19:46:17.863579+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-17T21:46:04.946368+00:00",
+  "passed": true,
+  "relocations": 90,
+  "files_verified_via_legacy_paths": 4400,
+  "datasets_cataloged": 44,
+  "table_files_cataloged": 150,
+  "active_views": 7,
+  "exact_file_duplicates_replaced": 1,
+  "redundant_bytes_removed": 7519791,
+  "frozen_input_views": 8,
+  "split_protocols_exported": 3,
+  "unique_partitions": 1,
+  "notebooks_unchanged": 156,
+  "notebooks_created": 0,
+  "sample_rows_deleted": 0,
+  "labels_changed": 0,
+  "training_started": false,
+  "new_publication": false
+}

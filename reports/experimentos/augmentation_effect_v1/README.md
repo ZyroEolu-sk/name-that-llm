@@ -4,7 +4,7 @@ No hay mejora demostrada con este snapshot; natural y equilibrado rinden menos q
 
 Estado: resultados registrados. Las 2 filas son comparaciones, no ensayos independientes; una misma ejecución puede aportar varias filas. No seleccionar variantes por la reserva histórica.
 
-[Notebook](../../../notebooks/convergencia/qwen_augmentation_controlado.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.html)
+[Notebook](../../../notebooks/experimentos/qwen/qwen3_14b_lora_limpio/qwen_augmentation_controlado_7_322/qwen_augmentation_controlado.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.md)
 
 | Variante | Control | Resultado (%) | Diferencia (pp) | IC95 (pp) | Contexto |
 |---|---|---|---|---|---|

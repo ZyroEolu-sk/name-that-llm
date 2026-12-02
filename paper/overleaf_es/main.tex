@@ -25,7 +25,18 @@
 \maketitle
 
 \begin{abstract}
-\textit{[Aquí va el resumen, una vez definidos los métodos y los resultados.]}
+Estudiamos la atribución de respuestas breves a 18 modelos de lenguaje cuando
+varía el número de respuestas disponibles para una misma instrucción. Usamos
+un encoder Qwen3-14B congelado y dos clasificadores lineales. Uno puntúa cada
+texto por separado y el otro utiliza su desviación respecto a un grupo de
+respuestas inferido sin conocer el prompt. Separamos los datos oficiales por
+instrucción y evaluamos cuatro tamaños de contexto. En 432 respuestas de
+desarrollo, con las mismas cabezas preparadas con datos externos, la decisión
+individual acertó 206 casos (47,69\,\%) y la contextual acertó 259
+(59,95\,\%) cuando estuvieron disponibles las 18 respuestas. El modelo
+obtuvo 0,484 en la clasificación pública de Kaggle. La disponibilidad de
+compañeros condicionó la ganancia local y debe especificarse al comparar
+sistemas de atribución.
 \end{abstract}
 
 \section{Introducción}
@@ -92,8 +103,12 @@ breves a modelos de lenguaje en el marco de Name That LLM. El problema se
 centra en la identificación del generador a partir de su respuesta y en
 la generalización a instrucciones no observadas.
 
-\noindent\textit{[Aquí se resumirán el enfoque y las contribuciones del
-trabajo, una vez fijados los métodos y los resultados.]}
+Comparamos una predicción individual con otra que aprovecha respuestas
+potencialmente asociadas a la misma instrucción. Variamos la disponibilidad
+de compañeros y la preparación externa de las cabezas bajo una misma
+partición por prompt. Contrastamos los resultados de desarrollo con el
+envío público del sistema y documentamos por separado los controles
+históricos de arquitectura y aumento de datos.
 
 \section{Estado del arte}
 
@@ -242,9 +257,183 @@ sistema. Por ello, la literatura proporciona fundamentos para estudiar
 la atribución de LLM, pero no establece una combinación universalmente
 superior para textos breves y prompts no observados.
 
-\section{Metodología}
-\noindent\textit{[Aquí van los métodos.]}
+\section{Datos y protocolo de evaluación}
+\label{sec:datos}
+Utilizamos 2\,699 respuestas oficiales de 18 modelos a 150 instrucciones
+(prompts). El archivo de entrenamiento proporciona el identificador de
+la instrucción, la respuesta y su autor. Reservamos instrucciones completas
+para impedir que respuestas al mismo prompt aparezcan en dos particiones.
+La Tabla~\ref{tab:split} muestra los recuentos que verificamos a partir
+de los identificadores. En desarrollo y reserva hay una respuesta de cada
+autor por prompt. En ajuste falta una de las 1\,728 combinaciones posibles.
 
+\begin{table}[htbp]
+\centering
+\caption{Partición del corpus oficial etiquetado. La reserva histórica procede
+del entrenamiento público del concurso.}
+\label{tab:split}
+\begin{tabular}{lrr}
+\toprule
+Partición & Prompts & Respuestas \\
+\midrule
+Ajuste & 96 & 1\,727 \\
+Desarrollo & 24 & 432 \\
+Reserva histórica & 30 & 540 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para la preparación adicional de las cabezas de clasificación admitimos
+16\,701 textos externos con fuente documentada. Destinamos otros dos
+conjuntos de 3\,000 textos cada uno a calibrar y medir el agrupamiento.
+La trazabilidad de los prompts externos depende de los metadatos de origen.
+El paquete de 44\,447 pasajes documentado en el repositorio corresponde a
+otra campaña con Qwen3-32B. Todas las cifras del modelo contextual que
+presentamos aquí corresponden a Qwen3-14B.
+
+Construimos lotes de desarrollo con 1, 2, 3 o 18 respuestas por cada uno
+de los 24 prompts. El evaluador usa los identificadores para componer los
+lotes. El clasificador recibe únicamente los textos y debe inferir cuáles
+pueden compartir instrucción. Así, en el primer escenario hay textos de
+otros prompts en el lote, pero cada respuesta carece de compañeros de su
+propio prompt. Repetimos tres repartos de las mismas 432 respuestas.
+
+Medimos la exactitud balanceada como la media de la proporción de
+aciertos de cada autor. En desarrollo y en la reserva coincide con la
+exactitud global porque las clases tienen el mismo tamaño. Para el
+contraste principal calculamos intervalos descriptivos del 95\,\% mediante
+3\,000 remuestreos pareados de prompts. Cada remuestreo conserva juntas
+las respuestas de una misma instrucción. Las tres reorganizaciones del lote
+comparten ejemplos y no constituyen réplicas independientes.
+
+\section{Modelo y controles}
+\subsection{Representación individual y estimación del contexto}
+Usamos los primeros 27 bloques de Qwen3-14B Base, con pesos congelados
+y cuantización NF4. Limitamos cada entrada a 384 tokens. Leemos las capas
+2, 4, 6, 8, 12, 16, 20 y 24. En cada una aplicamos la normalización del
+modelo, promediamos las posiciones válidas y normalizamos el vector
+resultante. La concatenación produce 40\,960 coordenadas por respuesta.
+
+Aprendemos una proyección lineal de 64 dimensiones con pares de respuestas
+al mismo prompt y un objetivo contrastivo simétrico. Usamos grupos de
+ajuste oficiales y externos, con temperatura 0,05 y un presupuesto de
+2\,000 pasos. Calibramos en el primer conjunto externo el umbral que
+maximiza la F1 para identificar pares del mismo prompt. En inferencia
+solo fusionamos dos grupos cuando todas las similitudes cruzadas satisfacen
+el umbral, con un máximo de 18 miembros. Con el umbral elegido (0,65),
+la precisión y la sensibilidad de pares en el segundo conjunto externo
+fueron 79,61\,\% y 93,83\,\%. Un error de agrupamiento puede, por tanto,
+incorporar al contexto respuestas de otra instrucción.
+
+\subsection{Dos cabezas de atribución}
+La cabeza individual recibe el vector del texto centrado respecto a la media
+de ajuste. La contextual recibe su desviación respecto a la media del grupo
+inferido. Cada cabeza es lineal y tiene 18 salidas. Durante el entrenamiento
+formamos grupos de tamaño variable a partir de prompts conocidos y
+excluimos los grupos unitarios del ajuste de la rama contextual.
+
+Comparamos dos recetas para entrenar las cabezas. La primera utiliza
+50 épocas sobre los originales de ajuste. La segunda añade previamente
+tres épocas con los 16\,701 textos externos y reinicia el optimizador
+antes de las 50 épocas oficiales. En ambas usamos entropía cruzada
+ponderada por frecuencia de clase, lotes de 128 y tasa de aprendizaje
+de 0,001. Promediamos las probabilidades de tres inicializaciones
+(semillas 44, 45 y 46) por rama.
+
+Para un grupo inferido de tamaño $m$, combinamos las log-probabilidades
+de ambas ramas con peso contextual $w=\lambda(1-1/m)$ e individual $1-w$.
+Un grupo unitario recibe únicamente la puntuación individual. Comparamos
+$\lambda\in\{0;\,0{,}5;\,1\}$ y las dos recetas de preparación mediante
+la media de exactitud balanceada de los cuatro escenarios de desarrollo,
+con el mismo peso para cada escenario. Se seleccionó la receta con
+preparación externa y $\lambda=1$. Conservamos los pesos de ajuste
+para el envío al concurso.
+
+\section{Resultados}
+\subsection{Disponibilidad de respuestas al mismo prompt}
+La Tabla~\ref{tab:contexto} separa el cambio de preparación del uso de
+compañeros en inferencia. Con una respuesta por prompt, la preparación
+externa elevó la exactitud de 41,20 a 47,69\,\%. Este contraste incluye
+tanto más datos como tres épocas adicionales de cómputo. Manteniendo esa
+misma preparación y las 18 respuestas disponibles, activar la rama
+contextual elevó los aciertos de 206 a 259 sobre 432: 53 aciertos netos
+adicionales, o 12,27 puntos porcentuales.
+
+\begin{table}[htbp]
+\centering
+\caption{Exactitud balanceada en desarrollo (\%). Las columnas indican
+las respuestas disponibles por prompt real. Las cifras promedian tres
+repartos. El agrupamiento en inferencia se estima a partir de los textos.}
+\label{tab:contexto}
+\begin{tabular}{llrrrr}
+\toprule
+Preparación & Rama contextual & 1 & 2 & 3 & 18 \\
+\midrule
+Solo oficiales & Desactivada & 41,20 & 41,20 & 41,20 & 41,20 \\
+Solo oficiales & Activada & 41,20 & 45,37 & 50,08 & 55,79 \\
+Externa y oficial & Desactivada & 47,69 & 47,69 & 47,69 & 47,69 \\
+Externa y oficial & Activada & 47,69 & 52,85 & 54,86 & 59,95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con 18 respuestas, el contraste entre el sistema seleccionado y el
+control individual entrenado solo con originales fue de 18,75 puntos
+(IC del 95\,\% por prompt: 14,12 a 23,38). Ese intervalo corresponde
+al cambio conjunto de preparación y contexto. La receta seleccionada
+obtuvo 53,84\,\% al promediar los cuatro escenarios. Utilizamos el
+mismo desarrollo para selección y comparación, de modo que esa media
+puede sobrestimar el rendimiento en nuevos prompts.
+
+\subsection{Controles en la reserva histórica}
+En una campaña independiente del modelo contextual, comparamos recetas
+Qwen con presupuesto de 300 pasos. Sobre las 540 respuestas de reserva,
+la combinación por media de ocho capas obtuvo 39,44\,\% y la combinación
+por atención, 36,30\,\%. En otro piloto, incorporar textos sintéticos
+con muestreo natural dio 35,37\,\%, y con muestreo equilibrado por autor,
+35,74\,\%, frente al control de originales de 39,44\,\%. Las diferencias
+fueron de $-4{,}07$ puntos (IC del 95\,\%: $-9{,}07$ a $0{,}56$) y
+$-3{,}70$ puntos ($-9{,}63$ a $1{,}48$), respectivamente. Ningún
+intervalo permite establecer una mejora con esas recetas. Ambos pilotos
+usan una semilla y una reserva ya utilizada en el proyecto.
+
+\subsection{Evaluación pública de Kaggle}
+El envío del modelo contextual obtuvo 0,484 en la clasificación pública.
+En el mismo concurso, nuestras reproducciones de los cuadernos públicos
+de \emph{pengyipeng1} y \emph{alexchilton} obtuvieron 0,687 y 0,702,
+respectivamente. Son referencias de sistemas de otros autores con
+componentes y ajustes diferentes. El registro de entregas permite
+distinguir la autoría de cada sistema y su puntuación. El resultado
+de 0,484 mide el comportamiento público del modelo enviado. La selección
+local del escenario con 18 respuestas mide una condición de disponibilidad
+de compañeros que el concurso no garantiza.
+
+\section{Discusión y conclusiones}
+La comparación controlada muestra que la decisión de autoría depende de
+qué otras respuestas se procesan con el texto. Sobre las mismas
+instrucciones de desarrollo, las dos recetas mejoran al centrar cada
+representación respecto a un grupo estimado. El resultado es compatible
+con que el centrado atenúe rasgos compartidos por el prompt. La evaluación
+mide predicción de autor y no identifica qué rasgos lingüísticos se
+eliminan ni demuestra independencia entre tema y estilo.
+
+Hay tres límites para generalizar. Desarrollo contiene 24 instrucciones y
+también guio la elección del sistema. La composición de los lotes de la
+prueba oculta es desconocida. Además, el modelo contextual carece de una
+medición en la reserva histórica: los resultados de esa reserva pertenecen a los
+pilotos de capas y datos sintéticos. Una evaluación posterior podría fijar
+la receta antes de recoger nuevos prompts y variar únicamente el número
+de compañeros disponibles. Con la evidencia actual, la ventaja mejor
+delimitada es la contextual en desarrollo. En la clasificación pública,
+la puntuación del modelo propio quedó por debajo de las dos reproducciones.
+
+\paragraph{Disponibilidad de la evidencia.}
+El repositorio acompaña el artículo con el registro de campañas,
+la tabla de desarrollo por receta y escenario, los intervalos por prompt
+y los recibos de Kaggle. La guía del manuscrito identifica los archivos
+de cada tabla y el cuaderno de entrenamiento. Las particiones se
+documentan por ID y grupo. Los textos del concurso y los pesos de los
+modelos se gestionan por separado.
 
 % Bibliografía integrada: basta copiar este archivo completo en main.tex.
 % No hace falta subir references.bib ni ejecutar BibTeX.

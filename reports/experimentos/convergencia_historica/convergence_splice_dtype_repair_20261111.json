@@ -1,0 +1,8 @@
+{
+  "id": "splice_lengths_int64_20261111",
+  "function_sha256": "730ed355ff885fc6920f16f85a05a34ade0bf05ab58a5e086780ba8f19f821a3",
+  "original_engine_sha256": "4b9669c46f1dbe4d9a663bc61a35bd0f9487ebe184c3b5c3c8e2f242faf039e9",
+  "change": "Cast cached uint16 lengths to torch.long before attention mask comparison.",
+  "gradient_audit": "Check actual updates at nonzero gradient coordinates instead of unused embedding prefix",
+  "scope": "Token values, masks, sampling, optimizer, losses and stopping policy unchanged"
+}

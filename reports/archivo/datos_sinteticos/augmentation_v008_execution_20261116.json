@@ -1,0 +1,78 @@
+{
+  "utc": "2026-11-16T15:26:30.917926+00:00",
+  "user_authorization": "y de claude y gpt? No hace flata ya la distribución uniforme, haz lo que puedas",
+  "generation": {
+    "pid": 38256,
+    "utc": "2026-11-16T15:24:36.861943+00:00",
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "-B",
+      "-m",
+      "tools.expand_augmentation_v008",
+      "run-cli",
+      "--workers",
+      "3"
+    ],
+    "planned": 2160,
+    "workers": 3,
+    "models": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra"
+    ],
+    "uniform_class_coverage_required": false
+  },
+  "publisher": {
+    "pid": 42923,
+    "utc": "2026-11-16T15:26:30.917784+00:00",
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "-B",
+      "/home/sheng/proyectos/name-that-llm/research/20261116/publish_augmentation/v008/publish.py",
+      "watch",
+      "--interval",
+      "900"
+    ],
+    "interval_seconds": 900
+  },
+  "initial_publication": {
+    "accepted_rows": 27,
+    "added_rows": 27,
+    "branch": "main",
+    "commit": "bdb132b0d6f53ae218e13914568b886a4828122b",
+    "path": "data/augmentation/releases/v008",
+    "remote_head": "bdb132b0d6f53ae218e13914568b886a4828122b",
+    "remote_verified": true,
+    "repository": "git@github.com:ZyroEolu-sk/name-that-llm.git",
+    "rows_by_source_batch": {
+      "pilot_v008_six_areas_low": 27
+    },
+    "snapshot": "/home/sheng/proyectos/name-that-llm/outputs/shared/augmentation_v008_publisher/snapshots/20261116T152545250224Z",
+    "status": "pushed",
+    "url": "https://github.com/ZyroEolu-sk/name-that-llm/tree/main/data/augmentation/releases/v008",
+    "utc": "2026-11-16T15:25:49.067302+00:00"
+  },
+  "delivery_test": {
+    "concurrent_collaborator_commit_preserved": true,
+    "incremental_publish_verified": true,
+    "initial_publish_verified": true,
+    "local_bare_remote_only": true,
+    "no_op_creates_no_commit": true,
+    "passed": true,
+    "row_removal_refused": true
+  },
+  "legacy_collectors_and_publisher_alive": [
+    15945,
+    27643
+  ],
+  "training_changed": false,
+  "status": "generating_and_publishing"
+}

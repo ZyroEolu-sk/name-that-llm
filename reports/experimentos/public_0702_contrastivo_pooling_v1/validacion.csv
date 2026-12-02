@@ -1,0 +1,12 @@
+prueba,correcto
+Sintaxis 01_entrenamiento_contraste.ipynb,True
+Sintaxis 03_entrenamiento_pooling.ipynb,True
+Sintaxis 02_ensemble_contrastivo.ipynb,True
+Sintaxis 00_preparar_datos.ipynb,True
+Sintaxis 04_verificar_y_empaquetar.ipynb,True
+Módulos públicos ajenos al contraste/pooling intactos,True
+Agrupador equivalente al público en 15 casos,True
+Contraste multipositivo: gradientes y permutación,True
+"Pooling: igualdad inicial, padding y gradientes",True
+"GPU real: IDs, 64D, dos cabezas, normalización",True
+Proyección GPU compatible con caché histórica,True

@@ -1,0 +1,187 @@
+{
+  "started_utc": "2026-11-18T10:45:31.387552+00:00",
+  "model_requested": "claude-fable-5-2",
+  "effort_requested": "high",
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep"
+  ],
+  "notebook_sha256_before": "c04456729f0b6118e467a0e63096ca67fa93912f6628ac24d5d03e85a3ff08a6",
+  "exit_code": 0,
+  "finished_utc": "2026-11-18T10:53:53.609124+00:00",
+  "notebook_unchanged": true,
+  "is_error": false,
+  "subtype": "success",
+  "modelUsage": {
+    "claude-fable-5-2": {
+      "inputTokens": 22,
+      "outputTokens": 49956,
+      "cacheReadInputTokens": 1121979,
+      "cacheCreationInputTokens": 223784,
+      "webSearchRequests": 0,
+      "costUSD": 5.803355799999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 39546,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 223784,
+      "canonicalModel": "claude-fable-5-2",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "session_id": "708c2e17-10ce-4618-bd8c-e5fbd68aa6b1",
+  "audit_request": "El usuario solicita una auditoría independiente con Claude del notebook de limpieza. SOLO COMPROBAR: NO editar el notebook, código, datos ni configuración. NO ejecutar entrenamientos ni exportar datos. Solo tienes herramientas de lectura. Devuelve el informe en tu respuesta, no escribas archivos.\n\nProyecto /home/sheng/proyectos/name-that-llm. Lee completo reports/limpieza/limpieza_unificada_v001/auditoria_claude/notebook_para_revision.txt (transcripción de las 56 celdas actuales con salidas textuales; no es una versión antigua). Audita también research/limpieza_unificada_v001/{prepare.py,build.py,execute.py,verify_master.py}, reports/limpieza/limpieza_unificada_v001/{preview_check.json,master_integrity.json,balance_preview.csv,escenarios_longitud_preview.csv,pasos_preview.csv}, y data/derived/unificado_v001/{manifest.json,fuentes.csv,recuento_fuentes.csv}. Usa lectura adicional local si necesaria. Las auditorías Claude de auditoria_completa_v003 son históricas, NO avalan el notebook actual.\n\nRevisa: integridad texto/etiqueta/metadatos/procedencia al unificar las 116 tablas; IDs y ancestros; particiones y propagación de textos reservados; eliminación de ruido y posibles falsos positivos; frases; conflicto de etiquetas; deduplicación exacta y preferencia oficial; conservación de TODAS las procedencias; cálculo de longitudes, histogramas y cortes simulados; recuentos completos y clases; escritura guardada=False y protección de originales; reproducibilidad de los scripts y cobertura real de pruebas. Se acepta que esto es una vista previa de candidatos, NO una mezcla aprobada: permisos/identidad, paráfrasis y filtros semánticos siguen pendientes y se documenta. No exigir que se cambie el protocolo o entrenar. Distingue errores concretos de limitaciones expresamente declaradas y de mejoras opcionales.\n\nInforme español: 1) veredicto limitado al alcance realmente inspeccionado, sin garantizar ausencia absoluta de fallos; 2) hallazgos ordenados por gravedad, con celda o archivo/línea, evidencia y efecto real; no inventar defectos para rellenar; 3) comprobar aritmética del total 492124 y distinguir filas maestro, candidatos, no exportación y avisos pendientes (solapables); 4) pruebas que no pudiste ejecutar. Si no encuentras defectos bloqueantes dilo explícitamente. No cambies nada.",
+  "claude_response_metadata": {
+    "duration_api_ms": 499397,
+    "stop_reason": "end_turn",
+    "session_id": "708c2e17-10ce-4618-bd8c-e5fbd68aa6b1",
+    "total_cost_usd": 5.803355799999999,
+    "usage": {
+      "input_tokens": 22,
+      "cache_creation_input_tokens": 223784,
+      "cache_read_input_tokens": 1121979,
+      "output_tokens": 49956,
+      "output_tokens_details": {
+        "thinking_tokens": 39546
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 223784,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 9454,
+          "cache_read_input_tokens": 193292,
+          "cache_creation_input_tokens": 33715,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 33715
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-fable-5-2": {
+        "inputTokens": 22,
+        "outputTokens": 49956,
+        "cacheReadInputTokens": 1121979,
+        "cacheCreationInputTokens": 223784,
+        "webSearchRequests": 0,
+        "costUSD": 5.803355799999999,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 39546,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 223784,
+        "canonicalModel": "claude-fable-5-2",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 50,
+    "subtype": "success",
+    "api_error_status": null,
+    "ttft_ms": 1344,
+    "type": "result",
+    "duration_ms": 501202,
+    "uuid": "515d37ef-0046-4d10-a96d-361f49f9da3e",
+    "ttft_stream_ms": 956,
+    "time_to_request_ms": 331,
+    "first_content_frame_ms": 956,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "credential_expires_at": "2026-12-06T02:22:13.795Z"
+  },
+  "independent_count": {
+    "total_candidates": 492124,
+    "models": 18,
+    "sum_models": 492124,
+    "sum_area_buckets": 492124,
+    "notebook_unchanged": true,
+    "area_caveat": "Anotaciones de fuentes, no clasificación verificada; unión de cuatro campos en todas las procedencias. No se asignan áreas por predicción."
+  },
+  "distribution_check_source": "\"\"\"Reejecutar en memoria la selección actual; no guardar ni modificar el notebook.\"\"\"\nfrom pathlib import Path\nimport json\nimport hashlib\nimport matplotlib\nmatplotlib.use('Agg')\nimport IPython.display\nIPython.display.display = lambda *args, **kwargs: None\n\nROOT = Path('/home/sheng/proyectos/name-that-llm')\nBOOK = ROOT / 'notebooks/datos/02_limpieza_versionada.ipynb'\nREPORT = ROOT / 'reports/limpieza/limpieza_unificada_v001/auditoria_claude'\nbefore = BOOK.read_bytes()\nbook = json.loads(before)\nnamespace = {}\nfor i, cell in enumerate(book['cells']):\n    if cell['cell_type'] == 'code':\n        source = ''.join(cell['source'])\n        exec(compile(source, f'<notebook cell {i}>', 'exec'), namespace)\n        if 'balance_modelos = ' in source:\n            break\npd = namespace['pd']\nclean = namespace['limpios']\nprovenance = namespace['procedencias']\nmodels = clean.groupby('model').size().sort_values(ascending=False).rename('textos').to_frame()\nmodels['porcentaje'] = (100 * models['textos'] / len(clean)).round(2)\nmodels.to_csv(REPORT / 'distribucion_modelos.csv')\n\n# Se distinguen áreas ANOTADAS de categorías verificadas. No se infiere temática del texto.\nfields = ['official_area', 'domain', 'source_area_a', 'source_area_b']\nannotations = provenance[['id_representante'] + fields].melt(id_vars='id_representante', value_vars=fields,\n                                                           var_name='campo', value_name='anotacion')\nannotations = annotations.dropna(subset=['anotacion'])\nannotations['anotacion'] = annotations['anotacion'].astype('string[python]').str.strip().str.lower()\narea_map = {'philosophy': 'Filosofía', 'physics': 'Física', 'mathematics': 'Matemáticas',\n            'biology': 'Biología', 'computing': 'Informática', 'computer science': 'Informática',\n            'computer_science': 'Informática', 'creative': 'Prosa creativa', 'creative prose': 'Prosa creativa',\n            'creative_prose': 'Prosa creativa'}\nannotations['area'] = annotations['anotacion'].map(area_map)\nrecognized = annotations.dropna(subset=['area']).drop_duplicates(['id_representante', 'area'])\narea_count = recognized.groupby('id_representante')['area'].nunique()\nsingle = recognized.loc[recognized['id_representante'].isin(area_count.loc[area_count.eq(1)].index)].set_index('id_representante')['area']\nper_text = clean['id_representante'].map(single).fillna('Sin área reconocida en estos campos')\nper_text.loc[clean['id_representante'].isin(area_count.loc[area_count.gt(1)].index)] = 'Varias áreas anotadas'\nareas = per_text.value_counts().rename('textos').to_frame()\nareas['porcentaje'] = (100 * areas['textos'] / len(clean)).round(2)\nareas.to_csv(REPORT / 'distribucion_areas_anotadas.csv')\nsource_types = clean.groupby('categoria').size().rename('representantes_segun_origen').to_frame()\nsource_types.to_csv(REPORT / 'distribucion_tipo_representante.csv')\nrecord = {'total_candidates': len(clean), 'models': len(models), 'sum_models': int(models['textos'].sum()),\n          'sum_area_buckets': int(areas['textos'].sum()), 'notebook_unchanged': BOOK.read_bytes() == before,\n          'area_caveat': 'Anotaciones de fuentes, no clasificación verificada; unión de cuatro campos en todas las procedencias. No se asignan áreas por predicción.'}\n(REPORT / 'recuento_independiente.json').write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\\n')\nprint(models.to_string())\nprint(areas.to_string())\nprint(json.dumps(record, ensure_ascii=False))\n",
+  "origin_counts_csv": "categoria,representantes_segun_origen\nDerivado,379114\nExterno,97751\nGenerado,13182\nHistórico,350\nOriginal,1727\n",
+  "confirmed_finding": {
+    "incorrect_transformation_flags_on_official_fit": 1727,
+    "verification": "FIT original comparado por ID con splice_originals_v001/fit_originals.parquet; 1727 textos y etiquetas idénticos.",
+    "notebook_modified": false
+  },
+  "cleanup": {
+    "scope": "Solo auxiliares de esta auditoría; informe, metadatos, distribuciones, datos y fuentes conservados.",
+    "files_removed": [
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/notebook_para_revision.txt",
+        "bytes": 306036
+      },
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/solicitud.txt",
+        "bytes": 2334
+      },
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/stderr.log",
+        "bytes": 0
+      },
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/response.json",
+        "bytes": 11507
+      },
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/recuento_independiente.json",
+        "bytes": 296
+      },
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/recuento_independiente.py",
+        "bytes": 3478
+      },
+      {
+        "path": "reports/limpieza/limpieza_unificada_v001/auditoria_claude/distribucion_tipo_representante.csv",
+        "bytes": 112
+      }
+    ],
+    "transcription_recoverable_from": "notebooks/datos/02_limpieza_versionada.ipynb"
+  }
+}

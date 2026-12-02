@@ -1,0 +1,22 @@
+{
+  "baseline": "modernbert_large",
+  "baseline_label": "ModernBERT-large y control TF-IDF",
+  "family": "ModernBERT-large",
+  "status": "Resultados registrados",
+  "controls": [
+    "modernbert",
+    "tfidf",
+    "Control propio de la fuente"
+  ],
+  "results": 3,
+  "comparisons": 1,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/baselines/modernbert_large.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "notebooks/artifacts/modernbert/run_retry_v1/comparison.csv"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "updated_utc": "2026-11-10T09:28:16.222361+00:00",
+  "reason": "User requested removing more-data + Kimi x2",
+  "active_job_preserved": {
+    "condition": "augmentation_5512",
+    "arm": "control",
+    "seed": 42,
+    "host": "local",
+    "notebook": "notebooks/convergencia/modelo_base.ipynb",
+    "status": "prepared"
+  },
+  "resume_checkpoint": "outputs/ideas_convergence_v1/augmentation_5512/control_seed42/resume.pt",
+  "active_job_will_resume": true,
+  "state_before": {
+    "status": "training",
+    "condition": "augmentation_5512",
+    "arm": "control",
+    "seed": 42,
+    "step": 340,
+    "best_development_ba": 0.2268518518518519,
+    "plateau": {
+      "anchor": 0.2268518518518519,
+      "bad": 0,
+      "reductions": 0
+    },
+    "completed": 0,
+    "total": 90,
+    "pid": 10226,
+    "updated_utc": "2026-11-10T09:28:08.390366+00:00",
+    "maximum_steps": 12000
+  }
+}

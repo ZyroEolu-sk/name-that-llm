@@ -1,0 +1,19 @@
+ruta,tipo,sha256
+outputs/generative_authors_v1/authors/claude-fable-5/complete.json,Marcador complete.json; puede ser copia/control reutilizado,894c0f4a6588a56f7d3d2e2130949fc9f7e735f8e1e9500e0935449037e1400a
+outputs/generative_authors_v1/authors/claude-opus-4-6/complete.json,Marcador complete.json; puede ser copia/control reutilizado,78bfdac7fa3cc8d288e6a7b190cfaa2f0ebae6f285974f3d54a3d14e7593d3e9
+outputs/generative_authors_v1/authors/claude-opus-4-8/complete.json,Marcador complete.json; puede ser copia/control reutilizado,9f40a87fd788d4b463e2cf011a60c6d6886d2892dfcbdefd35c074f29267d202
+outputs/generative_authors_v1/authors/claude-opus-5/complete.json,Marcador complete.json; puede ser copia/control reutilizado,c95d4d7f2a4912a86b01171b9fe99de72d77b40e258d751c07706f8de55dac61
+outputs/generative_authors_v1/authors/claude-sonnet-5/complete.json,Marcador complete.json; puede ser copia/control reutilizado,00c525abdb11f58c97854d2a91466000f8c1187bf445cd37ad4720d0b65f16df
+outputs/generative_authors_v1/authors/gemini-3.1-pro-preview/complete.json,Marcador complete.json; puede ser copia/control reutilizado,cf0ed2f64d9bcc809c3c21b90608a0cf38aa39f564cd75f1d4d9672492a7cfae
+outputs/generative_authors_v1/authors/gemini-3.6-flash/complete.json,Marcador complete.json; puede ser copia/control reutilizado,cfdbc8b2d2af394222776f6ce684eb9a1b221e3c5750292b99db5856587332c5
+outputs/generative_authors_v1/authors/gemini-3.7-flash/complete.json,Marcador complete.json; puede ser copia/control reutilizado,99b4200a5307ce221d3b24d5de4967bcec1e38c165eab0771d761c14ec1a256d
+outputs/generative_authors_v1/authors/gemini-3.8-flash/complete.json,Marcador complete.json; puede ser copia/control reutilizado,aaecfe28c135824fb94931874bc5757bc8d2888c9bb8358ddeea3e518668e1d1
+outputs/generative_authors_v1/authors/glm-5.3/complete.json,Marcador complete.json; puede ser copia/control reutilizado,a3733a326d511bb8765859f8e23f4441bae97545a21005817de39539608bfeb4
+outputs/generative_authors_v1/authors/glm-5.3-flash/complete.json,Marcador complete.json; puede ser copia/control reutilizado,86683db8f4c29fdfa9799f59d8716fe807d8578d6ad54bb2e272a7eed22134e5
+outputs/generative_authors_v1/authors/gpt-5.5/complete.json,Marcador complete.json; puede ser copia/control reutilizado,7f74bfce81bb5afe043eb2ece96c6b620b822b62dcad8abbd04e28defdb483b5
+outputs/generative_authors_v1/authors/gpt-5.6-luna/complete.json,Marcador complete.json; puede ser copia/control reutilizado,fa020866e316310f15046424cc20c525c8075e2bc168670463c3d9f5dbabacdf
+outputs/generative_authors_v1/authors/gpt-5.6-sol/complete.json,Marcador complete.json; puede ser copia/control reutilizado,de3c384e9d31d992bdc146cce037ad5f9787f28253313edcec5bba630f2fd0d8
+outputs/generative_authors_v1/authors/gpt-5.6-terra/complete.json,Marcador complete.json; puede ser copia/control reutilizado,e53a44e626f863154c8ec81d0cd5efd70cd6ef6f712bf1f25e8b4f39f4685dfc
+outputs/generative_authors_v1/authors/gpt-6-astra/complete.json,Marcador complete.json; puede ser copia/control reutilizado,4698769b9856c4d9cd27c12b9103789c722c4d87b8f7d03135a3c84cac7e7a1a
+outputs/generative_authors_v1/authors/kimi-k3/complete.json,Marcador complete.json; puede ser copia/control reutilizado,9f8b55e36b8fa38abcdb6cb8c250bd4a99a607dee0b6586ca97cbf5bff791853
+outputs/generative_authors_v1/authors/qwen3.8-max/complete.json,Marcador complete.json; puede ser copia/control reutilizado,12e408e52fff2609396e84d5a3c688cfdd589a8529c823174b824ed665c43b57

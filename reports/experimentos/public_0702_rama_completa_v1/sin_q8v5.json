@@ -1,0 +1,12 @@
+{
+  "etapa": "kernel",
+  "sha256": "9ddadb31d366e60fb4984433ada8e9a58b40015e619a81d633937cc5cfd68068",
+  "utc": "2026-11-22T00:22:17.654329+00:00",
+  "push": {
+    "ref": "/code/shengkaizhu/ntl-var-sin-q8v5",
+    "url": "https://www.kaggle.com/code/shengkaizhu/ntl-var-sin-q8v5",
+    "versionNumber": 1,
+    "kernelId": 146522622
+  },
+  "estado_kernel": "RUNNING"
+}

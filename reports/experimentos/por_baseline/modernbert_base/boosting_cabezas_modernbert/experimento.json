@@ -1,0 +1,28 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "Boosting cabezas ModernBERT",
+  "status": "Resultados registrados",
+  "controls": [
+    "base"
+  ],
+  "results": 4,
+  "comparisons": 2,
+  "details": 8,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/boosting_neuronal_secuencial.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/neural_boosting_v1/results.json",
+    "outputs/neural_boosting_v1/boost_01/complete.json",
+    "outputs/neural_boosting_v1/boost_02/complete.json",
+    "outputs/neural_boosting_v1/boost_03/complete.json",
+    "outputs/neural_boosting_v1/boost_04/complete.json",
+    "outputs/neural_boosting_v1/independent_01/complete.json",
+    "outputs/neural_boosting_v1/independent_02/complete.json",
+    "outputs/neural_boosting_v1/independent_03/complete.json",
+    "outputs/neural_boosting_v1/independent_04/complete.json"
+  ]
+}

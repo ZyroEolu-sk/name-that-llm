@@ -1,0 +1,4 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0411,outputs/qwen_followup_gpu_v1/attention_pool/encoder/complete.json,best_development_ba,40.97222222222222,Desarrollo: selección de checkpoint; no reserva,,540,max_budget_not_converged,,,
+D0412,outputs/qwen_followup_gpu_v1/cnn_attention/encoder/complete.json,best_development_ba,33.56481481481482,Desarrollo: selección de checkpoint; no reserva,,540,max_budget_not_converged,,,
+D0413,outputs/qwen_followup_gpu_v1/rdrop/encoder/complete.json,best_development_ba,38.88888888888889,Desarrollo: selección de checkpoint; no reserva,,540,max_budget_not_converged,,,

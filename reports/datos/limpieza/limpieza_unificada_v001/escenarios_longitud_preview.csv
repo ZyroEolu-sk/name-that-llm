@@ -1,0 +1,8 @@
+mínimo,máximo,conservaríamos,retiraríamos,retirada_pct,originales_FIT_fuera
+1,sin límite,492124,0,0.0,0
+10,sin límite,492106,18,0.0,0
+20,sin límite,492085,39,0.01,0
+40,sin límite,489765,2359,0.48,11
+1,250,488893,3231,0.66,14
+40,250,486534,5590,1.14,25
+20,500,492078,46,0.01,0

@@ -1,0 +1,14 @@
+{
+  "baseline": "encoders_alternativos",
+  "baseline_label": "Alternativas de encoder: intentos sin resultado final",
+  "family": "Ettin: descarga interrumpida",
+  "status": "Sin entrenamiento: descarga fallida",
+  "controls": [],
+  "results": 0,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [],
+  "implementation_note": "No se ha localizado en esta ficha una implementación exacta independiente; se enlazan las fuentes verificables del resultado. No se inventa una receta ni se atribuye un entrenamiento propio a una auditoría externa.",
+  "sources": []
+}

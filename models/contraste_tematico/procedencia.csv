@@ -1,0 +1,4 @@
+archivo,sha256,filas,origen,huella_datos
+tema_actual.pt,df391c86ea4d530c97b94ab816ae1d404542381a87d812a5eb215013c5fb5bf3,148651,"Qwen3-14B Base congelado, 27 bloques; proyección propia",3bfb2368367e476522d8f4db6b08fb9b1a91ff7ff9f8a7b345e3561477c21895
+proyeccion_seleccionada.pt,8da62499a53edf3e6030b0b2c5e9346349eed7820cbcbe76d4017deea06e1e1a,148651,"Qwen3-14B Base congelado, 27 bloques; proyección propia",3bfb2368367e476522d8f4db6b08fb9b1a91ff7ff9f8a7b345e3561477c21895
+tema_nuevo.pt,cfc36ece64b2173d1f284b59999f58c3be52e25da7eea4c8e89dd051d4fb9163,148651,"Qwen3-14B Base congelado, 27 bloques; proyección propia",3bfb2368367e476522d8f4db6b08fb9b1a91ff7ff9f8a7b345e3561477c21895

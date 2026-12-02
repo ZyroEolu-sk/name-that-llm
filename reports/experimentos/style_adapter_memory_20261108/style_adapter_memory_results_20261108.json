@@ -1,0 +1,52 @@
+{
+  "checked_utc": "2026-11-09T13:13:00.815021+00:00",
+  "selected": "linguistic",
+  "scope": "One historical 540-row prompt holdout, three head seeds; frozen Qwen trained only on outer fit. Inner head dev was previously seen by Qwen. Not full-ensemble validation.",
+  "arms": {
+    "control": {
+      "per_seed_ba": [
+        0.4722222222222222,
+        0.45370370370370366,
+        0.48148148148148145
+      ],
+      "mean_seed_ba": 0.4691358024691357,
+      "ensemble_ba": 0.4722222222222222
+    },
+    "linguistic": {
+      "per_seed_ba": [
+        0.46851851851851856,
+        0.4574074074074074,
+        0.4722222222222222
+      ],
+      "mean_seed_ba": 0.4660493827160494,
+      "ensemble_ba": 0.4722222222222222,
+      "delta_vs_control": -0.0030864197530863224,
+      "paired_prompt_bootstrap_95": [
+        -0.01112654320987654,
+        0.004938271604938274
+      ]
+    },
+    "memory": {
+      "per_seed_ba": [
+        0.461111111111111,
+        0.45370370370370366,
+        0.46851851851851856
+      ],
+      "mean_seed_ba": 0.4611111111111111,
+      "ensemble_ba": 0.46851851851851856,
+      "delta_vs_control": -0.008024691358024638,
+      "paired_prompt_bootstrap_95": [
+        -0.017283950617283952,
+        0.001234567901234569
+      ]
+    }
+  },
+  "frozen_qwen_ba": 0.46111111111111114,
+  "independent_recomputation": "All 3x3 seed BA values, held-out IDs, targets, normalization and development-only architecture choice verified.",
+  "implementation_sha256": "9b68a6580d181aa4ffa71c1c816430dc86b7d02935a552b25dc41af55045e3dc",
+  "qwen_reproduction": {
+    "argmax_agreement": 0.9981481481481481,
+    "max_abs_logit_difference": 0.012934446334838867,
+    "rows": 540
+  }
+}

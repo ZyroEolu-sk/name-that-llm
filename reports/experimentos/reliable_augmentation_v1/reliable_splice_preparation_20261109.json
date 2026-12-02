@@ -1,0 +1,27 @@
+{
+  "status": "draft_not_launched",
+  "updated_utc": "2026-11-09T21:54:33.914718+00:00",
+  "user_request": "Use best 0.632 ensemble with augmentation and compare",
+  "augmentation": "163970 original-only splices, reconstructed remotely from competition train",
+  "modified_component": "domain LinearSVC; full ensemble kept for final comparison",
+  "notebook": "notebooks/ensemble_0632_augmentation_entrenamiento.ipynb",
+  "training_kernel_planned": "shengkaizhu/ntl-reliable-splice-domain-training-v1",
+  "inference_kernel_status": "not_created",
+  "remote_upload_performed": false,
+  "training_performed": false,
+  "reference_code_hashes_verified": true,
+  "scope_note": "Component validation cannot establish full ensemble improvement; final competition comparison needed.",
+  "pending": [
+    "Execute local functional tests of data reconstruction and weighting",
+    "Validate training notebook and remote source access",
+    "Set RUN_TRAINING=True only in validated deployment and launch private CPU notebook",
+    "Build minimal inference patch replacing domain SVC only, preserving all other Reliable v2 sources",
+    "Verify offline wheel availability from training output and exact source hashes",
+    "Audit results and perform authorized full-ensemble evaluation; preserve submission request history to avoid duplicates"
+  ],
+  "source_files": {
+    "research/20261109/reliable_splice/reference_domain_svc.py": "e4448eb3c81464ea51123656ec6dd2a7b5b6a89f4bdd99815a451c5dce188798",
+    "research/20261109/reliable_splice/training_draft.py": "c05b7a5ba355d1205ea09d5a1352a916f36f548d9fba48bc4817336a4c894bf8",
+    "research/20261109/reliable_splice/reference_target60_features.py": "8aaff09086615e0dc048603eb7d1ee692754cd6b4edda5ec37de165d72f58db3"
+  }
+}

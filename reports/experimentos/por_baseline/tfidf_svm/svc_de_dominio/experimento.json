@@ -1,0 +1,21 @@
+{
+  "baseline": "tfidf_svm",
+  "baseline_label": "TF-IDF + SVM",
+  "family": "SVC de dominio",
+  "status": "Resultados registrados",
+  "controls": [
+    "baseline",
+    "Control propio de la fuente"
+  ],
+  "results": 4,
+  "comparisons": 3,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "outputs/reliable_augmentation_v1/domain_reference/name-that-llm-private-domain-svc.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/reliable_augmentation_v1/domain_artifacts/domain_svc/experiment_report.json"
+  ]
+}

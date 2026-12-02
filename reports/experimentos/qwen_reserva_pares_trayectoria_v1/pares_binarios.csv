@@ -1,0 +1,9 @@
+a,b,n,control,aciertos_control,aciertos_emparejado,ganados,perdidos,delta_pp,inferior,superior
+gemini-3.7-flash,gemini-3.8-flash,48,solo_fit,28,28,2,2,0.0,-6.25,6.25
+gemini-3.7-flash,gemini-3.8-flash,48,sin_emparejar,29,28,0,1,-2.083333333333333,-6.25,0.0
+glm-5.3,glm-5.3-flash,48,solo_fit,29,34,8,3,10.416666666666668,-2.083333333333333,20.833333333333336
+glm-5.3,glm-5.3-flash,48,sin_emparejar,32,34,2,0,4.166666666666666,0.0,10.416666666666668
+claude-fable-5,glm-5.3,48,solo_fit,29,30,1,0,2.083333333333333,0.0,6.25
+claude-fable-5,glm-5.3,48,sin_emparejar,29,30,1,0,2.083333333333333,0.0,6.25
+claude-fable-5,glm-5.3-flash,48,solo_fit,22,27,7,2,10.416666666666668,0.0,20.833333333333336
+claude-fable-5,glm-5.3-flash,48,sin_emparejar,25,27,2,0,4.166666666666666,0.0,10.416666666666668

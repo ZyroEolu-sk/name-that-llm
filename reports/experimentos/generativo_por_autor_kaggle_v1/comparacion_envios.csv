@@ -1,0 +1,7 @@
+envio,score_publico
+TF-IDF + LinearSVC,0.302
+Perplejidad por autor (este envío),0.361
+"ModernBERT-large, ajuste completo",0.369
+Modelo propio v1 (Qwen3-14B congelado + cabezas),0.484
+Reliable v2 (ensemble con ATLAS),0.632
+Reproducción del notebook público 0.702,0.702

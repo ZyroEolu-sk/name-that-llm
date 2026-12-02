@@ -1,0 +1,14 @@
+{
+  "estado": "en_revision",
+  "url": "https://www.kaggle.com/code/asteriospanoras/0-702-which-llms-look-alike-error-map-and-ideas",
+  "copia_revision": "research/20261117/resource_review/error_map",
+  "sha256": "2963ba41d2043e9500f6d5e41ba260b62cea05d58e836f1f6644e3c967d8ae7d",
+  "notas": [
+    "Análisis TFIDF+SVC con5folds por prompt, separado de pipeline público0.702 del título. No presenta análisis de errores del ensemble0.702.",
+    "Autor comunica34% modelo exacto,70% familia,65% top3; especialista binario entre top2 baja aproximadamente34→32%. Resultados no reproducidos; notebook descargado sin outputs.",
+    "Simula agrupaciones incompletas/contaminadas: centrado con2 textos pierde4–6pp; asignación con18 gana~10pp pero con25% intrusos desaparece ganancia. Solo clasificador/protocolo autor, no diagnóstico confirmado del test.",
+    "Curva truncado por caracteres puede motivar comprobar cobertura real de tokens; no demuestra mismo efecto en Qwen ni descarta señales más allá de TFIDF.",
+    "Texto del autor exagera imposibilidad de separar modelos por texto y universaliza umbral0.01 LB; no adoptar esas conclusiones generales.",
+    "Solo lectura; no ejecutar pipeline adjunto ni reutilizar código sin revisar licencias."
+  ]
+}

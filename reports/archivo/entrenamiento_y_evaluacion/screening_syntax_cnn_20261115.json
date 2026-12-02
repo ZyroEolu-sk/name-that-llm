@@ -1,0 +1,14 @@
+{
+  "control": "syntax_deep syntax",
+  "candidate": "syntax_cnn syntax",
+  "base_correct": 155,
+  "candidate_correct": 162,
+  "delta_ba_pp": 1.2962962962962954,
+  "ci95_pp": [
+    -3.1481481481481497,
+    5.740740740740746
+  ],
+  "rows": 540,
+  "audit_passed": true,
+  "scope": "Historical holdout, one seed, paired prompt bootstrap; development-selected checkpoints"
+}

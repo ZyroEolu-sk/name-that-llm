@@ -1,0 +1,131 @@
+{
+  "status": "complete",
+  "updated_utc": "2026-11-15T17:01:02.968102+00:00",
+  "cpu_status": "complete",
+  "cpu_trials": 27,
+  "cpu_results": "/home/sheng/proyectos/name-that-llm/outputs/qwen_followup_v1/cpu/results.json",
+  "gpu_state": {
+    "stage": "gpu",
+    "phase": "complete",
+    "pid": 5867,
+    "utc": "2026-11-15T17:00:58.117434+00:00",
+    "arms": 3
+  },
+  "gpu_outputs": "/home/sheng/proyectos/name-that-llm/outputs/qwen_followup_gpu_v1",
+  "notebooks": [
+    "notebooks/convergencia/qwen_capas_contrastes_interpretacion.ipynb",
+    "notebooks/convergencia/qwen_lora_interpretacion.ipynb"
+  ],
+  "audit_passed": true,
+  "lora_results": {
+    "attention_pool": {
+      "arm": "attention_pool",
+      "holdout": {
+        "accuracy": 0.387037037037037,
+        "balanced_accuracy": 0.387037037037037,
+        "cross_entropy": 1.8669528154726962
+      },
+      "comparison": {
+        "delta_accuracy_pp": 3.5185185185185155,
+        "delta_ba_pp": 3.5185185185185155,
+        "paired_prompt_ci95_pp": [
+          -0.5555555555555552,
+          7.592592592592593
+        ],
+        "interval_includes_zero": true,
+        "corrected": 66,
+        "introduced": 47,
+        "next_seed_eligible": true
+      },
+      "control": "clean LoRA original mean head",
+      "selected_step": 540,
+      "encoder": {
+        "status": "complete",
+        "protocol_sha256": "33d05cb26f96f7bb615d8c7b772bab809d958ee8c292639f75139a759e556822",
+        "selected_step": 540,
+        "optimizer_steps": 600,
+        "stop_reason": "max_budget_not_converged",
+        "best_development_ba": 0.4097222222222222,
+        "training_rows": 1727,
+        "training_examples_seen": 9600,
+        "dev_training_exposures": 0,
+        "holdout_training_exposures": 0,
+        "checkpoint_sha256": "a85e24799367dd281602a0188de8a1c47d129f20355b0b3a710fc49c5d864391",
+        "historical_adapters_used": false
+      }
+    },
+    "cnn_attention": {
+      "arm": "cnn_attention",
+      "holdout": {
+        "accuracy": 0.34074074074074073,
+        "balanced_accuracy": 0.34074074074074073,
+        "cross_entropy": 2.546698136504903
+      },
+      "comparison": {
+        "delta_accuracy_pp": -1.1111111111111127,
+        "delta_ba_pp": -1.1111111111111127,
+        "paired_prompt_ci95_pp": [
+          -4.62962962962963,
+          2.2222222222222223
+        ],
+        "interval_includes_zero": true,
+        "corrected": 46,
+        "introduced": 52,
+        "next_seed_eligible": false
+      },
+      "control": "clean LoRA original mean head",
+      "selected_step": 540,
+      "encoder": {
+        "status": "complete",
+        "protocol_sha256": "2e798c19d1626b4f726429af1c80a44ee969bef851782ea15e39a7831718640b",
+        "selected_step": 540,
+        "optimizer_steps": 600,
+        "stop_reason": "max_budget_not_converged",
+        "best_development_ba": 0.33564814814814814,
+        "training_rows": 1727,
+        "training_examples_seen": 9600,
+        "dev_training_exposures": 0,
+        "holdout_training_exposures": 0,
+        "checkpoint_sha256": "0bdc0654174d82dc55877fe9ac67caf74a01a8be674e98493ef9eae691de37b0",
+        "historical_adapters_used": false
+      }
+    },
+    "rdrop": {
+      "arm": "rdrop",
+      "holdout": {
+        "accuracy": 0.362962962962963,
+        "balanced_accuracy": 0.362962962962963,
+        "cross_entropy": 1.795819100378123
+      },
+      "comparison": {
+        "delta_accuracy_pp": 1.1111111111111127,
+        "delta_ba_pp": 1.1111111111111127,
+        "paired_prompt_ci95_pp": [
+          -1.4814814814814814,
+          3.703703703703704
+        ],
+        "interval_includes_zero": true,
+        "corrected": 37,
+        "introduced": 31,
+        "next_seed_eligible": true
+      },
+      "control": "clean LoRA original mean head",
+      "selected_step": 540,
+      "encoder": {
+        "status": "complete",
+        "protocol_sha256": "040dfa98f5a6b3f6a8747d26a8d9d7bf0263f471453cb89c49f98317d056dc28",
+        "selected_step": 540,
+        "optimizer_steps": 600,
+        "stop_reason": "max_budget_not_converged",
+        "best_development_ba": 0.38888888888888895,
+        "training_rows": 1727,
+        "training_examples_seen": 9600,
+        "dev_training_exposures": 0,
+        "holdout_training_exposures": 0,
+        "checkpoint_sha256": "5b984a15d2d4f87234c0c02eb4fbd58bd50fa091908f7e2ca4dc8c8ad8ad11b0",
+        "historical_adapters_used": false
+      }
+    }
+  },
+  "interpretation": "/home/sheng/proyectos/name-that-llm/outputs/qwen_followup_gpu_v1/interpretation/attributions.html"
+}

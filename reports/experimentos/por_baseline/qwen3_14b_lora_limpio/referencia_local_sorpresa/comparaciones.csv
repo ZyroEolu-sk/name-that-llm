@@ -1,0 +1,4 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0227,Sorpresa local,qwen_pca,Qwen congelado PCA + logística,36.29629629629629,36.29629629629629,0.0,0.0,0.0,Reserva histórica 540; exploratoria,,outputs/screening_local_reference_v1/results.json
+C0228,Sorpresa local,surprise,Qwen congelado PCA + logística,36.29629629629629,18.333333333333336,-17.96296296296296,-22.777777777777775,-12.777777777777782,Reserva histórica 540; exploratoria,,outputs/screening_local_reference_v1/results.json
+C0229,Sorpresa local,qwen_pca_surprise,Qwen congelado PCA + logística,36.29629629629629,36.851851851851855,0.5555555555555591,-1.481481481481478,2.7777777777777732,Reserva histórica 540; exploratoria,,outputs/screening_local_reference_v1/results.json

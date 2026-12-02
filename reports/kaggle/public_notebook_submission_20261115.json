@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "upstream": "pengyipeng1/0-687-it-actually-works",
+  "kernel": "shengkaizhu/ntl-public-0687-reproduction",
+  "source_sha256": "2c88b18305b8841a7857a7b61a1598b9b147a2c2ee98fe442baabf022637383f",
+  "code_unchanged": true,
+  "private": true,
+  "public_inputs_only": true,
+  "upstream_score_unverified": true,
+  "source_note": "Current upstream includes exploratory official-style residual; title 0.687 is not verified version score",
+  "output": "submission.parquet",
+  "push_response": {
+    "ref": "/code/shengkaizhu/ntl-public-0687-reproduction",
+    "url": "https://www.kaggle.com/code/shengkaizhu/ntl-public-0687-reproduction",
+    "versionNumber": 1,
+    "kernelId": 145238789
+  },
+  "version": 1,
+  "pid": 23030,
+  "updated_utc": "2026-11-15T22:53:36.224590+00:00",
+  "remote_status": "KERNELWORKERSTATUS.COMPLETE",
+  "submission_request": "accepted",
+  "public_smoke_rows": 3,
+  "submission_ref": 58395433,
+  "submission_status": {
+    "ref": 58395433,
+    "totalBytes": 60075,
+    "date": "2026-11-15T17:47:02.463Z",
+    "description": "User-requested unchanged reproduction of pengyipeng1/0-687-it-actually-works; original credits retained. Current upstream exploratory residual; title score unverified. Offline code rerun.",
+    "fileName": "submission.parquet",
+    "publicScore": "0.687",
+    "status": "SubmissionStatus.COMPLETE",
+    "submittedBy": "shengkaizhu",
+    "submittedByRef": "shengkaizhu",
+    "teamName": "\u8c46\u5305\u5206\u7c7b",
+    "url": "/code/shengkaizhu/ntl-public-0687-reproduction?scriptVersionId=369978122",
+    "privateScore": ""
+  }
+}

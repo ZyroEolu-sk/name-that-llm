@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "<string>", line 15, in <module>
+  File "/home/sheng/venvs/ml/lib/python3.12/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/sheng/venvs/ml/lib/python3.12/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/home/sheng/venvs/ml/lib/python3.12/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/sheng/venvs/ml/lib/python3.12/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+longitudes_prueba = [len(tokens(t)) for t in entrenamiento.text.iloc[plan[0]]]
+assert max(longitudes_prueba) == MAX_TOKENS, 'El preflight debe incluir longitud máxima.'
+encoder.train()
+optimizador = torch.optim.AdamW(parametros, lr=LR, weight_decay=0.01)
+iniciales = {k: v.detach().cpu().clone() for k, v in peft.get_peft_model_state_dict(encoder).items()}
+torch.cuda.reset_peak_memory_stats()
+inicio_preflight = time.monotonic()
+optimizador.zero_grad(set_to_none=True)
+perdida_prueba = gradientes_lote(plan[0])
+norma = torch.nn.utils.clip_grad_norm_(parametros, 1.0, error_if_nonfinite=True)
+assert float(norma) > 0
+optimizador.step()
+assert all(torch.isfinite(p).all() for p in parametros)
+actuales = peft.get_peft_model_state_dict(encoder)
+assert any(not torch.equal(actuales[k].detach().cpu(), iniciales[k]) for k in iniciales)
+torch.cuda.synchronize()
+preflight = pd.DataFrame([dict(estado='PASSED', perdida=perdida_prueba,
+    segundos=time.monotonic() - inicio_preflight, memoria_gib=torch.cuda.max_memory_allocated() / 2**30,
+    parametros_entrenables=sum(p.numel() for p in parametros), bloques=36, max_tokens=max(longitudes_prueba))])
+preflight['horas_300_pasos_sin_evaluacion'] = preflight.segundos * PASOS / 3600
+preflight.to_csv(INFORMES / 'preflight.csv', index=False)
+peft.set_peft_model_state_dict(encoder, iniciales)
+optimizador.zero_grad(set_to_none=True)
+del actuales, iniciales
+optimizador = torch.optim.AdamW(parametros, lr=LR, weight_decay=0.01)
+torch.manual_seed(SEMILLA)
+preflight
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mAssertionError[39m                            Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[16][39m[32m, line 2[39m
+[32m      1[39m longitudes_prueba = [[38;5;28mlen[39m(tokens(t)) [38;5;28;01mfor[39;00m t [38;5;129;01min[39;00m entrenamiento.text.iloc[plan[[32m0[39m]]]
+[32m----> [39m[32m2[39m [38;5;28;01massert[39;00m [38;5;28mmax[39m(longitudes_prueba) == MAX_TOKENS, [33m'[39m[33mEl preflight debe incluir longitud máxima.[39m[33m'[39m
+[32m      3[39m encoder.train()
+[32m      4[39m optimizador = torch.optim.AdamW(parametros, lr=LR, weight_decay=[32m0.01[39m)
+
+[31mAssertionError[39m: El preflight debe incluir longitud máxima.
+

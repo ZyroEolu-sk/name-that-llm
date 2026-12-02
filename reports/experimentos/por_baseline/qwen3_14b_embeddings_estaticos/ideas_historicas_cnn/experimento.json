@@ -1,0 +1,21 @@
+{
+  "baseline": "qwen3_14b_embeddings_estaticos",
+  "baseline_label": "Qwen3-14B: solo tabla de embeddings congelada",
+  "family": "Ideas históricas: cnn",
+  "status": "Resultados registrados",
+  "controls": [
+    "Promedio de tokens",
+    "Control propio de la fuente"
+  ],
+  "results": 2,
+  "comparisons": 1,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "outputs/notebook_backups/ideas_before_common_modernbert_20261109.zip"
+  ],
+  "implementation_note": "Implementación histórica dentro del ZIP: notebooks/cnn_embeddings.ipynb. La versión archivada posterior con el mismo nombre usa ModernBERT y no corresponde a esta ejecución.",
+  "sources": [
+    "outputs/cnn_embeddings/20261107T145644557390Z/comparison.json"
+  ]
+}

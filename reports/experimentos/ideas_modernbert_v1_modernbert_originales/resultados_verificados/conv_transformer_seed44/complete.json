@@ -1,0 +1,14 @@
+{
+  "arm": "conv_transformer",
+  "seed": 44,
+  "accuracy": 0.2,
+  "balanced_accuracy": 0.20000000000000004,
+  "correct": 108,
+  "rows": 540,
+  "epoch": 5,
+  "elapsed_seconds": 174.3534479659993,
+  "protocol_sha256": "85518040efca5862977c4b44e523204baa81cd7a41c5a433d3c513a2f4a558c0",
+  "checkpoint_sha256": "8553622762023a6748f9b13872537c70cbef295e0b2532bb8a5ac726abd17e33",
+  "heldout_sha256": "f9b10a702c2010d8f3eecbb434a874a27e8a94d13455cd7675b0e485f998f26f",
+  "scope": "One seed; fully trained and evaluated on reserved prompts"
+}

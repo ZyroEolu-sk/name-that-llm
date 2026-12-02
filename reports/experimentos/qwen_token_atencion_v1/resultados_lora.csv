@@ -1,0 +1,4 @@
+brazo,paso,accuracy_dev_pct,delta_pp,ic95_inf,ic95_sup
+media+token,240,32.87,-5.79,-9.26,-2.31
+token,300,30.79,-7.87,-11.57,-4.4
+media,240,38.66,0.0,0.0,0.0

@@ -1,0 +1,13 @@
+variante,etapa,version,kernel,ref,estado_kaggle,score_publico
+rama_completa,enviado,1,COMPLETE,58692052,PENDING,
+sin_apex,enviado,1,COMPLETE,58692918,PENDING,
+sin_glm,enviado,1,COMPLETE,58693220,PENDING,
+sin_q14v5,enviado,1,COMPLETE,58693868,PENDING,
+sin_q8v5,kernel,1,RUNNING,,,
+sin_llama,capacidad,,,,,
+sin_q14clean,preparado,,,,,
+sin_qwen25,preparado,,,,,
+sin_deberta,preparado,,,,,
+sin_native,preparado,,,,,
+sin_gsq,preparado,,,,,
+sin_gaussianas,preparado,,,,,

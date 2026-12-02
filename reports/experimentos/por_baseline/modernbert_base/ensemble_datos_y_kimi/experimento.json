@@ -1,0 +1,22 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "Ensemble: datos y Kimi",
+  "status": "Resultados registrados",
+  "controls": [
+    "previous_augmentation uniforme",
+    "previous_augmentation",
+    "Control propio de la fuente"
+  ],
+  "results": 8,
+  "comparisons": 5,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "research/20261109/augmentation_kimi/core.py"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/results.json"
+  ]
+}

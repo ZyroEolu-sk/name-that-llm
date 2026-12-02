@@ -1,0 +1,66 @@
+{
+  "id": 752766,
+  "title": "[NOW UPDATED]## Open Pool v14: real `kimi-k3` was written with reasoning on, `glm-5.3` is fine, and 284 mislabelled rows are gone",
+  "author": "Carrot Production",
+  "date": "2026-10-26 07:59:30.670000",
+  "retrieved_utc": "2026-11-18T10:28:08.501744+00:00",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/752766",
+  "content_html": "<p><strong><a href=\"https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool\" target=\"_blank\">Open Pool v14</a></strong> has <strong>223,840 passages</strong> from 61 source datasets. This version adds 11,501 passages. More importantly, it records <strong>how every passage was generated</strong>, so we can finally ask which generations look like the real ones.</p>\n<h3>How I measured it</h3>\n<p>I trained a plain TF-IDF + logistic regression classifier <strong>only on the 2,699 real train passages</strong>. On train prompts it never saw (5 folds grouped by prompt), it gets 33% balanced accuracy. That is weak, but it is a fixed yardstick.\nI then scored every pool passage with it. If pool passages of a label are recognised much less often than real passages of that label, they differ from the real ones in a way the classifier can see. Read the results for large groups only, never to filter single passages.</p>\n<h3>Finding 1: real <code>kimi-k3</code> was most likely written with reasoning on</h3>\n<p>Real <code>kimi-k3</code> passages are recognised 31% of the time. Pool <code>kimi-k3</code> passages, split by the new <code>gen_reasoning</code> column:</p>\n<table>\n<thead>\n<tr>\n<th>Reasoning setting</th>\n<th>Passages</th>\n<th>Recognised as <code>kimi-k3</code></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>high</td>\n<td>2,673</td>\n<td><strong>25%</strong></td>\n</tr>\n<tr>\n<td>default</td>\n<td>2,871</td>\n<td>11%</td>\n</tr>\n<tr>\n<td>unknown</td>\n<td>2,054</td>\n<td>11%</td>\n</tr>\n<tr>\n<td>off</td>\n<td>1,702</td>\n<td>8%</td>\n</tr>\n<tr>\n<td>This is not a source effect. Inside one source, with the same prompts and filters (willrice), reasoning high gives 21% and reasoning off gives 8%.</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>So only about 2,700 of the 9,700 pool <code>kimi-k3</code> passages look like the real model. If you use pool Kimi, try this subset first:</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<pre><code>kimi_real_like = pool[(pool.model == \"kimi-k3\") &amp; (pool.gen_reasoning == \"high\")]\n</code></pre>\n<p><code>glm-5.3</code> points the same way on fewer passages: reasoning low 13% against default 17%, with real at 19%. For GPT, Gemini and Claude the settings differ less and in no consistent direction. samarth1006's label audit reached a similar conclusion for Kimi from a different angle.</p>\n<h3>Finding 2: <code>glm-5.3</code> does not need reprocessing</h3>\n<p>This answers the question asked earlier in this thread (and thread 755314). <strong>Real</strong> <code>glm-5.3</code> already reads like Claude: the train-only classifier puts 40% of its probability on the Claude labels. Pool <code>glm-5.3</code> does the same (42%), and its sources agree with each other. The Claude-like style belongs to the model; it is not a labelling error in the pool.</p>\n<h3>Finding 3: where the pool is furthest from real passages</h3>\n<p>Pool recognition rate as a share of the real rate (100% = as recognisable as real):</p>\n<ul>\n<li><code>kimi-k3</code> 46%, <code>qwen3.8-max</code> 51%, <code>claude-opus-4-8</code> 54%: the widest gaps.</li>\n<li><code>claude-opus-4-8</code>: most of the gap comes from two sources, kilupy's Claude family set (3,209 passages, 24%) and adurey (441 passages, 17%).</li>\n<li>The GPT labels range from 79% to 102%.\nEvery source and label with 30 or more passages is in <code>fidelity_by_source.csv</code>.</li>\n</ul>\n<h3>Correction: 284 mislabelled passages removed</h3>\n<p>In one source, the author's own model column shows that 284 passages were written by models outside the 18 labels:</p>\n<table>\n<thead>\n<tr>\n<th>Written by</th>\n<th>Labelled as</th>\n<th>Passages</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>gemini-3.5-flash-lite</td>\n<td><code>gemini-3.6-flash</code></td>\n<td>121</td>\n</tr>\n<tr>\n<td>gpt-6-luna</td>\n<td><code>gpt-5.6-luna</code></td>\n<td>101</td>\n</tr>\n<tr>\n<td>claude-opus-4-7</td>\n<td><code>claude-opus-4-8</code></td>\n<td>43</td>\n</tr>\n<tr>\n<td>claude-haiku-5-5</td>\n<td><code>claude-fable-5</code></td>\n<td>19</td>\n</tr>\n<tr>\n<td>They are out of the main file and listed in <code>removed_rows.csv</code>. I checked every model-id column in every source file and found no other case. If you merged public datasets yourself, check yours.</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<h3>What is new in the files</h3>\n<ul>\n<li><strong>7 new columns:</strong><ul>\n<li><code>gen_reasoning</code> (known for 54% of rows), with <code>gen_reasoning_evidence</code> and <code>gen_reasoning_raw</code>;</li>\n<li><code>gen_route</code>, <code>gen_served_model</code>, <code>gen_date</code>;</li>\n<li><code>flag_kb_proxy_after_ruling</code>: 17,876 proxy rows generated after the hosts' 2026-10-28 answer on the proxy quota. This is a lower bound, because sources that record no date are not flagged. The hosts said public datasets made this way are fine to train on; the flag is there if you want to be strict.</li></ul></li>\n<li><strong><code>source_protocol.csv</code>:</strong> for each of the 61 sources, the protocol it declares (system prompt, instruction wording, reasoning, sampling, route, text edits after generation, served-model check), with the document it was read from.</li>\n<li><strong><code>fidelity_by_label.csv</code>, <code>fidelity_by_source.csv</code>, <code>fidelity_by_reasoning.csv</code>:</strong> the numbers behind this post.</li>\n</ul>\n<h3>Caveats</h3>\n<ul>\n<li><strong>None of this is tested by training yet.</strong> It shows which passages look real, not that dropping the others raises your score. Earlier I found that dropping rows by cross-source agreement <em>hurt</em>, so test before you filter.</li>\n<li><strong>The classifier is weak</strong> and partly sees topic, and pool prompts are not the host's prompts. Compare groups, not single passages.\n<strong>If you test the Kimi subset or the fidelity tables on the LB, please share the result here, especially if it disagrees.</strong></li>\n</ul>",
+  "comments": [
+    {
+      "author": "ducnh279",
+      "date": "2026-10-30 13:46:09.993000",
+      "content_html": "<p>First, I really appreciate the time and effort that went into curating this dataset and making it available to the community. It's indeed useful! I used it for pretraining (0.55), followed by fine-tuning on the competition dataset (0.609), both on my local validation set.</p>\n<p>That said, I think diversity matters more than volume. My suspicion is that many prompts in the curated dataset have responses from only a subset of the 18 LLMs.</p>\n<p>Ideally, the dataset would be structured as N prompts × 18 responses, with one response from each LLM per prompt. This could provide better supervision I think. But yeahh, I also recognize how challenging this would be to achieve, given that responses have to be collected from multiple sources and not everyone has access to all 18 LLMs. I really appreciate the effort behind making this dataset available to the community.</p>"
+    },
+    {
+      "author": "water joe",
+      "date": "2026-11-06 08:14:18.900000",
+      "content_html": "<p>Does GLM need to be reprocessed? reference:<a href=\"https://www.kaggle.com/competitions/name-that-llm/discussion/755314\" target=\"_blank\">https://www.kaggle.com/competitions/name-that-llm/discussion/755314</a></p>"
+    },
+    {
+      "author": "bosprimigenious",
+      "date": "2026-11-02 10:34:29.363000",
+      "content_html": "<p>Hi, I read your Open Pool v11 audit, especially the provenance checks, recovered prompts, and controlled sampling experiments. I'm looking for complementary teammates for a three-person Name That LLM team using free compute only; my current public score is 0.349 with a CPU text/style baseline. Would you be interested in contributing data-quality and validation experiments? Are you still competing solo, and roughly how much time could you contribute? I'm checking fit before sending formal team invitations.</p>"
+    },
+    {
+      "author": "GoPain",
+      "date": "2026-10-31 04:43:27.010000",
+      "content_html": "<p>Thanks for the controlled comparison and for calling +0.002 noise. One thing that may help with reading such pairs:\nthe noise of a <em>difference</em> between two submissions is not the noise of one score. Both are scored on the same public\nrows, so only the rows where exactly one of the two is right move the gap. If f is that share, the sd of the public\ngap is about sqrt(f / n_public), which for ~1,200 public rows is:</p>\n<table>\n<thead>\n<tr>\n<th>f (rows where exactly one is right)</th>\n<th>1%</th>\n<th>2%</th>\n<th>5%</th>\n<th>10%</th>\n<th>20%</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>sd of the public gap</td>\n<td>0.003</td>\n<td>0.004</td>\n<td>0.006</td>\n<td>0.009</td>\n<td>0.013</td>\n</tr>\n</tbody>\n</table>\n<p>You can measure f on your OOF before submitting: compare the two models' correctness row by row.</p>\n<ul>\n<li>Two separately trained models (different pools, or even the same code with another seed) can easily disagree in\ncorrectness on 10-20% of rows. That gives an sd of 0.009-0.013, the size of the ~0.009 that alexchilton measured,\nand +0.002 says nothing either way, as you wrote.</li>\n<li>Two blends that differ in one small weight are a different story. My 0.621 and 0.623 blends disagree in\ncorrectness on only 1% of OOF rows, so their gap has an sd of about 0.003. There, 0.002 is still under one sd, but\na 0.01 gap would be over three sd, i.e. real.</li>\n</ul>\n<p>I checked the formula by simulation (balanced accuracy, 18 classes, random 30% public split; it matched within ±6%\neverywhere) and put it in a CPU notebook, with a helper that estimates f from your own OOF predictions:\n<a href=\"https://www.kaggle.com/code/locdunhat/is-a-0-002-lb-gain-real\" target=\"_blank\">https://www.kaggle.com/code/locdunhat/is-a-0-002-lb-gain-real</a></p>\n<p>Caveat: it assumes independent rows. Real errors cluster by prompt and topic, so treat these numbers as a floor.</p>"
+    },
+    {
+      "author": "ZavodRobotov",
+      "date": "2026-10-29 15:56:12.953000",
+      "content_html": "<p>I observe that in computer vision tasks, even 10% of incorrect labels don't hurt training quality.</p>"
+    },
+    {
+      "author": "Marie Victoire IPOUK",
+      "date": "2026-10-27 22:29:45.523000",
+      "content_html": "<p>Deep analysis 👌</p>"
+    },
+    {
+      "author": "Carrot Production",
+      "date": "2026-10-27 03:25:35.360000",
+      "content_html": "<p>gonna do this weekly to fetch more data, everyday I find about 20 legit datasets from user been given out, so I may do this weekly , or update this dataset for about 2 - 3 days. so the datasets can stay up-to-date</p>"
+    },
+    {
+      "author": "Carrot Production",
+      "date": "2026-10-26 12:29:26.687000",
+      "content_html": "<p>already fix and update the dataset, this dataset I will keep to gather any further public dataset in the future by using kaggle CLI update during the period, hopefully can gather the best quality pool for analyzing 18 different models. </p>"
+    },
+    {
+      "author": "jaquero",
+      "date": "2026-10-26 11:45:45.970000",
+      "content_html": "<p>Hi, first of all, Thanks for your effort !!</p>\n<p>I tried to download this dataser, but, got following message:</p>\n<p>Data not available. This dataset may need its archive recreated. Contact dataset author.</p>"
+    },
+    {
+      "author": "ducnh279",
+      "date": "2026-10-27 05:54:49.350000",
+      "content_html": "<p>Great work!</p>"
+    },
+    {
+      "author": "buysider",
+      "date": "2026-10-26 19:54:25.417000",
+      "content_html": "<p>Thank you!</p>"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+comprobacion,correcto
+Ablación efectiva: control,True
+Ablación efectiva: sin_q14v5,True
+Ablación efectiva: sin_q8v5,True
+Ablación efectiva: sin_llama,True
+Ablación efectiva: sin_q14clean,True
+Ablación efectiva: sin_qwen25,True
+Ablación efectiva: sin_deberta,True
+Ablación efectiva: sin_native,True
+Ablación efectiva: sin_gsq,True
+Ablación efectiva: sin_glm,True
+Ablación efectiva: sin_gaussianas,True
+Ablación efectiva: sin_apex,True
+FIT1727 y DEV432 separados,True
+"Carga de pesos, padding y ajuste CPU con gradientes finitos",True
+Inferencia emparejada: pooling_media_control,True
+Inferencia emparejada: pooling_media_fit,True
+Inferencia emparejada: pooling_atencion_control,True
+Inferencia emparejada: pooling_atencion_fit,True

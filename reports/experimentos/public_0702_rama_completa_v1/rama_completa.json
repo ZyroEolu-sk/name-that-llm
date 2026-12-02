@@ -1,0 +1,18 @@
+{
+  "etapa": "enviado",
+  "sha256": "e7a449f8d6b43d68d46e51cdcc049d9ff017eff9db5824dd082b42b93dde3606",
+  "utc": "2026-11-22T00:22:17.228989+00:00",
+  "push": {
+    "ref": "/code/shengkaizhu/ntl-0702-own-fusion-v1",
+    "url": "https://www.kaggle.com/code/shengkaizhu/ntl-0702-own-fusion-v1",
+    "versionNumber": 1,
+    "kernelId": 146518014
+  },
+  "estado_kernel": "COMPLETE",
+  "filas_muestra": 3,
+  "mensaje": "NTL-0702-20261122 rama_completa v1. Fixed 10% own contextual Qwen3-14B and 18 Qwen3-8B author adapters before GLM.",
+  "ref": 58692052,
+  "estado_kaggle": "PENDING",
+  "score_publico": "",
+  "error": ""
+}

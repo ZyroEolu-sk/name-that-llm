@@ -1,0 +1,7 @@
+{
+  "reason": "Separate GPU continuation before its first execution; original CPU source/protocol unchanged",
+  "cpu_outputs": "outputs/qwen_followup_v1/cpu",
+  "new_gpu_outputs": "outputs/qwen_followup_gpu_v1",
+  "precision_fix": "IG interpolation FP32 is cast to BF16 at encoder input; endpoint verified against original predictions",
+  "no_gpu_preflight_or_training_before_split": true
+}

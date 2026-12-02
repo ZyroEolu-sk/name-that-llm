@@ -1,0 +1,3 @@
+registro_id,campana,idea,control,base_pct,resultado_pct,diferencia_pp,ic95_bajo_pp,ic95_alto_pp,contexto,nota,fuente
+C0179,Boosting cabezas,boost_selected,base,27.777777777777775,28.333333333333332,0.5555555555555591,,,"Reserva histórica540, exploratoria",,outputs/neural_boosting_v1/results.json
+C0180,Boosting cabezas,independent_selected,base,27.777777777777775,28.148148148148145,0.3703703703703709,,,"Reserva histórica540, exploratoria",,outputs/neural_boosting_v1/results.json

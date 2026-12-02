@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "candidates": 492124,
+  "proposed_fit": 298053,
+  "official_fit": 1727,
+  "additional_proposed": 296326,
+  "pending_candidates": 194071,
+  "dev": 432,
+  "holdout": 540,
+  "transformations": 166552,
+  "originals_wrongly_marked": 0,
+  "warning_counts": {
+    "permisos_pendientes": 27519,
+    "identidad_por_revisar": 228894,
+    "contenido_discrepante": 0,
+    "posible_truncamiento": 9
+  },
+  "linked_appearances": 1450712,
+  "exports_written": false,
+  "identity_filter_applied": false,
+  "classes": 18,
+  "distribution": [
+    {
+      "model": "qwen3.8-max",
+      "candidatos": 15414,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 5442,
+      "total_propuesto": 5538,
+      "porcentaje_propuesto": 1.86
+    },
+    {
+      "model": "claude-sonnet-5",
+      "candidatos": 26638,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 16401,
+      "total_propuesto": 16497,
+      "porcentaje_propuesto": 5.53
+    },
+    {
+      "model": "gemini-3.6-flash",
+      "candidatos": 31207,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 21812,
+      "total_propuesto": 21908,
+      "porcentaje_propuesto": 7.35
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "candidatos": 32012,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 19259,
+      "total_propuesto": 19355,
+      "porcentaje_propuesto": 6.49
+    },
+    {
+      "model": "glm-5.3-flash",
+      "candidatos": 27020,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 16930,
+      "total_propuesto": 17026,
+      "porcentaje_propuesto": 5.71
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "candidatos": 23127,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 12940,
+      "total_propuesto": 13036,
+      "porcentaje_propuesto": 4.37
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "candidatos": 36775,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 27377,
+      "total_propuesto": 27473,
+      "porcentaje_propuesto": 9.22
+    },
+    {
+      "model": "claude-opus-4-6",
+      "candidatos": 28534,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 15122,
+      "total_propuesto": 15218,
+      "porcentaje_propuesto": 5.11
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "candidatos": 36462,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 22913,
+      "total_propuesto": 23009,
+      "porcentaje_propuesto": 7.72
+    },
+    {
+      "model": "claude-opus-4-8",
+      "candidatos": 26190,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 15764,
+      "total_propuesto": 15860,
+      "porcentaje_propuesto": 5.32
+    },
+    {
+      "model": "gemini-3.7-flash",
+      "candidatos": 25995,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 16584,
+      "total_propuesto": 16680,
+      "porcentaje_propuesto": 5.6
+    },
+    {
+      "model": "claude-fable-5",
+      "candidatos": 25132,
+      "originales_FIT": 95,
+      "adicionales_propuestos": 15128,
+      "total_propuesto": 15223,
+      "porcentaje_propuesto": 5.11
+    },
+    {
+      "model": "claude-opus-5",
+      "candidatos": 24365,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 14333,
+      "total_propuesto": 14429,
+      "porcentaje_propuesto": 4.84
+    },
+    {
+      "model": "kimi-k3",
+      "candidatos": 22444,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 11841,
+      "total_propuesto": 11937,
+      "porcentaje_propuesto": 4.0
+    },
+    {
+      "model": "gpt-5.5",
+      "candidatos": 26383,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 16297,
+      "total_propuesto": 16393,
+      "porcentaje_propuesto": 5.5
+    },
+    {
+      "model": "gpt-6-astra",
+      "candidatos": 27080,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 14412,
+      "total_propuesto": 14508,
+      "porcentaje_propuesto": 4.87
+    },
+    {
+      "model": "glm-5.3",
+      "candidatos": 25161,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 15480,
+      "total_propuesto": 15576,
+      "porcentaje_propuesto": 5.23
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "candidatos": 32185,
+      "originales_FIT": 96,
+      "adicionales_propuestos": 18291,
+      "total_propuesto": 18387,
+      "porcentaje_propuesto": 6.17
+    }
+  ],
+  "checks": {
+    "Cada aparición del maestro tiene una decisión": true,
+    "Se recuperan los 492.124 candidatos": true,
+    "Propuesta y apartados cubren los candidatos": true,
+    "IDs de registro únicos": true,
+    "Textos exactos únicos": true,
+    "Están las 18 clases": true,
+    "Originales FIT íntegros": true,
+    "Ningún original marcado como transformación": true,
+    "Sin ancestros reservados conocidos": true,
+    "Sin textos exactos de desarrollo o reserva": true,
+    "La propuesta no incluye apariciones apartadas por evaluación": true
+  },
+  "second_notebook_unchanged": true,
+  "second_notebook_sha256": "c04456729f0b6118e467a0e63096ca67fa93912f6628ac24d5d03e85a3ff08a6",
+  "notebook_cells": 30,
+  "markdown_cells": 13
+}

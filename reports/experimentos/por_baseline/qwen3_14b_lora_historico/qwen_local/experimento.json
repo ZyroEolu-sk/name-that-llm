@@ -1,0 +1,18 @@
+{
+  "baseline": "qwen3_14b_lora_historico",
+  "baseline_label": "Qwen3-14B LoRA histórico (27 bloques)",
+  "family": "Qwen local",
+  "status": "Resultados registrados",
+  "controls": [],
+  "results": 1,
+  "comparisons": 0,
+  "details": 1,
+  "completion_markers": 0,
+  "original_implementations": [
+    "tools/run_qwen_augmentation.py"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/augmentation_v004/qwen14b_paired/baseline/complete.json"
+  ]
+}

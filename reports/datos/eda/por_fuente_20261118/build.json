@@ -1,0 +1,8 @@
+{
+  "notebook": "notebooks/datos/01_auditoria_datos.ipynb",
+  "groups": 38,
+  "files": 116,
+  "cells": 197,
+  "previous_notebook": "reports/eda/por_fuente_20261118/notebook_anterior.ipynb",
+  "scope": "read-only EDA; no data cleaning or training"
+}

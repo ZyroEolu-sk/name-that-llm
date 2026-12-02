@@ -1,0 +1,22 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: alcance de ajuste",
+  "status": "Resultados registrados",
+  "controls": [
+    "CNN+sintaxis · ajuste completo",
+    "full"
+  ],
+  "results": 1,
+  "comparisons": 1,
+  "details": 2,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/experimentos/bert/modernbert_base/modernbert_alcance_de_ajuste/piloto_ultimos_bloques.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/syntax_cnn_finetune_v1/finetune_scope/last4_seed44/complete.json",
+    "outputs/screening_v1/scope_comparison.json"
+  ]
+}

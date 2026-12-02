@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-17T21:01:41.445796+00:00",
+  "status": "complete",
+  "moves": [
+    {
+      "original": "notebooks/eda.ipynb",
+      "destino": "notebooks/analisis/eda.ipynb",
+      "sha256_before": "06bf6e1d98219e0b0e16fdf9e9fdb4f3fe9589c24ebc0c968d3547ba28004773",
+      "sha256_after": "59ead04b3d19816cc6a4f7c3a4462158e2f7153241a4ea0c2aca44e28a6735df"
+    },
+    {
+      "original": "notebooks/auditoria_epocas_y_parada.ipynb",
+      "destino": "notebooks/analisis/auditoria_epocas_y_parada.ipynb",
+      "sha256_before": "f50671ad33c372e380b90811dd8e19d6f3db98f59e8eb532cf49b71f674e7979",
+      "sha256_after": "f50671ad33c372e380b90811dd8e19d6f3db98f59e8eb532cf49b71f674e7979"
+    },
+    {
+      "original": "notebooks/auditoria_validacion_original.ipynb",
+      "destino": "notebooks/analisis/auditoria_validacion_original.ipynb",
+      "sha256_before": "4214169a26fd35d2cad7bf326da19355ba6642e5fcfe990ef71ab30b9cfcc2d2",
+      "sha256_after": "4214169a26fd35d2cad7bf326da19355ba6642e5fcfe990ef71ab30b9cfcc2d2"
+    },
+    {
+      "original": "notebooks/comparacion_todos_los_experimentos.ipynb",
+      "destino": "notebooks/analisis/comparacion_todos_los_experimentos.ipynb",
+      "sha256_before": "fe199d2aa3e4f57a242a71ab43a98051fd34a560a6d937f6f6ba05e5c781dfd1",
+      "sha256_after": "fe199d2aa3e4f57a242a71ab43a98051fd34a560a6d937f6f6ba05e5c781dfd1"
+    },
+    {
+      "original": "notebooks/benchmark.ipynb",
+      "destino": "notebooks/baselines/benchmark.ipynb",
+      "sha256_before": "6ae226b1e50c7ad4f2acd26678f68195ae013d7ba0604b111628ffa0f3463865",
+      "sha256_after": "6ae226b1e50c7ad4f2acd26678f68195ae013d7ba0604b111628ffa0f3463865"
+    },
+    {
+      "original": "notebooks/bert_lora.ipynb",
+      "destino": "notebooks/baselines/bert_lora.ipynb",
+      "sha256_before": "9d7ac201f356ef0bd087ff0a7c97aadb3e8dc540e79bcb1cb479f62ca1f417e3",
+      "sha256_after": "38683df4a442c4b55b893851874d5048019a3b8e944783166b45a46a98b2f7ef"
+    },
+    {
+      "original": "notebooks/modernbert_large.ipynb",
+      "destino": "notebooks/baselines/modernbert_large.ipynb",
+      "sha256_before": "3ee3ea99d3cd7195775740eeb1243756b1719e0d0c582f5bc916fcb19d457302",
+      "sha256_after": "3ee3ea99d3cd7195775740eeb1243756b1719e0d0c582f5bc916fcb19d457302"
+    },
+    {
+      "original": "notebooks/tfidf_tuning.ipynb",
+      "destino": "notebooks/baselines/tfidf_tuning.ipynb",
+      "sha256_before": "9e61f2c5155f6f41c436760f30bf751098be9cc1d4c1ec2851b00252e98731df",
+      "sha256_after": "9e61f2c5155f6f41c436760f30bf751098be9cc1d4c1ec2851b00252e98731df"
+    }
+  ],
+  "frozen_notebooks": {
+    "notebooks/convergencia/qwen_augmentation_sin_glm.ipynb": "62ae55533ac79c18185988c77f64a6f20be4269a854782b176cc3f298985644b",
+    "notebooks/convergencia/qwen_generativo_por_autor.ipynb": "906df1860024860726e8d060fee2fcb57b18b47bea2ed21a9079f686411e20a9",
+    "notebooks/convergencia/qwen_pca_angulos_fc.ipynb": "f8fbc8d69702382abc30ab3ec609e9530b2028964441e0ad9b6b5d38179333eb",
+    "notebooks/convergencia/qwen_augmentation_controlado.ipynb": "cb3cb177b16f48a90567e1aadd4efa591f010a283aa566c6830abbcea50ba169",
+    "notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb": "146606cb51c19c02e43ba35e9e6fd806549ae6724d1e7f11454b035ea04d4c5c",
+    "notebooks/convergencia/piloto_ultimos_bloques.ipynb": "d534c72aff7325cd95c9f4c953330eb61e60500c13dcafd35245db904fb2cca9",
+    "notebooks/convergencia/piloto_referencia_local.ipynb": "17f652f7afcdf1b072f889355c3f4ed0bc0d53e9454326695ed9c7c1d27ef3c7",
+    "notebooks/convergencia/piloto_focal_gram.ipynb": "de53465429658c1643c24148cccd1f9b4dd5674d82e4bfbcc1bb18ea25a01327",
+    "notebooks/convergencia/qwen_diagnostico_metricas.ipynb": "1849f7024348ba7f8444c5297fbd8cf2becd54b41e6b817e7eac9b82b53ad8ba"
+  },
+  "backup": "reports/repository_cleanup_20261117/organization_before.zip",
+  "ignore_rules": [
+    "/notebooks/archivo/",
+    "/notebooks/kaggle/"
+  ],
+  "instruction_history": "docs/historial/AGENTS_antes_organizacion_20261117.md",
+  "history_sha256": "3eb5e872580d75ea40d686bb4dfbd80475b43efb2a5405552a320b2d71561ff1",
+  "operational_sections_preserved": 16
+}

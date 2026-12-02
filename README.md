@@ -1,16 +1,46 @@
 # Name That LLM
 
-## Experimentos y organización del workspace — 17 de noviembre
+Estudiamos si se puede identificar cuál de 18 modelos de lenguaje escribió una respuesta y cuánto cambia la atribución cuando se dispone de otras respuestas al mismo prompt.
 
-- [Todos los experimentos por baseline](notebooks/experimentos/README.md): resultados, controles, variantes y semillas, incluidos negativos.
-- [Catálogo de notebooks fuente](docs/notebooks/README.md).
-- [Registro resumido de campañas](reports/indice.csv).
-- [Recursos externos y revisión de licencias](recursos_concurso/README.md).
+| Para | Punto de entrada |
+|---|---|
+| Leer o editar el artículo | [PDF](paper/overleaf_es/main.pdf) · [Fuente LaTeX](paper/overleaf_es/main.tex) · [Guía del manuscrito y su evidencia](paper/README.md) |
+| Orientarse entre los notebooks | [Guía de notebooks](notebooks/README.md) · [Experimentos por tema y familia](notebooks/README.md#campañas-de-investigación) |
+| Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Notebook de preparación](notebooks/datos/03_preparacion_entrenamiento.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
+| Seguir el método | [Modelo contextual Qwen3-14B del artículo](research/modelo_propio_v1/01_entrenamiento.ipynb) |
+| Contrastar un resultado con su control | [Registro de campañas](reports/indice.md) · [CSV con rutas a evidencia](reports/indice.csv) · [Comparaciones históricas por baseline](reports/experimentos/por_baseline/README.md) |
 
-Esta actualización comparte código, cuadernos e informes. Los datos y checkpoints locales de outputs/, las descargas de datasets, el archivo de notebooks y nuevas entregas Kaggle quedan fuera. Las fuentes remotas anteriores y las releases publicadas se conservan. Algunos informes enlazan artefactos locales excluidos; consultar las fichas y sus hashes para reproducirlos.
+El registro enlaza las fichas y tablas que se pueden revisar con el repositorio. Los datos del concurso, pesos, paquetes de ejecución y notebooks de archivo requieren la copia local. [Disponibilidad de la evidencia](reports/README.md#disponibilidad-de-la-evidencia).
 
-Los notebooks exportados conservan sus celdas de código; las salidas de ejecución se limpian en la copia publicada para no arrastrar textos de entrenamiento. Los originales locales y sus hashes permanecen intactos.
+## Resultados de referencia
 
+| Evaluación | Resultado registrado | Evidencia |
+|---|---|---|
+| Desarrollo local, 432 respuestas | El modelo propio v1 acertó 206 respuestas aisladas (47,69 %) y 259 cuando dispuso de las 18 del mismo prompt (59,95 %). | [Métricas originales por receta y escenario](reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv) · [Recuento por escenario](reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv) · [Desglose por autor](reports/experimentos/pca_kaggle_v1/mejor_modelo_por_autor.csv) |
+| Reserva histórica, 540 respuestas | En los pilotos Qwen, la media de ocho capas obtuvo 39,44 % y la atención sobre esas capas, 36,30 %. Con datos sintéticos, la receta natural obtuvo 35,37 % y la equilibrada, 35,74 %, frente al control de 39,44 %. | [Comparación de capas](reports/experimentos/screening_v1/screening_completion_20261116.json) · [Comparación de datos sintéticos](reports/experimentos/augmentation_effect_v1/augmentation_effect_results_20261116.json) |
+| Test oculto de Kaggle | Las reproducciones de los notebooks de pengyipeng1 y alexchilton registraron 0,687 y 0,702 en la clasificación pública. El envío del modelo propio v1 registró 0,484. | [Entregas, autores de los notebooks y puntuaciones](reports/kaggle/entregas_kaggle.csv) · [Auditoría de validación del ensemble 0,702](reports/experimentos/estilo_papers_v1/auditoria_0702.csv) |
+
+## Estructura
+
+| Directorio | Contenido |
+|---|---|
+| [paper/](paper/README.md) | Artículo en español, PDF compilado y paquete para Overleaf. |
+| [data/](docs/datos.md), [recursos_concurso/](recursos_concurso/README.md) | Datos originales y preparados, particiones, procedencia y licencias. |
+| [notebooks/](notebooks/README.md), [research/](research/README.md) | Análisis, baselines, cuadernos de experimentos e implementaciones por campaña. |
+| [models/](models/) | Pesos y bases de los modelos. El [cuaderno del vector temático](docs/arquitectura/vector_tema.ipynb) explica cómo se representa el tema de una respuesta. |
+| [reports/](reports/README.md), `outputs/` | Informes y registros de evaluación en la primera carpeta. Artefactos de ejecución, predicciones y checkpoints en la segunda. |
+| [tools/](tools/), [config/](config/) | Herramientas de aumento de datos, modelo de referencia y configuración. Las utilidades históricas de `tools/archivo/` y las pruebas de `tests/` se conservan en la copia local. |
+| [docs/](docs/README.md) | Documentación de los datos, el método y la bibliografía. |
+
+La [tabla histórica de clasificación](reports/experimentos/sintesis_historicas/classification_results_20261117/resultados_completos.csv) reúne las mediciones de los primeros experimentos.
+
+## Mantenimiento
+
+Tras actualizar `reports/indice.csv`, regenera el índice Markdown desde la raíz con `python3 research/20261117/repository_cleanup/build_registry.py`.
+
+La [guía de la publicación](docs/publicacion_workspace.md) explica qué datos y artefactos requieren la copia local.
+
+## Documentación del equipo y releases publicadas
 
 Proyecto inicial para https://www.kaggle.com/competitions/name-that-llm.
 Datos y páginas oficiales consultados el 15 de octubre de 2026.

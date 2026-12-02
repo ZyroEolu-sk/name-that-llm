@@ -4,7 +4,7 @@ Resultados exploratorios registrados; revisar controles, diferencias e intervalo
 
 Estado: resultados registrados. Las 1 filas son comparaciones, no ensayos independientes; una misma ejecución puede aportar varias filas. No seleccionar variantes por la reserva histórica.
 
-[Notebook](../../../notebooks/analisis/comparacion_todos_los_experimentos.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.html)
+[Notebook en la copia local](../../../notebooks/archivo/analisis/comparacion_todos_los_experimentos.ipynb) · [Detalle CSV](comparaciones.csv) · [Registro general](../../indice.md)
 
 | Variante | Control | Resultado (%) | Diferencia (pp) | IC95 (pp) | Contexto |
 |---|---|---|---|---|---|
@@ -12,6 +12,6 @@ Estado: resultados registrados. Las 1 filas son comparaciones, no ensayos indepe
 
 ## Evidencia original
 
-- [reports/comparison_all_20261110/convergencia_por_semilla.csv](../../comparison_all_20261110/convergencia_por_semilla.csv).
+- [reports/experimentos/sintesis_historicas/comparison_all_20261110/convergencia_por_semilla.csv](../sintesis_historicas/comparison_all_20261110/convergencia_por_semilla.csv).
 
 Los campos vacíos de configuración o predicciones en el índice significan que no se ha localizado un enlace directo en esta pasada; no demuestran ausencia de esos artefactos. Las fuentes originales enlazadas conservan el detalle.

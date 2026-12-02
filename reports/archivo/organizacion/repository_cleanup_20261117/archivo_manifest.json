@@ -1,0 +1,869 @@
+{
+  "utc": "2026-11-17T20:44:10.843881+00:00",
+  "status": "complete",
+  "retained": [
+    {
+      "ruta": "notebooks/auditoria_epocas_y_parada.ipynb",
+      "grupo": "Generales",
+      "funcion": "Auditoría",
+      "proposito": "Revisar historiales, épocas, parada y presupuesto de los ajustes.",
+      "titulo": "Auditoría de épocas, parada y ahorro de cómputo",
+      "kernel": "ml",
+      "celdas_codigo": "4",
+      "sha256": "f50671ad33c372e380b90811dd8e19d6f3db98f59e8eb532cf49b71f674e7979",
+      "notas": "",
+      "referencias_codigo": "research/20261110/convergence_audit/build.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "consulta"
+    },
+    {
+      "ruta": "notebooks/auditoria_validacion_original.ipynb",
+      "grupo": "Generales",
+      "funcion": "Auditoría",
+      "proposito": "Verificar originales, hashes, particiones por prompt y contaminación.",
+      "titulo": "Auditoría: validación exclusivamente con originales del concurso",
+      "kernel": "python3",
+      "celdas_codigo": "1",
+      "sha256": "4214169a26fd35d2cad7bf326da19355ba6642e5fcfe990ef71ab30b9cfcc2d2",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "consulta"
+    },
+    {
+      "ruta": "notebooks/benchmark.ipynb",
+      "grupo": "Generales",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Comparar TF-IDF/SVM original con 50 textos experimentales de Astra.",
+      "titulo": "Name That LLM · benchmark de ampliación de datos",
+      "kernel": "python3",
+      "celdas_codigo": "9",
+      "sha256": "6ae226b1e50c7ad4f2acd26678f68195ae013d7ba0604b111628ffa0f3463865",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/baselines"
+    },
+    {
+      "ruta": "notebooks/bert_lora.ipynb",
+      "grupo": "Generales",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Ajustar BERT Mini completo o con LoRA y preparar predicciones.",
+      "titulo": "Name That LLM · BERT y LoRA",
+      "kernel": "python3",
+      "celdas_codigo": "9",
+      "sha256": "9d7ac201f356ef0bd087ff0a7c97aadb3e8dc540e79bcb1cb479f62ca1f417e3",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/baselines"
+    },
+    {
+      "ruta": "notebooks/comparacion_todos_los_experimentos.ipynb",
+      "grupo": "Generales",
+      "funcion": "Consulta de resultados",
+      "proposito": "Reunir resultados y protocolos de las campañas históricas.",
+      "titulo": "Comparación de ideas sin empeoramiento observado — Name That LLM",
+      "kernel": "ml",
+      "celdas_codigo": "14",
+      "sha256": "fe199d2aa3e4f57a242a71ab43a98051fd34a560a6d937f6f6ba05e5c781dfd1",
+      "notas": "",
+      "referencias_codigo": "research/20261114/pca_qwen/audit_launch.py; research/20261114/pca_qwen/register.py; research/20261114/pca_geometry/audit_results.py; research/20261113/pos_labels/integrate_comparison.py; research/20261113/syntax_labels/build.py; research/20261113/syntax_deep/handoff.py; research/20261110/comparison_all/build.py; research/20261110/comparison_all/refresh.py; research/20261110/convergence/document_state.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "consulta"
+    },
+    {
+      "ruta": "notebooks/convergencia/piloto_focal_gram.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Piloto reducido de CE, focal, media y Gram con cinco ajustes.",
+      "titulo": "Piloto reducido: focal y Gram",
+      "kernel": "ml",
+      "celdas_codigo": "43",
+      "sha256": "de53465429658c1643c24148cccd1f9b4dd5674d82e4bfbcc1bb18ea25a01327",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "experimentos/pilotos"
+    },
+    {
+      "ruta": "notebooks/convergencia/piloto_qwen_multicapa_pooling.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Comparar media de ocho capas y atención en pilotos Qwen de 300 pasos.",
+      "titulo": "Piloto Qwen multicapa + pooling",
+      "kernel": "ml",
+      "celdas_codigo": "78",
+      "sha256": "146606cb51c19c02e43ba35e9e6fd806549ae6724d1e7f11454b035ea04d4c5c",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "experimentos/pilotos"
+    },
+    {
+      "ruta": "notebooks/convergencia/piloto_referencia_local.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Extracción y clasificación",
+      "proposito": "Añadir rasgos de sorpresa por token obtenidos de Qwen3-8B Base.",
+      "titulo": "Piloto con una referencia local",
+      "kernel": "ml",
+      "celdas_codigo": "6",
+      "sha256": "17f652f7afcdf1b072f889355c3f4ed0bc0d53e9454326695ed9c7c1d27ef3c7",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "experimentos/pilotos"
+    },
+    {
+      "ruta": "notebooks/convergencia/piloto_ultimos_bloques.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Ajustar los últimos cuatro bloques y reutilizar el control completo.",
+      "titulo": "Un ajuste: últimos cuatro bloques",
+      "kernel": "ml",
+      "celdas_codigo": "50",
+      "sha256": "d534c72aff7325cd95c9f4c953330eb61e60500c13dcafd35245db904fb2cca9",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "experimentos/pilotos"
+    },
+    {
+      "ruta": "notebooks/convergencia/qwen_augmentation_controlado.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Comparar Qwen control con muestreo sintético natural y equilibrado.",
+      "titulo": "Efecto del augmentation en Qwen: control, natural y equilibrado",
+      "kernel": "ml",
+      "celdas_codigo": "4",
+      "sha256": "cb3cb177b16f48a90567e1aadd4efa591f010a283aa566c6830abbcea50ba169",
+      "notas": "",
+      "referencias_codigo": "research/20261117/notebook_aapi/organize.py; research/20261116/augmentation_effect/build.py; research/20261116/augmentation_effect/execute.py; research/20261116/augmentation_effect/build_manifest.json; research/20261116/augmentation_effect/recipe.py; research/20261116/augmentation_effect/core.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar fuente de campaña",
+      "puede_borrarse": "No ahora.",
+      "motivo": "Control y comparación de augmentation ya evaluados; referencia para la ablación sin GLM.",
+      "carpeta_propuesta": "experimentos/qwen"
+    },
+    {
+      "ruta": "notebooks/convergencia/qwen_augmentation_sin_glm.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Excluir GLM del ajuste y evaluar las 18 clases frente a controles con GLM.",
+      "titulo": "Exclusión de GLM del entrenamiento; evaluación completa de18 autores",
+      "kernel": "ml",
+      "celdas_codigo": "4",
+      "sha256": "62ae55533ac79c18185988c77f64a6f20be4269a854782b176cc3f298985644b",
+      "notas": "",
+      "referencias_codigo": "research/20261117/notebook_aapi/organize.py; research/20261117/augmentation_no_glm/build.py; research/20261117/augmentation_no_glm/execute.py; research/20261117/augmentation_no_glm/build_manifest.json; research/20261117/augmentation_no_glm/recipe.py; research/20261117/augmentation_no_glm/core.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar fuente de campaña",
+      "puede_borrarse": "No ahora.",
+      "motivo": "Campaña pausada con checkpoint recuperable; mantener la fuente congelada.",
+      "carpeta_propuesta": "experimentos/qwen"
+    },
+    {
+      "ruta": "notebooks/convergencia/qwen_diagnostico_metricas.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Consulta de resultados",
+      "proposito": "Mostrar métricas por autor, confusiones, incertidumbre y complementariedad.",
+      "titulo": "Diagnóstico de Qwen: métricas, autores y complementariedad",
+      "kernel": "ml",
+      "celdas_codigo": "6",
+      "sha256": "1849f7024348ba7f8444c5297fbd8cf2becd54b41e6b817e7eac9b82b53ad8ba",
+      "notas": "",
+      "referencias_codigo": "research/20261115/metric_diagnostics/build_notebook.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "consulta"
+    },
+    {
+      "ruta": "notebooks/convergencia/qwen_generativo_por_autor.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Ajustar 18 adaptadores Qwen y clasificar por probabilidad media del texto.",
+      "titulo": "Clasificación generativa: un adaptador Qwen por autor",
+      "kernel": "ml",
+      "celdas_codigo": "5",
+      "sha256": "906df1860024860726e8d060fee2fcb57b18b47bea2ed21a9079f686411e20a9",
+      "notas": "",
+      "referencias_codigo": "research/20261117/generative_authors/build.py; research/20261117/generative_authors/execute_staged.py; research/20261117/generative_authors/execute.py; research/20261117/generative_authors/build_manifest.json",
+      "copia_canonica": "",
+      "recomendacion": "Conservar fuente de campaña",
+      "puede_borrarse": "No ahora.",
+      "motivo": "Vinculado al entrenamiento de 18 adaptadores en curso al revisar.",
+      "carpeta_propuesta": "experimentos/qwen"
+    },
+    {
+      "ruta": "notebooks/convergencia/qwen_pca_angulos_fc.ipynb",
+      "grupo": "Convergencia y pilotos",
+      "funcion": "Entrenamiento y clasificación",
+      "proposito": "Ajustar LoRA limpio y comparar capas, PCA y cabezas geométricas.",
+      "titulo": "Qwen: LoRA limpio, PCA, ángulos y FC",
+      "kernel": "ml",
+      "celdas_codigo": "46",
+      "sha256": "f8fbc8d69702382abc30ab3ec609e9530b2028964441e0ad9b6b5d38179333eb",
+      "notas": "",
+      "referencias_codigo": "research/20261117/augmentation_no_glm/core.py; research/20261114/qwen_followup/core.py; research/20261114/pca_qwen/build.py; research/20261114/pca_qwen/finalize_when_done.py; research/20261114/pca_qwen/execute.py; research/20261114/pca_qwen/audit_launch.py; research/20261114/pca_qwen/prepare.py; research/20261114/pca_qwen/register.py; research/20261114/pca_qwen/core.py; research/20261114/qwen_followup_gpu/core.py; research/20261116/augmentation_effect/core.py; research/20261115/remaining_ideas/qwen_combo_core.py; research/20261115/screening/qwen_combo.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "experimentos/pilotos"
+    },
+    {
+      "ruta": "notebooks/eda.ipynb",
+      "grupo": "Generales",
+      "funcion": "Análisis de datos",
+      "proposito": "Explorar calidad, cobertura, longitud, estilo y grupos de los textos oficiales.",
+      "titulo": "Name That LLM · análisis exploratorio de datos",
+      "kernel": "python3",
+      "celdas_codigo": "12",
+      "sha256": "ff96be8d366b56a5aef40ab7c76a56a3ed3fa31f569c1501ce8d2932fb79d446",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "consulta"
+    },
+    {
+      "ruta": "notebooks/indice.ipynb",
+      "grupo": "Generales",
+      "funcion": "Navegación",
+      "proposito": "Localizar notebooks y propósitos; contiene solo Markdown.",
+      "titulo": "Catálogo de notebooks",
+      "kernel": "ml",
+      "celdas_codigo": "0",
+      "sha256": "5be33388d18ef0ca41c358c5376c35fb89c3ee1a2d25a41889730100c88d8618",
+      "notas": "",
+      "referencias_codigo": "research/20261114/pca_qwen/audit_launch.py; research/20261114/pca_qwen/register.py",
+      "copia_canonica": "",
+      "recomendacion": "Conservar para consulta",
+      "puede_borrarse": "No recomendado; aporta análisis, resultados o un protocolo de referencia.",
+      "motivo": "Es una entrada útil al proyecto o documenta una comparación propia que debe poder consultarse.",
+      "carpeta_propuesta": "consulta"
+    },
+    {
+      "ruta": "notebooks/kaggle/baseline.ipynb",
+      "grupo": "Kaggle",
+      "funcion": "Entrenamiento e inferencia",
+      "proposito": "Baseline CPU autónomo TF-IDF/SVM para la entrega de Kaggle.",
+      "titulo": "Name That LLM — CPU baseline",
+      "kernel": "python3",
+      "celdas_codigo": "3",
+      "sha256": "edeff55fad95615e1eb442a1886c692331b4647377acb117970c0340d1fca80d",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/kaggle"
+    },
+    {
+      "ruta": "notebooks/kaggle/bert/bert_submission.ipynb",
+      "grupo": "Kaggle",
+      "funcion": "Inferencia",
+      "proposito": "Aplicar BERT Mini guardado sobre el test de Kaggle.",
+      "titulo": "Name That LLM · BERT Mini submission",
+      "kernel": "python3",
+      "celdas_codigo": "3",
+      "sha256": "270f512f5b6a44348d474d24bc00ef6f4eed427ca386cc21301cc26fd09c4322",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/kaggle"
+    },
+    {
+      "ruta": "notebooks/kaggle/modernbert/modernbert_submission.ipynb",
+      "grupo": "Kaggle",
+      "funcion": "Inferencia",
+      "proposito": "Aplicar la receta seleccionada ModernBERT y TF-IDF con pesos guardados.",
+      "titulo": "Name That LLM · Inferencia de la receta seleccionada",
+      "kernel": "python3",
+      "celdas_codigo": "2",
+      "sha256": "5da5722b999ecb9a17fcf86f7486cbf58fad8526f88b633aea3a8f363e9a02b4",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/kaggle"
+    },
+    {
+      "ruta": "notebooks/kaggle/ntl_public_0687_reproduction/0-687-it-actually-works.ipynb",
+      "grupo": "Kaggle",
+      "funcion": "Reproducción externa",
+      "proposito": "Copia del ensemble público; reproducción histórica con score 0.687.",
+      "titulo": "PKAGGLE v8 - UNAPPROVED exploratory official-style residual",
+      "kernel": "python3",
+      "celdas_codigo": "19",
+      "sha256": "2c88b18305b8841a7857a7b61a1598b9b147a2c2ee98fe442baabf022637383f",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/kaggle"
+    },
+    {
+      "ruta": "notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb",
+      "grupo": "Kaggle",
+      "funcion": "Entrenamiento e inferencia",
+      "proposito": "Ajustar la receta TF-IDF experimental fijada y generar la entrega.",
+      "titulo": "Name That LLM · TF-IDF ajustado (experimental)",
+      "kernel": "python3",
+      "celdas_codigo": "3",
+      "sha256": "8422dca0c52240e598878b75e2dd4265f95b8a35cd0553719a63205b1be35010",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/kaggle"
+    },
+    {
+      "ruta": "notebooks/modernbert_large.ipynb",
+      "grupo": "Generales",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Ajustar ModernBERT-large y compararlo con TF-IDF/SVM.",
+      "titulo": "Name That LLM · ModernBERT-large frente a TF-IDF",
+      "kernel": "python3",
+      "celdas_codigo": "15",
+      "sha256": "3ee3ea99d3cd7195775740eeb1243756b1719e0d0c582f5bc916fcb19d457302",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/baselines"
+    },
+    {
+      "ruta": "notebooks/tfidf_tuning.ipynb",
+      "grupo": "Generales",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Seleccionar regularización y pesos de vistas del clasificador TF-IDF/SVM.",
+      "titulo": "Ajuste de TF-IDF + SVM como control de ModernBERT",
+      "kernel": "python3",
+      "celdas_codigo": "4",
+      "sha256": "9e61f2c5155f6f41c436760f30bf751098be9cc1d4c1ec2851b00252e98731df",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "",
+      "recomendacion": "Conservar como referencia",
+      "puede_borrarse": "Prescindible para la campaña actual, pero conservar archivado antes de retirar.",
+      "motivo": "Baseline, entrenamiento o entrega histórica que explica resultados anteriores.",
+      "carpeta_propuesta": "referencias/baselines"
+    }
+  ],
+  "archived": [
+    {
+      "original": "notebooks/cnn_embeddings.ipynb",
+      "archivo": "notebooks/archivo/20261117/cnn_embeddings.ipynb",
+      "sha256": "57d70f6d151c2e3de9dd3e4c1b270cefd1f4d3ebfafa3fbe4f70f0d3c776698c",
+      "proposito": "Comparar CNN sobre estados ModernBERT con promedio de tokens."
+    },
+    {
+      "original": "notebooks/conv_transformer.ipynb",
+      "archivo": "notebooks/archivo/20261117/conv_transformer.ipynb",
+      "sha256": "3f0442d26211b0c6e0c83b798adcbfb38043c1aa5304eb323b76ab56b26fe382",
+      "proposito": "Comparar CNN más atención adicional con el control ModernBERT."
+    },
+    {
+      "original": "notebooks/convergencia/avisos_finalizacion.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/avisos_finalizacion.ipynb",
+      "sha256": "93115b5faa2b140b78cf1bc2b3137b846434d6a6271252b672ee75f9101b1db4",
+      "proposito": "Observar ajustes terminados y emitir avisos sin entrenar."
+    },
+    {
+      "original": "notebooks/convergencia/boosting_llm_lora.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/boosting_llm_lora.ipynb",
+      "sha256": "0fac6f6a78154d60bf41e59ca8f720351ee392cda48c1b25e36af92d204b2b9b",
+      "proposito": "Comparar correctores Qwen con LoRA secuenciales con la combinación por promedio."
+    },
+    {
+      "original": "notebooks/convergencia/boosting_neuronal_secuencial.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/boosting_neuronal_secuencial.ipynb",
+      "sha256": "f8009ca367447829afbe6f4aea495290c29c334753550c331290b914765f1f6c",
+      "proposito": "Entrenar correctores FC sobre un encoder congelado y comparar con promedio."
+    },
+    {
+      "original": "notebooks/convergencia/cnn_atencion_sintaxis.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/cnn_atencion_sintaxis.ipynb",
+      "sha256": "79efc81ca142454fd8f7e28d16a2f01ea7766cb056d1342fba95ab72f3745141",
+      "proposito": "Comparar texto, POS y sintaxis con CNN y atención."
+    },
+    {
+      "original": "notebooks/convergencia/cnn_embeddings.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/cnn_embeddings.ipynb",
+      "sha256": "db2a3f4f4c468ab8c7c897bec049ac2d550641279fbcb3f70604fb3084841cba",
+      "proposito": "Comparar CNN sobre estados ModernBERT con promedio de tokens."
+    },
+    {
+      "original": "notebooks/convergencia/cnn_sintaxis_comparacion_capas.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/cnn_sintaxis_comparacion_capas.ipynb",
+      "sha256": "79a75e2905db42cf26ac18eb1da699452c6e4142991185fad1474a0db703271a",
+      "proposito": "Comparar ajuste completo, últimos cuatro bloques y encoder congelado."
+    },
+    {
+      "original": "notebooks/convergencia/comparacion_permutacion_omision.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/comparacion_permutacion_omision.ipynb",
+      "sha256": "a07b21a02ce21282ba07c3e97c18dd225e43b720cb98c2e80cd6893f1f48e12f",
+      "proposito": "Contrastar resultados pareados de permutar y omitir palabras."
+    },
+    {
+      "original": "notebooks/convergencia/conv_transformer.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/conv_transformer.ipynb",
+      "sha256": "43d5e5d159836c2f83fa6a06dfa08284d59eacc0d9239f5485728000b0f56be2",
+      "proposito": "Comparar CNN más atención adicional con el control ModernBERT."
+    },
+    {
+      "original": "notebooks/convergencia/focal_gram_controlado.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/focal_gram_controlado.ipynb",
+      "sha256": "ce6d06d05c9bbc7073b9d72ab2fc4f730631a6188352518891d98b1bf11d75ff",
+      "proposito": "Campaña extensa de focal loss, Gram y covarianza con controles de capacidad."
+    },
+    {
+      "original": "notebooks/convergencia/mezclas_originales.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/mezclas_originales.ipynb",
+      "sha256": "3eb7cc33b709e51a580d47ea3244701bcf1cd5fd1ab84bd7b9e10916116390ac",
+      "proposito": "Comparar mezclas del mismo autor con controles y parada por desarrollo."
+    },
+    {
+      "original": "notebooks/convergencia/modelo_base.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/modelo_base.ipynb",
+      "sha256": "7bf3a4ce5040348e2b4aa9e121bd5be837e2c29d351af19d97ef9962323987a1",
+      "proposito": "Entrenar el control ModernBERT con selección y parada por desarrollo."
+    },
+    {
+      "original": "notebooks/convergencia/omision_palabras.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/omision_palabras.ipynb",
+      "sha256": "1c5ae1733dc2dd1f172ea285b829652a1c34e7f26d46554f5a9940f5c70bba02",
+      "proposito": "Medir el efecto de omitir parte de las palabras de ajuste."
+    },
+    {
+      "original": "notebooks/convergencia/originales_recuperados.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/originales_recuperados.ipynb",
+      "sha256": "b7f1185be04541272a5e230ef2ed140cbac0f64085c90847c19717ee39a29822",
+      "proposito": "Continuar ajustes recuperados de Kaggle preservando checkpoint, optimizador y RNG."
+    },
+    {
+      "original": "notebooks/convergencia/pca_angulos_fc.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/pca_angulos_fc.ipynb",
+      "sha256": "2b5515b39f644f0eea5022c39f580c2dcbbe46c092314b5a1e4bbb8781d00df9",
+      "proposito": "Comparar PCA, ángulos y cabezas FC sobre ModernBERT congelado."
+    },
+    {
+      "original": "notebooks/convergencia/permutacion_frases.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/permutacion_frases.ipynb",
+      "sha256": "2d54475952bbeb511dec903c6a40454a84760aa230aa399058b4d31d40b43da3",
+      "proposito": "Medir el efecto de cambiar el orden de frases completas."
+    },
+    {
+      "original": "notebooks/convergencia/permutacion_palabras.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/permutacion_palabras.ipynb",
+      "sha256": "d4758526d6e5083831db7c6c2b5a8b6a9f8dc4aa1cabfc8f9e8cf2619d43a7fd",
+      "proposito": "Medir el efecto de reordenar parte de las palabras."
+    },
+    {
+      "original": "notebooks/convergencia/politica_repeticiones.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/politica_repeticiones.ipynb",
+      "sha256": "67bf2da5e524b8e8981ca0f95aa8ec7fc36e4bc94da5cb477513f674282b13ff",
+      "proposito": "Consultar criterios históricos de repetición de semillas; AGENTS contiene la política vigente."
+    },
+    {
+      "original": "notebooks/convergencia/prompt_subspace.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/prompt_subspace.ipynb",
+      "sha256": "435773da529c3a990ea0522cb6a74141ca693ae4c59e76931faa2d9efca74bb4",
+      "proposito": "Atenuar direcciones asociadas al contenido del prompt."
+    },
+    {
+      "original": "notebooks/convergencia/qwen_capas_contrastes_interpretacion.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/qwen_capas_contrastes_interpretacion.ipynb",
+      "sha256": "78955967ad280bc7a51a6e5b580a7acfcf6b2af885aa9f64a1ee90984aeac0d0",
+      "proposito": "Estudiar capas y PCA contrastivo de Qwen y sus representaciones de autoría."
+    },
+    {
+      "original": "notebooks/convergencia/qwen_lora_interpretacion.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/qwen_lora_interpretacion.ipynb",
+      "sha256": "20389c79eafc906ada481bbcf50b40ab794e34ba4bf7ff8b0eb4308d31678d00",
+      "proposito": "Comparar pooling, CNN y R-Drop en Qwen; IG histórico inválido por NaN."
+    },
+    {
+      "original": "notebooks/convergencia/qwen_multicapa_pooling_rdrop.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/qwen_multicapa_pooling_rdrop.ipynb",
+      "sha256": "6379fd7a3121c71c74b25348578a5fae124b38c1d984c6022b3a7ad7c6aee392",
+      "proposito": "Campaña extensa de lectura multicapa, atención y R-Drop."
+    },
+    {
+      "original": "notebooks/convergencia/referencias_locales_sorpresa.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/referencias_locales_sorpresa.ipynb",
+      "sha256": "49ef7041bb2867f69bfc9f038190aa8fa8888cac06d1bc2958275db97bb7880b",
+      "proposito": "Comparar sorpresa de dos LLM locales completos sin generar continuaciones."
+    },
+    {
+      "original": "notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/seis_ideas_ensemble_qwen.ipynb",
+      "sha256": "5d358e7c4a667681651325f9e1435fb7a4bbb4c1ffb49a9bea16c6ae86f64675",
+      "proposito": "Medir seis variantes ModernBERT y su complementariedad con Qwen."
+    },
+    {
+      "original": "notebooks/convergencia/siamese_hard_negatives.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/siamese_hard_negatives.ipynb",
+      "sha256": "e096c32314e74ae7233bf18e8bee77ea11b898dbbf771fb4de51c5d48054e963",
+      "proposito": "Comparar pérdida triplet y negativos difíciles con clasificación convencional."
+    },
+    {
+      "original": "notebooks/convergencia/sintaxis_jerarquica.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/sintaxis_jerarquica.ipynb",
+      "sha256": "81f559d3586fc4d9171643e72b31e0ad57778f100cec4aadaea9bc283b83a018",
+      "proposito": "Comparar texto, POS, sintaxis y sintaxis desordenada."
+    },
+    {
+      "original": "notebooks/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/sintaxis_jerarquica_cabeza_profunda.ipynb",
+      "sha256": "ca25330074327b609df664284b66196beb548ac08fcdf963089f0a1a4ab62f3f",
+      "proposito": "Comparar vistas sintácticas con una cabeza profunda común."
+    },
+    {
+      "original": "notebooks/convergencia/style_memory.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/style_memory.ipynb",
+      "sha256": "94ac7fe9ae64ed8be1cda8ecfd1eb37f2a60485ad082c0b3d98e5c9c3a2e32d0",
+      "proposito": "Comparar memoria de prototipos estilométricos por autor con el control."
+    },
+    {
+      "original": "notebooks/convergencia/stylometry_tfidf.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/stylometry_tfidf.ipynb",
+      "sha256": "d45606b65879d9d81b473b6cb2c0668eb8f5b2a6f570c3f7d65fdb950c737ec1",
+      "proposito": "Añadir características estilométricas explícitas al encoder ModernBERT."
+    },
+    {
+      "original": "notebooks/convergencia/texto_y_etiquetas_pos.ipynb",
+      "archivo": "notebooks/archivo/20261117/convergencia/texto_y_etiquetas_pos.ipynb",
+      "sha256": "83577bccb63e758c6e84cd5b085b6eeaebcfafdcc25b7f7a86d706595a5d01b8",
+      "proposito": "Comparar texto original con texto más categorías gramaticales POS."
+    },
+    {
+      "original": "notebooks/estado_y_reanudacion_20261109.ipynb",
+      "archivo": "notebooks/archivo/20261117/estado_y_reanudacion_20261109.ipynb",
+      "sha256": "a714cdf391e5cc29014d648a6e00f7b51d26dcf8ce2603e85eab3e365daa96b8",
+      "proposito": "Consultar el estado y las opciones de continuación del 9 de noviembre."
+    },
+    {
+      "original": "notebooks/estado_y_reanudacion_20261110.ipynb",
+      "archivo": "notebooks/archivo/20261117/estado_y_reanudacion_20261110.ipynb",
+      "sha256": "4b399ad92996f0a23761c0345a4a7bfbabc3bd278b59976458bf8a44002aa5ed",
+      "proposito": "Consultar el estado y las opciones de continuación del 10 de noviembre."
+    },
+    {
+      "original": "notebooks/experimento_mezclas_originales.ipynb",
+      "archivo": "notebooks/archivo/20261117/experimento_mezclas_originales.ipynb",
+      "sha256": "9fa41af747485168955c7796d4d3b6159e0f240564d0d2006938f393f55ebaa4",
+      "proposito": "Comparar fragmentos recombinados del mismo autor con su control."
+    },
+    {
+      "original": "notebooks/kaggle/convergence_continue_seed42_20261111/train.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_continue_seed42_20261111/train.ipynb",
+      "sha256": "b3a7860d93c0513cf1cca291a269c89aa74491bfa06449f5b2fa3e99dfdabb2c",
+      "proposito": "Continuación remota histórica desde checkpoint; semilla 42."
+    },
+    {
+      "original": "notebooks/kaggle/convergence_continue_seed43_20261111/train.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_continue_seed43_20261111/train.ipynb",
+      "sha256": "77fe4b2271b88c3d54a0bf9bb8c14f1309ae88574840f4e5d6fedfd5cc54056b",
+      "proposito": "Continuación remota histórica desde checkpoint; semilla 43."
+    },
+    {
+      "original": "notebooks/kaggle/convergence_originals_seed42/train.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_originals_seed42/train.ipynb",
+      "sha256": "d3ae69d928ac2b49a98c3742b13850449fc33d2fae778088017b58ca2916bf9f",
+      "proposito": "Control y seis variantes ModernBERT en Kaggle; semilla 42."
+    },
+    {
+      "original": "notebooks/kaggle/convergence_originals_seed43/train.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_originals_seed43/train.ipynb",
+      "sha256": "cfe034ec2a1d11e8044533e2fc40f40cdfe6aa0f4b6a824689e5c1884d2c1f4d",
+      "proposito": "Control y seis variantes ModernBERT en Kaggle; semilla 43."
+    },
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_inference/inference.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_inference/inference.ipynb",
+      "sha256": "f35572352f7b8c5ce40f89dcd124d5ad8d056ba151d2c88ccbd0c5c8a64ef854",
+      "proposito": "Aplicar el ensemble completo sin internet y escribir submission.parquet."
+    },
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_train/train.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/train.ipynb",
+      "sha256": "c5910889884349b207717ae42fd73613d9c27aaeee812a827aa0dae38058753e",
+      "proposito": "Entrenar dos ModernBERT y SVM y seleccionar su combinación."
+    },
+    {
+      "original": "notebooks/kaggle/reliable_splice_train/train.ipynb",
+      "archivo": "notebooks/archivo/20261117/kaggle/reliable_splice_train/train.ipynb",
+      "sha256": "8f19b57854b494b58cfec61ed1605a81ca89ec92c03039072d1ea87bc85cdbf5",
+      "proposito": "Borrador del SVC de dominio de Reliable con mezclas de originales."
+    },
+    {
+      "original": "notebooks/preparacion_augmentation_validacion.ipynb",
+      "archivo": "notebooks/archivo/20261117/preparacion_augmentation_validacion.ipynb",
+      "sha256": "4c4193cd1f4c8020e4a7db5be2a5b41611f4edbf2bcdcd8067a97477ae0004d8",
+      "proposito": "Congelar y filtrar augmentation conservando procedencia y grupos reservados."
+    },
+    {
+      "original": "notebooks/preparacion_mezclas_originales.ipynb",
+      "archivo": "notebooks/archivo/20261117/preparacion_mezclas_originales.ipynb",
+      "sha256": "25823e973d3f6f45dd1336812484833afd6df0d4661d262813ba713b64f3d3a3",
+      "proposito": "Construir mezclas de fragmentos del mismo autor conservando las particiones."
+    },
+    {
+      "original": "notebooks/prompt_reconstruction.ipynb",
+      "archivo": "notebooks/archivo/20261117/prompt_reconstruction.ipynb",
+      "sha256": "c31ad5dbdf03746b9d647198b3fc52d9a2bec51a50701f17acc2ca73862c0b3d",
+      "proposito": "Estudiar reconstrucción de prompts y preparar un piloto desde respuestas agrupadas."
+    },
+    {
+      "original": "notebooks/prompt_subspace.ipynb",
+      "archivo": "notebooks/archivo/20261117/prompt_subspace.ipynb",
+      "sha256": "8940f20218c5ac924a94188505f12f38a7df4b2d251886bd7c8428ffa095295a",
+      "proposito": "Atenuar direcciones asociadas al contenido del prompt."
+    },
+    {
+      "original": "notebooks/research_20261108/distortion.ipynb",
+      "archivo": "notebooks/archivo/20261117/research_20261108/distortion.ipynb",
+      "sha256": "cc84deea1c841c94bbc107345509861dd82a753d43a60852a37fecc3feb5a71f",
+      "proposito": "Comparar dos vistas de distorsión del texto para atribución."
+    },
+    {
+      "original": "notebooks/research_20261108/fusion.ipynb",
+      "archivo": "notebooks/archivo/20261117/research_20261108/fusion.ipynb",
+      "sha256": "8ec06b348a9f887d2d359894db91fa451128b078d148bd230a7190974a21b299",
+      "proposito": "Combinar representaciones Qwen con vistas lingüísticas de forma controlada."
+    },
+    {
+      "original": "notebooks/research_20261108/stability.ipynb",
+      "archivo": "notebooks/archivo/20261117/research_20261108/stability.ipynb",
+      "sha256": "6cbee204576ca9173516447cad49a30f5558907da8fa194d1b13f0f65996c607",
+      "proposito": "Ponderar rasgos según su estabilidad entre prompts."
+    },
+    {
+      "original": "notebooks/research_20261108/transformer_style_memory.ipynb",
+      "archivo": "notebooks/archivo/20261117/research_20261108/transformer_style_memory.ipynb",
+      "sha256": "b707aa460d70fb224da45ce655fb55cfd44a0c5529604079b7f30c23d30590d0",
+      "proposito": "Añadir rama lingüística entrenable y memoria de estilo a Qwen congelado."
+    },
+    {
+      "original": "notebooks/siamese_hard_negatives.ipynb",
+      "archivo": "notebooks/archivo/20261117/siamese_hard_negatives.ipynb",
+      "sha256": "d457f56936c0309fbc64c9131eebc05d67d9c0c521cd266b739b878719614dd6",
+      "proposito": "Comparar pérdida triplet y negativos difíciles con clasificación convencional."
+    },
+    {
+      "original": "notebooks/style_memory.ipynb",
+      "archivo": "notebooks/archivo/20261117/style_memory.ipynb",
+      "sha256": "1de735704ca9d2e86b0682c0712672751ee662204b3dbdd043b0158d227f9c6a",
+      "proposito": "Comparar memoria de prototipos estilométricos por autor con el control."
+    },
+    {
+      "original": "notebooks/stylometry_tfidf.ipynb",
+      "archivo": "notebooks/archivo/20261117/stylometry_tfidf.ipynb",
+      "sha256": "d4dfea32400fc6a269662b0d4cece6c7a274641d10861bf91cc76993b8530901",
+      "proposito": "Añadir características estilométricas explícitas al encoder ModernBERT."
+    },
+    {
+      "original": "notebooks/validacion_ideas_augmentation.ipynb",
+      "archivo": "notebooks/archivo/20261117/validacion_ideas_augmentation.ipynb",
+      "sha256": "95b1c517cd077c1cf08ef7f7a48f9fc3bec5c283844e67ddd9334ae5c786f5b6",
+      "proposito": "Comparar control y seis ideas con augmentation y distintas semillas."
+    },
+    {
+      "original": "notebooks/validacion_ideas_modernbert.ipynb",
+      "archivo": "notebooks/archivo/20261117/validacion_ideas_modernbert.ipynb",
+      "sha256": "babc3d678dae0437fd2ae833bb1fa577227beaed68a53047f58360f908bdfb69",
+      "proposito": "Comparar control y seis ideas con originales y presupuesto común."
+    }
+  ],
+  "metadata_moved": [
+    {
+      "original": "notebooks/kaggle/convergence_continue_seed42_20261111/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_continue_seed42_20261111/kernel-metadata.json",
+      "sha256": "acc7c41c953b07b332cc1bf01cefe2891086bed3faea35e367c04de34a7a7bc1"
+    },
+    {
+      "original": "notebooks/kaggle/convergence_continue_seed43_20261111/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_continue_seed43_20261111/kernel-metadata.json",
+      "sha256": "ed13d94dce39f8246a1471ab725a8cf1f5acc92b70aee5d846f0d20e5030adc3"
+    },
+    {
+      "original": "notebooks/kaggle/convergence_originals_seed42/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_originals_seed42/kernel-metadata.json",
+      "sha256": "e5b76a7a0124d47e333de15b064a0f40a08b69bc7ed80770f3a561a4a3b4e346"
+    },
+    {
+      "original": "notebooks/kaggle/convergence_originals_seed43/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/convergence_originals_seed43/kernel-metadata.json",
+      "sha256": "062c239abde719bf9bf2c57af420641ff9a42ad7a3d4231a99810bc6f2db2f8c"
+    },
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_inference/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_inference/kernel-metadata.json",
+      "sha256": "56a77d8a6e07d7b3fa2e045dec24fef3076281043e3a2f3d1dc8ac02b0a6aedb"
+    },
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_train/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/kernel-metadata.json",
+      "sha256": "19985be3f1e97034e0743615d03d8810cc7a3237e2f4d60b56947dace5cff1c1"
+    },
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_train/kernel-metadata-notebook.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/kernel-metadata-notebook.json",
+      "sha256": "19985be3f1e97034e0743615d03d8810cc7a3237e2f4d60b56947dace5cff1c1"
+    },
+    {
+      "original": "notebooks/kaggle/reliable_splice_train/kernel-metadata.json",
+      "archivo": "notebooks/archivo/20261117/kaggle/reliable_splice_train/kernel-metadata.json",
+      "sha256": "ea27b842c90369b7d691efbf1b98d17d4f8b64ed330d39ff733f247bb538975b"
+    }
+  ],
+  "python_companions_copied": [
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_inference/inference.py",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_inference/inference.py",
+      "sha256": "59575e79c5642183e9c96c16788906f567eaab75793d2d0805e81f76226331fa"
+    },
+    {
+      "original": "notebooks/kaggle/full_finetune_ensemble_train/train.py",
+      "archivo": "notebooks/archivo/20261117/kaggle/full_finetune_ensemble_train/train.py",
+      "sha256": "91b7463e9abf119985af9f51d2135e0f22853f25f4eedfac70a1e74a725edb77"
+    }
+  ],
+  "removed_with_backup": [
+    {
+      "ruta": "notebooks/convergencia/aapi/qwen_augmentation_controlado.ipynb",
+      "grupo": "Presentación AAPI",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Comparar Qwen control con muestreo sintético natural y equilibrado.",
+      "titulo": "Efecto del augmentation en Qwen: control, natural y equilibrado",
+      "kernel": "ml",
+      "celdas_codigo": "69",
+      "sha256": "8c1365e3be3ba5fa52a5a43eee59c22f8bb53daff27d74bb9d3479a9ce8e503f",
+      "notas": "Copia para lectura del original; no es otro experimento.",
+      "referencias_codigo": "",
+      "copia_canonica": "notebooks/convergencia/qwen_augmentation_controlado.ipynb",
+      "recomendacion": "Copia de lectura opcional",
+      "puede_borrarse": "Sí, si no se necesita esta presentación; conservar el original ejecutable.",
+      "motivo": "Misma campaña con las celdas divididas para lectura. No es un ensayo nuevo.",
+      "carpeta_propuesta": "lectura/aapi"
+    },
+    {
+      "ruta": "notebooks/convergencia/aapi/qwen_augmentation_sin_glm.ipynb",
+      "grupo": "Presentación AAPI",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Excluir GLM del ajuste y evaluar las 18 clases frente a controles con GLM.",
+      "titulo": "Exclusión de GLM del entrenamiento; evaluación completa de18 autores",
+      "kernel": "ml",
+      "celdas_codigo": "70",
+      "sha256": "7a4d296ee6a64d5c3ca41e344a12507e58de1d3870879df1310e6d4bab4a0f81",
+      "notas": "Copia para lectura del original; no es otro experimento.",
+      "referencias_codigo": "",
+      "copia_canonica": "notebooks/convergencia/qwen_augmentation_sin_glm.ipynb",
+      "recomendacion": "Copia de lectura opcional",
+      "puede_borrarse": "Sí, si no se necesita esta presentación; conservar el original ejecutable.",
+      "motivo": "Misma campaña con las celdas divididas para lectura. No es un ensayo nuevo.",
+      "carpeta_propuesta": "lectura/aapi"
+    },
+    {
+      "ruta": "notebooks/ensemble_0632_augmentation_entrenamiento.ipynb",
+      "grupo": "Generales",
+      "funcion": "Preparación y entrenamiento",
+      "proposito": "Borrador Kaggle para añadir mezclas al componente de dominio de Reliable.",
+      "titulo": "Reliable 0,632 + mezclas: entrenamiento del componente de dominio",
+      "kernel": "python3",
+      "celdas_codigo": "14",
+      "sha256": "b6e27fc39ce993d330635258456c145861bcfe68c6cbf6ded3c18dcabcbe5a7b",
+      "notas": "",
+      "referencias_codigo": "",
+      "copia_canonica": "notebooks/kaggle/reliable_splice_train/train.ipynb",
+      "recomendacion": "Consolidar copia",
+      "puede_borrarse": "Sí, tras conservar el Markdown propio y actualizar las referencias.",
+      "motivo": "Código y salidas idénticos a la copia de Kaggle; diferencias de presentación conservadas en el respaldo.",
+      "carpeta_propuesta": "archivo/copias_consolidadas"
+    },
+    {
+      "ruta": "notebooks/research_20261109/full_finetune_weighted_ensemble.ipynb",
+      "grupo": "Investigación 20261109",
+      "funcion": "Entrenamiento y evaluación",
+      "proposito": "Entrenar dos ModernBERT y SVM y seleccionar su combinación.",
+      "titulo": "Fine-tuning completo y ensemble ponderado para atribución de LLM",
+      "kernel": "python3",
+      "celdas_codigo": "13",
+      "sha256": "b078957c89814d554f8cbd3afd51be2f2623fac9adc5e095f1d15a6dfeabfd54",
+      "notas": "También existe copia de despliegue en Kaggle; no es otro ensayo independiente.",
+      "referencias_codigo": "",
+      "copia_canonica": "notebooks/kaggle/full_finetune_ensemble_train/train.ipynb",
+      "recomendacion": "Consolidar copia",
+      "puede_borrarse": "Sí, tras conservar el Markdown propio y actualizar las referencias.",
+      "motivo": "Código y salidas idénticos a la copia de Kaggle; diferencias de presentación conservadas en el respaldo.",
+      "carpeta_propuesta": "archivo/copias_consolidadas"
+    },
+    {
+      "ruta": "notebooks/research_20261109/full_finetune_weighted_ensemble_inference.ipynb",
+      "grupo": "Investigación 20261109",
+      "funcion": "Inferencia",
+      "proposito": "Aplicar el ensemble completo sin internet y escribir submission.parquet.",
+      "titulo": "Inferencia y envío del ensemble con fine-tuning completo",
+      "kernel": "python3",
+      "celdas_codigo": "5",
+      "sha256": "2e8af2c69c53c29f94a04d9405e30b5317ca4f5f7424ec7028ad49ab8fba3939",
+      "notas": "También existe copia de despliegue en Kaggle; no es otro ensayo independiente.",
+      "referencias_codigo": "",
+      "copia_canonica": "notebooks/kaggle/full_finetune_ensemble_inference/inference.ipynb",
+      "recomendacion": "Consolidar copia",
+      "puede_borrarse": "Sí, tras conservar el Markdown propio y actualizar las referencias.",
+      "motivo": "Código y salidas idénticos a la copia de Kaggle; diferencias de presentación conservadas en el respaldo.",
+      "carpeta_propuesta": "archivo/copias_consolidadas"
+    }
+  ],
+  "backup": "notebooks/archivo/20261117/copias_y_documentacion_antes.zip",
+  "backup_sha256": "cf5e898e6261f9230f5982cf2cb2e47eb6c70e21dee338cfa163182b930ca030",
+  "archive_root": "notebooks/archivo/20261117",
+  "ignore_rule": "/notebooks/archivo/",
+  "limitations": "Restaurar las rutas archivadas antes de usar antiguos lanzadores. No se modifican fuentes de experimentos congelados ni se ejecutan campañas."
+}

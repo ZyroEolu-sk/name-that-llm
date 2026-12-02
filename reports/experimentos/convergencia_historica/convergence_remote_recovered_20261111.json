@@ -1,0 +1,17 @@
+{
+  "imported": {
+    "42": [
+      "control",
+      "style",
+      "memory",
+      "triplet"
+    ],
+    "43": [
+      "control",
+      "style",
+      "memory",
+      "triplet"
+    ]
+  },
+  "validation": "Protocol, source engine hashes, holdout SHA256, IDs, labels, finite normalized probabilities and recomputed accuracy. Weights stay on Kaggle."
+}

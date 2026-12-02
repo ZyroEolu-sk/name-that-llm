@@ -1,0 +1,11 @@
+{
+  "plan_fit_sha256": "5caade44d3dbc0860af49e8f7bc1f9bde0f8737d0ba705b0520fed23f286bc83",
+  "lotes": 300,
+  "pares_por_lote": 24,
+  "perdida_correcta": 0.018149929121136665,
+  "perdida_empate": 0.6931471824645996,
+  "perdida_invertida": 4.0181498527526855,
+  "gradiente_y_pares_iguales_al_calculo_manual": true,
+  "evaluacion_con_5_errores_artificiales": "PASS",
+  "fase": "comprobaciones CPU previas al entrenamiento"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "screening_running",
+  "plan": "outputs/screening_v1/plan.json",
+  "fresh_neural_fits_maximum": 8,
+  "finished_syntax_campaign": true,
+  "cnn_single_arm_completed": true,
+  "original_controllers_stopped": true,
+  "historical_notebook_hashes_unchanged": true,
+  "unit_tests_passed": 3,
+  "source": "research/20261115/screening",
+  "cnn_comparison": {
+    "control": "syntax_deep syntax",
+    "candidate": "syntax_cnn syntax",
+    "base_correct": 155,
+    "candidate_correct": 162,
+    "delta_ba_pp": 1.2962962962962954,
+    "ci95_pp": [
+      -3.1481481481481497,
+      5.740740740740746
+    ],
+    "rows": 540,
+    "audit_passed": true,
+    "scope": "Historical holdout, one seed, paired prompt bootstrap; development-selected checkpoints"
+  }
+}

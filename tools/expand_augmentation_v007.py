@@ -51,6 +51,7 @@ def prepare():
                 })
     assert len(prompts) == len({p['prompt'] for p in prompts}) == 240
     assert Counter(p['domain'] for p in prompts) == {d: 40 for d in collector.DOMAINS}
+    # Comparamos las instrucciones con el lote anterior antes de ampliarlo.
     old_prompts = set(pd.read_csv(ROOT / 'data/augmentation/pilot_v006_six_areas/prompts.csv').prompt)
     assert old_prompts.isdisjoint(p['prompt'] for p in prompts)
     jobs = [{**p, 'model': m, 'training_target': m, 'route': collector.ROUTES[m],

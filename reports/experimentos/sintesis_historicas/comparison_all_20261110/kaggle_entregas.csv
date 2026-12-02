@@ -1,0 +1,11 @@
+entrega,fecha,balanced_accuracy,descripcion,estado
+58165376,2026-11-09T13:17:04.180Z,0.448,"Experimental linguistic-memory-v1 20261108: frozen Qwen14B-LoRA + linguistic branch; 3 head seeds, inner-dev selection; component holdout mean BA 0.466049. Offline inference. Separate from historical full ensemble; no leaderboard improvement claim.",COMPLETE
+58139404,2026-11-08T19:41:19.547Z,,"User-requested resubmission of our best verified pipeline: Reliable v2, previous public balanced accuracy 0.632. Fixed Target60 ensemble, uncertainty-weighted ATLAS and domain SVC 50/50. Offline inference; configuration unchanged.",COMPLETE
+57711301,2026-10-27T19:17:29.410Z,0.632,Reliable v2: Target60 + uncertainty-weighted ATLAS; validated domain SVC 50/50. Private offline inference. Full-ensemble accuracy awaits Kaggle scoring; no OOF claim.,COMPLETE
+57709617,2026-10-27T18:01:54.167Z,0.631,Reliable v1: Target60 + uncertainty-weighted ATLAS; historical SVC unchanged. Private offline inference. Full-ensemble accuracy awaits Kaggle scoring; no OOF claim.,COMPLETE
+57571546,2026-10-23T20:27:20.700Z,0.626,"Target60 v5: TF-IDF SVC + Qwen3/Qwen2.5-14B LoRA, DeBERTa, ModernBERT, Desklib. SVC-only prompt validation BA 0.472222 (255/540). Full ensemble, offline hidden-test inference.",COMPLETE
+57556802,2026-10-23T09:52:12.457Z,0.416,"Best validated ensemble: ModernBERT-large + RoBERTa-large + TF-IDF/style + frozen StyleDistance. Repeated prompt-grouped holdout balanced accuracy 0.442593 (239/540). Fixed weights, offline inference.",COMPLETE
+57536261,2026-10-22T19:32:15.617Z,0.369,"ModernBERT-large full fine-tuning on official train: 5 epochs, 75% neural and 25% TF-IDF standardized score blend. Two prompt-grouped folds mean balanced accuracy 0.394444. Verified offline Tesla T4 inference from fixed private weights.",COMPLETE
+57519867,2026-10-22T09:58:27.017Z,0.269,"BERT Mini full fine-tuning: official train only, 10 epochs, prompt-grouped validation balanced accuracy 0.2761175; offline inference with fixed weights",COMPLETE
+57227136,2026-10-15T10:45:21.507Z,0.302,"Resubmission requested: unchanged TF-IDF + LinearSVC baseline v1, original training data only",COMPLETE
+57226819,2026-10-15T10:35:11.103Z,0.302,Initial benchmark: word and character TF-IDF + LinearSVC; prompt-grouped CV balanced accuracy 0.3071,COMPLETE

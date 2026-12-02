@@ -1,0 +1,32 @@
+{
+  "phase": "paused_by_user",
+  "utc": "2026-11-14T17:02:08.300822+00:00",
+  "former_pid": 17244,
+  "reason": "User requests freeing GPU for Solar Filaments",
+  "model": "qwen3_8b",
+  "mode": "independent",
+  "resume_step": 75,
+  "checkpoint": "outputs/llm_boosting_v1/independent_qwen3_8b/resume.pt",
+  "checkpoint_sha256": "5366199334591599fa0facd851cf2ffb087b31ba938f645fbcb8cfb373c9e0e3",
+  "protocol_sha256": "265f31292ebd547c3af9a96fc8f68809bea5c843d74979325818ff6a097432e8",
+  "optimizer_and_rng_verified": true,
+  "completed_members": [
+    "boost_qwen3_8b"
+  ],
+  "automatic_resume": false,
+  "prior_state": {
+    "phase": "training_lora",
+    "pid": 17244,
+    "utc": "2026-11-14T17:01:30.215528+00:00",
+    "model": "qwen3_8b",
+    "mode": "independent",
+    "step": 75,
+    "max_steps": 480,
+    "loss": 2.8873379826545715,
+    "seconds": 690.6594113009996,
+    "peak_gib": 4.242187023162842
+  },
+  "notification_paused": true,
+  "locks_released": true,
+  "gpu_verified_free_after_pause": true
+}

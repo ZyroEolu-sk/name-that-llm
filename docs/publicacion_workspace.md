@@ -1,9 +1,9 @@
-# Alcance de esta publicación
+# Material de revisión del artículo
 
-Se publican código, configuraciones, cuadernos y evidencia pequeña del workspace. Las fuentes compartidas previamente por el equipo se conservan.
+El [manuscrito](../paper/README.md) enlaza el PDF, las fuentes para Overleaf y la evidencia de las cifras. El [registro](../reports/indice.md) reúne 71 campañas con sus controles. Para la reproducción del modelo contextual consulta el [entrenamiento](../research/modelo_propio_v1/01_entrenamiento.ipynb) y la [inferencia](../research/modelo_propio_v1/03_inferencia_kaggle.ipynb).
 
-No se añaden outputs/, entornos, cachés, notebooks archivados ni nuevos notebooks de Kaggle. Tampoco se copian datasets descargados o colecciones crudas. Las referencias a esas rutas son localizadores de evidencia local: no implican que estén en GitHub.
+Esta copia contiene código, cuadernos propios, gráficos, resultados y tablas de evaluación. El CSV del registro también documenta rutas del entorno de investigación. Los textos del concurso, pesos, conjuntos externos de acceso restringido, cuadernos archivados y registros operativos requieren la copia local. En las copias de revisión de los cuadernos se han retirado vistas de texto del concurso.
 
-Los originales de notebooks locales no cambian. En las copias publicadas se limpian las salidas y contadores de ejecución; sus celdas de código son iguales. Los hashes de auditorías históricas siguen identificando los originales y no deben recalcularse como si esta exportación fuera otra ejecución.
+Los paquetes de datos publicados previamente por el equipo se consultan en [data/augmentation/](../data/augmentation/). Las fichas de [recursos externos](../recursos_concurso/README.md) documentan la procedencia de los materiales de terceros.
 
-Las publicaciones incrementales de augmentation siguen por sus vías existentes. Esta operación no sobrescribe sus paquetes, el catálogo de datos remoto ni el trabajo de Proyecto/.
+Las herramientas de aumento de datos de este repositorio conservan las rutas de las releases publicadas. Algunas pruebas históricas necesitan los CSV oficiales, el inventario de prompts y la muestra de evaluación v004 de la copia local.

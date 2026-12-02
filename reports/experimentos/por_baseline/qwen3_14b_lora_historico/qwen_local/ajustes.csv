@@ -1,0 +1,2 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0006,outputs/augmentation_v004/qwen14b_paired/baseline/complete.json,/,47.40740740740741,Ver campo y fuente: desarrollo o reserva según artefacto,,,,,,

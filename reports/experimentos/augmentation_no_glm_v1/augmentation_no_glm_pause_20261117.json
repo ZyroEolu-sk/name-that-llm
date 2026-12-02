@@ -1,0 +1,53 @@
+{
+  "utc": "2026-11-17T15:03:33.604135+00:00",
+  "status": "paused",
+  "processes": [
+    {
+      "campaign": "augmentation_no_glm_v1",
+      "record": "launch.json",
+      "pid": 88012,
+      "action": "frozen"
+    },
+    {
+      "campaign": "augmentation_no_glm_v1",
+      "record": "finalizer_launch.json",
+      "pid": 88013,
+      "action": "termination_requested"
+    },
+    {
+      "campaign": "augmentation_no_glm_v1",
+      "record": "minute_monitor_launch.json",
+      "pid": 90156,
+      "action": "already_not_running"
+    },
+    {
+      "campaign": "generative_authors_v1",
+      "record": "queue_launch.json",
+      "pid": 90092,
+      "action": "termination_requested"
+    }
+  ],
+  "automatic_resume": false,
+  "verified_utc": "2026-11-17T15:40:51.648023+00:00",
+  "checkpoint": {
+    "step": 75,
+    "selected_step": 60,
+    "best_development_accuracy": 0.19444444444444445,
+    "resume_sha256": "370c141ef7d155034e80764a871cdb668234129996b5d690d1054462941fdb95",
+    "selected_sha256": "1a402faee3e3ff55c5ff9fb6fa4141a3f2708880a72dca8ae9a8356a868b94d8",
+    "optimizer_rng_present": true,
+    "weights_finite": true,
+    "exposure_verified": true,
+    "source_notebook_unchanged": true
+  },
+  "locks": {
+    "outputs/augmentation_no_glm_v1/gpu.lock": "free",
+    "outputs/augmentation_no_glm_v1/finalizer.lock": "free",
+    "outputs/ideas_convergence_v1/training.lock": "free",
+    "outputs/generative_authors_v1/queue.lock": "free"
+  },
+  "all_related_processes_stopped": true,
+  "gpu_free_verified": true,
+  "holdout_not_evaluated": true,
+  "generative_training_not_started": true
+}

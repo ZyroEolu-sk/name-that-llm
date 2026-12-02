@@ -1,0 +1,14 @@
+{
+  "arm": "triplet",
+  "seed": 44,
+  "accuracy": 0.21296296296296297,
+  "balanced_accuracy": 0.21296296296296297,
+  "correct": 115,
+  "rows": 540,
+  "epoch": 5,
+  "elapsed_seconds": 182.407583057,
+  "protocol_sha256": "85518040efca5862977c4b44e523204baa81cd7a41c5a433d3c513a2f4a558c0",
+  "checkpoint_sha256": "0d3c61cd6935bdfa18337aced9d6abab87cdfdb53942695ed2f97377bed9a52f",
+  "heldout_sha256": "558ecc516807147ccf192592a573c1b20ce546129a6943458ba3632b701830d7",
+  "scope": "One seed; fully trained and evaluated on reserved prompts"
+}

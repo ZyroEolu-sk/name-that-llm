@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "filas": 3,
+  "fuentes_identicas": true,
+  "ruta": "smoke_svc",
+  "textos": 3,
+  "autores": 18,
+  "peso": 0.1,
+  "cero_identico": true,
+  "filas_con_senal": 3,
+  "diferencia_maxima": 0.1076152650600179,
+  "cambios_pre_glm": 0
+}

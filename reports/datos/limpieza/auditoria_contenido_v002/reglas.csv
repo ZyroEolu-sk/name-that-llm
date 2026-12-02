@@ -1,0 +1,9 @@
+motivo,patron
+presentacion_como_ia,"^(?:(?:sorry|i am sorry|i'm sorry)[,!.:\s-]+)?(?:but\s+)?as an? (?:ai (?:language )?(?:model|assistant)\b|(?:large )?language model\b|artificial intelligence\b|ai(?=\s*[,;:]))"
+rechazo_con_disculpa,"^(?:sorry|i am sorry|i'm sorry|i apologize)\b[^\n]{0,220}\b(?:cannot|can't|unable to|won't)\b"
+rechazo_directo,^i (?:cannot|can't|am unable to|won't) (?:help|assist|comply|fulfill|fulfil|provide|generate|write|create)\b(?!\s+but\b)
+pide_instrucciones,"^(?:(?:hello|hi|sure|certainly)[!,.\s]*)?(?:how can i (?:help|assist)|what would you like me to|please (?:provide|share|specify) (?:a |the |your )?(?:prompt|topic|question|text|passage|descriptions)|could you (?:provide|share|clarify) (?:the |your )?(?:prompt|question|instructions))\b"
+identidad_del_chat,"^(?:(?:i am|i'm) (?:chatgpt|claude|kimi|gemini|qwen|glm|an ai assistant)\b|i\b.{0,250}\b(?:deployment metadata|underlying base[- ]model|current assistant identity)\b)"
+error_servicio,"^(?:error\s*:|(?:http\s*)?(?:400|401|403|429|500|502|503)\s*[: -]|rate limit exceeded\b|quota exceeded\b|request (?:failed|timed out)\b|access denied\b|service unavailable\b|traceback \(most recent call last\)|\{\s*[\""']error[\""']\s*:)"
+bloqueo_sin_respuesta,^(?:(?:this|your|the) (?:request|prompt|response|content) (?:has been |was |is )?(?:blocked|filtered)|content (?:blocked|filtered)|no (?:response|completion) (?:was )?(?:generated|returned|available))\b
+texto_vacio,^$

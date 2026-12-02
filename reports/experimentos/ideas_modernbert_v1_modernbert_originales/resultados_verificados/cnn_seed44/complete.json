@@ -1,0 +1,14 @@
+{
+  "arm": "cnn",
+  "seed": 44,
+  "accuracy": 0.2518518518518518,
+  "balanced_accuracy": 0.2518518518518518,
+  "correct": 136,
+  "rows": 540,
+  "epoch": 4,
+  "elapsed_seconds": 179.52429619100076,
+  "protocol_sha256": "85518040efca5862977c4b44e523204baa81cd7a41c5a433d3c513a2f4a558c0",
+  "checkpoint_sha256": "f79da2161ffd2a77af5abc5b11c5b4e098bb31b3f2030a0b289cf64d3d31a967",
+  "heldout_sha256": "77b94c1bc6d57593401a9199ad18c1ded226c93748ed443bc93cd181321eccc1",
+  "scope": "One seed; fully trained and evaluated on reserved prompts"
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "counts": {
+    "word_permutation": {
+      "rows": 1727,
+      "selected_rows": 863,
+      "actually_changed_rows": 863,
+      "selected_words": 9568
+    },
+    "word_omission": {
+      "rows": 1727,
+      "selected_rows": 863,
+      "actually_changed_rows": 863,
+      "selected_words": 9568
+    }
+  },
+  "checks": [
+    "official fit/dev/holdout identities",
+    "original evaluation tokens byte-identical",
+    "same control hyperparameters and stopping",
+    "original labels preserved",
+    "permutation word multiset preserved",
+    "omission word count correct",
+    "one exposure per fit row per epoch",
+    "shared selected fit ids"
+  ],
+  "control_reused": "outputs/ideas_convergence_v1/originals/control_seed44/complete.json"
+}

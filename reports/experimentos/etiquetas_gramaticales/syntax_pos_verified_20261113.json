@@ -1,0 +1,24 @@
+{
+  "status": "partial",
+  "verified_fits": 1,
+  "expected_fits": 5,
+  "summary": [
+    {
+      "variant": "text",
+      "accuracy": 0.25925925925925924,
+      "balanced_accuracy": 0.25925925925925924,
+      "correct": 140,
+      "optimizer_steps": 3180,
+      "selected_step": 1260,
+      "stop_reason": "development_plateau"
+    }
+  ],
+  "comparisons": [],
+  "sources": {
+    "text": {
+      "complete_sha256": "c7f14dd6f36f65a1c1e47d2697c320b1da44706e083e3afa1bcbe1542195cf0f",
+      "heldout_sha256": "5de9c857e4e290d8dc831c0de50a176953146b36894bb693f60644bd525a8520"
+    }
+  },
+  "interpretation": "Single seed, historical holdout; prompt intervals conditional on fits, no multiplicity correction"
+}

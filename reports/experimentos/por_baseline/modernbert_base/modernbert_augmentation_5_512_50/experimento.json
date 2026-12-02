@@ -1,0 +1,42 @@
+{
+  "baseline": "modernbert_base",
+  "baseline_label": "ModernBERT-base: controles propios de cada protocolo",
+  "family": "ModernBERT: Augmentation 5.512 (50%)",
+  "status": "Resultados registrados",
+  "controls": [
+    "Modelo base — ensemble de semillas",
+    "Modelo base",
+    "Control propio de la fuente"
+  ],
+  "results": 14,
+  "comparisons": 6,
+  "details": 21,
+  "completion_markers": 0,
+  "original_implementations": [
+    "research/20261109/augmentation_kimi/core.py"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed42/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed44/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed44/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed44/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed44/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed44/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed44/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed43/complete.json",
+    "outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed44/complete.json"
+  ]
+}

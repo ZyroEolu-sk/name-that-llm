@@ -25,6 +25,7 @@ def main():
                   'pid': os.getpid(), 'steps_per_arm': args.steps, **extra}
         (OUT / 'status.json').write_text(json.dumps(record, indent=2) + '\n')
         print(json.dumps(record), flush=True)
+    # Esperamos la evidencia de la descarga antes de utilizar los pesos.
     marker = OUT.parent / 'base_provenance.json'
     if args.wait_for_download:
         start = time.monotonic()

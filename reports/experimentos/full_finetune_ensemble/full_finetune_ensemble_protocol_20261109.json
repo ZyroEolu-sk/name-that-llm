@@ -1,0 +1,23 @@
+{
+  "status": "prepared",
+  "authorization": "User explicitly requested new training without frozen weights, weighted ensemble and competition submission.",
+  "assumption": "ModernBERT-base fully trainable; optional model clarification pending. Full Qwen14B weights cannot fit the current free T4 training recipe.",
+  "train_kernel": "shengkaizhu/ntl-full-finetune-style-ensemble-training-v1",
+  "inference_kernel": "shengkaizhu/ntl-full-finetune-style-ensemble-inference-v1",
+  "inputs": "Official competition train only. No new private augmentation upload.",
+  "members": [
+    "fully trainable ModernBERT-base classifier",
+    "fully trainable ModernBERT-base with numeric/POS style branch and learned slots",
+    "word/character TF-IDF LinearSVC"
+  ],
+  "selection": "Predeclared 0.25 simplex weight grid with at least two nonzero members; inner grouped dev only. Epoch selection max 5, seed 42. Separate 20% outer prompt holdout.",
+  "evaluation": "BA per member, weighted score ensemble BA, paired prompt bootstrap delta versus plain. One seed; not proof of improvement over historical best ensemble.",
+  "no_freeze": "Every parameter requires_grad; audit every gradient, parameter changes in embedding, middle and late backbone matrices; full AdamW.",
+  "source_hashes": {
+    "research/20261109/full_finetune_ensemble/core.py": "c4d7a7349679308b287fcc4c8f61bda118358a1beed4b768f2be46920b54acc1",
+    "research/20261109/full_finetune_ensemble/train_runner.py": "bfc5c23fee2d8ae82aae63c82689c4b163e7ed5fa588ec6668b6ea9020a3a589",
+    "research/20261109/full_finetune_ensemble/inference_runner.py": "59575e79c5642183e9c96c16788906f567eaab75793d2d0805e81f76226331fa",
+    "research/20261108/style_adapter_memory/implementation.py": "9b68a6580d181aa4ffa71c1c816430dc86b7d02935a552b25dc41af55045e3dc"
+  },
+  "training_script_sha256": "91b7463e9abf119985af9f51d2135e0f22853f25f4eedfac70a1e74a725edb77"
+}

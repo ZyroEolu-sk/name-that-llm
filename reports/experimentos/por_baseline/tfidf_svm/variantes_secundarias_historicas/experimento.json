@@ -1,0 +1,20 @@
+{
+  "baseline": "tfidf_svm",
+  "baseline_label": "TF-IDF + SVM",
+  "family": "Variantes secundarias históricas",
+  "status": "Resultados registrados",
+  "controls": [
+    "tfidf"
+  ],
+  "results": 3,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "outputs/notebook_backups/ideas_before_common_modernbert_20261109.zip"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/stylometry_tfidf/20261107T171128139203Z/scores.csv"
+  ]
+}

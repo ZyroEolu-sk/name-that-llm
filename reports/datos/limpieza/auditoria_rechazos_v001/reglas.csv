@@ -1,0 +1,4 @@
+motivo,patron
+presentacion_como_ia,"^(?:(?:sorry|i am sorry|i'm sorry)[,!.:\s-]+)?(?:but\s+)?as an? (?:ai (?:language )?(?:model|assistant)\b|(?:large )?language model\b|artificial intelligence\b|ai(?=\s*[,;:]))"
+rechazo_con_disculpa,"^(?:sorry|i am sorry|i'm sorry|i apologize)\b[^\n]{0,220}\b(?:cannot|can't|unable to|won't)\b"
+rechazo_directo,^i (?:cannot|can't|am unable to|won't) (?:help|assist|comply|fulfill|fulfil|provide|generate|write|create)\b(?!\s+but\b)

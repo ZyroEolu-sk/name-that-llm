@@ -1,137 +1,98 @@
 {
-  "created_utc": "2026-11-14T16:12:59.112858+00:00",
-  "purpose": "Borrador de secciones iniciales; no incluye tabla de resultados finales",
-  "sources": {
-    "datos_y_particiones": [
+  "alcance": "Modelo contextual Qwen3-14B, desarrollo por prompt, pilotos históricos de reserva y envíos públicos.",
+  "rutas_relativas_a": "raíz del repositorio",
+  "fuentes": {
+    "particiones_oficiales": [
       {
-        "path": "data/train.csv",
-        "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707"
+        "ruta": "data/interim/splits/prompt_71e859dab463/train_ids.csv",
+        "sha256": "db84250ad129792d152136515e325a347bd8586c6242e920b82ebf1ccb5d1bc9",
+        "disponibilidad": "copia local"
       },
       {
-        "path": "outputs/pca_geometry_v1/protocol.json",
-        "sha256": "262a184b031fac8c263cf04157aaeec58b8447cfe9bf16fc23179dee03e2d99d"
-      }
-    ],
-    "seis_ideas_y_129_rasgos": [
-      {
-        "path": "research/20261109/augmentation_kimi/core.py",
-        "sha256": "07760da32144d3751f304c8f16ac69c817cd61f28ea886bf56218ecfd6d698c5"
+        "ruta": "data/interim/splits/prompt_71e859dab463/validation_ids.csv",
+        "sha256": "beb23240c6228bf3727bdf7bd10f9cd51cda4b61324cba76d130f5363852d3f4",
+        "disponibilidad": "copia local"
       },
       {
-        "path": "outputs/ideas_convergence_v1/originals/protocol.json",
-        "sha256": "85fbdb23525a7d158b459aab1a631e129920a31354a15f75bc73a62a5ea671e3"
+        "ruta": "data/interim/splits/prompt_71e859dab463/test_ids.csv",
+        "sha256": "ccbeda6d68cc0ce54b0aef2f0cf42ae090c26ef4d266b01ca4d1f282b1ebd07a",
+        "disponibilidad": "copia local"
       }
     ],
-    "sintaxis": [
+    "modelo_y_protocolo": [
       {
-        "path": "research/20261113/syntax_labels/extension.py",
-        "sha256": "8901847b66576b61836cb30795ff44f73535f0c017c15d41e56b04e25e221de6"
+        "ruta": "research/modelo_propio_v1/01_entrenamiento.ipynb",
+        "sha256": "24134387ff971496874e02fe37c2be1b58dd8bfd11f48e1ae147b98f9fcbd721",
+        "disponibilidad": "repositorio"
       },
       {
-        "path": "research/20261113/syntax_cnn/hybrid.py",
-        "sha256": "aad12af81fe5b8b858e3f44051b8f2db95006b20c21d0b12c89b9656bdaf54ef"
-      }
-    ],
-    "geometria": [
-      {
-        "path": "research/20261114/pca_geometry/core.py",
-        "sha256": "86967c11ab64f9d05bd69abf0b5986ba44b72839a07891a6d25091af82a6d198"
+        "ruta": "reports/experimentos/modelo_propio_v1/cobertura_externa.csv",
+        "sha256": "e6278aa452781268f4e1c2cd549f06f88c3530de3bdf4178d6922478e198932e",
+        "disponibilidad": "repositorio"
       },
       {
-        "path": "outputs/pca_geometry_v1/final_audit.json",
-        "sha256": "2ff97643d07beec1bdcdf935ef1c92dd566d4ad2a14c0165b973af04cf3aa7e2"
-      }
-    ],
-    "qwen_limpio": [
-      {
-        "path": "outputs/pca_qwen_lora_v1/protocol.json",
-        "sha256": "3d47aebac29547718010a53068b1be38cdc80403543ec1408efa74b5cc692e33"
+        "ruta": "reports/experimentos/modelo_propio_v1/medida_grupos.csv",
+        "sha256": "2bbc82685d7cdc1dbd1ef1c87e220c6990800b39a6f0c725a6869d4e98489810",
+        "disponibilidad": "repositorio"
       },
       {
-        "path": "outputs/pca_qwen_lora_v1/final_audit.json",
-        "sha256": "9803346cba82a32350c5beeab93fa32d7147a552665829ef14189eb2e265ae25"
+        "ruta": "reports/experimentos/modelo_propio_v1/seleccion.csv",
+        "sha256": "6f16a76ae29774042ef08145906fed7339eeaf0694710d565e79958480f4befa",
+        "disponibilidad": "repositorio"
       }
     ],
-    "boosting_piloto": [
+    "resultados_de_desarrollo": [
       {
-        "path": "outputs/neural_boosting_v1/protocol.json",
-        "sha256": "484704402194a0cbc338475ed6373739430d06c9a5c7c493ee9b006fc570a246"
+        "ruta": "reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv",
+        "sha256": "2b24cfde6d69d8702f3d7af4dd81ef13c191a61990fb9ef6bfac32f6ab653d1e",
+        "disponibilidad": "repositorio"
       },
       {
-        "path": "outputs/neural_boosting_v1/final_audit.json",
-        "sha256": "a67c5e4f6798bc159692eb8a6be08c76c45c5754506ca487fe7af79bab498c8a"
-      }
-    ],
-    "boosting_llm_en_curso": [
-      {
-        "path": "outputs/llm_boosting_v1/state.json",
-        "sha256": "db56332b6032864869d6ff9db200ae0d3c9667f607e9a25b584b911047e83a64"
-      }
-    ],
-    "fuentes_oficiales_archivadas": [
-      {
-        "path": "reports/augmentation_resume_20261113/official_overview.txt",
-        "sha256": "d4802ffd228501e3a4ce26f0506113cc4fc2325e6659bcf254b2ea42b2299f93"
+        "ruta": "reports/experimentos/modelo_propio_v1/diferencias_desarrollo.csv",
+        "sha256": "5d32da08b8e42619197fc84774979ea2d136ac6c2a7756ebf67d2076fb411356",
+        "disponibilidad": "repositorio"
       },
       {
-        "path": "reports/augmentation_resume_20261113/official_data.txt",
-        "sha256": "47289412005c2908fab81b9e8e6d2a73d5932cdfc0e2c7039c1f670a76e39114"
+        "ruta": "reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv",
+        "sha256": "cfc0cd3e63902fa2634ba4b6e4e12f9873ef9ca2999ac97fad601c292bc91005",
+        "disponibilidad": "repositorio"
+      }
+    ],
+    "reserva_de_pilotos": [
+      {
+        "ruta": "reports/experimentos/screening_v1/screening_completion_20261116.json",
+        "sha256": "16499f14292ad93067c3bc06177eaf5c3efdf74a02afe8ef10b52a093a3e63d8",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/augmentation_effect_v1/augmentation_effect_results_20261116.json",
+        "sha256": "b6c6f6651cc31ef35cdc71e67eb8d7c57bd3cc53abbf1d3b6f7178c89b5b2453",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/augmentation_effect_v1/comparaciones.csv",
+        "sha256": "06567041e63213ac37aef0a44d67f1e03ffcd90df73a614506289d319e8fba3c",
+        "disponibilidad": "repositorio"
+      }
+    ],
+    "puntuaciones_publicas": [
+      {
+        "ruta": "reports/experimentos/modelo_propio_v1/resultado_kaggle.csv",
+        "sha256": "aa9a7e681d57d801be3b1656125097c8f72a18372ad290d3adcb7e0a94cb6de5",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/kaggle/entregas_kaggle.csv",
+        "sha256": "26917f1012555722b160dacd41b22a6fd524c8dd27a8077b8e43aa1a618af750",
+        "disponibilidad": "repositorio"
+      }
+    ],
+    "campana_distinta_de_44447": [
+      {
+        "ruta": "notebooks/analisis/seleccion_del_corpus_final.ipynb",
+        "sha256": "e1b34c06c2837f5275665bf9f829035391e3ae411160777be9f0d76ba7010e74",
+        "disponibilidad": "repositorio"
       }
     ]
-  },
-  "bibliography_urls": [
-    "https://www.kaggle.com/competitions/name-that-llm/overview/abstract",
-    "https://www.kaggle.com/competitions/name-that-llm/data",
-    "https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.21001",
-    "https://aclanthology.org/N15-1010/",
-    "https://aclanthology.org/2024.semeval-1.279/",
-    "https://aclanthology.org/2022.repl4nlp-1.26/",
-    "https://aclanthology.org/2021.emnlp-main.70/",
-    "https://aclanthology.org/2025.naacl-long.436/",
-    "https://aclanthology.org/D18-1294/",
-    "https://aclanthology.org/2026.findings-emnlp.2049/",
-    "https://aclanthology.org/D14-1181/",
-    "https://arxiv.org/abs/2412.13663",
-    "https://arxiv.org/abs/2505.09388",
-    "https://openreview.net/forum?id=nZeVKeeFYf9",
-    "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html",
-    "https://doi.org/10.1214/aos/1013203451",
-    "https://aclanthology.org/P18-1128/"
-  ],
-  "qwen_final_audit": {
-    "passed": true,
-    "families": 41,
-    "trials": 101,
-    "head_fits": 38,
-    "neighbor_configurations": 63,
-    "selected_encoder": {
-      "status": "complete",
-      "protocol_sha256": "3d47aebac29547718010a53068b1be38cdc80403543ec1408efa74b5cc692e33",
-      "selected_step": 540,
-      "optimizer_steps": 600,
-      "stop_reason": "max_budget_not_converged",
-      "best_development_ba": 0.3865740740740741,
-      "training_rows": 1727,
-      "training_examples_seen": 9600,
-      "dev_training_exposures": 0,
-      "holdout_training_exposures": 0,
-      "checkpoint_sha256": "02cfc682d4b0c41aed747b7ba248b020f52e71efb9fa629e29a679e1648217f4",
-      "historical_adapters_used": false
-    },
-    "zero_development_training_exposure": true,
-    "zero_holdout_training_exposure": true,
-    "predictions_aligned": true,
-    "holdout_metrics_recomputed": true,
-    "all_feature_hashes_verified": true,
-    "max_probability_sum_error": 2.8759904857622587e-07,
-    "code_unchanged": true
-  },
-  "llm_boosting_snapshot": {
-    "phase": "development",
-    "pid": 17244,
-    "utc": "2026-11-14T16:12:17.764185+00:00",
-    "model": "qwen3_8b",
-    "mode": "boost",
-    "step": 300
   }
 }

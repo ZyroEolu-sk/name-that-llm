@@ -1,0 +1,116 @@
+{
+  "utc": "2026-11-16T21:30:10.813571+00:00",
+  "generation": {
+    "pid": 247082,
+    "utc": "2026-11-16T21:27:21.189048+00:00",
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "-B",
+      "-m",
+      "tools.expand_augmentation_v009",
+      "run-cli",
+      "--workers",
+      "3"
+    ],
+    "planned": 10368,
+    "models": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra"
+    ],
+    "waves": 3,
+    "source_group_protection_verified": true
+  },
+  "publisher": {
+    "pid": 253239,
+    "utc": "2026-11-16T21:30:10.811563+00:00",
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "-B",
+      "/home/sheng/proyectos/name-that-llm/research/20261116/publish_augmentation/v009/publish.py",
+      "watch",
+      "--interval",
+      "900"
+    ],
+    "interval_seconds": 900
+  },
+  "source": "https://www.kaggle.com/datasets/pjmathematician/ntl-train-prompts-reconstructed",
+  "discussion": "https://www.kaggle.com/competitions/name-that-llm/discussion/749455",
+  "source_license": "CC-BY-SA-4.0",
+  "private_plan_sha256": "caf5ba2b7dc732e2c5d84e9f37c4e819a76f28171a272b9c118867ff5b032e61",
+  "generation_preflight": {
+    "passed": true,
+    "fit_groups": 96,
+    "excluded_dev": 24,
+    "excluded_holdout": 30,
+    "planned": 10368,
+    "source_group_protection": true,
+    "unique_prompts": true,
+    "source_prompt_unchanged": true,
+    "global_reconstruction_meta_not_used": true,
+    "prompts_by_area": {
+      "creative": 216,
+      "mathematics": 168,
+      "biology": 192,
+      "philosophy": 264,
+      "physics": 180,
+      "computing": 132
+    },
+    "models": [
+      "claude-fable-5",
+      "claude-opus-4-6",
+      "claude-opus-4-8",
+      "claude-opus-5",
+      "claude-sonnet-5",
+      "gpt-5.6-luna",
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-6-astra"
+    ],
+    "waves": 3
+  },
+  "public_ancestry_test": {
+    "passed": true,
+    "reserved_group_injection_rejected_after_hash_recomputed": true,
+    "original_package_valid": true
+  },
+  "publication_test": {
+    "concurrent_collaborator_commit_preserved": true,
+    "incremental_publish_verified": true,
+    "initial_publish_verified": true,
+    "local_bare_remote_only": true,
+    "no_op_creates_no_commit": true,
+    "passed": true,
+    "row_removal_refused": true
+  },
+  "initial_push": {
+    "accepted_rows": 43,
+    "added_rows": 43,
+    "branch": "main",
+    "commit": "dfb588dd8677dfff484c3ff10bf725eee92a7054",
+    "path": "data/augmentation/releases/v009",
+    "remote_head": "dfb588dd8677dfff484c3ff10bf725eee92a7054",
+    "remote_verified": true,
+    "repository": "git@github.com:ZyroEolu-sk/name-that-llm.git",
+    "rows_by_source_batch": {
+      "pilot_v009_reconstructed_fit_low": 43
+    },
+    "snapshot": "/home/sheng/proyectos/name-that-llm/outputs/shared/augmentation_v009_publisher/snapshots/20261116T212916134172Z",
+    "status": "pushed",
+    "url": "https://github.com/ZyroEolu-sk/name-that-llm/tree/main/data/augmentation/releases/v009",
+    "utc": "2026-11-16T21:29:20.279004+00:00"
+  },
+  "accepted_at_check": 63,
+  "previous_v006_v008_accepted": 7579,
+  "previous_published_including_v005": 8391,
+  "status": "generating_three_queued_waves_and_publishing",
+  "initial_preparation_issue": "Missing pathlib import fixed before plan creation or any request; no generation replay."
+}

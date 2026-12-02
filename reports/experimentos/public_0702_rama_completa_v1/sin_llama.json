@@ -1,0 +1,8 @@
+{
+  "etapa": "capacidad",
+  "sha256": "184d1dcdd0d100dcc8a08268b03b7b861d1a3c196a4e1b31c2ae08cb0658ac1d",
+  "utc": "2026-11-22T00:22:20.779426+00:00",
+  "push": {
+    "error": "Maximum batch GPU session count of 2 reached."
+  }
+}

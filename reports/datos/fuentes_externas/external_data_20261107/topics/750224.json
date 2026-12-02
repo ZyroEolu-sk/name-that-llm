@@ -1,0 +1,25 @@
+{
+  "id": 750224,
+  "title": "[Dataset] Extra Claude passages on new prompts, and what has worked with them so far",
+  "author": "Seyit kaan Gunes",
+  "post_date": "2026-10-17 10:56:08.118000",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/750224",
+  "links": [
+    "/zbigniewkirchner",
+    "https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages"
+  ],
+  "content_sha256": "e3e8c952cb73b1f55e6991766d7ece1c56cd29fe1a8e36fe886fb2686508765f",
+  "content_html": "<p>A quick pointer for anyone who hasn't seen it: <a href=\"https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages\" target=\"_blank\">ntl-extra-api-passages</a> has ~5,000 labelled paragraphs from the 5 Claude labels.</p>\n<ul>\n<li>The prompts are 1,000 new ones in the competition's style.</li>\n<li>The passages were generated through the official API.</li>\n<li>No competition text is included.</li>\n</ul>\n<p><strong>What seems to work:</strong> use it to pick which Claude, not to train the 18-way classifier.</p>\n<ol>\n<li>Fit a small within-Claude model on the train Claude rows plus these passages.</li>\n<li>Apply it only to rows your blend already predicts as Claude.</li>\n</ol>\n<p>This is the \"Claude gate\" in <a href=\"/zbigniewkirchner\" target=\"_blank\">@zbigniewkirchner</a>'s public notebook, and it gave him a clear LB gain. Dropping the rows straight into the 18-class training tends to hurt the other classes.</p>",
+  "comments": [
+    {
+      "author": "Zbigniew Kirchner",
+      "date": "2026-10-17 16:22:25.057000",
+      "content_html": "<p>Thanks for the dataset and the shout-out! It's the cleanest extra data in this competition so far. Two more ways to use it, if anyone wants to go further:</p>\n<p>Inside a LoRA: I added a 5-way Claude head to a Qwen3-8B LoRA and trained it on the original Claude rows plus your passages, while the 18-way head sees only original data. On the public LoRA's own validation fold it gives 0.484 vs 0.456 (plain), and 0.493 with the Claude head used as a gate. Weights: <a href=\"https://www.kaggle.com/datasets/zbigniewkirchner/ntl-qwen3-8b-lora-claude-head\" target=\"_blank\">ntl-qwen3-8b-lora-claude-head</a></p>\n<p>In a hierarchy (lab → line → version, extra data only below the lab level): +2.4 pts for a plain CPU stylegram model, with a bootstrap CI that doesn't cross zero. <a href=\"https://www.kaggle.com/code/zbigniewkirchner/extra-data-hierarchical-classification-2-4-pts\" target=\"_blank\">Notebook</a></p>"
+    },
+    {
+      "author": "Valoryn",
+      "date": "2026-10-17 14:53:43.417000",
+      "content_html": "<p>Is using external data allowed in the competition? An explanation of the rules regarding this would be very helpful</p>"
+    }
+  ]
+}

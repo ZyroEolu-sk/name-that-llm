@@ -7,6 +7,7 @@ PROMPT='Write one English sentence explaining why libraries are useful. Return o
 MODELS=['claude-fable-5','claude-opus-4-6','claude-opus-4-8','claude-opus-5','claude-sonnet-5','gpt-5.5','gpt-5.6-luna','gpt-5.6-sol','gpt-5.6-terra','gpt-6-astra']
 def probe(model):
     dest=OUT/(model+'.json')
+    # Reutilizamos el resultado guardado para evitar otra consulta al proveedor.
     if dest.exists():
         d=json.loads(dest.read_text());print(model,d['status'],flush=True);return d
     env={k:v for k,v in os.environ.items() if k not in ('CLAUDECODE','CLAUDE_CODE_ENTRYPOINT')}

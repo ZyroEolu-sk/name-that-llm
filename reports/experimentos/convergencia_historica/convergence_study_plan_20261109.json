@@ -1,0 +1,574 @@
+{
+  "status": "authorized_not_implemented_not_launched",
+  "updated_utc": "2026-11-09T21:56:17.978027+00:00",
+  "user_scope": "Todos los escenarios de ModernBERT, incluidos m\u00e1s datos y peso Kimi",
+  "job_count": 90,
+  "jobs": [
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "triplet",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "triplet",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "control",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "style",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "memory",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "triplet",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "cnn",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "originals",
+      "arm": "subspace",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "style",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "memory",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "triplet",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "cnn",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "subspace",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "style",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "memory",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "triplet",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "cnn",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "subspace",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "control",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "style",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "memory",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "triplet",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "cnn",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_2837",
+      "arm": "subspace",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "control",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "style",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "memory",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "triplet",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "cnn",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "subspace",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "control",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "style",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "memory",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "triplet",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "cnn",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "subspace",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "control",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "style",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "memory",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "triplet",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "cnn",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512",
+      "arm": "subspace",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "control",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "style",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "memory",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "triplet",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "cnn",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "conv_transformer",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "subspace",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "control",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "style",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "memory",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "triplet",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "cnn",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "conv_transformer",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "subspace",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "control",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "style",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "memory",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "triplet",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "cnn",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "conv_transformer",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "augmentation_5512_kimi2",
+      "arm": "subspace",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "all_splices",
+      "arm": "control",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "arm": "control",
+      "seed": 42,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "all_splices",
+      "arm": "control",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "arm": "control",
+      "seed": 43,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "all_splices",
+      "arm": "control",
+      "seed": 44,
+      "status": "planned_not_started"
+    },
+    {
+      "condition": "matched_repeated_originals",
+      "arm": "control",
+      "seed": 44,
+      "status": "planned_not_started"
+    }
+  ],
+  "time_estimate_hours": [
+    12,
+    30
+  ],
+  "estimate_excludes": [
+    "Remaining fixed-budget local experiment",
+    "Kaggle best-ensemble experiment and queue"
+  ],
+  "validation": "432 original development rows for stopping/checkpoint choice; 540 original heldout rows only for final evaluation. Historical reserve, exploratory evidence.",
+  "policy_to_implement": {
+    "objective": "Same development-plateau stopping rule, initial weights, splits, loss, learning-rate recipe and data snapshots; allow different actual steps. Retain fixed-budget results separately.",
+    "suggested_monitor": "development balanced accuracy; checkpoint ties broken by development CE",
+    "suggested_min_delta": 0.002,
+    "suggested_patience_evaluations": 8,
+    "suggested_evaluation_every_optimizer_steps": 60,
+    "suggested_min_optimizer_steps": 600,
+    "full_splice_requirement": "At least one complete traversal if reporting all 163970 mixtures were used; synchronize checkpoint assessments and control traversal. Document this minimum separately from stopping.",
+    "safety_caps": "Declare caps before launch; reaching a cap without plateau is max_budget_not_converged, never converged.",
+    "status": "Draft operational details, not yet frozen or executed."
+  },
+  "preserve": [
+    "Current fixed-budget splices run and resume checkpoint",
+    "Historical validation and augmentation artifacts",
+    "Active generation collectors and retry supervisor"
+  ],
+  "not_requested": "Focal loss is an idea only; do not change losses in these comparisons."
+}

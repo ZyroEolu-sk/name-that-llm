@@ -1,0 +1,2 @@
+registro_id,familia,variante,tipo,evaluacion,BA_pct,modelo_base,base_BA_pct,aumento_pp,desarrollo_BA_pct,macro_F1_pct,log_loss,semilla,pasos,paso_elegido,nota,fuente,campo
+R0069,Qwen local,Control usado en fusión,Ensemble / combinación,540 originales; una semilla,47.40740740740741,,,,,,,,,,resultado,outputs/augmentation_v004/qwen14b_paired/baseline/complete.json,Inventario histórico: reports/experimentos/sintesis_historicas/comparison_all_20261110/todos_los_resultados.csv

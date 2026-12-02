@@ -1,0 +1,644 @@
+[
+  {
+    "id": 749382,
+    "title": "How to get started + Competition's Official Discord",
+    "date": "2026-10-14 19:46:35.777000",
+    "votes": 19
+  },
+  {
+    "id": 756477,
+    "title": "Random K-fold is pessimistic here: 0.11 vs 0.35 with grouped folds (reverse leakage)",
+    "date": "2026-11-06 14:00:37.661000",
+    "votes": 1
+  },
+  {
+    "id": 756466,
+    "title": "Clarification on external datasets built by sending competition text to third-party LLM services",
+    "date": "2026-11-06 12:55:48.739000",
+    "votes": 0
+  },
+  {
+    "id": 756294,
+    "title": "Looking to merge: unique Mistral/OLMo LoRAs with full OOF + fresh Gemini data (public 0.663)",
+    "date": "2026-11-05 22:00:51.316000",
+    "votes": -1
+  },
+  {
+    "id": 756088,
+    "title": "Same ablations on two bases: what each part is worth on the public LB (0.638 vs 0.659)",
+    "date": "2026-11-05 11:09:54.036000",
+    "votes": 0
+  },
+  {
+    "id": 755995,
+    "title": "    Prize Winner Requirements – Name That LLM",
+    "date": "2026-11-05 03:07:38.511000",
+    "votes": 1
+  },
+  {
+    "id": 755946,
+    "title": "Stylometric baseline + grouped CV for Name That LLM (notebook)",
+    "date": "2026-11-05 00:14:35.872000",
+    "votes": 1
+  },
+  {
+    "id": 755802,
+    "title": "Public Score: 0.333",
+    "date": "2026-11-04 17:28:03.291000",
+    "votes": -1
+  },
+  {
+    "id": 755733,
+    "title": "Prompt Group Sizes: Is it always exactly 18 texts per prompt?",
+    "date": "2026-11-04 13:26:42.902000",
+    "votes": 1
+  },
+  {
+    "id": 755609,
+    "title": "Name That LLM: grouped validation, stylistic baselines and unsuccessful neural experiments",
+    "date": "2026-11-04 03:34:58.178000",
+    "votes": 0
+  },
+  {
+    "id": 755569,
+    "title": "only 3 rows in the test data ",
+    "date": "2026-11-03 23:51:44.859000",
+    "votes": -1
+  },
+  {
+    "id": 755456,
+    "title": "My approach for DistilBERT fine-tuning (0.2515 OOF)",
+    "date": "2026-11-03 17:34:44.451000",
+    "votes": -3
+  },
+  {
+    "id": 755378,
+    "title": "Looking for 2 teammates: NLP + data/validation, free compute (LB 0.473)",
+    "date": "2026-11-03 12:30:46.612000",
+    "votes": 0
+  },
+  {
+    "id": 755371,
+    "title": "Will self-generated extra data help or hurt here?",
+    "date": "2026-11-03 11:49:35.357000",
+    "votes": 2
+  },
+  {
+    "id": 755314,
+    "title": "My classifier thinks GLM-5.3 is more Claude than GLM",
+    "date": "2026-11-03 07:38:06.530000",
+    "votes": 4
+  },
+  {
+    "id": 755224,
+    "title": "Any real humans left in here? ",
+    "date": "2026-11-03 01:22:18.345000",
+    "votes": 14
+  },
+  {
+    "id": 755215,
+    "title": "Your best public score is probably ~0.005-0.01 above its true score: a rule of thumb for near-copy submissions",
+    "date": "2026-11-03 01:08:39.193000",
+    "votes": -1
+  },
+  {
+    "id": 754989,
+    "title": "Serious Queries about this hackathon",
+    "date": "2026-11-02 15:17:36.885000",
+    "votes": -1
+  },
+  {
+    "id": 754957,
+    "title": "Open CV folds for train.csv: prompt-grouped vs stratified (ids only, join on id)",
+    "date": "2026-11-02 12:56:21.496000",
+    "votes": -1
+  },
+  {
+    "id": 754860,
+    "title": "What score your best single model can achieve? ",
+    "date": "2026-11-02 04:23:26.579000",
+    "votes": 12
+  },
+  {
+    "id": 754759,
+    "title": "Code requirements: may the submission notebook install pip wheels from an attached private dataset?",
+    "date": "2026-11-01 15:00:19.845000",
+    "votes": -2
+  },
+  {
+    "id": 754657,
+    "title": "The free TPU v5e-8 trains a Qwen3-8B LoRA classifier ~14x faster than 2xT4 (and bf16 ends the fp16 overflows)",
+    "date": "2026-11-01 03:34:51.322000",
+    "votes": 2
+  },
+  {
+    "id": 754463,
+    "title": "Title: Beginner question: where does the gap between ~0.66 and ~0.70+ come from?",
+    "date": "2026-10-31 07:14:04.390000",
+    "votes": 0
+  },
+  {
+    "id": 754427,
+    "title": "I couldn't replace the Llama member: three add-on attempts that didn't recover the score",
+    "date": "2026-10-31 05:50:13.135000",
+    "votes": 0
+  },
+  {
+    "id": 754426,
+    "title": "Harden a fork, then measure every part on the hidden test: my cheap ablation workflow",
+    "date": "2026-10-31 05:49:31.631000",
+    "votes": 0
+  },
+  {
+    "id": 754084,
+    "title": "Ten LB points can't tell you which OOF to trust: a small simulation",
+    "date": "2026-10-30 06:15:02.230000",
+    "votes": 0
+  },
+  {
+    "id": 753974,
+    "title": "New external dataset: 9,719 OpenAI responses with exact prompts and provenance",
+    "date": "2026-10-29 23:25:13.996000",
+    "votes": 11
+  },
+  {
+    "id": 753779,
+    "title": "[BIG UPDATE - please try it] Same data, +0.027 accuracy: 1 in 4 passages in the public NTL pool was junk or the wrong genre. I cleaned it (Open Pool v9)",
+    "date": "2026-10-29 09:45:43.307000",
+    "votes": 7
+  },
+  {
+    "id": 753526,
+    "title": "Stratified CV gives 0.13, prompt-grouped CV gives 0.31 (LB 0.308) for the same baseline",
+    "date": "2026-10-28 12:50:18.009000",
+    "votes": 0
+  },
+  {
+    "id": 753382,
+    "title": "2×T4 torchrun LoRA: how skipping a non-finite batch lost me a 9-hour run, and a skip that is safe",
+    "date": "2026-10-28 01:00:00.796000",
+    "votes": 0
+  },
+  {
+    "id": 753177,
+    "title": "Retrained the Qwen2.5-14B member of nlm-v27 on the 120k pool: OOF 0.569 → 0.605, public LB 0.651 → 0.647. Why?",
+    "date": "2026-10-27 11:52:46.594000",
+    "votes": 7
+  },
+  {
+    "id": 753053,
+    "title": "Why grouped CV over-picks test-time centring, and a way to validate it against the test batch",
+    "date": "2026-10-27 01:15:30.411000",
+    "votes": 1
+  },
+  {
+    "id": 752997,
+    "title": "what exactly one have to do in kaggle comp(my first comp)",
+    "date": "2026-10-26 22:11:33.375000",
+    "votes": 0
+  },
+  {
+    "id": 752810,
+    "title": "Same recipe, bigger pool: 36k → 124k passages took our blend from 0.618 to 0.639 CV (LB 0.586 → 0.617)",
+    "date": "2026-10-26 12:57:57.603000",
+    "votes": -2
+  },
+  {
+    "id": 752780,
+    "title": "Curly apostrophes never appear in Claude or GLM passages (EDA)",
+    "date": "2026-10-26 09:37:01.094000",
+    "votes": 1
+  },
+  {
+    "id": 752775,
+    "title": "I need help; I’ve run into a problem.",
+    "date": "2026-10-26 09:00:47.290000",
+    "votes": -1
+  },
+  {
+    "id": 752766,
+    "title": "[NOW UPDATED] Open Pool v12 is out. +20,781 passages, and the gap list is getting filled",
+    "date": "2026-10-26 07:59:30.670000",
+    "votes": 78
+  },
+  {
+    "id": 752708,
+    "title": "Centring members inside content clusters: an OOF check with fewer answers per prompt",
+    "date": "2026-10-26 01:18:08.366000",
+    "votes": 1
+  },
+  {
+    "id": 752690,
+    "title": "Looking for teammates: read the public Code guide, then apply",
+    "date": "2026-10-25 23:14:50.367000",
+    "votes": -15
+  },
+  {
+    "id": 752539,
+    "title": "Dataset And Kaggle Benchmark",
+    "date": "2026-10-25 09:11:50.024000",
+    "votes": 2
+  },
+  {
+    "id": 752478,
+    "title": "Rule 2.6: Is generating training data through the 18 candidate models’ APIs permitted?",
+    "date": "2026-10-25 03:19:38.353000",
+    "votes": -1
+  },
+  {
+    "id": 752418,
+    "title": "people makes 0.700 point are those real or just some kind of trick used?",
+    "date": "2026-10-24 21:11:35.787000",
+    "votes": 3
+  },
+  {
+    "id": 752365,
+    "title": "Sinkhorn balancing: what it costs when the test mix is uneven",
+    "date": "2026-10-24 15:41:06.711000",
+    "votes": 3
+  },
+  {
+    "id": 752357,
+    "title": "What 134 public versions show about which changes repeat, and what we think is left past 0.639",
+    "date": "2026-10-24 15:24:06.735000",
+    "votes": 1
+  },
+  {
+    "id": 752280,
+    "title": "How were the passages generated (API vs. chat apps/agents), and when?",
+    "date": "2026-10-24 07:54:41.945000",
+    "votes": 1
+  },
+  {
+    "id": 752270,
+    "title": "Clarification on External Data: Paid and Region-Restricted LLMs",
+    "date": "2026-10-24 06:36:40.551000",
+    "votes": 3
+  },
+  {
+    "id": 752247,
+    "title": "First post: glyph tells mostly split families, not models",
+    "date": "2026-10-24 03:48:37.560000",
+    "votes": 0
+  },
+  {
+    "id": 752199,
+    "title": "How well does your CV track the public LB once external data and test-time grouping are involved?",
+    "date": "2026-10-23 22:44:33.744000",
+    "votes": 0
+  },
+  {
+    "id": 752198,
+    "title": "Throughput of ~30B MoE models (e.g. Qwen3-30B-A3B) in 4-bit on 2xT4?",
+    "date": "2026-10-23 22:43:45.724000",
+    "votes": 0
+  },
+  {
+    "id": 752197,
+    "title": "The glm-5.3 / glm-5.3-flash / claude-fable-5 corner: noise floor, or is there a lever?",
+    "date": "2026-10-23 22:42:16.825000",
+    "votes": 0
+  },
+  {
+    "id": 752084,
+    "title": "Open rules questions in one place: generated data (§2.6), Benchmarks quota, winner licence, test-time inference",
+    "date": "2026-10-23 16:41:55.833000",
+    "votes": 4
+  },
+  {
+    "id": 751954,
+    "title": "Clarification on Rule 2.6: publicly shared generated passages and API-generated training data",
+    "date": "2026-10-23 07:09:24.669000",
+    "votes": 3
+  },
+  {
+    "id": 751941,
+    "title": "Does the public pool leak train prompts into grouped CV? Quick check says no",
+    "date": "2026-10-23 05:44:24.404000",
+    "votes": -1
+  },
+  {
+    "id": 751910,
+    "title": "How to request access llama-3.1",
+    "date": "2026-10-23 03:46:39.975000",
+    "votes": -1
+  },
+  {
+    "id": 751871,
+    "title": "Notes from our runs: what transferred to the LB, what didn't, and a GLM/Kimi dataset",
+    "date": "2026-10-22 23:57:40.474000",
+    "votes": 3
+  },
+  {
+    "id": 751802,
+    "title": "Does the test set keep the “one passage per model per prompt” structure?",
+    "date": "2026-10-22 20:00:30.894000",
+    "votes": 1
+  },
+  {
+    "id": 751754,
+    "title": "Heads-up: submissions failing with \"Notebook Threw Exception\" after several hours",
+    "date": "2026-10-22 17:41:13.412000",
+    "votes": 0
+  },
+  {
+    "id": 751722,
+    "title": "Anyone tried a Hierarchical Approach? (Predicting Provider first, then Specific Model)",
+    "date": "2026-10-22 16:08:23.153000",
+    "votes": 5
+  },
+  {
+    "id": 751711,
+    "title": "Prize Eligibility and Payment Methods for Winners Residing in Algeria",
+    "date": "2026-10-22 15:14:51.816000",
+    "votes": -1
+  },
+  {
+    "id": 751690,
+    "title": "Question on rules: sharing aggregate stats and using third-party analysis tools",
+    "date": "2026-10-22 14:01:59.349000",
+    "votes": -1
+  },
+  {
+    "id": 751655,
+    "title": "Datasets forum for competitions",
+    "date": "2026-10-22 10:59:07.616000",
+    "votes": 6
+  },
+  {
+    "id": 751544,
+    "title": "External data, forking, and other rules questions",
+    "date": "2026-10-22 00:20:57.156000",
+    "votes": 0
+  },
+  {
+    "id": 751370,
+    "title": "Gemini-3.7 Flash requests routed to Gemini-3.8 Flash",
+    "date": "2026-10-21 15:16:51.292000",
+    "votes": 4
+  },
+  {
+    "id": 751294,
+    "title": "Rule 2.6: is paid-API synthetic training data acceptable if published as a public dataset?",
+    "date": "2026-10-21 09:32:39.967000",
+    "votes": 2
+  },
+  {
+    "id": 751268,
+    "title": "Forked a 0.600+ notebook and hit the 9-hour limit? Check the Qwen3.5-9B load time",
+    "date": "2026-10-21 07:04:00.578000",
+    "votes": 1
+  },
+  {
+    "id": 751054,
+    "title": "Problem in submission(help please)",
+    "date": "2026-10-20 16:55:03.462000",
+    "votes": 2
+  },
+  {
+    "id": 751011,
+    "title": "Section 2.6 question: training data generated from the candidate models",
+    "date": "2026-10-20 13:59:11.254000",
+    "votes": 8
+  },
+  {
+    "id": 750924,
+    "title": "Extremely slow /kaggle/input reads on some GPU sessions (hours instead of minutes)",
+    "date": "2026-10-20 06:11:45.227000",
+    "votes": 1
+  },
+  {
+    "id": 750908,
+    "title": "GPU Compute - Kaggle ",
+    "date": "2026-10-20 04:40:09.964000",
+    "votes": -3
+  },
+  {
+    "id": 750844,
+    "title": "Pay to win? Five small proposals to keep external data fair (writeup)",
+    "date": "2026-10-19 22:45:58.792000",
+    "votes": -10
+  },
+  {
+    "id": 750768,
+    "title": "Clarification on test set structure: do multiple models answer the same prompt?",
+    "date": "2026-10-19 19:03:04.290000",
+    "votes": 2
+  },
+  {
+    "id": 750706,
+    "title": "train has a structure worth exploiting: every prompt is answered by every model exactly once",
+    "date": "2026-10-19 15:45:21.025000",
+    "votes": 1
+  },
+  {
+    "id": 750675,
+    "title": "Are we discarding model fingerprints? A direction involving Transformer representations, dimensionality reduction, and nonlinear classificatio",
+    "date": "2026-10-19 13:41:16.795000",
+    "votes": -1
+  },
+  {
+    "id": 750664,
+    "title": "What the punctuation already tells you about the 18 models (and what it can't)",
+    "date": "2026-10-19 12:29:30.421000",
+    "votes": 18
+  },
+  {
+    "id": 750619,
+    "title": "Why ensemble?",
+    "date": "2026-10-19 07:36:06.032000",
+    "votes": 1
+  },
+  {
+    "id": 750553,
+    "title": "Help locating logs for a generic hidden-rerun exception",
+    "date": "2026-10-18 20:24:19.726000",
+    "votes": 0
+  },
+  {
+    "id": 750512,
+    "title": "Clarification request: public API-generated datasets, Kaggle Benchmarks proxy data, and §2.5 / §2.8",
+    "date": "2026-10-18 16:34:22.913000",
+    "votes": 1
+  },
+  {
+    "id": 750462,
+    "title": "Early Qwen layers know the author better than late ones: 0.39 vs 0.31",
+    "date": "2026-10-18 12:02:31.659000",
+    "votes": 8
+  },
+  {
+    "id": 750447,
+    "title": "10% ATLAS Blend, improvements to tested public notebooks.",
+    "date": "2026-10-18 11:18:41.989000",
+    "votes": 0
+  },
+  {
+    "id": 750421,
+    "title": "My first Kaggle weekend, run like a project with Claude Code (writeup)",
+    "date": "2026-10-18 08:07:43.950000",
+    "votes": -9
+  },
+  {
+    "id": 750408,
+    "title": "What is the exact formatting procedure?",
+    "date": "2026-10-18 06:44:18.468000",
+    "votes": 3
+  },
+  {
+    "id": 750390,
+    "title": "New here? Grouped CV that tracks the LB, CPU baseline code (LB 0.353), pitfalls, 2xT4 tips",
+    "date": "2026-10-18 04:55:45.195000",
+    "votes": 23
+  },
+  {
+    "id": 750379,
+    "title": "I found no prohibition, but not explicit approval.",
+    "date": "2026-10-18 03:54:29.763000",
+    "votes": 0
+  },
+  {
+    "id": 750365,
+    "title": "Authorship Attribution and Authorship Verification",
+    "date": "2026-10-17 23:52:30.795000",
+    "votes": 0
+  },
+  {
+    "id": 750267,
+    "title": "Useful helper dataset",
+    "date": "2026-10-17 14:17:43.637000",
+    "votes": 51
+  },
+  {
+    "id": 750230,
+    "title": "First Kaggle Competition: Learning journey from TF-IDF (0.322) to LoRA Ensemble (0.541)",
+    "date": "2026-10-17 11:43:51.746000",
+    "votes": 0
+  },
+  {
+    "id": 750224,
+    "title": "[Dataset] Extra Claude passages on new prompts, and what has worked with them so far",
+    "date": "2026-10-17 10:56:08.118000",
+    "votes": 9
+  },
+  {
+    "id": 750216,
+    "title": "API REQUEST",
+    "date": "2026-10-17 09:58:28.606000",
+    "votes": 3
+  },
+  {
+    "id": 750213,
+    "title": "Test-time prompt grouping: simulation vs. LB, and a question about the test layout",
+    "date": "2026-10-17 09:29:12.083000",
+    "votes": 3
+  },
+  {
+    "id": 750200,
+    "title": "There ues kaggle synth-prompts",
+    "date": "2026-10-17 07:56:44.538000",
+    "votes": 0
+  },
+  {
+    "id": 750065,
+    "title": "Can we please get non-zero score for guessing correct family?",
+    "date": "2026-10-16 20:29:24.483000",
+    "votes": 0
+  },
+  {
+    "id": 750059,
+    "title": "Generation provenance and independent evaluation data",
+    "date": "2026-10-16 20:12:44.907000",
+    "votes": 0
+  },
+  {
+    "id": 750051,
+    "title": "clustering test?",
+    "date": "2026-10-16 19:53:31.474000",
+    "votes": 0
+  },
+  {
+    "id": 750038,
+    "title": "Can we use the Kaggle Benchmarks AI quota to generate training data?",
+    "date": "2026-10-16 19:14:45.805000",
+    "votes": 2
+  },
+  {
+    "id": 749947,
+    "title": "What's the difference",
+    "date": "2026-10-16 14:31:20.884000",
+    "votes": -9
+  },
+  {
+    "id": 749914,
+    "title": "Could the Organizers Provide More Official Training Data?",
+    "date": "2026-10-16 11:18:22.126000",
+    "votes": 9
+  },
+  {
+    "id": 749832,
+    "title": "Use of system 1 models",
+    "date": "2026-10-16 04:58:36.786000",
+    "votes": 0
+  },
+  {
+    "id": 749664,
+    "title": " A few rules questions; external data licenses, Benchmarks credits, test setup",
+    "date": "2026-10-15 18:03:13.941000",
+    "votes": -1
+  },
+  {
+    "id": 749629,
+    "title": "18-model wide response additional corpus",
+    "date": "2026-10-15 16:27:34.561000",
+    "votes": 29
+  },
+  {
+    "id": 749613,
+    "title": "Clarification on self-generated data from model APIs",
+    "date": "2026-10-15 15:39:55.205000",
+    "votes": 6
+  },
+  {
+    "id": 749593,
+    "title": "Random-split CV underestimates you here: 0.22 vs 0.37 – split by prompt_id",
+    "date": "2026-10-15 14:44:35.230000",
+    "votes": 3
+  },
+  {
+    "id": 749552,
+    "title": "This competition reminds me of Jigsaw-Agile Community Classification",
+    "date": "2026-10-15 11:10:23.187000",
+    "votes": -7
+  },
+  {
+    "id": 749545,
+    "title": "Training Data Generation Paid",
+    "date": "2026-10-15 10:43:18.033000",
+    "votes": 1
+  },
+  {
+    "id": 749511,
+    "title": "Has anyone tried the PersonalLLM dataset for this competition? (namkoong-lab/PersonalLLM)？",
+    "date": "2026-10-15 07:08:53.343000",
+    "votes": 8
+  },
+  {
+    "id": 749494,
+    "title": "You are absolutely right!",
+    "date": "2026-10-15 05:07:10.196000",
+    "votes": 5
+  },
+  {
+    "id": 749455,
+    "title": "  Reconstructed train prompts for all 150 prompt_ids (dataset + method)",
+    "date": "2026-10-15 00:50:12.986000",
+    "votes": 21
+  },
+  {
+    "id": 749447,
+    "title": "Will the winner just be whoever can get the most amount of extra training data?",
+    "date": "2026-10-14 23:17:18.602000",
+    "votes": 142
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": 755371,
+  "title": "Will self-generated extra data help or hurt here?",
+  "author": "Ruslan Akhmetzianov",
+  "date": "2026-11-03 11:49:35.357000",
+  "retrieved_utc": "2026-11-18T10:28:08.958927+00:00",
+  "url": "https://www.kaggle.com/competitions/name-that-llm/discussion/755371",
+  "content_html": "<p>Hi all,</p>\n<p>Train has only 150 prompts, so generating extra passages via the models' APIs looks tempting. But we don't know the original setup (system prompt, temperature, length control, post-processing). Data generated under a different setup might teach the model our prompt template instead of the model's style.</p>\n<p>So, what do you think:</p>\n<ul>\n<li>Has anyone tried it? Did CV and LB improve?</li>\n<li>Any tricks to match the original style (e.g. few-shot with train passages)?</li>\n<li>Would it be safer to use extra data only for pre-training and then fine-tune on competition data?</li>\n</ul>\n<p>Would love to hear your experience!</p>",
+  "comments": [
+    {
+      "author": "somerandomguy",
+      "date": "2026-11-04 17:46:12.410000",
+      "content_html": "<p>I tried with a little bit of extra data but my val score decreased, might be due my generation setup not being exact(system prompt and other factors) or even due to the data volume, also might be some modelling issues.</p>\n<p>Yeah also generated data varied when i compared that to the original train prompts.</p>\n<p>I tried matching sturcture and length distrubution.</p>\n<p>You can measue other special symbols, as someone gave the analysis in one of this discussion.</p>"
+    },
+    {
+      "author": "Soham Acharya",
+      "date": "2026-11-03 18:09:20.193000",
+      "content_html": "<p>Same doubt as most of the data which is generated is of only gemini or only chatgpt/claude like that which i think could introduce topic based biasness which might look good right now but might get punished on overall test data</p>"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "utc": "2026-11-17T14:29:50.896591+00:00",
+  "status": "training",
+  "authorization": "User: y luego seq2seq por cada modelo que hay y usarlo para clasificar según lo que den; clarified 18, incluidos glm",
+  "depends_on": "GPU availability and Solar only; current user resumed generative directly",
+  "method": "Shared causal language-model base, independent LoRA adapter per author, maximum per-token log likelihood of the observed text",
+  "authors": 18,
+  "include_glm": true,
+  "proposed_base": "Local full Qwen3-8B Base NF4 with language-model output head",
+  "training_data": "Original1727 fit rows only for first pilot; all18 authors; no live augmentation",
+  "partitions": "Existing prompt-group fit/dev/holdout1727/432/540",
+  "selection": "Per-author development NLL; all18 adapter selections sealed before holdout scoring",
+  "initial_budget": "Three epochs per author, effective batch4; pilot, no convergence claim",
+  "comparison": "Report full18-class accuracy/BA, macroF1 and per-author metrics; do not claim identical architecture to Qwen14B classifier",
+  "automatic_expansion": false,
+  "cpu_checks_passed": true,
+  "gpu_preflight": "passed",
+  "queue": {
+    "pid": 90092,
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "-B",
+      "/home/sheng/proyectos/name-that-llm/research/20261117/generative_authors/wait_and_run.py"
+    ],
+    "utc": "2026-11-17T14:59:37.805724+00:00"
+  },
+  "notebook": "notebooks/convergencia/qwen_generativo_por_autor.ipynb",
+  "automatic_resume": false,
+  "launch": {
+    "pid": 163620,
+    "command": [
+      "/home/sheng/venvs/ml/bin/python",
+      "-u",
+      "-B",
+      "/home/sheng/proyectos/name-that-llm/research/20261117/generative_authors/execute_staged.py"
+    ],
+    "utc": "2026-11-17T19:27:38.306978+00:00",
+    "log": "outputs/generative_authors_v1/execution.log",
+    "source_sha256": "167d3e7be63d96b3cdc30caae4008db57b08b95a589b9c7e5dbb6b60ce28bfa9",
+    "status": "running_isolated_workers"
+  },
+  "resume_authorization": {
+    "utc": "2026-11-17T19:25:28.454239+00:00",
+    "authorization": "User asked status of generative experiment, then: perdona, continúa",
+    "scope": "Resume generative18 directly; no-GLM ablation remains paused",
+    "source_and_input_hashes_verified": true,
+    "cpu_checks_passed": true,
+    "prior_queue_dependency": "Scheduling order superseded by explicit request to resume this independent generative experiment",
+    "base": "Qwen3-8B Base full NF4",
+    "author_count": 18,
+    "gpu_preflight": "pending"
+  },
+  "runtime_recovery": {
+    "utc": "2026-11-17T19:27:38.306978+00:00",
+    "incident": "Preflight passed; next model load in same CUDA process failed with OOM before training",
+    "solution": "Fresh CUDA process per author training/scoring; original frozen functions and recipe unchanged",
+    "frozen_sources_unchanged": true,
+    "zero_production_steps_before_fix": true,
+    "runtime_sha256": "167d3e7be63d96b3cdc30caae4008db57b08b95a589b9c7e5dbb6b60ce28bfa9"
+  },
+  "start_verification": {
+    "utc": "2026-11-17T19:29:41.529692+00:00",
+    "passed": true,
+    "live": {
+      "controller": true,
+      "worker": true,
+      "monitor": true
+    },
+    "gpu_preflight_passed": true,
+    "first_author": "claude-fable-5",
+    "checkpoint_step": 40,
+    "resume_sha256": "590726474a486d8581d035d55f00e5055fbbbb33c79f7fcfbdfec2d546708b7f",
+    "weights_finite": true,
+    "optimizer_rng_present": true,
+    "own_author_fit_only": true,
+    "exposure_verified": true,
+    "frozen_sources_notebook_unchanged": true,
+    "runtime": "One CUDA process per author; original functions unchanged",
+    "latest_state": {
+      "phase": "training_author",
+      "utc": "2026-11-17T19:29:39.541609+00:00",
+      "pid": 163624,
+      "author": "claude-fable-5",
+      "author_number": 1,
+      "authors": 18,
+      "step": 40,
+      "total_steps": 72,
+      "epoch": 2,
+      "loss": 2.558901697397232
+    },
+    "accuracy_pending_all18_scores": true
+  }
+}

@@ -1,0 +1,15 @@
+comprobacion,alcance,estado
+Formato y compilación,145 celdas; 68 de código; máximo 20 líneas de código,correcto
+Carga real,"FIT1727, DEV432 y 25025 vectores externos; IDs, prompts y ancestros verificados",correcto
+Kernel limpio,Preparación ejecutada con kernel ml; sin errores ni avisos,correcto
+Minería y muestreo reales,20 lotes; IDs únicos y al menos 3 autores por prompt; solo ajuste,correcto
+Flujo sintético completo,"50 celdas; entrenamiento reducido, calibración, inferencia y métricas; sin avisos",correcto
+Agrupador,75 comparaciones de particiones contra algoritmo exhaustivo original,correcto
+Residual,Equivalencia con centrado rígido cuando los vecinos son equiponderados,correcto
+Abstención,"Singleton, rechazo total y fiabilidad cero recuperan control normal",correcto
+Umbral,Sin candidato con precisión mínima se devuelve abstención,correcto
+Normalización,Conserva números y normaliza Unicode NFC y espacios,correcto
+Experimento completo,68 celdas en orden; 2000 pasos; evaluación completa; sin errores ni avisos,correcto
+Métricas y predicciones,46656 filas CSV/Parquet iguales; verdad coincide con DEV; 60 métricas recalculadas,correcto
+Abstención observada,Umbral infinito y calibrador vacío; tres variantes coinciden exactamente con control normal,correcto
+Lectura de resultados,Mejora solo en grupos completos; no promover paquete completo; reserva y Kaggle sin evaluar,registrado

@@ -1,0 +1,20 @@
+{
+  "baseline": "qwen3_14b_ensemble_historico",
+  "baseline_label": "Pareja histórica Qwen v005 como control de ensemble",
+  "family": "ModernBERT: seis ideas · mezcla Qwen",
+  "status": "Resultados registrados",
+  "controls": [
+    "Qwen histórico solo · pareja v005"
+  ],
+  "results": 7,
+  "comparisons": 0,
+  "details": 0,
+  "completion_markers": 0,
+  "original_implementations": [
+    "notebooks/archivo/20261117/convergencia/seis_ideas_ensemble_qwen.ipynb"
+  ],
+  "implementation_note": "Las implementaciones o scripts de referencia mantienen sus rutas originales. Para una entrega histórica, comprobar además la versión exacta en su informe; el enlace no afirma identidad con todas las revisiones. El cuaderno resultados.ipynb solo presenta evidencia guardada.",
+  "sources": [
+    "outputs/ideas_qwen_complement_v1/summary.csv"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "running",
+  "request": "puedes probar cada cosa a ver qué es lo que nos da?",
+  "authorization": "Execute six ideas with a matched control and Qwen-ensemble reference",
+  "seed": 44,
+  "new_fits": 7,
+  "order": [
+    "control",
+    "attention_pool",
+    "layer_mix",
+    "syntax_groups",
+    "rdrop",
+    "dilated_cnn",
+    "label_dropout"
+  ],
+  "automatic_extra_seeds": false,
+  "notebook": "notebooks/convergencia/seis_ideas_ensemble_qwen.ipynb",
+  "notebook_sha256": "7fb0a5629ea1494e98074396a5197cfd5dcd7f0eb3857d0f6efc8e7350d3358d",
+  "gpu_preflight": "passed",
+  "cpu_checks": "passed",
+  "ensemble": "Two existing Qwen14B variants averaged 50/50; 80% Qwen + 20% candidate; fixed before results",
+  "limitation": "Reference, not final ensemble; exploratory historical holdout",
+  "updated_utc": "2026-11-13T17:12:08.556622+00:00",
+  "pid": 82243,
+  "observed_training_state": {
+    "status": "training",
+    "condition": "ideas",
+    "arm": "control",
+    "seed": 44,
+    "step": 160,
+    "best_development_ba": 0.06712962962962964,
+    "plateau": {
+      "anchor": 0.06712962962962964,
+      "bad": 0,
+      "reductions": 0
+    },
+    "completed": 0,
+    "total": 7,
+    "pid": 82243,
+    "updated_utc": "2026-11-13T17:11:54.370820+00:00",
+    "maximum_steps": 12000
+  },
+  "live_state": "outputs/ideas_qwen_complement_v1/state.json",
+  "results": "outputs/ideas_qwen_complement_v1/results.json",
+  "table": "outputs/ideas_qwen_complement_v1/summary.csv"
+}

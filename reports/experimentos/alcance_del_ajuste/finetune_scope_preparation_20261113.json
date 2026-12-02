@@ -1,0 +1,47 @@
+{
+  "status": "ready_for_manual_execution",
+  "automatic_training_launched": false,
+  "notebook": "notebooks/convergencia/cnn_sintaxis_comparacion_capas.ipynb",
+  "modes": [
+    "last4",
+    "head_only",
+    "full"
+  ],
+  "hashes": {
+    "core_sha256": "182cf76cb0f18d703fa2d264673b2738c2aa215122b04b381ed7ce968f37eaf3",
+    "engine_sha256": "cf461dc3761a43109c141fcd898c6e18b04cc02bdeb5dabe183bc07f7aa04757",
+    "hybrid_extension_sha256": "e928db75b3d1d109017d0ea4b97a992ba7d50cafc316733c4c874f9add8370c1",
+    "scope_extension_sha256": "8f7c8be3653cb95612277f4a704d365d3ed21cf2dfa781353f8364a57810b076"
+  },
+  "validation": {
+    "notebook_schema": "passed",
+    "imports_in_ml": "passed",
+    "caches_protocol": "passed",
+    "frozen_cpu_check": {
+      "status": "passed",
+      "test_encoder": "tiny CPU encoder with 22 blocks, not pretrained ModernBERT",
+      "identical_initial_weights_and_logits": true,
+      "frozen_weights_unchanged_after_step": true,
+      "pos_syntax_gradients_cross_frozen_encoder": true,
+      "train_eval_modes_correct": true,
+      "counts": {
+        "last4": {
+          "trainable": 929765,
+          "frozen": 259728,
+          "trainable_encoder": 53792
+        },
+        "head_only": {
+          "trainable": 875973,
+          "frozen": 313520,
+          "trainable_encoder": 0
+        },
+        "full": {
+          "trainable": 1189493,
+          "frozen": 0,
+          "trainable_encoder": 313520
+        }
+      }
+    },
+    "gpu_preflight": "pending_manual_execution"
+  }
+}

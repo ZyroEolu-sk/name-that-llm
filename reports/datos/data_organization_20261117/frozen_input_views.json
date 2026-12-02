@@ -1,0 +1,50 @@
+{
+  "generative_authors_v1": [
+    {
+      "source": "outputs/generative_authors_v1/original.csv",
+      "view": "data/derived/frozen_snapshots/generative_authors_v1/original.csv",
+      "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707"
+    }
+  ],
+  "augmentation_no_glm_v1": [
+    {
+      "source": "outputs/augmentation_no_glm_v1/original.csv",
+      "view": "data/derived/frozen_snapshots/augmentation_no_glm_v1/original.csv",
+      "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707"
+    },
+    {
+      "source": "outputs/augmentation_no_glm_v1/augmentation.csv",
+      "view": "data/derived/frozen_snapshots/augmentation_no_glm_v1/augmentation.csv",
+      "sha256": "2a306263bd65a04e6cfedb51e94a10b155f9019c78dbdf7f66eff2503b7354a0"
+    }
+  ],
+  "augmentation_effect_v1": [
+    {
+      "source": "outputs/augmentation_effect_v1/original.csv",
+      "view": "data/derived/frozen_snapshots/augmentation_effect_v1/original.csv",
+      "sha256": "40a22ce8d88c5f46feb4637a099db815bef5f713ffe53e89dbe1b7b21de77707"
+    },
+    {
+      "source": "outputs/augmentation_effect_v1/augmentation.csv",
+      "view": "data/derived/frozen_snapshots/augmentation_effect_v1/augmentation.csv",
+      "sha256": "e538be1804a976c4d97053adbe579208ade24eb93e156d478ffd0057979c2373"
+    }
+  ],
+  "ideas_modernbert_v1": [
+    {
+      "source": "outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/dev_rows.csv",
+      "view": "data/derived/frozen_snapshots/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/dev_rows.csv",
+      "sha256": "cd6d70079b22e03eb4611d8265bd63512ecf2891f95780ac94898ecd08394629"
+    },
+    {
+      "source": "outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/fit_rows.csv",
+      "view": "data/derived/frozen_snapshots/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/fit_rows.csv",
+      "sha256": "69ab0152996067efb028ce7fe4e6427e95f8b5d51db47b624db69897ea723300"
+    },
+    {
+      "source": "outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/holdout_rows.csv",
+      "view": "data/derived/frozen_snapshots/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/holdout_rows.csv",
+      "sha256": "f68db3b33f8fdee7be0d404157b78518daf2b042a0e83b7d9cb30fc853a161d1"
+    }
+  ]
+}

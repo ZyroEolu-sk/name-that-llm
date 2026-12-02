@@ -1,0 +1,3 @@
+registro_id,fuente,campo,BA_pct,contexto,semilla,paso_elegido,estado,precision_pct,macro_F1_pct,log_loss
+D0011,outputs/experiments/splice_originals_v001/all_splices/complete.json,/,31.11111111111111,Ver campo y fuente: desarrollo o reserva según artefacto,42,3108,,31.11111111111111,,
+D0012,outputs/experiments/splice_originals_v001/repeated_originals/complete.json,/,29.074074074074076,Ver campo y fuente: desarrollo o reserva según artefacto,42,1036,,29.074074074074076,,

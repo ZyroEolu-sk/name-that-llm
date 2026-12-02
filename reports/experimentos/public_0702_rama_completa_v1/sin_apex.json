@@ -1,0 +1,18 @@
+{
+  "etapa": "enviado",
+  "push": {
+    "ref": "/code/shengkaizhu/ntl-var-sin-apex",
+    "url": "https://www.kaggle.com/code/shengkaizhu/ntl-var-sin-apex",
+    "versionNumber": 1,
+    "kernelId": 146517688
+  },
+  "sha256": "3b51c6e824000818564da1cdc8cb9eee21cb854799b8457fe0c4bb1c2eb4eb9a",
+  "utc": "2026-11-22T00:22:17.229161+00:00",
+  "estado_kernel": "COMPLETE",
+  "filas_muestra": 3,
+  "mensaje": "NTL-0702-20261122 sin_apex v1. Single ablation of the reproduced public 0.702 ensemble.",
+  "ref": 58692918,
+  "estado_kaggle": "PENDING",
+  "score_publico": "",
+  "error": ""
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "paused_by_user",
+  "utc": "2026-11-18T10:31:49.288240+00:00",
+  "request": "detén el entrenamiento y solamente vamos con el notebook de limpieza",
+  "pids": [
+    7680,
+    7946
+  ],
+  "processes_stopped": true,
+  "locks": {
+    "outputs/qwen_all_sources_v1/controller.lock": "free",
+    "outputs/ideas_convergence_v1/training.lock": "free"
+  },
+  "previous_state": {
+    "phase": "train",
+    "pid": 7680,
+    "utc": "2026-11-18T10:21:02.920067+00:00",
+    "child_pid": 7946,
+    "child_script": "run.py"
+  },
+  "automatic_restart": false
+}

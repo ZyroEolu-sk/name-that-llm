@@ -1,0 +1,50 @@
+{
+  "status": "ready_for_manual_execution",
+  "automatic_training_launched": false,
+  "notebook": "notebooks/convergencia/cnn_atencion_sintaxis.ipynb",
+  "kernel": "ml",
+  "hashes": {
+    "core_sha256": "182cf76cb0f18d703fa2d264673b2738c2aa215122b04b381ed7ce968f37eaf3",
+    "engine_sha256": "4d0b2b351e9c113527a28e62bedc559a07f60add4a42228bcd66987638ceb41d",
+    "hybrid_extension_sha256": "e928db75b3d1d109017d0ea4b97a992ba7d50cafc316733c4c874f9add8370c1"
+  },
+  "arms": [
+    "syntax",
+    "pos_control",
+    "text_control",
+    "syntax_only"
+  ],
+  "seed": 44,
+  "validation": {
+    "notebook_schema": "passed",
+    "imports_in_ml": "passed",
+    "cache_and_protocol_on_cpu": "passed",
+    "branch_cpu_checks": {
+      "status": "passed",
+      "encoder": "tiny fake encoder on CPU, not ModernBERT",
+      "checked": [
+        "shared initialization",
+        "CNN initialization",
+        "zero-feature controls",
+        "disabled CNN control",
+        "short input",
+        "384-token prefix",
+        "padding invariance",
+        "finite gradients in all four arms"
+      ],
+      "gpu_training_started": false
+    },
+    "gpu_preflight": "pending_manual_execution"
+  },
+  "minute_verbose": false,
+  "partitions": {
+    "fit": 1727,
+    "dev": 432,
+    "holdout": 540
+  },
+  "environment": {
+    "python": "/home/sheng/venvs/ml/bin/python",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.6"
+  }
+}

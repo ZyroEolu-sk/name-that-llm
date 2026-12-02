@@ -1,0 +1,117 @@
+archivo,selected,reason,source_rows
+data/derived/augmentation_v006_alternatives/blocked_model_review_pool.parquet,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",41189
+data/derived/augmentation_v006_alternatives/broad_review_pool.parquet,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",209137
+data/derived/augmentation_v006_alternatives/six_area_candidates.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",3375
+data/derived/augmentation_v006_alternatives/six_area_candidates.parquet,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",3375
+data/derived/external_candidates_20261107/review_candidate_prvsiyan_six_areas.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",1080
+data/derived/historical_catalog_v001/all_data.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2749
+data/derived/sentence_perturbations_v001/sentence_permutation.parquet,True,Existing transformation included under all-data request; ancestry retained.,1727
+data/derived/splice_originals_v001/fit_originals.parquet,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",1727
+data/derived/splice_originals_v001/preview_20.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",20
+data/derived/splice_originals_v001/synthetic_splices.parquet,True,Existing transformation included under all-data request; ancestry retained.,163970
+data/derived/word_perturbations_v001/word_omission.parquet,True,Existing transformation included under all-data request; ancestry retained.,1727
+data/derived/word_perturbations_v001/word_permutation.parquet,True,Existing transformation included under all-data request; ancestry retained.,1727
+data/external/alperen5252525__ntl-vertex-gemini-proxy-gpt-generations/snapshot_20261117/raw/ntl_alp_generations.csv,True,Uncleaned external table; declared labels and quality flags retained.,3929
+data/external/crtproduction__name-that-llm-open-pool/snapshot_20261107/raw/ntl_open_pool.parquet,False,Older snapshot of a source with a newer canonical version.,212623
+data/external/crtproduction__name-that-llm-open-pool/snapshot_20261117/raw/gemini37_unverified.parquet,True,Uncleaned external table; declared labels and quality flags retained.,10838
+data/external/crtproduction__name-that-llm-open-pool/snapshot_20261117/raw/ntl_open_pool.parquet,True,Uncleaned external table; declared labels and quality flags retained.,226191
+data/external/danielandresmiranda__ntl-openrouter-glm-kimi/snapshot_20261107/raw/ntl_openrouter_glm_kimi.csv,True,Uncleaned external table; declared labels and quality flags retained.,1516
+data/external/elliotthankinson__ntl-tells-v4/snapshot_20261117/raw/teacher_input.csv,False,Subset or alternate representation of a selected source.,5962
+data/external/elliotthankinson__ntl-tells-v4/snapshot_20261117/raw/teacher_input_pairs.csv,False,Subset or alternate representation of a selected source.,3103
+data/external/elliotthankinson__ntl-tells-v4/snapshot_20261117/raw/tells_v4_all.parquet,True,Uncleaned external table; declared labels and quality flags retained.,8515
+data/external/elliotthankinson__ntl-tells-v4/snapshot_20261117/raw/tells_v4_filtered.parquet,False,Subset or alternate representation of a selected source.,5962
+data/external/elliotthankinson__ntl-tells-v4/snapshot_20261117/raw/tells_v4_pass.parquet,False,Subset or alternate representation of a selected source.,4834
+data/external/enaimaan__ntl-openai-generated-responses/snapshot_20261107/raw/train.parquet,False,Unresolved response permissions / mixed source rights; no blanket approval.,9719
+data/external/keisukefujiwara__nlm-extra-gen/snapshot_20261117/raw/own_gen.parquet,True,Uncleaned external table; declared labels and quality flags retained.,3840
+data/external/kilupy__ntl-18-model-corpus/snapshot_20261107/raw/ntl_18model_passages.parquet,True,Uncleaned external table; declared labels and quality flags retained.,20503
+data/external/kilupy__ntl-claude-family-passages/snapshot_20261107/raw/ntl_claude_family_passages.parquet,True,Uncleaned external table; declared labels and quality flags retained.,16642
+data/external/liuyihuileo__ntl-external-training-candidates-18/snapshot_20261117/raw/balanced_20k_articles.parquet,False,Subset or alternate representation of a selected source.,3946
+data/external/liuyihuileo__ntl-external-training-candidates-18/snapshot_20261117/raw/balanced_20k_sentences.parquet,False,User excluded sentence fragments from training.,20000
+data/external/liuyihuileo__ntl-external-training-candidates-18/snapshot_20261117/raw/train_external.parquet,True,Uncleaned external table; declared labels and quality flags retained.,32542
+data/external/nuridudak__ntl-130k-clean-passages/snapshot_20261117/raw/ntl_encoder_pool_122k.parquet,False,Subset or alternate representation of a selected source.,122425
+data/external/nuridudak__ntl-130k-clean-passages/snapshot_20261117/raw/ntl_merged_external.parquet,True,Uncleaned external table; declared labels and quality flags retained.,130863
+data/external/olegzholobov__name-that-llm-response-corpus/snapshot_20261107/raw/external_short_wide.parquet,False,Unresolved response permissions / mixed source rights; no blanket approval.,13642
+data/external/prvsiyan__prvsiyans-extended-name-that-llm-dataset/snapshot_20261107/raw/passages_clean.csv,False,Older snapshot of a source with a newer canonical version.,5070
+data/external/prvsiyan__prvsiyans-extended-name-that-llm-dataset/snapshot_20261117/raw/passages.csv,True,Uncleaned external table; declared labels and quality flags retained.,15226
+data/external/willrice__name-that-llm-openrouter-harvest/snapshot_20261117/raw/passages.csv,True,Uncleaned external table; declared labels and quality flags retained.,10772
+data/external/zakirkhanaleemi__name-that-llm-benchmarks-proxy-generations/snapshot_20261107/raw/ntl_proxy_generations.csv,True,Uncleaned external table; declared labels and quality flags retained.,834
+data/external/zeminglii__ntl-own-exact-route-generations/snapshot_20261107/raw/passages.csv,True,Uncleaned external table; declared labels and quality flags retained.,2162
+data/augmentation/astra_agent_experimental.jsonl,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",50
+data/augmentation/batches/browser_v003/train.csv,False,Empty source; represented in inventory.,0
+data/augmentation/batches/claude_code_v002/responses.jsonl,False,Alternate export/subset of the selected canonical batch table.,251
+data/augmentation/batches/claude_code_v002/train.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",251
+data/augmentation/batches/claude_code_v002/verified.jsonl,False,Alternate export/subset of the selected canonical batch table.,251
+data/augmentation/batches/codex_v002/responses.jsonl,False,Alternate export/subset of the selected canonical batch table.,200
+data/augmentation/batches/codex_v002/train.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",200
+data/augmentation/batches/codex_v002/verified.jsonl,False,Alternate export/subset of the selected canonical batch table.,200
+data/augmentation/batches/pilot_v003/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",50
+data/augmentation/batches/pilot_v004/balanced_50_available.csv,False,Alternate export/subset of the selected canonical batch table.,250
+data/augmentation/batches/pilot_v004/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",308
+data/augmentation/batches/pilot_v005_low/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",504
+data/augmentation/batches/pilot_v006_poe/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",219
+data/augmentation/batches/pilot_v006_six_areas/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",3113
+data/augmentation/batches/pilot_v007_six_areas_low/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",2160
+data/augmentation/batches/pilot_v008_six_areas_low/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",2158
+data/augmentation/batches/pilot_v009_reconstructed_fit_low/samples.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",4523
+data/augmentation/batches/qwen_browser_v001/train.csv,True,"Uncleaned generated batch; experimental identity remains declared, not verified.",4
+data/augmentation/train_extra.csv,False,Empty source; represented in inventory.,0
+data/augmentation/train_extra_astra_experimental.csv,False,Alternate export/subset of the selected canonical batch table.,50
+outputs/augmentation_effect_v1/published_snapshots/augmentation_publisher/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",5421
+outputs/augmentation_effect_v1/published_snapshots/augmentation_v008_publisher/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2119
+outputs/augmentation_v004/kaggle_v3_results/samples_evaluated.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",856
+outputs/augmentation_v004/qwen14b_paired/extra_fit.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",700
+outputs/augmentation_v004/qwen14b_paired/fit_augmented.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2859
+outputs/augmentation_v004/qwen14b_paired/fit_original.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2159
+outputs/augmentation_v005_low/qwen14b_paired/extra_fit.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",654
+outputs/augmentation_v005_low/qwen14b_paired/fit_augmented.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2813
+outputs/augmentation_v005_low/qwen14b_paired/fit_original.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2159
+outputs/augmentation_v005_low/qwen14b_paired/samples_evaluated.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",800
+outputs/combined_v002_augmentation/train_extra_combined.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",451
+outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/accepted_augmentation.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",5512
+outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/sources/pilot_v004/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",308
+outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/sources/pilot_v005_low/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",504
+outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/sources/pilot_v006_poe/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",154
+outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/sources/pilot_v006_six_areas/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2868
+outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/sources/pilot_v007_six_areas_low/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2160
+outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/accepted_augmentation.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2837
+outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/source_samples_snapshot.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2848
+outputs/improved_classes_v002_augmentation/train_extra_improved.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",150
+outputs/research_20261108/external_snapshot/v006_cli_labeled.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2160
+data/original/train.csv,False,Official FIT loaded separately; DEV/holdout remain evaluation only.,2699
+data/augmentation/releases/v005_low/active_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",812
+data/augmentation/releases/v005_low/evaluation_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",800
+outputs/shared/publish_checkout/data/all_data.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2749
+outputs/shared/publish_checkout/data/augmentation/astra_agent_experimental.jsonl,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",50
+outputs/shared/publish_checkout/data/augmentation/releases/v005_low/active_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",812
+outputs/shared/publish_checkout/data/augmentation/releases/v005_low/evaluation_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",800
+outputs/shared/publish_checkout/data/augmentation/releases/v006_v007/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",5492
+outputs/shared/publish_checkout/data/augmentation/releases/v008/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2158
+outputs/shared/publish_checkout/data/augmentation/releases/v009/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",4523
+outputs/shared/publish_checkout/data/augmentation/train_extra_astra_experimental.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",50
+outputs/shared/publish_v008_checkout/data/all_data.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2749
+outputs/shared/publish_v008_checkout/data/augmentation/astra_agent_experimental.jsonl,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",50
+outputs/shared/publish_v008_checkout/data/augmentation/releases/v005_low/active_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",812
+outputs/shared/publish_v008_checkout/data/augmentation/releases/v005_low/evaluation_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",800
+outputs/shared/publish_v008_checkout/data/augmentation/releases/v006_v007/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",5492
+outputs/shared/publish_v008_checkout/data/augmentation/releases/v008/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2158
+outputs/shared/publish_v008_checkout/data/augmentation/releases/v009/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",4523
+outputs/shared/publish_v008_checkout/data/augmentation/train_extra_astra_experimental.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",50
+outputs/shared/publish_v009_checkout/data/all_data.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2749
+outputs/shared/publish_v009_checkout/data/augmentation/astra_agent_experimental.jsonl,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",50
+outputs/shared/publish_v009_checkout/data/augmentation/releases/v005_low/active_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",812
+outputs/shared/publish_v009_checkout/data/augmentation/releases/v005_low/evaluation_samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",800
+outputs/shared/publish_v009_checkout/data/augmentation/releases/v006_v007/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",5492
+outputs/shared/publish_v009_checkout/data/augmentation/releases/v008/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2158
+outputs/shared/publish_v009_checkout/data/augmentation/releases/v009/samples.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",4523
+outputs/shared/publish_v009_checkout/data/augmentation/train_extra_astra_experimental.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",50
+data/derived/frozen_snapshots/augmentation_effect_v1/augmentation.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",7322
+data/derived/frozen_snapshots/augmentation_effect_v1/original.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2699
+data/derived/frozen_snapshots/augmentation_no_glm_v1/augmentation.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",7310
+data/derived/frozen_snapshots/augmentation_no_glm_v1/original.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2699
+data/derived/frozen_snapshots/generative_authors_v1/original.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2699
+recursos_concurso/revision/style_features/name-that-llm-train-style-features.csv,False,"Historical copy, publication copy, diagnostic feature view or review pool; not an additional source.",2699
+data/external/prvsiyan__prvsiyans-extended-name-that-llm-dataset/snapshot_20261117/raw/provenance.jsonl,False,Subset or alternate representation of a selected source.,15227
+data/external/willrice__name-that-llm-openrouter-harvest/snapshot_20261117/raw/calls.jsonl,True,Uncleaned external table; declared labels and quality flags retained.,12308
+data/external/willrice__name-that-llm-openrouter-harvest/snapshot_20261117/raw/pilot.jsonl,True,Uncleaned external table; declared labels and quality flags retained.,300
+data/external/willrice__name-that-llm-openrouter-harvest/snapshot_20261117/raw/setting_trials.jsonl,True,Uncleaned external table; declared labels and quality flags retained.,1210
+data/external/willrice__name-that-llm-openrouter-harvest/snapshot_20261117/raw/trials.jsonl,True,Uncleaned external table; declared labels and quality flags retained.,520

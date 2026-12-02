@@ -1,0 +1,3 @@
+ruta,ids,parquet_identico,logits_identicos
+commit de referencia archivado,3,True,True
+rama completa con logits de prueba,3,True,True

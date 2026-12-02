@@ -1,0 +1,85 @@
+condition,fit,epochs,selected_epoch,selected_last,new_best_ba_last,source
+Originales,cnn_seed42,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/cnn_seed42/history.json
+Originales,cnn_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/cnn_seed43/history.json
+Originales,cnn_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/cnn_seed44/history.json
+Originales,control_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed42/history.json
+Originales,control_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed43/history.json
+Originales,control_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/control_seed44/history.json
+Originales,conv_transformer_seed42,5,5,True,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/conv_transformer_seed42/history.json
+Originales,conv_transformer_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/conv_transformer_seed43/history.json
+Originales,conv_transformer_seed44,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/conv_transformer_seed44/history.json
+Originales,memory_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/memory_seed42/history.json
+Originales,memory_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/memory_seed43/history.json
+Originales,memory_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/memory_seed44/history.json
+Originales,style_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/style_seed42/history.json
+Originales,style_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/style_seed43/history.json
+Originales,style_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/style_seed44/history.json
+Originales,subspace_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/subspace_seed42/history.json
+Originales,subspace_seed43,5,3,False,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/subspace_seed43/history.json
+Originales,subspace_seed44,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/subspace_seed44/history.json
+Originales,triplet_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/triplet_seed42/history.json
+Originales,triplet_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/triplet_seed43/history.json
+Originales,triplet_seed44,5,5,True,False,outputs/ideas_modernbert_v1/comparacion_ideas/20261109_validation_v1/triplet_seed44/history.json
+Augmentation 2.837,cnn_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed42/history.json
+Augmentation 2.837,cnn_seed43,5,3,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed43/history.json
+Augmentation 2.837,cnn_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/cnn_seed44/history.json
+Augmentation 2.837,control_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed42/history.json
+Augmentation 2.837,control_seed43,5,3,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed43/history.json
+Augmentation 2.837,control_seed44,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/control_seed44/history.json
+Augmentation 2.837,conv_transformer_seed42,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed42/history.json
+Augmentation 2.837,conv_transformer_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed43/history.json
+Augmentation 2.837,conv_transformer_seed44,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/conv_transformer_seed44/history.json
+Augmentation 2.837,memory_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed42/history.json
+Augmentation 2.837,memory_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed43/history.json
+Augmentation 2.837,memory_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/memory_seed44/history.json
+Augmentation 2.837,style_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed42/history.json
+Augmentation 2.837,style_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed43/history.json
+Augmentation 2.837,style_seed44,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/style_seed44/history.json
+Augmentation 2.837,subspace_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed42/history.json
+Augmentation 2.837,subspace_seed43,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed43/history.json
+Augmentation 2.837,subspace_seed44,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/subspace_seed44/history.json
+Augmentation 2.837,triplet_seed42,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed42/history.json
+Augmentation 2.837,triplet_seed43,5,4,False,False,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed43/history.json
+Augmentation 2.837,triplet_seed44,5,5,True,True,outputs/ideas_modernbert_v1/comparacion_augmentation/20261109_augmentation_v1/triplet_seed44/history.json
+Augmentation 5.512,cnn_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed42/history.json
+Augmentation 5.512,cnn_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed43/history.json
+Augmentation 5.512,cnn_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/cnn_seed44/history.json
+Augmentation 5.512,control_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed42/history.json
+Augmentation 5.512,control_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed43/history.json
+Augmentation 5.512,control_seed44,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/control_seed44/history.json
+Augmentation 5.512,conv_transformer_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed42/history.json
+Augmentation 5.512,conv_transformer_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed43/history.json
+Augmentation 5.512,conv_transformer_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/conv_transformer_seed44/history.json
+Augmentation 5.512,memory_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed42/history.json
+Augmentation 5.512,memory_seed43,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed43/history.json
+Augmentation 5.512,memory_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/memory_seed44/history.json
+Augmentation 5.512,style_seed42,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed42/history.json
+Augmentation 5.512,style_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed43/history.json
+Augmentation 5.512,style_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/style_seed44/history.json
+Augmentation 5.512,subspace_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed42/history.json
+Augmentation 5.512,subspace_seed43,5,3,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed43/history.json
+Augmentation 5.512,subspace_seed44,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/subspace_seed44/history.json
+Augmentation 5.512,triplet_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed42/history.json
+Augmentation 5.512,triplet_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed43/history.json
+Augmentation 5.512,triplet_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data/triplet_seed44/history.json
+Más datos + Kimi ×2,cnn_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/cnn_seed42/history.json
+Más datos + Kimi ×2,cnn_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/cnn_seed43/history.json
+Más datos + Kimi ×2,cnn_seed44,5,5,True,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/cnn_seed44/history.json
+Más datos + Kimi ×2,control_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed42/history.json
+Más datos + Kimi ×2,control_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed43/history.json
+Más datos + Kimi ×2,control_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/control_seed44/history.json
+Más datos + Kimi ×2,conv_transformer_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/conv_transformer_seed42/history.json
+Más datos + Kimi ×2,conv_transformer_seed43,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/conv_transformer_seed43/history.json
+Más datos + Kimi ×2,conv_transformer_seed44,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/conv_transformer_seed44/history.json
+Más datos + Kimi ×2,memory_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/memory_seed42/history.json
+Más datos + Kimi ×2,memory_seed43,5,3,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/memory_seed43/history.json
+Más datos + Kimi ×2,memory_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/memory_seed44/history.json
+Más datos + Kimi ×2,style_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/style_seed42/history.json
+Más datos + Kimi ×2,style_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/style_seed43/history.json
+Más datos + Kimi ×2,style_seed44,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/style_seed44/history.json
+Más datos + Kimi ×2,subspace_seed42,5,4,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/subspace_seed42/history.json
+Más datos + Kimi ×2,subspace_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/subspace_seed43/history.json
+Más datos + Kimi ×2,subspace_seed44,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/subspace_seed44/history.json
+Más datos + Kimi ×2,triplet_seed42,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/triplet_seed42/history.json
+Más datos + Kimi ×2,triplet_seed43,5,5,True,True,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/triplet_seed43/history.json
+Más datos + Kimi ×2,triplet_seed44,5,3,False,False,outputs/ideas_modernbert_v1/augmentation_kimi/20261109_more_data_kimi_v1/more_data_kimi2/triplet_seed44/history.json
