@@ -2,11 +2,13 @@
 
 ## Artículo y contribuciones al proyecto
 
-**Shengkai Zhu y Kaihao Wang** firman *Atribución de textos a modelos de lenguaje con respuestas individuales y contexto compartido*. El historial de Git conserva contribuciones bajo los nombres ZyroEolu-sk, K06-Z y Shengkai Zhu. Entre ellas, K06-Z incorporó flujos de atribución clásicos y con transformers, cuadernos de Kaggle e informes de experimentos. [Artículo](https://github.com/ZyroEolu-sk/name-that-llm/blob/main/paper/overleaf_es/main.pdf) · [Historial del repositorio](https://github.com/ZyroEolu-sk/name-that-llm/commits/main/).
+**Shengkai Zhu y Kaihao Wang** firman *Atribución de textos a modelos de lenguaje con Qwen3-32B: arquitectura, corpus y evaluación de componentes*. El historial de Git conserva contribuciones bajo los nombres ZyroEolu-sk, K06-Z y Shengkai Zhu. Entre ellas, K06-Z incorporó flujos de atribución clásicos y con transformers, cuadernos de Kaggle e informes de experimentos. [Artículo](https://github.com/ZyroEolu-sk/name-that-llm/blob/main/paper/overleaf_es/main.pdf) · [Historial del repositorio](https://github.com/ZyroEolu-sk/name-that-llm/commits/main/).
 
 **Yao Yan, Martyna Plomecka y Ashley Oldacre** figuran en la cita oficial de *Name That LLM* (Kaggle, 2026), de donde proceden los textos y las etiquetas del concurso. [Competición y cita oficial](https://www.kaggle.com/competitions/name-that-llm/overview/abstract).
 
-**Qwen Team** publicó los pesos de Qwen3-14B-Base (Apache-2.0) que usamos como encoder congelado. La cuantización NF4 procede del trabajo de **Tim Dettmers, Artidoro Pagnoni, Ari Holtzman y Luke Zettlemoyer**. La bibliografía del artículo también identifica las fuentes de los métodos de estilometría, incluida la tabla adaptada de Efstathios Stamatatos. [Ficha del modelo](https://huggingface.co/Qwen/Qwen3-14B-Base) · [Informe técnico de Qwen3](https://arxiv.org/abs/2505.09388) · [QLoRA](https://arxiv.org/abs/2305.14314) · [Bibliografía del artículo](https://github.com/ZyroEolu-sk/name-that-llm/blob/main/paper/overleaf_es/references.bib).
+**Qwen Team** publicó el modelo Qwen3-32B que usamos como lector. La adaptación LoRA procede de Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang y Weizhu Chen. El módulo gaussiano procede de *Sibling Odds*, publicado por ranjeet258. El cuaderno de Areeb Ali documenta la línea pública de los vetos tipográficos. Las 30 colecciones del corpus final, los tres compiladores y sus licencias declaradas figuran más abajo. [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B) · [LoRA](https://arxiv.org/abs/2106.09685) · [Sibling Odds](https://www.kaggle.com/code/ranjeet258/name-that-llm-sibling-odds) · [Areeb Ali](https://www.kaggle.com/code/areebbb/0-721-preserve-glm-to-fable-corrections).
+
+En la campaña anterior de Qwen3-14B-Base empleamos el encoder congelado del Qwen Team y la cuantización NF4 de Tim Dettmers, Artidoro Pagnoni, Ari Holtzman y Luke Zettlemoyer. La versión histórica del artículo incluía una tabla estilométrica adaptada de Efstathios Stamatatos. [Manuscrito histórico y bibliografía](https://github.com/ZyroEolu-sk/name-that-llm/tree/b50a4d30f7c13a77f9e148bf17885565efd015ac/paper/overleaf_es).
 
 ## Datos externos del modelo contextual Qwen3-14B
 
@@ -45,7 +47,7 @@ Las 27 colecciones proceden de 25 cuentas de Kaggle. Indicamos la cuenta que pub
 
 En las dos colecciones de kilupy, la declaración de licencia figura en el README del conjunto. Cada ficha enlaza la publicación de origen y su documentación. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-## Cuadernos reproducidos en el artículo
+## Cuadernos reproducidos en la campaña histórica de 14B
 
 **0,687 · pengyipeng1.** Su cuaderno identifica la versión 11 de **Areeb Ali (areebbb)** como base. Esa versión remite al trabajo de **ozertuu** y a la copia publicada por **lbjyang**. **CHEN Han (concyclics)** diseñó y entrenó el experto Qwen3-Embedding de varias profundidades y **lightningv08** distribuyó sus pesos. Se reconocen también artefactos de **Lucas Boesen (lucasboesen)** y **vnton37nguyn**, modelos del **Qwen Team** y Llama 3.1 de **Meta Platforms, Inc.**, subido a Kaggle por **Alex Chilton** (*Built with Llama*). Los adjuntos proceden de abdullah1afify, crtproduction, dhruvtibarewal, dophuchung, lightningv08, lucasboesen, nishantdahal, nuridudak, pjmathematician, prvsiyan, seyitkaangunes y zbigniewkirchner. [Cuaderno reproducido](https://www.kaggle.com/code/pengyipeng1/0-687-it-actually-works) · [Versión pública de lbjyang](https://www.kaggle.com/code/lbjyang/ntl-684-ozertuu-mirror).
 

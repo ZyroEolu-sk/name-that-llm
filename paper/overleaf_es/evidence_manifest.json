@@ -1,139 +1,165 @@
 {
-  "alcance": "Modelo contextual Qwen3-14B, desarrollo por prompt, pilotos históricos de reserva y envíos públicos.",
-  "rutas_relativas_a": "raíz del repositorio",
+  "alcance": "Arquitectura Qwen3-32B, paquete de tres corpus y evaluación de componentes con lecturas 14B.",
   "fuentes": {
-    "particiones_oficiales": [
+    "paquete_de_entrenamiento": [
       {
-        "ruta": "data/interim/splits/prompt_71e859dab463/train_ids.csv",
-        "sha256": "db84250ad129792d152136515e325a347bd8586c6242e920b82ebf1ccb5d1bc9",
-        "disponibilidad": "copia local"
-      },
-      {
-        "ruta": "data/interim/splits/prompt_71e859dab463/validation_ids.csv",
-        "sha256": "beb23240c6228bf3727bdf7bd10f9cd51cda4b61324cba76d130f5363852d3f4",
-        "disponibilidad": "copia local"
-      },
-      {
-        "ruta": "data/interim/splits/prompt_71e859dab463/test_ids.csv",
-        "sha256": "ccbeda6d68cc0ce54b0aef2f0cf42ae090c26ef4d266b01ca4d1f282b1ebd07a",
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus.zip",
+        "sha256": "31a5a52578e18d7d964a36ce4256726c3b5a88209e1f0fb2f7231955f193e345",
         "disponibilidad": "copia local"
       }
     ],
-    "modelo_y_protocolo": [
+    "codigo_de_la_receta": [
       {
-        "ruta": "research/modelo_propio_v1/01_entrenamiento.ipynb",
-        "sha256": "24134387ff971496874e02fe37c2be1b58dd8bfd11f48e1ae147b98f9fcbd721",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/__init__.py",
+        "sha256": "bf59f0a69db10fa98e7f5b52b9e91bf7b50c5cdc739b9c36fd4c6b687a6cb70a",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/cobertura_externa.csv",
-        "sha256": "e6278aa452781268f4e1c2cd549f06f88c3530de3bdf4178d6922478e198932e",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/datos.py",
+        "sha256": "d040753edacef9d8682fff77905e2c4113a6db4cd6bb2034e51f4168ea164adc",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/medida_grupos.csv",
-        "sha256": "2bbc82685d7cdc1dbd1ef1c87e220c6990800b39a6f0c725a6869d4e98489810",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/decision.py",
+        "sha256": "7343b5c7043fafa2bb203314e4ca8c536bacc691360f207e7e1e42dc8ba53bf5",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/seleccion.csv",
-        "sha256": "6f16a76ae29774042ef08145906fed7339eeaf0694710d565e79958480f4befa",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/evaluacion.py",
+        "sha256": "9bf4a0c941e97a79f9cda3743e5c95bf4804ea4ceade01baa7d48874fe0a3886",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/calibracion_grupos.csv",
-        "sha256": "7de0d9e315b12712a03b11d7aab850afcd843d715d8ad867474f2f9205e32878",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/fusion.py",
+        "sha256": "51541ceecbf9fedbb3b3dc55ef69524eb4647d2adb6522aca8999d9155608737",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/historia_tema.csv",
-        "sha256": "6058edfe22674ce2b982ce780c629fac7ee74c0c1757cc77113993b8782d5da1",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/gauss.py",
+        "sha256": "6a42789e6107ae5c626c4036b1f85b7946590a66b7a70260562f898d4f329840",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/lector.py",
+        "sha256": "b2b78dee1260d22d014f024817dea9dcf707875be761a3ada88d203c1053e53b",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/atribucion/tema.py",
+        "sha256": "5936cb05d56d57a7777afff1053e77cc0c09a0da75161a22ee5688464f6eac03",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/entrenar.py",
+        "sha256": "3b1c6190bca553d585ecd1ff498e2723b9bd628c21f83c11345d139a22983106",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/evaluar_test.py",
+        "sha256": "277dcd8a86ea7052ea0d2cab76d7c84262891dc9ff5a433fda663db127c67b0f",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/requirements.txt",
+        "sha256": "2d98fdf67ab2658f6cb7e8742cd31a0cacdd51a51411eb5d86c064d42cfec4f5",
+        "disponibilidad": "codigo/ en el ZIP de Overleaf"
       }
     ],
-    "resultados_de_desarrollo": [
+    "datos_y_senales": [
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv",
-        "sha256": "2b24cfde6d69d8702f3d7af4dd81ef13c191a61990fb9ef6bfac32f6ab653d1e",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/07_ramas_por_id.npz",
+        "sha256": "0614bb5a76a83d2d88dd01e6b679ba43a9e09231eed49ed6455bf5a9c2ea9aaa",
+        "disponibilidad": "copia local"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/diferencias_desarrollo.csv",
-        "sha256": "5d32da08b8e42619197fc84774979ea2d136ac6c2a7756ebf67d2076fb411356",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/07_secuencias_pos.npz",
+        "sha256": "d03d6246ba626230ac0ebaff7ccee854c43e002888789e76c9e99ee090b076a0",
+        "disponibilidad": "copia local"
       },
       {
-        "ruta": "reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv",
-        "sha256": "cfc0cd3e63902fa2634ba4b6e4e12f9873ef9ca2999ac97fad601c292bc91005",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/10_expertos_votos.npz",
+        "sha256": "1330355e2f13cc05d9f0ae9dd7ad398e2c3c5674737b6811c042cea22a93e65e",
+        "disponibilidad": "copia local"
       },
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/aciertos_pareados_contexto_18.csv",
-        "sha256": "aa0574f86819f8834cca7adc5c1e5d03c7ab8f69c92b7a66ad91e6939ea70f2b",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/ampliado.parquet",
+        "sha256": "beb5e10b563577f13afdcd4536d12d6f905e8d33e685e9efabf673d26ddb394d",
+        "disponibilidad": "copia local"
       },
       {
-        "ruta": "reports/experimentos/pca_kaggle_v1/mejor_modelo_por_autor.csv",
-        "sha256": "acc8fd7e090b347cf81ee9cf1fe27638be38a105d656613bb03a95b9ab68d84b",
-        "disponibilidad": "repositorio"
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/oficial.parquet",
+        "sha256": "5f4ee746b9493cd4d63af3df05d2eb7bfc3f7a1c7591447e35e87d3844670d94",
+        "disponibilidad": "copia local"
       },
       {
-        "ruta": "outputs/modelo_propio_v1/predicciones_desarrollo.parquet",
-        "sha256": "4775d1db3f11126d3cacd19e889d38d84452738cc5f89732028d54195cd890c8",
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/por_autor.csv",
+        "sha256": "fbf41a6a92f056ccffe372954a4d99e91691f95d61af712bae19766f3237bc64",
+        "disponibilidad": "copia local"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/procedencia.csv",
+        "sha256": "c3a5c6d1a687b4fef368362758959ab062d188a13c1b1615d7e3e027c2f80a02",
+        "disponibilidad": "copia local"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/test.parquet",
+        "sha256": "4520fb1dbcb27d871507230f5e72f60b63f9880cb9553f8434e41f656c9e09cd",
+        "disponibilidad": "copia local"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/test_estilo_y_8b.npz",
+        "sha256": "5b49a22e31c8b585e17e14ec16e0fbe00c6d66d4866e407d1fcf2aee8b3106ae",
+        "disponibilidad": "copia local"
+      },
+      {
+        "ruta": "outputs/qwen32b_v1/entrenamiento_32b_tres_corpus/datos/test_glm.npz",
+        "sha256": "65ba68878d9d2dc66a1780511c7847928105197054e3cf9c04be2a373842ea97",
         "disponibilidad": "copia local"
       }
     ],
-    "reserva_de_pilotos": [
-      {
-        "ruta": "reports/experimentos/screening_v1/screening_completion_20261116.json",
-        "sha256": "16499f14292ad93067c3bc06177eaf5c3efdf74a02afe8ef10b52a093a3e63d8",
-        "disponibilidad": "repositorio"
-      },
-      {
-        "ruta": "reports/experimentos/augmentation_effect_v1/augmentation_effect_results_20261116.json",
-        "sha256": "b6c6f6651cc31ef35cdc71e67eb8d7c57bd3cc53abbf1d3b6f7178c89b5b2453",
-        "disponibilidad": "repositorio"
-      },
-      {
-        "ruta": "reports/experimentos/augmentation_effect_v1/comparaciones.csv",
-        "sha256": "06567041e63213ac37aef0a44d67f1e03ffcd90df73a614506289d319e8fba3c",
-        "disponibilidad": "repositorio"
-      }
-    ],
-    "puntuaciones_publicas": [
-      {
-        "ruta": "reports/experimentos/modelo_propio_v1/resultado_kaggle.csv",
-        "sha256": "aa9a7e681d57d801be3b1656125097c8f72a18372ad290d3adcb7e0a94cb6de5",
-        "disponibilidad": "repositorio"
-      },
-      {
-        "ruta": "reports/kaggle/entregas_kaggle.csv",
-        "sha256": "26917f1012555722b160dacd41b22a6fd524c8dd27a8077b8e43aa1a618af750",
-        "disponibilidad": "repositorio"
-      }
-    ],
-    "campana_distinta_de_44447": [
+    "seleccion_y_resultados": [
       {
         "ruta": "notebooks/analisis/seleccion_del_corpus_final.ipynb",
         "sha256": "e1b34c06c2837f5275665bf9f829035391e3ae411160777be9f0d76ba7010e74",
         "disponibilidad": "repositorio"
-      }
-    ],
-    "creditos_y_procedencia": [
+      },
+      {
+        "ruta": "reports/experimentos/qwen32b_v1/12_decision_final_metricas.csv",
+        "sha256": "097c47b1df0b423ec2d06115a8097fd03203c196aec3319ed738656a79c712d3",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/qwen32b_v1/12_decision_final_validation.parquet",
+        "sha256": "608481a6d9c1af415e9863d93aa39a9db3b08463a574d70d013558230210c695",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/qwen32b_v1/12_fusion_pos_metricas.csv",
+        "sha256": "650c4b69d5c61b889dcc1ea183216fcffb0d2ab7f03e987276203c2b5c990deb",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/qwen32b_v1/12_fusion_pos_validation.parquet",
+        "sha256": "cc907441388fb3554d4c42c71d426b71ed29aa26d19221e09eaadbe06a1f4305",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/qwen32b_v1/README.md",
+        "sha256": "00b14ee5ab2d7f49722da3cc6122fcb42723d3d5cd0b6981858c07195a0b3180",
+        "disponibilidad": "repositorio"
+      },
       {
         "ruta": "CREDITOS.md",
-        "sha256": "684631b214387941e824549678c9c000a543ec37fd0fe3bbbed59dcd04e41c90",
+        "sha256": "62cc85ab3d93fd2e5614d073f77883a178025c41053879b3f1d11c8ad1c8bf7a",
         "disponibilidad": "repositorio"
-      },
+      }
+    ],
+    "lanzador_descargado": [
       {
-        "ruta": "reports/experimentos/modelo_propio_v1/fuentes.csv",
-        "sha256": "ff1faa262bdbe5517d72f44095f51310458f58cc2438352ddc42dfb4f721ae85",
-        "disponibilidad": "repositorio"
-      },
-      {
-        "ruta": "recursos_concurso/05_all_public_what_failed/revision.json",
-        "sha256": "cbfe44a86f9efe779db18bd1c0823ffbf73a0829593d181e19554bb4e0f16f81",
-        "disponibilidad": "repositorio"
+        "nombre": "entrenar.py",
+        "sha256": "e8f31876cda233c8638c5d6eaf83b7cb815db9448b9194a0bee2c6569d336b4e",
+        "opcion": "--epocas",
+        "disponibilidad": "copia descargada, módulos de esta revisión sin verificar"
       }
     ]
   }

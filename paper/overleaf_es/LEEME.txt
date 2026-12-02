@@ -1,19 +1,7 @@
-ATRIBUCIÓN DE TEXTOS A MODELOS DE LENGUAJE CON RESPUESTAS INDIVIDUALES Y CONTEXTO COMPARTIDO
+ATRIBUCIÓN CON QWEN3-32B
 
-Importa el ZIP en Overleaf y selecciona main.tex como documento principal.
-Compila con XeLaTeX hasta que se resuelvan las referencias internas. La
-bibliografía está integrada en main.tex. references.bib conserva los datos
-bibliográficos en un formato reutilizable.
+Selecciona main.tex como documento principal y compila con XeLaTeX. Las referencias están integradas en el manuscrito y references.bib ofrece su copia reutilizable.
 
-El artículo presenta la comparación de atribución individual y contextual
-con Qwen3-14B, los controles de la reserva histórica y el resultado público
-del envío. evidence_manifest.json identifica las fuentes de sus cifras por
-ruta desde la raíz del repositorio y por huella SHA-256. validation.json
-recoge las comprobaciones del PDF generado. Los ficheros de evidencia
-se consultan en el repositorio que acompaña al manuscrito.
+codigo/ contiene exclusivamente el código del paquete de tres corpus, su evaluador y las dependencias fijadas. Para entrenar, utiliza los datos originales del paquete entrenamiento_32b_tres_corpus.zip. Su lanzador ejecuta una época. El lanzador posterior admite --epocas y requiere otra revisión de los módulos. El manifiesto registra la huella de ambos.
 
-CREDITOS.md identifica los autores de los recursos, sus publicaciones originales
-y las licencias declaradas de los corpus externos. Se incluye en este ZIP.
-
-aciertos_pareados_contexto_18.csv incluye los recuentos de los 24 prompts
-para reproducir el contraste principal del apéndice.
+tablas/ incluye por_autor.csv y las métricas de los pilotos de decisión y POS. CREDITOS.md da la atribución por fuente. evidence_manifest.json identifica los archivos usados y validation.json resume las comprobaciones del PDF. El resultado integral del lector de 32B está pendiente de verificación.

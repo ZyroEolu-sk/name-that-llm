@@ -8,7 +8,7 @@ Estudiamos si se puede identificar cuál de 18 modelos de lenguaje escribió una
 | Consultar las atribuciones | [Autores del artículo, datos, modelos y cuadernos reproducidos](CREDITOS.md) |
 | Orientarse entre los notebooks | [Guía de notebooks](notebooks/README.md) · [Experimentos por tema y familia](notebooks/README.md#campañas-de-investigación) |
 | Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Notebook de preparación](notebooks/datos/03_preparacion_entrenamiento.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
-| Seguir el método | [Modelo contextual Qwen3-14B del artículo](research/modelo_propio_v1/01_entrenamiento.ipynb) |
+| Seguir el método | [Arquitectura final Qwen3-32B y guía de entrenamiento](paper/README.md) |
 | Contrastar un resultado con su control | [Registro de campañas](reports/indice.md) · [CSV con rutas a evidencia](reports/indice.csv) · [Comparaciones históricas por baseline](reports/experimentos/por_baseline/README.md) |
 
 El registro enlaza las fichas y tablas que se pueden revisar con el repositorio. Los datos del concurso, pesos, paquetes de ejecución y notebooks de archivo requieren la copia local. [Disponibilidad de la evidencia](reports/README.md#disponibilidad-de-la-evidencia).
@@ -17,7 +17,7 @@ El registro enlaza las fichas y tablas que se pueden revisar con el repositorio.
 
 | Evaluación | Resultado registrado | Evidencia |
 |---|---|---|
-| Desarrollo local, 432 respuestas | El modelo propio v1 acertó 206 respuestas aisladas (47,69 %) y 259 cuando dispuso de las 18 del mismo prompt (59,95 %). | [Métricas originales por receta y escenario](reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv) · [Recuento por escenario](reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv) · [Desglose por autor](reports/experimentos/pca_kaggle_v1/mejor_modelo_por_autor.csv) |
+| Desarrollo histórico de Qwen3-14B, 432 respuestas | El modelo propio v1 acertó 206 respuestas aisladas (47,69 %) y 259 cuando dispuso de las 18 del mismo prompt (59,95 %). | [Métricas originales por receta y escenario](reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv) · [Recuento por escenario](reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv) · [Desglose por autor](reports/experimentos/pca_kaggle_v1/mejor_modelo_por_autor.csv) |
 | Reserva histórica, 540 respuestas | En los pilotos Qwen, la media de ocho capas obtuvo 39,44 % y la atención sobre esas capas, 36,30 %. Con datos sintéticos, la receta natural obtuvo 35,37 % y la equilibrada, 35,74 %, frente al control de 39,44 %. | [Comparación de capas](reports/experimentos/screening_v1/screening_completion_20261116.json) · [Comparación de datos sintéticos](reports/experimentos/augmentation_effect_v1/augmentation_effect_results_20261116.json) |
 | Test oculto de Kaggle | Las reproducciones de los notebooks de pengyipeng1 y alexchilton registraron 0,687 y 0,702 en la clasificación pública. El envío del modelo propio v1 registró 0,484. | [Entregas, autores de los notebooks y puntuaciones](reports/kaggle/entregas_kaggle.csv) · [Auditoría de validación del ensemble 0,702](reports/experimentos/estilo_papers_v1/auditoria_0702.csv) |
 

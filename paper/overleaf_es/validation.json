@@ -1,9 +1,8 @@
 {
   "compilador": "Tectonic 0.17.0 (XeTeX)",
-  "paginas": 12,
-  "citas_resueltas": 13,
+  "paginas": 10,
+  "citas_resueltas": 7,
   "referencias_internas_resueltas": true,
-  "tabla_principal_contrastada_con_csv": true,
   "revision_visual_paginas": [
     1,
     2,
@@ -14,16 +13,16 @@
     7,
     8,
     9,
-    10,
-    11,
-    12
+    10
   ],
+  "corpus_y_particiones_contrastados_con_parquet": true,
+  "tablas_del_piloto_contrastadas_con_predicciones": true,
+  "intervalos_pos_reproducidos_por_prompt": true,
+  "resultado_integral_32b": "pendiente de verificación",
   "sha256": {
-    "main.tex": "26192d67fe12086371dbfe921e98bc305dd424c0c675741eda0ee00ed3751e45",
-    "main.pdf": "b0792ca58d201c155817b619ee460b28fbc8cdff7d5ebf136cecdbec2fd807e8",
-    "references.bib": "0ff9ba447abd20fd74c2e79c0a704854a8c7d9d0f35862c9463da2759e3322f8",
-    "evidence_manifest.json": "9a5fd18c07f3ef7c654c1a01db7291aaf922cd9ac4a497b6c4b5eb3706141385"
-  },
-  "recuento_pareado_contrastado_con_predicciones": true,
-  "tabla_por_autor_contrastada_con_predicciones": true
+    "main.tex": "78ecaa8dab2ea1adfe5442c0dccafacabaaf9a93040349ff8db5653a4ba39206",
+    "main.pdf": "6b092df24402e9e0e2d0a099bc7899fe212a9bece5e57b1aab97f029e7e564b0",
+    "references.bib": "fc58eb322f796b33a963b062ac9e8acedd1699aba4fe1beda8d91c3444e19b65",
+    "evidence_manifest.json": "935ffb50ec2c804606d1d7c6c56857637aa4070998ec7c0bf5c1bd2e17ebb22b"
+  }
 }
