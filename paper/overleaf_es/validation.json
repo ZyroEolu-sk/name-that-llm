@@ -1,6 +1,6 @@
 {
   "compilador": "Tectonic 0.17.0 (XeTeX)",
-  "paginas": 8,
+  "paginas": 12,
   "citas_resueltas": 13,
   "referencias_internas_resueltas": true,
   "tabla_principal_contrastada_con_csv": true,
@@ -12,12 +12,18 @@
     5,
     6,
     7,
-    8
+    8,
+    9,
+    10,
+    11,
+    12
   ],
   "sha256": {
-    "main.tex": "f25c9886a61efd608420303c72129c490a72f166802909774152cab590b5970c",
-    "main.pdf": "4e2c1972bdc0f534968b3f80d6b83de5e03287ae2404b1649dbac8fb9dd678a5",
+    "main.tex": "26192d67fe12086371dbfe921e98bc305dd424c0c675741eda0ee00ed3751e45",
+    "main.pdf": "b0792ca58d201c155817b619ee460b28fbc8cdff7d5ebf136cecdbec2fd807e8",
     "references.bib": "0ff9ba447abd20fd74c2e79c0a704854a8c7d9d0f35862c9463da2759e3322f8",
-    "evidence_manifest.json": "803107b607126685b823b7f4789ae065a2e30c09ed19940e40e5043d850da884"
-  }
+    "evidence_manifest.json": "9a5fd18c07f3ef7c654c1a01db7291aaf922cd9ac4a497b6c4b5eb3706141385"
+  },
+  "recuento_pareado_contrastado_con_predicciones": true,
+  "tabla_por_autor_contrastada_con_predicciones": true
 }

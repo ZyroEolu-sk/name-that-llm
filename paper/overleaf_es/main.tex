@@ -6,17 +6,18 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{booktabs,tabularx}
+\usepackage{amsmath}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Atribución de textos generados por grandes modelos de lenguaje},
+  pdftitle={Atribución de textos a modelos de lenguaje con respuestas individuales y contexto compartido},
   pdfauthor={Shengkai Zhu y Kaihao Wang}
 }
 \setlength{\emergencystretch}{1.5em}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
 \setlength{\bibsep}{0.4em}
-\title{Atribución de textos generados por\\ grandes modelos de lenguaje}
+\title{Atribución de textos a modelos de lenguaje con respuestas individuales y contexto compartido}
 \author{Shengkai Zhu \and Kaihao Wang}
 % Añadir afiliaciones y correos cuando estén confirmados.
 \date{}
@@ -33,7 +34,9 @@ respuestas inferido sin conocer el prompt. Separamos los datos oficiales por
 instrucción y evaluamos cuatro tamaños de contexto. En 432 respuestas de
 desarrollo, con las mismas cabezas preparadas con datos externos, la decisión
 individual acertó 206 casos (47,69\,\%) y la contextual acertó 259
-(59,95\,\%) cuando estuvieron disponibles las 18 respuestas. El modelo
+(59,95\,\%) cuando estuvieron disponibles las 18 respuestas por instrucción.
+La diferencia fue de 12,27 puntos porcentuales (intervalo descriptivo del
+95\,\% por instrucción: 7,87 a 16,44). El modelo
 obtuvo 0,484 en la clasificación pública de Kaggle. La disponibilidad de
 compañeros condicionó la ganancia local y debe especificarse al comparar
 sistemas de atribución.
@@ -41,74 +44,37 @@ sistemas de atribución.
 
 \section{Introducción}
 
-La identificación de la fuente de un texto constituye un problema central
-en atribución de autoría. Con la disponibilidad de grandes modelos de
-lenguaje (LLM), este problema se extiende a un escenario en el que los
-autores candidatos son sistemas generativos. Determinar qué modelo produjo
-un pasaje resulta relevante para el análisis de la procedencia de datos
-sintéticos y la auditoría de colecciones textuales. La tarea requiere una
-distinción más específica que la detección de contenido artificial:
-mientras esta última separa textos humanos y generados, la atribución
-busca identificar su fuente entre varios modelos candidatos. Ambas
-formulaciones se contemplan de forma diferenciada en SemEval-2024
-Task~8~\citep{wang2024semeval}.
+Supongamos que pedimos a varios modelos que describan la misma ciudad en un
+párrafo. Es probable que mencionen lugares parecidos y respeten la misma
+extensión. Una palabra frecuente puede delatar la ciudad y ser poco útil
+para distinguir a los autores. En cambio, si una respuesta organiza la
+descripción de manera distinta al resto, esa diferencia podría aportar
+información acerca de su generador. Este ejemplo ilustra nuestra hipótesis.
+La comprobamos sobre respuestas reales del concurso Name That
+LLM~\citep{kaggle2026overview}.
 
-La atribución resulta especialmente exigente cuando se realiza a partir de
-fragmentos breves y de instrucciones no observadas durante el
-entrenamiento. Las respuestas a una misma instrucción pueden compartir
-vocabulario, estructura argumentativa y restricciones de formato, lo que
-dificulta distinguir las regularidades asociadas al generador de las
-inducidas por la tarea. Name That LLM sitúa la evaluación en este escenario:
-se debe identificar uno de 18 modelos a partir de pasajes breves, con
-prompts de evaluación distintos de los disponibles en el conjunto de
-entrenamiento~\citep{kaggle2026overview}. En estas condiciones, la capacidad
-de reconocer diferencias entre los textos de entrenamiento no basta para
-establecer que dichas diferencias se mantengan ante nuevas instrucciones.
+Estudiamos un problema de atribución con un conjunto cerrado de candidatos.
+Dado un pasaje breve generado por uno de 18 modelos, predecimos cuál lo
+escribió. Un acierto exige identificar la versión exacta. La detección
+binaria de texto generado y la identificación de su fuente son tareas
+distintas dentro de las evaluaciones de texto artificial~\citep{wang2024semeval}.
 
-La estilometría ofrece un marco para caracterizar la escritura mediante
-propiedades cuantificables. Las frecuencias de palabras funcionales, los
-patrones de puntuación, la diversidad léxica y la estructura sintáctica
-han sido estudiados como señales de autoría~\citep{stamatatos2009survey}.
-Su aplicación a textos generados permite examinar regularidades que no
-dependen exclusivamente de palabras temáticas concretas. Sin embargo,
-estas propiedades tampoco constituyen una firma invariable del autor:
-pueden cambiar con el género, la longitud y las condiciones de producción
-del texto. Su valor para la atribución debe establecerse mediante
-evaluación predictiva, más allá de la observación de diferencias
-descriptivas.
+Nuestra hipótesis es que una respuesta contiene información de atribución
+tanto en sus propiedades individuales como en su desviación respecto a otras
+respuestas a la misma instrucción. En la práctica, el sistema recibe pasajes
+sin sus instrucciones. Para aprovechar el contexto debe resolver primero otro
+problema: inferir cuáles de los textos disponibles pueden compartir prompt.
+La calidad del agrupamiento y la composición del lote condicionan, por
+tanto, la información que recibe el clasificador.
 
-Las representaciones neuronales permiten aprender patrones de atribución
-sin especificar previamente un inventario completo de rasgos. Esta
-flexibilidad plantea, a su vez, una dificultad de interpretación: una
-representación eficaz puede combinar información estilística y temática.
-Wegmann et al.~\citep{wegmann2022author} muestran que el aprendizaje a partir
-de etiquetas de autoría no garantiza la independencia respecto al
-contenido. Por tanto, la relación entre rendimiento de clasificación y
-captura del estilo no es directa, y depende de cómo se construyan los
-datos y se defina la evaluación.
-
-La combinación de señales explícitas y aprendidas tampoco asegura una
-mejora. En un estudio reciente de detección y atribución, Skurla et
-al.~\citep{skurla2026interpretable} observan que la contribución adicional de
-rasgos estilométricos es pequeña frente a la variación entre semillas
-cuando el sistema ya incorpora información de predictibilidad. Este
-antecedente señala una cuestión relevante para la atribución de modelos:
-determinar qué información resulta complementaria y qué información ya
-está representada por otros componentes. La existencia de señales
-estilísticas distinguibles no implica, por sí sola, una ganancia
-predictiva al incorporarlas a un clasificador.
-
-En este contexto, el presente trabajo aborda la atribución de textos
-breves a modelos de lenguaje en el marco de Name That LLM. El problema se
-centra en la identificación del generador a partir de su respuesta y en
-la generalización a instrucciones no observadas.
-
-Comparamos una predicción individual con otra que aprovecha respuestas
-potencialmente asociadas a la misma instrucción. Variamos la disponibilidad
-de compañeros y la preparación externa de las cabezas bajo una misma
-partición por prompt. Contrastamos los resultados de desarrollo con el
-envío público del sistema y documentamos por separado los controles
-históricos de arquitectura y aumento de datos.
+Nuestra contribución experimental consiste en construir y entrenar estas dos
+ramas sobre un encoder compartido, definir cómo combinarlas según el tamaño
+del grupo inferido y medir su aportación variando la disponibilidad de
+respuestas sobre los mismos textos. Comparamos también dos preparaciones
+de los clasificadores. Este diseño permite cuantificar por separado el
+cambio al activar el contexto y el cambio al añadir una etapa de
+entrenamiento externo. Situamos los resultados junto a la evaluación pública
+del modelo y dos reproducciones con autoría documentada.
 
 \section{Estado del arte}
 
@@ -120,58 +86,10 @@ Stamatatos~\citep{stamatatos2009survey} distingue cinco familias de
 características: léxicas, de caracteres, sintácticas, semánticas y
 específicas de la aplicación. Su clasificación relaciona el nivel de
 descripción del texto con los recursos necesarios para obtenerlo.
-La Tabla~\ref{tab:familias_estilometricas} sintetiza esta taxonomía y
+En el Apéndice~\ref{ap:estilo}, la Tabla~\ref{tab:familias_estilometricas} sintetiza esta taxonomía y
 algunos ejemplos representativos.
 
-\begin{table}[!htb]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\caption{Familias de características estilométricas y recursos de extracción.
-Síntesis adaptada de la Tabla~1 de Stamatatos~\citep{stamatatos2009survey}.
-Los recursos dependen del descriptor concreto; no todos son necesarios
-para cada característica de una familia.}
-\label{tab:familias_estilometricas}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
->{\raggedright\arraybackslash}p{0.48\linewidth}
->{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Familia} & \textbf{Ejemplos de características} &
-\textbf{Recursos habituales} \\
-\midrule
-Léxicas &
-Longitud de palabras y oraciones; riqueza del vocabulario; frecuencias
-de palabras; n-gramas de palabras; errores ortográficos. &
-Tokenización y, según la medida, segmentación de oraciones, lematización
-o corrección ortográfica. \\
-\addlinespace
-De caracteres &
-Tipos de caracteres; n-gramas de longitud fija o variable;
-medidas basadas en compresión. &
-Inventarios de caracteres, selección de rasgos o herramientas de
-compresión, según el descriptor. \\
-\addlinespace
-Sintácticas &
-Categorías gramaticales (POS); grupos sintácticos superficiales;
-estructura de oraciones y sintagmas; frecuencias de reglas de
-producción; errores sintácticos. &
-Etiquetado POS, segmentación en grupos y análisis sintáctico
-parcial o completo. \\
-\addlinespace
-Semánticas &
-Relaciones de sinonimia, dependencias semánticas y rasgos funcionales. &
-Tesauros, diccionarios especializados y análisis lingüístico
-o semántico, según la medida. \\
-\addlinespace
-Específicas de la aplicación &
-Propiedades de la estructura del documento, del contenido
-o de una lengua determinada. &
-Analizadores de formato, como HTML, y recursos léxicos
-o analizadores especializados. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+
 
 Esta clasificación ofrece un marco histórico para organizar los
 descriptores explícitos. Los recursos enumerados reflejan las
@@ -257,7 +175,7 @@ sistema. Por ello, la literatura proporciona fundamentos para estudiar
 la atribución de LLM, pero no establece una combinación universalmente
 superior para textos breves y prompts no observados.
 
-\section{Datos y protocolo de evaluación}
+\section{Datos y particiones}
 \label{sec:datos}
 Utilizamos 2\,699 respuestas oficiales de 18 modelos a 150 instrucciones
 (prompts). El archivo de entrenamiento proporciona el identificador de
@@ -283,7 +201,9 @@ Reserva histórica & 30 & 540 \\
 \end{tabular}
 \end{table}
 
-Para la preparación adicional de las cabezas de clasificación admitimos
+Llamamos \emph{cabeza de clasificación} a la capa entrenable que convierte
+el vector de una respuesta en puntuaciones para los 18 autores. Para la
+preparación adicional de las cabezas admitimos
 16\,701 textos externos con fuente documentada. Destinamos otros dos
 conjuntos de 3\,000 textos cada uno a calibrar y medir el agrupamiento.
 Las tres particiones reúnen materiales de 27 colecciones publicadas por
@@ -295,6 +215,154 @@ El paquete de 44\,447 pasajes documentado en el repositorio corresponde a
 otra campaña con Qwen3-32B. Todas las cifras del modelo contextual que
 presentamos aquí corresponden a Qwen3-14B.
 
+Exigimos que cada registro externo tuviera una fuente identificada y una
+licencia documentada según el criterio del cuaderno. De la partición de
+entrenamiento inicial excluimos 2\,324 registros. Los 16\,701 admitidos
+corresponden a 4\,336 grupos temáticos registrados.
+Los dos conjuntos externos de 3\,000 textos tienen 1\,000 temas cada uno
+y desempeñan funciones distintas: en el primero elegimos parámetros del
+agrupador y en el segundo medimos su capacidad de recuperar pares del mismo
+tema. Verificamos que cada tema externo pertenece a una sola partición y que
+ningún ancestro de prompt identificado entre los externos pertenece a
+desarrollo o reserva. El alcance de esta última comprobación depende de la
+procedencia que declara cada fuente.
+
+\section{Método de atribución}
+\subsection{De la respuesta a dos representaciones}
+
+Sea $x_i$ la respuesta $i$ de un lote. Para cada $x_i$ queremos estimar
+su autor $y_i\in\{1,\ldots,18\}$. Conocemos el prompt durante el
+entrenamiento oficial. En inferencia observamos los textos y estimamos
+el grupo $G_i$ que puede compartir instrucción con $x_i$. La
+Figura~\ref{fig:metodo} resume qué información utiliza cada rama.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\small
+\begin{picture}(145,39)
+\put(0,15){\framebox(35,12){\shortstack{Respuesta $x_i$\\Qwen3 congelado}}}
+\put(35,21){\line(1,0){5}}
+\put(40,8){\line(0,1){25}}
+\put(40,33){\vector(1,0){6}}
+\put(40,8){\vector(1,0){6}}
+\put(46,27){\framebox(54,12){\shortstack{Centrado en la media de ajuste\\Cabeza individual}}}
+\put(46,2){\framebox(54,12){\shortstack{Grupo estimado en el lote\\Centrado local y cabeza contextual}}}
+\put(100,33){\line(1,0){5}}
+\put(100,8){\line(1,0){5}}
+\put(105,8){\line(0,1){25}}
+\put(105,21){\vector(1,0){7}}
+\put(112,15){\framebox(32,12){\shortstack{Mezcla según $|G_i|$\\Autor predicho}}}
+\end{picture}
+\caption{Inferencia para una respuesta. Ambas ramas leen el mismo vector
+de Qwen3. La inferior consulta también los vectores del lote para estimar
+los grupos. Si $G_i$ contiene un solo texto, el peso contextual es cero.}
+\label{fig:metodo}
+\end{figure}
+
+Usamos los primeros 27 bloques de Qwen3-14B Base, con pesos congelados
+del Qwen Team~\cite{qwen3base} y cuantización NF4 de Dettmers y
+colaboradores~\cite{dettmers2023qlora}. Conservamos el formato del texto
+y limitamos cada entrada a 384 tokens. Leemos ocho capas, con índices
+2, 4, 6, 8, 12, 16, 20 y 24. En cada capa aplicamos la normalización del
+modelo a sus estados, promediamos únicamente los tokens válidos y
+normalizamos el vector resultante a longitud uno. Concatenamos los ocho
+vectores de 5\,120 componentes para obtener el vector real $h_i$ de 40\,960 coordenadas.
+El encoder proporciona la misma representación a todos los controles.
+
+\subsection{Aprendizaje y evaluación de los grupos de prompt}
+
+Aprendemos una proyección afín de 64 dimensiones sobre los vectores
+centrados en la media $\mu_T$ del conjunto utilizado para aprender el tema.
+Normalizamos su salida para que el producto escalar mida similitud coseno:
+\[
+ z_i=\frac{W_T(h_i-\mu_T)+b_T}{\lVert W_T(h_i-\mu_T)+b_T\rVert_2}.
+\]
+Aprendemos a acercar las respuestas a una misma instrucción. Para la
+parte externa tomamos un registro por combinación de tema y modelo
+y retenemos los temas con al menos dos modelos. Añadimos los grupos
+oficiales de ajuste. En cada paso elegimos 512 temas distintos y, para
+cada uno, dos respuestas diferentes. Si $a_k,b_k$ son las dos del tema
+$k$, construimos la matriz $S_{kj}=z_{a_k}^{\mathsf T}z_{b_j}/0{,}05$.
+Cada fila representa una búsqueda: su pareja correcta ocupa la diagonal.
+Minimizamos la media de las entropías cruzadas que identifican esa diagonal
+por filas y por columnas. Así entrenamos las dos direcciones de búsqueda.
+
+Ejecutamos 2\,000 pasos de AdamW con tasa $0{,}001$ y decaimiento de
+pesos $0{,}01$. Cada 100 pasos medimos en el conjunto externo de calibración
+la proporción de vecinos más próximos con el mismo tema. Conservamos
+el primer máximo, alcanzado en el paso 600 con un 94,37\,\%. Esta medida
+puntúa un vecino por respuesta. Para construir un grupo debemos decidir
+también cuándo es admisible una unión.
+
+En cada lote proponemos pares a partir de hasta 32 vecinos por texto.
+Recorremos los pares candidatos en orden decreciente de similitud. Unimos
+dos grupos $A$ y $B$ si su unión tiene a lo sumo 18 miembros y
+$\min_{i\in A,j\in B}z_i^{\mathsf T}z_j\geq t$. La condición sobre el
+mínimo evita que un único texto similar a ambos extremos encadene dos
+grupos incompatibles. Probamos $t\in\{0{,}55;0{,}65;0{,}75;0{,}85;0{,}95\}$
+y elegimos $0{,}65$ por F1 de pares en calibración. Un acierto de par
+requiere que dos textos agrupados juntos compartan el tema de referencia.
+En el segundo conjunto externo obtuvimos 79,61\,\% de precisión de pares,
+93,83\,\% de sensibilidad y 86,14\,\% de F1. La primera cifra indica qué
+fracción de los pares unidos era correcta. La segunda indica qué fracción
+de los pares verdaderos recuperó el agrupador.
+
+\subsection{Clasificación individual y contextual}
+
+La rama individual usa como referencia la media $\mu_F$ de los vectores de
+los 1\,727 originales de ajuste. La contextual usa la media de los $m$
+miembros del grupo, incluida la propia respuesta:
+\[
+ u_i=h_i-\mu_F,\qquad
+ v_i=h_i-\frac{1}{m}\sum_{j\in G_i}h_j,\qquad m=|G_i|.
+\]
+La proyección temática de 64 dimensiones decide con quién comparar cada
+respuesta. La clasificación conserva las 40\,960 coordenadas de $u_i$
+o $v_i$. Como ejemplo, si dos textos tienen valores 8 y 6 en una coordenada,
+la media del grupo es 7 y los valores contextuales son $+1$ y $-1$. Un
+desplazamiento común a ambos desaparece al restar la media. Si los textos
+pertenecen a prompts distintos, la misma operación puede introducir una
+comparación engañosa. El ejemplo ilustra el cálculo en una coordenada,
+sin asignarle una interpretación lingüística.
+
+Cada rama es una capa afín con 18 salidas. En cada época de entrenamiento
+de la rama contextual permutamos los textos de cada tema conocido y los
+repartimos en grupos de tamaño sorteado entre 2 y 18, limitado por las
+respuestas disponibles. Excluimos los remanentes unitarios: en ellos $v_i$
+es el vector cero. Durante la inferencia calculamos $v_i$ respecto al grupo
+estimado por el modelo. Esta diferencia introduce una fuente de error
+específica de la rama contextual.
+
+Entrenamos las cabezas con dos recetas. En ambas completamos 50 épocas
+sobre los originales de ajuste. En la segunda las precedemos de tres épocas
+con los 16\,701 textos externos y reiniciamos AdamW al pasar a los
+originales. Usamos lotes de 128, tasa de aprendizaje $0{,}001$ y
+decaimiento de pesos $0{,}01$. En la entropía cruzada ponderamos cada clase
+$c$ por $N/(18n_c)$, donde $n_c$ es su frecuencia y $N$ el tamaño del
+ajuste oficial. El control denominado «solo oficiales» describe los datos
+de entrenamiento de las cabezas. Ambas recetas comparten el encoder y la
+proyección temática aprendida con grupos oficiales y externos.
+
+\subsection{Decisión final}
+
+Para cada rama promediamos las probabilidades de tres inicializaciones
+(semillas 44, 45 y 46). Sean $p_I(c)$ y $p_C(c)$ esos promedios para
+el autor $c$ en una respuesta. La regla de decisión es
+\[
+ w_i=\lambda(1-1/m),\qquad
+ \hat y_i=\mathop{\rm arg\,max}_{c}
+ \big[(1-w_i)\log p_I(c)+w_i\log p_C(c)\big].
+\]
+Con $\lambda=1$, un grupo de dos asigna la mitad del peso a cada rama.
+Un grupo de tres asigna dos tercios a la contextual. Un grupo unitario
+se clasifica exclusivamente con la individual. El número de textos
+\emph{inferidos} en el grupo determina el peso aunque el evaluador
+haya incluido más respuestas al mismo prompt en el lote. Predecimos una
+etiqueta por texto, sin imponer que cada autor aparezca una sola vez.
+
+\section{Diseño experimental}
+\subsection{Disponibilidad de respuestas y controles}
 Construimos lotes de desarrollo con 1, 2, 3 o 18 respuestas por cada uno
 de los 24 prompts. El evaluador usa los identificadores para componer los
 lotes. El clasificador recibe únicamente los textos y debe inferir cuáles
@@ -302,57 +370,33 @@ pueden compartir instrucción. Así, en el primer escenario hay textos de
 otros prompts en el lote, pero cada respuesta carece de compañeros de su
 propio prompt. Repetimos tres repartos de las mismas 432 respuestas.
 
-Medimos la exactitud balanceada como la media de la proporción de
-aciertos de cada autor. En desarrollo y en la reserva coincide con la
-exactitud global porque las clases tienen el mismo tamaño. Para el
-contraste principal calculamos intervalos descriptivos del 95\,\% mediante
-3\,000 remuestreos pareados de prompts. Cada remuestreo conserva juntas
-las respuestas de una misma instrucción. Las tres reorganizaciones del lote
-comparten ejemplos y no constituyen réplicas independientes.
 
-\section{Modelo y controles}
-\subsection{Representación individual y estimación del contexto}
-Usamos los primeros 27 bloques de Qwen3-14B Base, con pesos congelados
-del Qwen Team~\cite{qwen3base} y cuantización NF4 de Dettmers y
-colaboradores~\cite{dettmers2023qlora}. Limitamos cada entrada a 384 tokens. Leemos las capas
-2, 4, 6, 8, 12, 16, 20 y 24. En cada una aplicamos la normalización del
-modelo, promediamos las posiciones válidas y normalizamos el vector
-resultante. La concatenación produce 40\,960 coordenadas por respuesta.
+Para un escenario de tamaño $k$ se permutan las 18 respuestas de cada prompt
+y se toman bloques de $k$. Un lote contiene uno de esos bloques para cada
+uno de los 24 prompts, es decir, $24k$ textos. Por ejemplo, con $k=2$
+construimos nueve lotes de 48 textos y clasificamos las 432 respuestas una
+vez por reparto. Con $k=18$ hay un único lote por reparto. El experimento
+varía conjuntamente la disponibilidad de compañeros y el tamaño total del
+lote en el que buscamos vecinos.
 
-Aprendemos una proyección lineal de 64 dimensiones con pares de respuestas
-al mismo prompt y un objetivo contrastivo simétrico. Usamos grupos de
-ajuste oficiales y externos, con temperatura 0,05 y un presupuesto de
-2\,000 pasos. Calibramos en el primer conjunto externo el umbral que
-maximiza la F1 para identificar pares del mismo prompt. En inferencia
-solo fusionamos dos grupos cuando todas las similitudes cruzadas satisfacen
-el umbral, con un máximo de 18 miembros. Con el umbral elegido (0,65),
-la precisión y la sensibilidad de pares en el segundo conjunto externo
-fueron 79,61\,\% y 93,83\,\%. Un error de agrupamiento puede, por tanto,
-incorporar al contexto respuestas de otra instrucción.
+Para medir el efecto del contexto fijamos la receta de preparación y
+comparamos la misma rama individual ($\lambda=0$) con la combinación
+($\lambda=1$). Para medir el efecto de la preparación fijamos $\lambda$
+y cambiamos la receta de las cabezas. Con las dos recetas y
+$\lambda\in\{0;0{,}5;1\}$ evaluamos seis configuraciones. Seleccionamos
+la de mayor exactitud balanceada media sobre los cuatro tamaños, con el
+mismo peso para cada escenario. Seleccionamos la preparación externa con $\lambda=1$.
 
-\subsection{Dos cabezas de atribución}
-La cabeza individual recibe el vector del texto centrado respecto a la media
-de ajuste. La contextual recibe su desviación respecto a la media del grupo
-inferido. Cada cabeza es lineal y tiene 18 salidas. Durante el entrenamiento
-formamos grupos de tamaño variable a partir de prompts conocidos y
-excluimos los grupos unitarios del ajuste de la rama contextual.
-
-Comparamos dos recetas para entrenar las cabezas. La primera utiliza
-50 épocas sobre los originales de ajuste. La segunda añade previamente
-tres épocas con los 16\,701 textos externos y reinicia el optimizador
-antes de las 50 épocas oficiales. En ambas usamos entropía cruzada
-ponderada por frecuencia de clase, lotes de 128 y tasa de aprendizaje
-de 0,001. Promediamos las probabilidades de tres inicializaciones
-(semillas 44, 45 y 46) por rama.
-
-Para un grupo inferido de tamaño $m$, combinamos las log-probabilidades
-de ambas ramas con peso contextual $w=\lambda(1-1/m)$ e individual $1-w$.
-Un grupo unitario recibe únicamente la puntuación individual. Comparamos
-$\lambda\in\{0;\,0{,}5;\,1\}$ y las dos recetas de preparación mediante
-la media de exactitud balanceada de los cuatro escenarios de desarrollo,
-con el mismo peso para cada escenario. Se seleccionó la receta con
-preparación externa y $\lambda=1$. Conservamos los pesos de ajuste
-para el envío al concurso.
+\subsection{Métricas y unidad de incertidumbre}
+La exactitud balanceada promedia la fracción de aciertos de cada uno de
+los 18 autores. En desarrollo tenemos 24 ejemplos por autor, por lo que
+coincide con la fracción global de respuestas bien clasificadas. Para
+comparar condiciones emparejamos las predicciones por texto y reparto.
+Damos el mismo peso a cada prompt y conservamos juntas sus respuestas
+cuando estimamos intervalos por remuestreo. Así preservamos la dependencia
+entre respuestas a una misma instrucción. El Apéndice~\ref{ap:pares}
+detalla ambos contrastes y la reproducción de sus intervalos.
+Las tres reorganizaciones reutilizan los mismos textos.
 
 \section{Resultados}
 \subsection{Disponibilidad de respuestas al mismo prompt}
@@ -362,7 +406,12 @@ externa elevó la exactitud de 41,20 a 47,69\,\%. Este contraste incluye
 tanto más datos como tres épocas adicionales de cómputo. Manteniendo esa
 misma preparación y las 18 respuestas disponibles, activar la rama
 contextual elevó los aciertos de 206 a 259 sobre 432: 53 aciertos netos
-adicionales, o 12,27 puntos porcentuales.
+adicionales, o 12,27 puntos porcentuales (IC descriptivo del 95\,\%
+por prompt: 7,87 a 16,44). En 85 textos el contexto corrigió un error
+individual y en 32 convirtió un acierto en error. Ambas decisiones
+acertaron en 174 y fallaron en 141. El saldo fue positivo en 20 de los
+24 prompts, nulo en dos y negativo en dos. El recuento utiliza una sola
+decisión por texto y condición.
 
 \begin{table}[htbp]
 \centering
@@ -382,6 +431,15 @@ Externa y oficial & Activada & 47,69 & 52,85 & 54,86 & 59,95 \\
 \end{tabular}
 \end{table}
 
+El efecto también aparece cuando solo hay dos o tres respuestas reales
+por instrucción en el lote. Con las cabezas preparadas con externos, la
+ganancia respecto a la decisión individual es de 5,17 y 7,18 puntos,
+respectivamente, calculados antes de redondear las celdas. La igualdad
+del primer escenario merece una precisión: de las 1\,296 observaciones
+texto--reparto, seis recibieron un grupo estimado de dos miembros pese a
+tener una sola respuesta por prompt real. En ese escenario el uso de
+contexto no cambió qué respuestas se clasificaron correctamente.
+
 Con 18 respuestas, el contraste entre el sistema seleccionado y el
 control individual entrenado solo con originales fue de 18,75 puntos
 (IC del 95\,\% por prompt: 14,12 a 23,38). Ese intervalo corresponde
@@ -390,17 +448,14 @@ obtuvo 53,84\,\% al promediar los cuatro escenarios. Utilizamos el
 mismo desarrollo para selección y comparación, de modo que esa media
 puede sobrestimar el rendimiento en nuevos prompts.
 
-\subsection{Controles en la reserva histórica}
-En una campaña independiente del modelo contextual, comparamos recetas
-Qwen con presupuesto de 300 pasos. Sobre las 540 respuestas de reserva,
-la combinación por media de ocho capas obtuvo 39,44\,\% y la combinación
-por atención, 36,30\,\%. En otro piloto, incorporar textos sintéticos
-con muestreo natural dio 35,37\,\%, y con muestreo equilibrado por autor,
-35,74\,\%, frente al control de originales de 39,44\,\%. Las diferencias
-fueron de $-4{,}07$ puntos (IC del 95\,\%: $-9{,}07$ a $0{,}56$) y
-$-3{,}70$ puntos ($-9{,}63$ a $1{,}48$), respectivamente. Ningún
-intervalo permite establecer una mejora con esas recetas. Ambos pilotos
-usan una semilla y una reserva ya utilizada en el proyecto.
+\subsection{Resultados por modelo de origen}
+En las mismas 24 instrucciones por clase, el contexto produjo un saldo
+positivo en 16 de los 18 modelos. Para Claude Opus 4.8 los aciertos
+pasaron de 9 a 17. Para Claude Opus 4.6 pasaron de 20 a 16 y para GPT-5.5
+de 12 a 9. Por tanto, la ganancia global convive con pérdidas incluso en
+una misma familia de modelos. La Tabla~\ref{tab:autor} da los recuentos
+completos. Con solo 24 respuestas por modelo, un acierto equivale a
+4,17 puntos porcentuales en su sensibilidad de clase.
 
 \subsection{Evaluación pública de Kaggle}
 El envío del modelo contextual obtuvo 0,484 en la clasificación pública.
@@ -414,7 +469,7 @@ de 0,484 mide el comportamiento público del modelo enviado. La selección
 local del escenario con 18 respuestas mide una condición de disponibilidad
 de compañeros que el concurso no garantiza.
 
-\section{Discusión y conclusiones}
+\section{Discusión y limitaciones}
 La comparación controlada muestra que la decisión de autoría depende de
 qué otras respuestas se procesan con el texto. Sobre las mismas
 instrucciones de desarrollo, las dos recetas mejoran al centrar cada
@@ -423,21 +478,38 @@ con que el centrado atenúe rasgos compartidos por el prompt. La evaluación
 mide predicción de autor y no identifica qué rasgos lingüísticos se
 eliminan ni demuestra independencia entre tema y estilo.
 
+El contexto resulta útil en promedio, aunque los 32 aciertos individuales
+que se pierden muestran el coste de activarlo. Este resultado es compatible
+tanto con grupos temáticos mal formados como con diferencias de autor poco
+informativas dentro de un grupo correcto. Para distinguir los dos mecanismos
+haría falta comparar, sobre los mismos textos, el agrupamiento inferido y
+un agrupamiento construido con los prompts verdaderos.
+
 Hay tres límites para generalizar. Desarrollo contiene 24 instrucciones y
 también guio la elección del sistema. La composición de los lotes de la
 prueba oculta es desconocida. Además, el modelo contextual carece de una
 medición en la reserva histórica: los resultados de esa reserva pertenecen a los
-pilotos de capas y datos sintéticos. Una evaluación posterior podría fijar
+pilotos de capas y datos sintéticos del Apéndice~\ref{ap:reserva}. Una evaluación posterior podría fijar
 la receta antes de recoger nuevos prompts y variar únicamente el número
-de compañeros disponibles. Con la evidencia actual, la ventaja mejor
-delimitada es la contextual en desarrollo. En la clasificación pública,
-la puntuación del modelo propio quedó por debajo de las dos reproducciones.
+de compañeros disponibles manteniendo fijo el tamaño total del lote.
+
+\section{Conclusiones}
+Al identificar modelos de lenguaje a partir de respuestas breves, la
+composición del lote forma parte del protocolo de evaluación. En las
+mismas 432 respuestas, con los mismos pesos y con 18 respuestas por
+instrucción, nuestra decisión contextual obtuvo
+53 aciertos netos más que la individual. Con dos o tres respuestas por
+instrucción la ganancia fue menor. Estos resultados justifican informar
+cuántos compañeros reales estaban disponibles, cómo se estimaron los
+grupos y qué control se utilizó al medir la ventaja contextual.
 
 \paragraph{Disponibilidad de la evidencia.}
 El repositorio acompaña el artículo con el registro de campañas,
 la tabla de desarrollo por receta y escenario, los intervalos por prompt
 y los recibos de Kaggle. La guía del manuscrito identifica los archivos
-de cada tabla y el cuaderno de entrenamiento. Las particiones se
+de cada tabla y el cuaderno de entrenamiento. El
+\href{https://github.com/ZyroEolu-sk/name-that-llm/blob/main/reports/experimentos/modelo_propio_v1/aciertos_pareados_contexto_18.csv}{recuento pareado por prompt}
+permite reconstruir el resultado principal. Las particiones se
 documentan por ID y grupo. Los textos del concurso y los pesos de los
 modelos se gestionan por separado.
 
@@ -544,4 +616,141 @@ Alex Chilton.
 \newblock \url{https://www.kaggle.com/code/alexchilton/name-that-llm-0-702-all-public-what-failed}.
 
 \end{thebibliography}
+\appendix
+\section{Reproducción de las comparaciones pareadas}
+\label{ap:pares}
+La unidad de comparación es la respuesta, y la de remuestreo es el prompt.
+Para cada instrucción $q$ calculamos $d_q$, la media de la diferencia entre
+dos indicadores de acierto sobre sus respuestas y repartos. Un valor
+positivo favorece a la primera condición. En el escenario de 18 respuestas,
+las tres reorganizaciones producen predicciones idénticas por texto y
+condición. Verificamos la identidad antes de contar las 432 decisiones
+únicas. Si $g_q$ es el número de errores corregidos y $p_q$ el de aciertos
+perdidos en ese prompt, $d_q=(g_q-p_q)/18$.
+
+Para el contraste que mantiene fija la preparación externa, ordenamos
+los 24 valores por identificador de prompt y generamos 3\,000 muestras
+con reemplazo de 24 prompts con \texttt{numpy.random.default\_rng(44)}.
+En cada muestra promediamos los $d_q$. Multiplicamos por 100 los percentiles
+2,5 y 97,5 para expresar el intervalo en puntos porcentuales. La tabla de
+recuentos enlazada en la sección de disponibilidad contiene los cuatro
+resultados posibles para cada prompt. El intervalo cuantifica la variación
+al cambiar la muestra de instrucciones observadas y es descriptivo tras
+la selección de la receta en el mismo desarrollo.
+
+El contraste histórico de 18,75 puntos usa como control la rama individual
+preparada solo con originales. Su cuaderno aplica el mismo remuestreo por
+prompt a los escenarios 1, 2, 3 y 18 en ese orden, con un único generador
+inicializado en 44. El intervalo de 14,12 a 23,38 puntos incluye los cambios
+de preparación y de uso del contexto. Los dos intervalos responden a
+comparaciones diferentes.
+
+\section{Aciertos por modelo de origen}
+\label{ap:autores}
+Comparamos las mismas 24 respuestas de cada modelo en el escenario de
+18 respuestas por instrucción, con preparación externa y oficial en ambas
+condiciones. La columna de saldo expresa el cambio neto de aciertos.
+
+\begin{table}[htbp]
+\centering
+\caption{Recuento por etiqueta oficial en desarrollo, con la rama contextual
+desactivada o activada. Cada texto aporta una decisión por condición.}
+\label{tab:autor}
+\begin{tabular}{lrrr}
+\toprule
+Modelo de origen & Individual & Con contexto & Saldo \\
+\midrule
+claude-fable-5 & 4 & 8 & $+4$ \\
+claude-opus-4-6 & 20 & 16 & $-4$ \\
+claude-opus-4-8 & 9 & 17 & $+8$ \\
+claude-opus-5 & 16 & 19 & $+3$ \\
+claude-sonnet-5 & 11 & 14 & $+3$ \\
+gemini-3.1-pro-preview & 18 & 19 & $+1$ \\
+gemini-3.6-flash & 17 & 19 & $+2$ \\
+gemini-3.7-flash & 9 & 15 & $+6$ \\
+gemini-3.8-flash & 15 & 16 & $+1$ \\
+glm-5.3 & 6 & 8 & $+2$ \\
+glm-5.3-flash & 7 & 8 & $+1$ \\
+gpt-5.5 & 12 & 9 & $-3$ \\
+gpt-5.6-luna & 13 & 17 & $+4$ \\
+gpt-5.6-sol & 8 & 12 & $+4$ \\
+gpt-5.6-terra & 7 & 12 & $+5$ \\
+gpt-6-astra & 19 & 21 & $+2$ \\
+kimi-k3 & 8 & 15 & $+7$ \\
+qwen3.8-max & 7 & 14 & $+7$ \\
+\midrule
+Total & 206 & 259 & $+53$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimentos complementarios en la reserva histórica}
+\label{ap:reserva}
+En una campaña independiente del modelo contextual, comparamos recetas
+Qwen con presupuesto de 300 pasos. Sobre las 540 respuestas de reserva,
+la combinación por media de ocho capas obtuvo 39,44\,\% y la combinación
+por atención, 36,30\,\%. En otro piloto, incorporar textos sintéticos
+con muestreo natural dio 35,37\,\%, y con muestreo equilibrado por autor,
+35,74\,\%, frente al control de originales de 39,44\,\%. Las diferencias
+fueron de $-4{,}07$ puntos (IC del 95\,\%: $-9{,}07$ a $0{,}56$) y
+$-3{,}70$ puntos ($-9{,}63$ a $1{,}48$), respectivamente. Ningún
+intervalo permite establecer una mejora con esas recetas. Ambos pilotos
+usan una semilla y una reserva ya utilizada en el proyecto.
+
+
+\section{Taxonomía estilométrica de referencia}
+\label{ap:estilo}
+Conservamos la clasificación que usamos para situar las señales de autoría
+en el trabajo relacionado. El clasificador del experimento principal opera
+sobre representaciones aprendidas por Qwen3.
+
+\begin{table}[!htb]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Familias de características estilométricas y recursos de extracción.
+Síntesis adaptada de la Tabla~1 de Stamatatos~\citep{stamatatos2009survey}.
+Los recursos dependen del descriptor concreto; no todos son necesarios
+para cada característica de una familia.}
+\label{tab:familias_estilometricas}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}
+>{\raggedright\arraybackslash}p{0.48\linewidth}
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Familia} & \textbf{Ejemplos de características} &
+\textbf{Recursos habituales} \\
+\midrule
+Léxicas &
+Longitud de palabras y oraciones; riqueza del vocabulario; frecuencias
+de palabras; n-gramas de palabras; errores ortográficos. &
+Tokenización y, según la medida, segmentación de oraciones, lematización
+o corrección ortográfica. \\
+\addlinespace
+De caracteres &
+Tipos de caracteres; n-gramas de longitud fija o variable;
+medidas basadas en compresión. &
+Inventarios de caracteres, selección de rasgos o herramientas de
+compresión, según el descriptor. \\
+\addlinespace
+Sintácticas &
+Categorías gramaticales (POS); grupos sintácticos superficiales;
+estructura de oraciones y sintagmas; frecuencias de reglas de
+producción; errores sintácticos. &
+Etiquetado POS, segmentación en grupos y análisis sintáctico
+parcial o completo. \\
+\addlinespace
+Semánticas &
+Relaciones de sinonimia, dependencias semánticas y rasgos funcionales. &
+Tesauros, diccionarios especializados y análisis lingüístico
+o semántico, según la medida. \\
+\addlinespace
+Específicas de la aplicación &
+Propiedades de la estructura del documento, del contenido
+o de una lengua determinada. &
+Analizadores de formato, como HTML, y recursos léxicos
+o analizadores especializados. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 \end{document}

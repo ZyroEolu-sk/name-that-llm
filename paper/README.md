@@ -1,6 +1,6 @@
-# Atribución de textos generados por grandes modelos de lenguaje
+# Atribución de textos a modelos de lenguaje con respuestas individuales y contexto compartido
 
-Artículo de Shengkai Zhu y Kaihao Wang sobre la atribución individual y contextual con Qwen3-14B. El artículo documenta el protocolo por prompt, las ablaciones, los intervalos de desarrollo, las limitaciones y el resultado público de Kaggle. [Leer el PDF](overleaf_es/main.pdf) · [Editar la fuente LaTeX](overleaf_es/main.tex).
+Artículo de Shengkai Zhu y Kaihao Wang sobre la atribución individual y contextual con Qwen3-14B. El artículo describe la representación de cada respuesta, el agrupamiento por prompt y la combinación de las dos cabezas. Incluye la comparación pareada del contexto, el desglose por modelo de origen y los límites de la evaluación pública. [Leer el PDF](overleaf_es/main.pdf) · [Editar la fuente LaTeX](overleaf_es/main.tex).
 
 El artículo y sus materiales identifican a los autores del concurso, de los datos externos y de los métodos reproducidos. [Créditos y fuentes originales](../CREDITOS.md).
 
@@ -20,7 +20,7 @@ El artículo se compila desde `overleaf_es/main.tex`, que incluye las referencia
 
 Desarrollo se reutilizó para seleccionar variantes en varios pilotos. Al citar una cifra, conviene identificar el control, la partición, si se predice familia o autor exacto y cuántas respuestas podía ver el clasificador. El registro reúne también los resultados desfavorables e inconclusos. [Registro completo de campañas](../reports/indice.md).
 
-La [tabla de las dos recetas y cuatro tamaños de contexto](../reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv) reproduce las dieciséis cifras de la tabla principal. Los [intervalos remuestreados por prompt](../reports/experimentos/modelo_propio_v1/diferencias_desarrollo.csv) corresponden al contraste del sistema seleccionado frente al control individual entrenado solo con originales. El [manifiesto de evidencia](overleaf_es/evidence_manifest.json) identifica la versión de cada fuente. El conjunto de [44.447 pasajes](../notebooks/analisis/seleccion_del_corpus_final.ipynb) corresponde al paquete de Qwen3-32B.
+La [tabla de las dos recetas y cuatro tamaños de contexto](../reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv) reproduce las dieciséis cifras de la tabla principal. Los [24 recuentos pareados por instrucción](../reports/experimentos/modelo_propio_v1/aciertos_pareados_contexto_18.csv) reproducen el contraste de 12,27 puntos con la misma preparación y su intervalo descriptivo de 7,87 a 16,44. Los [intervalos remuestreados por prompt](../reports/experimentos/modelo_propio_v1/diferencias_desarrollo.csv) corresponden al contraste del sistema seleccionado frente al control individual entrenado solo con originales. El [manifiesto de evidencia](overleaf_es/evidence_manifest.json) identifica la versión de cada fuente. El conjunto de [44.447 pasajes](../notebooks/analisis/seleccion_del_corpus_final.ipynb) corresponde al paquete de Qwen3-32B.
 
 ## Material anterior
 

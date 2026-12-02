@@ -39,6 +39,16 @@
         "ruta": "reports/experimentos/modelo_propio_v1/seleccion.csv",
         "sha256": "6f16a76ae29774042ef08145906fed7339eeaf0694710d565e79958480f4befa",
         "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/modelo_propio_v1/calibracion_grupos.csv",
+        "sha256": "7de0d9e315b12712a03b11d7aab850afcd843d715d8ad867474f2f9205e32878",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/modelo_propio_v1/historia_tema.csv",
+        "sha256": "6058edfe22674ce2b982ce780c629fac7ee74c0c1757cc77113993b8782d5da1",
+        "disponibilidad": "repositorio"
       }
     ],
     "resultados_de_desarrollo": [
@@ -56,6 +66,21 @@
         "ruta": "reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv",
         "sha256": "cfc0cd3e63902fa2634ba4b6e4e12f9873ef9ca2999ac97fad601c292bc91005",
         "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/modelo_propio_v1/aciertos_pareados_contexto_18.csv",
+        "sha256": "aa0574f86819f8834cca7adc5c1e5d03c7ab8f69c92b7a66ad91e6939ea70f2b",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "reports/experimentos/pca_kaggle_v1/mejor_modelo_por_autor.csv",
+        "sha256": "acc8fd7e090b347cf81ee9cf1fe27638be38a105d656613bb03a95b9ab68d84b",
+        "disponibilidad": "repositorio"
+      },
+      {
+        "ruta": "outputs/modelo_propio_v1/predicciones_desarrollo.parquet",
+        "sha256": "4775d1db3f11126d3cacd19e889d38d84452738cc5f89732028d54195cd890c8",
+        "disponibilidad": "copia local"
       }
     ],
     "reserva_de_pilotos": [
@@ -97,7 +122,7 @@
     "creditos_y_procedencia": [
       {
         "ruta": "CREDITOS.md",
-        "sha256": "8fa90892e39bf46309e025284ad62bc0273ca5d9956e255368644c5843a1e383",
+        "sha256": "684631b214387941e824549678c9c000a543ec37fd0fe3bbbed59dcd04e41c90",
         "disponibilidad": "repositorio"
       },
       {

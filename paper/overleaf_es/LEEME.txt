@@ -1,4 +1,4 @@
-ATRIBUCIÓN DE TEXTOS GENERADOS POR GRANDES MODELOS DE LENGUAJE
+ATRIBUCIÓN DE TEXTOS A MODELOS DE LENGUAJE CON RESPUESTAS INDIVIDUALES Y CONTEXTO COMPARTIDO
 
 Importa el ZIP en Overleaf y selecciona main.tex como documento principal.
 Compila con XeLaTeX hasta que se resuelvan las referencias internas. La
@@ -14,3 +14,6 @@ se consultan en el repositorio que acompaña al manuscrito.
 
 CREDITOS.md identifica los autores de los recursos, sus publicaciones originales
 y las licencias declaradas de los corpus externos. Se incluye en este ZIP.
+
+aciertos_pareados_contexto_18.csv incluye los recuentos de los 24 prompts
+para reproducir el contraste principal del apéndice.
