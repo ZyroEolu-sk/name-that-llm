@@ -1,8 +1,8 @@
 # Créditos y procedencia
 
-## Artículo y contribuciones al proyecto
+## Manuscrito archivado y contribuciones al proyecto
 
-**Shengkai Zhu y Kaihao Wang** firman *Atribución de textos a modelos de lenguaje con Qwen3-32B: arquitectura, corpus y evaluación de componentes*. El historial de Git conserva contribuciones bajo los nombres ZyroEolu-sk, K06-Z y Shengkai Zhu. Entre ellas, K06-Z incorporó flujos de atribución clásicos y con transformers, cuadernos de Kaggle e informes de experimentos. [Artículo](https://github.com/ZyroEolu-sk/name-that-llm/blob/main/paper/overleaf_es/main.pdf) · [Historial del repositorio](https://github.com/ZyroEolu-sk/name-that-llm/commits/main/).
+**Shengkai Zhu y Kaihao Wang** firman el borrador archivado *Atribución de textos a modelos de lenguaje con Qwen3-32B: arquitectura, corpus y evaluación de componentes*. El historial de Git conserva contribuciones bajo los nombres ZyroEolu-sk, K06-Z y Shengkai Zhu. Entre ellas, K06-Z incorporó flujos de atribución clásicos y con transformers, cuadernos de Kaggle e informes de experimentos. [PDF archivado](paper/archivo/qwen3_32b_2026-12-02/overleaf_es/main.pdf) · [Historial del repositorio](https://github.com/ZyroEolu-sk/name-that-llm/commits/main/).
 
 **Yao Yan, Martyna Plomecka y Ashley Oldacre** figuran en la cita oficial de *Name That LLM* (Kaggle, 2026), de donde proceden los textos y las etiquetas del concurso. [Competición y cita oficial](https://www.kaggle.com/competitions/name-that-llm/overview/abstract).
 

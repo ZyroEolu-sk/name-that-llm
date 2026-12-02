@@ -2,7 +2,7 @@
 
 | Para revisar | Documento |
 |---|---|
-| El artículo y las fuentes de sus cifras | [Manuscrito y evidencia](../paper/README.md) |
+| El borrador de Qwen3-32B y sus fuentes | [Manuscrito archivado y evidencia](../paper/archivo/qwen3_32b_2026-12-02/README.md) |
 | El origen de los textos y la separación por prompt | [Datos y particiones](datos.md) |
 | La atribución de autor y el papel del tema | [Guía del modelo](../notebooks/experimentos/qwen/qwen32b_v1/00_guia_de_lectura.ipynb) · [Cuaderno del vector temático](arquitectura/vector_tema.ipynb) |
 | Las implementaciones y sus controles | [Guía de notebooks](../notebooks/README.md) · [Registro de experimentos](../reports/indice.md) |

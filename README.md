@@ -4,11 +4,10 @@ Estudiamos si se puede identificar cuál de 18 modelos de lenguaje escribió una
 
 | Para | Punto de entrada |
 |---|---|
-| Leer o editar el artículo | [PDF](paper/overleaf_es/main.pdf) · [Fuente LaTeX](paper/overleaf_es/main.tex) · [Guía del manuscrito y su evidencia](paper/README.md) |
-| Consultar las atribuciones | [Autores del artículo, datos, modelos y cuadernos reproducidos](CREDITOS.md) |
+| Consultar las atribuciones | [Autores del borrador, datos, modelos y cuadernos reproducidos](CREDITOS.md) |
 | Orientarse entre los notebooks | [Guía de notebooks](notebooks/README.md) · [Experimentos por tema y familia](notebooks/README.md#campañas-de-investigación) |
 | Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Notebook de preparación](notebooks/datos/03_preparacion_entrenamiento.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
-| Seguir el método | [Arquitectura final Qwen3-32B y guía de entrenamiento](paper/README.md) |
+| Seguir el método | [Guía de la campaña Qwen3-32B](reports/experimentos/qwen32b_v1/README.md) |
 | Contrastar un resultado con su control | [Registro de campañas](reports/indice.md) · [CSV con rutas a evidencia](reports/indice.csv) · [Comparaciones históricas por baseline](reports/experimentos/por_baseline/README.md) |
 
 El registro enlaza las fichas y tablas que se pueden revisar con el repositorio. Los datos del concurso, pesos, paquetes de ejecución y notebooks de archivo requieren la copia local. [Disponibilidad de la evidencia](reports/README.md#disponibilidad-de-la-evidencia).
@@ -25,7 +24,7 @@ El registro enlaza las fichas y tablas que se pueden revisar con el repositorio.
 
 | Directorio | Contenido |
 |---|---|
-| [paper/](paper/README.md) | Artículo en español, PDF compilado y paquete para Overleaf. |
+| [paper/](paper/README.md) | Borradores archivados, fuentes LaTeX y paquetes de Overleaf. |
 | [data/](docs/datos.md), [recursos_concurso/](recursos_concurso/README.md) | Datos originales y preparados, particiones, procedencia y licencias. |
 | [notebooks/](notebooks/README.md), [research/](research/README.md) | Análisis, baselines, cuadernos de experimentos e implementaciones por campaña. |
 | [models/](models/) | Pesos y bases de los modelos. El [cuaderno del vector temático](docs/arquitectura/vector_tema.ipynb) explica cómo se representa el tema de una respuesta. |
