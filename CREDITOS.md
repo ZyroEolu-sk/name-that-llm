@@ -2,13 +2,94 @@
 
 ## Manuscrito archivado y contribuciones al proyecto
 
-**Shengkai Zhu y Kaihao Wang** firman el borrador archivado *Atribución de textos a modelos de lenguaje con Qwen3-32B: arquitectura, corpus y evaluación de componentes*. El historial de Git conserva contribuciones bajo los nombres ZyroEolu-sk, K06-Z y Shengkai Zhu. Entre ellas, K06-Z incorporó flujos de atribución clásicos y con transformers, cuadernos de Kaggle e informes de experimentos. [PDF archivado](paper/archivo/qwen3_32b_2026-12-02/overleaf_es/main.pdf) · [Historial del repositorio](https://github.com/ZyroEolu-sk/name-that-llm/commits/main/).
+**Shengkai Zhu y Kaihao Wang** firman el borrador archivado *Atribución de textos a modelos de lenguaje con Qwen3-32B: arquitectura, corpus y evaluación de componentes*. El historial de Git conserva contribuciones bajo los nombres ZyroEolu-sk, K06-Z y Shengkai Zhu. Entre ellas, K06-Z incorporó flujos de atribución clásicos y con transformers, cuadernos de Kaggle e informes de experimentos. [PDF archivado](https://github.com/ZyroEolu-sk/name-that-llm/blob/2707359468aa9d9a3b1454b3871cdd3271b2193e/paper/archivo/qwen3_32b_2026-12-02/overleaf_es/main.pdf) · [Historial del repositorio](https://github.com/ZyroEolu-sk/name-that-llm/commits/main/).
 
 **Yao Yan, Martyna Plomecka y Ashley Oldacre** figuran en la cita oficial de *Name That LLM* (Kaggle, 2026), de donde proceden los textos y las etiquetas del concurso. [Competición y cita oficial](https://www.kaggle.com/competitions/name-that-llm/overview/abstract).
 
-**Qwen Team** publicó el modelo Qwen3-32B que usamos como lector. La adaptación LoRA procede de Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang y Weizhu Chen. El módulo gaussiano procede de *Sibling Odds*, publicado por ranjeet258. El cuaderno de Areeb Ali documenta la línea pública de los vetos tipográficos. Las 30 colecciones del corpus final, los tres compiladores y sus licencias declaradas figuran más abajo. [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B) · [LoRA](https://arxiv.org/abs/2106.09685) · [Sibling Odds](https://www.kaggle.com/code/ranjeet258/name-that-llm-sibling-odds) · [Areeb Ali](https://www.kaggle.com/code/areebbb/0-721-preserve-glm-to-fable-corrections).
+**Qwen Team** publicó el modelo Qwen3-32B que usamos como lector. La adaptación LoRA procede de Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang y Weizhu Chen. El módulo gaussiano procede de *Sibling Odds*, publicado por ranjeet258. El cuaderno de Areeb Ali documenta la línea pública de los vetos tipográficos. Las secciones de datos acreditan por separado las fuentes del corpus definitivo y las del ajuste anterior de Qwen3-32B. [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B) · [LoRA](https://arxiv.org/abs/2106.09685) · [Sibling Odds](https://www.kaggle.com/code/ranjeet258/name-that-llm-sibling-odds) · [Areeb Ali](https://www.kaggle.com/code/areebbb/0-721-preserve-glm-to-fable-corrections).
 
 En la campaña anterior de Qwen3-14B-Base empleamos el encoder congelado del Qwen Team y la cuantización NF4 de Tim Dettmers, Artidoro Pagnoni, Ari Holtzman y Luke Zettlemoyer. La versión histórica del artículo incluía una tabla estilométrica adaptada de Efstathios Stamatatos. [Manuscrito histórico y bibliografía](https://github.com/ZyroEolu-sk/name-that-llm/tree/b50a4d30f7c13a77f9e148bf17885565efd015ac/paper/overleaf_es).
+
+## Procedencia de los 81.864 textos del corpus definitivo
+
+El corpus preparado para Qwen3-32B reúne **1.727 respuestas oficiales de entrenamiento**, **2.963 generaciones propias** distribuidas en 13 lotes y **77.174 textos de 66 colecciones externas**. Cada uno de los 18 modelos está representado por 4.548 textos. Los recuentos se obtienen de las columnas `tipo_fuente` y `fuente` del Parquet entregado. [Corpus definitivo](Proyecto/data/processed/entrenamiento_definitivo/train.parquet) · [Preparación de los datos](notebooks/datos/05_datos_del_entrenamiento_definitivo.ipynb).
+
+La tabla acredita la cuenta y la colección registradas para cada texto externo. Si una colección reúne material de terceros, su ficha de publicación documenta la procedencia declarada. Las métricas del lector que acompañan a la entrega corresponden al entrenamiento anterior con 44.447 pasajes. [Cuaderno de entrenamiento](Proyecto/arquitectura/13_entrenar_modelo_final.ipynb) · [Historial del lector](Proyecto/arquitectura/resultados/history.csv).
+
+<details>
+<summary>Textos por colección externa</summary>
+
+| Cuenta de publicación | Colección | Textos |
+|---|---|---:|
+| abdullah1afify | [ntl-generations](https://www.kaggle.com/datasets/abdullah1afify/ntl-generations) | 2.631 |
+| abhinavsaipodugu | [ntl-proxy-gpt-gemini-passages](https://www.kaggle.com/datasets/abhinavsaipodugu/ntl-proxy-gpt-gemini-passages) | 693 |
+| adurey | [ntl-proxy-gen-20261031](https://www.kaggle.com/datasets/adurey/ntl-proxy-gen-20261031) | 901 |
+| aitahmednasser | [ntl-kaggle-ai-gen](https://www.kaggle.com/datasets/aitahmednasser/ntl-kaggle-ai-gen) | 100 |
+| alessandrolair | [ntl-kaggle-benchmarks-generated-passages](https://www.kaggle.com/datasets/alessandrolair/ntl-kaggle-benchmarks-generated-passages) | 757 |
+| alperen5252525 | [ntl-public-passage-pool-v1](https://www.kaggle.com/datasets/alperen5252525/ntl-public-passage-pool-v1) | 110 |
+| alperen5252525 | [ntl-vertex-gemini-proxy-gpt-generations](https://www.kaggle.com/datasets/alperen5252525/ntl-vertex-gemini-proxy-gpt-generations) | 2.318 |
+| aniruduh9 | [ntl-hard-supplement](https://www.kaggle.com/datasets/aniruduh9/ntl-hard-supplement) | 77 |
+| arxitekton | [ntl-claude-gen-v1](https://www.kaggle.com/datasets/arxitekton/ntl-claude-gen-v1) | 9.177 |
+| arxitekton | [ntl-claude-gen-v2](https://www.kaggle.com/datasets/arxitekton/ntl-claude-gen-v2) | 1.859 |
+| asiralabi | [ntl-src](https://www.kaggle.com/datasets/asiralabi/ntl-src) | 146 |
+| aswathvanan | [ntl-proxy-passages](https://www.kaggle.com/datasets/aswathvanan/ntl-proxy-passages) | 764 |
+| bingli283 | [ntl-gen-pilot-v1](https://www.kaggle.com/datasets/bingli283/ntl-gen-pilot-v1) | 265 |
+| carlosoponce | [ntl-own-proxy-passages](https://www.kaggle.com/datasets/carlosoponce/ntl-own-proxy-passages) | 219 |
+| chosunghwan | [ntl-gemini-new-prompts](https://www.kaggle.com/datasets/chosunghwan/ntl-gemini-new-prompts) | 391 |
+| danielandresmiranda | [ntl-openrouter-glm-kimi](https://www.kaggle.com/datasets/danielandresmiranda/ntl-openrouter-glm-kimi) | 851 |
+| darragh1walsh | [ntl-kaggle-ai-gen-run-1](https://www.kaggle.com/datasets/darragh1walsh/ntl-kaggle-ai-gen-run-1) | 1.582 |
+| davidpiln | [ntl-vertex-gemini-gen](https://www.kaggle.com/datasets/davidpiln/ntl-vertex-gemini-gen) | 671 |
+| dedruck | [ntl-proxy-gen](https://www.kaggle.com/datasets/dedruck/ntl-proxy-gen) | 401 |
+| dhananjayk2609 | [ntl-panel-gap-passages-kaggle-benchmarks](https://www.kaggle.com/datasets/dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks) | 344 |
+| dominicjamil | [ntl-pools](https://www.kaggle.com/datasets/dominicjamil/ntl-pools) | 7 |
+| dophuchung | [ntl-proxy-generations](https://www.kaggle.com/datasets/dophuchung/ntl-proxy-generations) | 155 |
+| drjcfmd | [ntl-generated-v2](https://www.kaggle.com/datasets/drjcfmd/ntl-generated-v2) | 5.344 |
+| earthmaker | [ntl-own-prompt-generations](https://www.kaggle.com/datasets/earthmaker/ntl-own-prompt-generations) | 155 |
+| elliotthankinson | [ntl-exact-gens-v3](https://www.kaggle.com/datasets/elliotthankinson/ntl-exact-gens-v3) | 2.561 |
+| elliotthankinson | [ntl-tells-v4](https://www.kaggle.com/datasets/elliotthankinson/ntl-tells-v4) | 2.938 |
+| haileycheng | [name-that-llm-same-prompt-passages](https://www.kaggle.com/datasets/haileycheng/name-that-llm-same-prompt-passages) | 161 |
+| hansamaqht | [name-that-llm-glm-extra](https://www.kaggle.com/datasets/hansamaqht/name-that-llm-glm-extra) | 92 |
+| harshitkmr | [ntl-google-gen-v1](https://www.kaggle.com/datasets/harshitkmr/ntl-google-gen-v1) | 4.578 |
+| illiadolenko | [ntl-generated-corpus-v1](https://www.kaggle.com/datasets/illiadolenko/ntl-generated-corpus-v1) | 203 |
+| jadkutbi | [ntl-own-proxy-generations](https://www.kaggle.com/datasets/jadkutbi/ntl-own-proxy-generations) | 137 |
+| kaplinskiy | [ntl-gpt-proxy-passages](https://www.kaggle.com/datasets/kaplinskiy/ntl-gpt-proxy-passages) | 157 |
+| keisukefujiwara | [nlm-extra-gen](https://www.kaggle.com/datasets/keisukefujiwara/nlm-extra-gen) | 732 |
+| kenandemirci | [ntl-glm-gemini-generations](https://www.kaggle.com/datasets/kenandemirci/ntl-glm-gemini-generations) | 628 |
+| keshavatearth | [ntl-gpt-new-prompts-v1](https://www.kaggle.com/datasets/keshavatearth/ntl-gpt-new-prompts-v1) | 109 |
+| kilupy | [ntl-18-model-corpus](https://www.kaggle.com/datasets/kilupy/ntl-18-model-corpus) | 1.487 |
+| kilupy | [ntl-claude-family-passages](https://www.kaggle.com/datasets/kilupy/ntl-claude-family-passages) | 3.197 |
+| lucasboesen | [ntl-free-proxy-generations](https://www.kaggle.com/datasets/lucasboesen/ntl-free-proxy-generations) | 717 |
+| lxdlxdlxd | [ntl-synth-generations-v1](https://www.kaggle.com/datasets/lxdlxdlxd/ntl-synth-generations-v1) | 3.337 |
+| mathleteutd | [ntl-12-model-proxy-passages](https://www.kaggle.com/datasets/mathleteutd/ntl-12-model-proxy-passages) | 401 |
+| michaelsemenoff | [ntl-own-extra-v1](https://www.kaggle.com/datasets/michaelsemenoff/ntl-own-extra-v1) | 779 |
+| michaelsemenoff | [ntl-pool-v3](https://www.kaggle.com/datasets/michaelsemenoff/ntl-pool-v3) | 668 |
+| mrralphie | [ntl-pool-b2m](https://www.kaggle.com/datasets/mrralphie/ntl-pool-b2m) | 1 |
+| nimithashreea | [ntl-proxy-candidate-generations-20261110](https://www.kaggle.com/datasets/nimithashreea/ntl-proxy-candidate-generations-20261110) | 57 |
+| nuridudak | [ntl-130k-clean-passages](https://www.kaggle.com/datasets/nuridudak/ntl-130k-clean-passages) | 4.469 |
+| pardheev | [ntl-proxy-extra-passages](https://www.kaggle.com/datasets/pardheev/ntl-proxy-extra-passages) | 430 |
+| parkjinsu1 | [ntl-kb-proxy-panels](https://www.kaggle.com/datasets/parkjinsu1/ntl-kb-proxy-panels) | 586 |
+| philipvallen | [ntl-pools](https://www.kaggle.com/datasets/philipvallen/ntl-pools) | 346 |
+| prvsiyan | [ntl-own-prompt-generations-v1](https://www.kaggle.com/datasets/prvsiyan/ntl-own-prompt-generations-v1) | 143 |
+| prvsiyan | [prvsiyans-extended-name-that-llm-dataset](https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset) | 2.203 |
+| rainycloudss | [ntl-free-proxy-fresh-prompts](https://www.kaggle.com/datasets/rainycloudss/ntl-free-proxy-fresh-prompts) | 83 |
+| seyitkaangunes | [ntl-extra-api-passages](https://www.kaggle.com/datasets/seyitkaangunes/ntl-extra-api-passages) | 565 |
+| simonrba | [ntl-pool-extra](https://www.kaggle.com/datasets/simonrba/ntl-pool-extra) | 144 |
+| tadeuhayashida | [ntl-claude-fable-5-generations](https://www.kaggle.com/datasets/tadeuhayashida/ntl-claude-fable-5-generations) | 951 |
+| tamerlanomralinov | [ntl-matched-bench-gen-r1](https://www.kaggle.com/datasets/tamerlanomralinov/ntl-matched-bench-gen-r1) | 6 |
+| toanplam | [ntl-fresh-generation-pilot-nov08](https://www.kaggle.com/datasets/toanplam/ntl-fresh-generation-pilot-nov08) | 14 |
+| trnhip | [ntl-api-gen](https://www.kaggle.com/datasets/trnhip/ntl-api-gen) | 2.954 |
+| trnhip | [ntl-proxy-gen](https://www.kaggle.com/datasets/trnhip/ntl-proxy-gen) | 223 |
+| vbandaru | [ntl-extra-passages-w05](https://www.kaggle.com/datasets/vbandaru/ntl-extra-passages-w05) | 918 |
+| vidhikishorwaghela | [ntl-own-proxy-generations](https://www.kaggle.com/datasets/vidhikishorwaghela/ntl-own-proxy-generations) | 388 |
+| willrice | [name-that-llm-openrouter-harvest](https://www.kaggle.com/datasets/willrice/name-that-llm-openrouter-harvest) | 8.111 |
+| yutoab | [ntl-free-proxy-thin-labels](https://www.kaggle.com/datasets/yutoab/ntl-free-proxy-thin-labels) | 486 |
+| zbigniewkirchner | [ntl-extra-gpt-passages](https://www.kaggle.com/datasets/zbigniewkirchner/ntl-extra-gpt-passages) | 340 |
+| zeminglii | [ntl-own-exact-route-generations](https://www.kaggle.com/datasets/zeminglii/ntl-own-exact-route-generations) | 609 |
+| zitaoxu2002 | [ntl-proxy-passages-pre-ruling](https://www.kaggle.com/datasets/zitaoxu2002/ntl-proxy-passages-pre-ruling) | 221 |
+| ziyuzhou1207 | [ntl-zz-proxy-generations](https://www.kaggle.com/datasets/ziyuzhou1207/ntl-zz-proxy-generations) | 126 |
+| **Total externo** | | **77.174** |
+
+</details>
 
 ## Datos externos del modelo contextual Qwen3-14B
 
@@ -66,7 +147,7 @@ Chilton también reconoce a **omerfarukmerey, wadigongren, krshs90, dbvzsbsbs, o
 
 - Para la selección de **44.447 pasajes de Qwen3-32B**, las compilaciones de entrada las publicaron **crtproduction**, **Nishant Dahal (nishantdahal)** y **danielandresmiranda**. El inventario de Open Pool documenta las fuentes que reunió su compilador. [Open Pool v18](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/18) · [Handwriting Blend](https://www.kaggle.com/datasets/nishantdahal/ntl-handwriting-blend) · [OpenRouter GLM/Kimi](https://www.kaggle.com/datasets/danielandresmiranda/ntl-openrouter-glm-kimi).
 - **pjmathematician** publicó las reconstrucciones de prompts utilizadas en el lote v009, con licencia CC BY-SA 4.0. El proyecto seleccionó los grupos de ajuste y añadió instrucciones de longitud y formato. **prvsiyan** también acredita estas reconstrucciones en su conjunto ampliado. [Reconstrucciones](https://www.kaggle.com/datasets/pjmathematician/ntl-train-prompts-reconstructed) · [Conjunto ampliado](https://www.kaggle.com/datasets/prvsiyan/prvsiyans-extended-name-that-llm-dataset).
-- La combinación histórica **Target60** parte de la receta de **mrpicklerick** y reutiliza recursos de la línea de **Nishant Dahal**. Su inventario acredita la receta LoRA24 de **lightningv08** y **Lucas Boesen**, las vistas de n-gramas de **yangkuangou**, el centrado de **Lucas Boesen**, los modelos de **Qwen Team** y **Microsoft**, y los corpus empleados por los componentes heredados. [Inventario de créditos de Target60](https://github.com/ZyroEolu-sk/name-that-llm/blob/main/notebooks/kaggle/target60/source_credits.json). [Receta original](https://www.kaggle.com/code/mrpicklerick/ntl-0-627-encoder-ratio-6-to-1) · [LoRA en dos etapas](https://www.kaggle.com/code/nishantdahal/two-stage-lora-part-two).
+- La combinación histórica **Target60** parte de la receta de **mrpicklerick** y reutiliza recursos de la línea de **Nishant Dahal**. Su inventario acredita la receta LoRA24 de **lightningv08** y **Lucas Boesen**, las vistas de n-gramas de **yangkuangou**, el centrado de **Lucas Boesen**, los modelos de **Qwen Team** y **Microsoft**, y los corpus empleados por los componentes heredados. [Inventario de créditos de Target60](https://github.com/ZyroEolu-sk/name-that-llm/blob/87835fddd67eb95409ec7f4a8a9c6da85b4f3e1f/notebooks/kaggle/target60/source_credits.json). [Receta original](https://www.kaggle.com/code/mrpicklerick/ntl-0-627-encoder-ratio-6-to-1) · [LoRA en dos etapas](https://www.kaggle.com/code/nishantdahal/two-stage-lora-part-two).
 - El cuaderno **Sibling Odds** de **ranjeet258** identifica a **Areeb Ali (areebbb)** como autor de la base y reconoce, entre otros, a **sanpier** y **omerfarukmerey**. Las fichas de los cuadernos públicos de **areebbb** y **zayd88903** documentan los adjuntos. Los cuatro corpus distribuidos con el proyecto pertenecen a **abdullah1afify, dophuchung, lucasboesen y seyitkaangunes** y conservan sus avisos originales. [Sibling Odds](https://www.kaggle.com/code/ranjeet258/name-that-llm-sibling-odds) · [areebbb](https://www.kaggle.com/code/areebbb/0-721-preserve-glm-to-fable-corrections) · [zayd88903](https://www.kaggle.com/code/zayd88903/0-721-name-that-llm) · [Versiones y procedencia de los cuatro ZIP](https://github.com/ZyroEolu-sk/name-that-llm/blob/main/data/external/kaggle_public_0721/README.md).
 
 ### Fuentes de los 44.447 pasajes de Qwen3-32B
