@@ -6,7 +6,7 @@ Estudiamos si se puede identificar cuál de 18 modelos de lenguaje escribió una
 |---|---|
 | Consultar las atribuciones | [Autores del borrador, datos, modelos y cuadernos reproducidos](CREDITOS.md) |
 | Orientarse entre los notebooks | [Guía de notebooks](notebooks/README.md) · [Experimentos por tema y familia](notebooks/README.md#campañas-de-investigación) |
-| Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Notebook de preparación](notebooks/datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
+| Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Mezcla inicial de 298.053 pasajes](notebooks/datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb) · [Datos del entrenamiento definitivo (81.864 pasajes)](notebooks/datos/05_datos_del_entrenamiento_definitivo.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
 | Seguir el método | [Guía de la campaña Qwen3-32B](reports/experimentos/qwen32b_v1/README.md) |
 | Contrastar un resultado con su control | [Registro de campañas](reports/indice.md) · [CSV con rutas a evidencia](reports/indice.csv) · [Comparaciones históricas por baseline](reports/experimentos/por_baseline/README.md) |
 

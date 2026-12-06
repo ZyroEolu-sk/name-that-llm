@@ -5,10 +5,12 @@ Estudiamos cómo identificar el modelo de lenguaje que escribió un texto. Para 
 | Paso | Qué revisar | Por dónde empezar |
 |---|---|---|
 | 1. Conocer los datos | Comparamos la cobertura por autor y las longitudes de los textos oficiales con las de las fuentes adicionales. | [EDA de los datos oficiales](analisis/eda_datos_oficiales.ipynb) · [EDA de todas las fuentes](analisis/eda_fuentes_de_datos.ipynb) |
-| 2. Reconstruir la selección | Explicamos cómo pasamos de las fuentes disponibles a los 44.447 pasajes del paquete de entrenamiento de Qwen3-32B. | [Selección del corpus final](analisis/seleccion_del_corpus_final.ipynb) |
-| 3. Revisar la preparación | Documentamos la auditoría, la limpieza, las particiones y la revisión de los textos. | [Cuadernos de datos en orden de ejecución](datos/) · [Preparación para entrenamiento](datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb) |
+| 2. Revisar la preparación | Los cuadernos 01 y 02 describen las fuentes y reúnen las copias exactas. El 03 prepara la mezcla inicial de 298.053 pasajes. | [01 · Fuentes](datos/01_exploracion_de_las_fuentes.ipynb) · [02 · Limpieza](datos/02_limpieza_y_deduplicacion.ipynb) · [03 · Mezcla inicial](datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb) |
+| 3. Reconstruir el entrenamiento definitivo | El 04 selecciona 65.664 pasajes distintos de los 44.447 del paquete anterior. El 05 reúne ambos conjuntos, conserva los originales de entrenamiento y aplica los criterios de longitud y equilibrio. Quedan 81.864 pasajes, 4.548 por modelo. | [Composición del paquete de 44.447 pasajes](analisis/seleccion_del_corpus_final.ipynb) · [04 · Pasajes nuevos](datos/04_pasajes_nuevos_para_qwen32b.ipynb) · [05 · Datos del entrenamiento definitivo](datos/05_datos_del_entrenamiento_definitivo.ipynb) |
 | 4. Entender las referencias | Comparamos TF-IDF/SVM con y sin los 50 textos adicionales de Astra. En los demás cuadernos estudiamos el ajuste de TF-IDF, BERT y ModernBERT. | [Comparación con datos adicionales](baselines/benchmark_ampliacion_datos.ipynb) · [Todos los baselines](baselines/) |
 | 5. Contrastar un resultado | Localizamos el experimento, su control, la evaluación utilizada y la evidencia guardada. | [Registro de campañas](../reports/indice.md) · [Comparaciones por baseline](../reports/experimentos/por_baseline/README.md) |
+
+Los resultados guardados pueden consultarse en GitHub. Para ejecutar el 05 hacen falta el ZIP de 44.447 pasajes y el Parquet generado por el 04. También se necesitan los archivos de procedencia y particiones indicados en la primera celda del 05. [Rutas de los datos](../docs/datos.md#entrenamiento-definitivo)
 
 ## Experimentos por familia
 

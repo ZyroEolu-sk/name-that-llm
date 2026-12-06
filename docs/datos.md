@@ -1,6 +1,6 @@
 # Datos del proyecto
 
-Las rutas de esta guía parten de la carpeta local `data/`. Los catálogos, las particiones por ID y los corpus preparados requieren esa copia. El [cuaderno de selección del corpus](../notebooks/analisis/seleccion_del_corpus_final.ipynb) permite revisar la selección y sus resultados guardados. Organizamos los archivos en `raw/`, `interim/` y `processed/`.
+Las rutas de esta guía parten de la carpeta local `data/`. Los catálogos, las particiones por ID y los corpus preparados requieren esa copia. El [análisis del paquete de 44.447 pasajes](../notebooks/analisis/seleccion_del_corpus_final.ipynb) permite revisar la selección y sus resultados guardados. Organizamos los archivos en `raw/`, `interim/` y `processed/`.
 
 - `raw/competition/`: archivos oficiales intactos.
 - `raw/external/`: descargas externas y versiones de origen.
@@ -14,15 +14,14 @@ Las rutas de esta guía parten de la carpeta local `data/`. Los catálogos, las 
 - La plantilla de envío del concurso se encuentra en `raw/competition/sample_submission.parquet`.
 - Conservamos el catálogo histórico en `interim/history/historical_catalog_v001/all_data.csv`. Si lo reconstruimos en la copia local con `python -m tools.build_dataset`, la salida predeterminada se escribe en `interim/all_data.csv`.
 - `processed/train.csv` y `.parquet`: 298.053 textos de la propuesta seleccionada, incluidos 1.727 originales de entrenamiento. Conserva `id_registro`, `text`, `model` y `grupo`, y los metadatos de prompt descritos debajo.
-- `processed/validation.csv` y `.parquet`: los 432 originales de desarrollo.
-- `processed/test.csv` y `.parquet`: los 540 originales de reserva.
+- `processed/validation.csv` y `.parquet` contienen los 432 originales de validación.
+- `processed/test.csv` y `.parquet` contienen los 540 originales de test.
 
-Guardamos la asignación de las 2.699 respuestas oficiales en [filas_oficiales.parquet](../data/interim/splits/prompt_71e859dab463/filas_oficiales.parquet). Su columna `particion` contiene `train`, `validation` o `test`. Junto al Parquet, `train_ids.csv`, `validation_ids.csv` y `test_ids.csv` fijan la pertenencia por ID y prompt. Los cuadernos del modelo definitivo filtran directamente esa columna. El archivo `processed/train.parquet` contiene el entrenamiento ampliado. Su campo `grupo` describe la procedencia y conserva la categoría histórica `Originales FIT`. El test interno de 540 respuestas procede de `raw/competition/train.csv`.
+Guardamos la asignación de las 2.699 respuestas oficiales en el archivo local `interim/splits/prompt_71e859dab463/filas_oficiales.parquet`. Su columna `particion` contiene `train`, `validation` o `test`. Junto al Parquet, `train_ids.csv`, `validation_ids.csv` y `test_ids.csv` fijan la pertenencia por ID y prompt. Los cuadernos del modelo definitivo filtran directamente esa columna. El archivo `processed/train.parquet` contiene el entrenamiento ampliado. Su campo `grupo` describe la procedencia y conserva la categoría histórica `Originales FIT`. El test interno de 540 respuestas procede de `raw/competition/train.csv`.
 
 El lanzador histórico presenta los nombres antiguos de los archivos de IDs. Los nombres antiguos de evaluación en `processed/` siguen siendo enlaces de compatibilidad. La huella `partition_sha256` identifica el reparto de los protocolos históricos de origen.
 
-Los CSV y Parquet contienen las mismas filas; no se concatenan ambos formatos.
-El tercero de `notebooks/datos/` contiene toda la selección, las comprobaciones y la exportación.
+El CSV y el Parquet son dos representaciones de las mismas filas. El cuaderno 03 selecciona, comprueba y exporta la mezcla inicial.
 La escritura reutiliza los nombres fijos; el archivo temporal se sustituye al terminar, sin backups automáticos.
 Las fuentes originales no se limpian en sitio. Los informes y parámetros nuevos permanecen en notebooks.
 
@@ -33,11 +32,17 @@ identidad no se usan como filtro por defecto. Se apartan las transformaciones ar
 pendientes conocidos de enaimaan/Oleg; esto no certifica los derechos de todos los textos restantes.
 El entrenamiento Qwen está detenido y ejecutar la preparación no lo reanuda.
 
-## Preparación utilizada para el artículo
+## Entrenamiento definitivo
 
-El maestro de referencia conserva 1.498.285 apariciones y la propuesta preparada en `processed/train.parquet` contiene 298.053 registros. Cada resultado se remite a su protocolo. Por ejemplo, el modelo propio v1 documenta 16.701 externos admitidos para entrenamiento, y el ensayo de aumento en la reserva fija sus entradas por huella. [Cobertura del modelo propio](../reports/experimentos/modelo_propio_v1/cobertura_externa.csv) · [Auditoría del ensayo en la reserva](../outputs/augmentation_effect_v1/final_audit.json) · [Evidencia del borrador archivado de Qwen3-32B](../paper/archivo/qwen3_32b_2026-12-02/README.md)
+El cuaderno 04 parte de los 298.053 registros de la mezcla inicial. Excluye los textos ya presentes en el paquete de 44.447 pasajes y selecciona 65.664 pasajes adicionales. El 05 reúne ambas entregas, conserva los 1.727 originales de entrenamiento y selecciona pasajes de 36 a 274 palabras hasta alcanzar la misma cuota en los 18 modelos. [04 · Selección de pasajes nuevos](../notebooks/datos/04_pasajes_nuevos_para_qwen32b.ipynb) · [05 · Datos del entrenamiento definitivo](../notebooks/datos/05_datos_del_entrenamiento_definitivo.ipynb)
 
-Conservamos aparte la integración provisional del 24 de noviembre. Su maestro y su tabla de decisiones tienen 1.531.826 apariciones. Su entrenamiento conserva los textos, modelos y grupos de todos los IDs de la propuesta vigente y añade 1.745 pasajes: 413 de `abdullah1afify/ntl-generations`, 452 de `crtproduction/name-that-llm-open-pool` y 880 de `lucasboesen/ntl-free-proxy-generations`. Archivamos los cinco archivos tal como se escribieron. La preparación vigente y las particiones oficiales conservan sus propios archivos. [Huellas SHA-256 de la integración archivada](../data/interim/history/integracion_kaggle_20261124/SHA256SUMS)
+Para repetir el 05 se necesita el paquete local `outputs/qwen32b_v1/entrenamiento_32b_tres_corpus.zip` (ruta desde la raíz del proyecto), junto con `processed/train_nuevo_32b/train.parquet`, la tabla unificada y los archivos de entrenamiento, validación y test que enumera el cuaderno. La salida se guarda en `processed/entrenamiento_definitivo/train.csv` y `processed/entrenamiento_definitivo/train.parquet`. Cada archivo contiene los mismos **81.864 pasajes, 4.548 por modelo**.
+
+## Preparaciones de referencia
+
+El maestro de referencia conserva 1.498.285 apariciones y la propuesta preparada en `processed/train.parquet` contiene 298.053 registros. Cada resultado se remite a su protocolo. Por ejemplo, el modelo propio v1 documenta 16.701 externos admitidos para entrenamiento, y el ensayo de aumento de datos evaluado en test fija sus entradas por huella. Su auditoría se conserva en la copia local del proyecto, en `outputs/augmentation_effect_v1/final_audit.json`. [Cobertura del modelo propio](../reports/experimentos/modelo_propio_v1/cobertura_externa.csv) · [Evidencia del borrador archivado de Qwen3-32B](../paper/archivo/qwen3_32b_2026-12-02/README.md)
+
+Conservamos aparte la integración provisional del 24 de noviembre. Su maestro y su tabla de decisiones tienen 1.531.826 apariciones. Su entrenamiento conserva los textos, modelos y grupos de todos los IDs de la propuesta vigente y añade 1.745 pasajes: 413 de `abdullah1afify/ntl-generations`, 452 de `crtproduction/name-that-llm-open-pool` y 880 de `lucasboesen/ntl-free-proxy-generations`. Archivamos los cinco archivos tal como se escribieron. La preparación vigente y las particiones oficiales conservan sus propios archivos. Las huellas SHA-256 están en el archivo local `interim/history/integracion_kaggle_20261124/SHA256SUMS`.
 
 Para reproducir las evaluaciones se usan las entradas indicadas en cada campaña. El bloque de integración 0,721 del cuaderno 03 prepara una ampliación con cinco fuentes y, con `guardar = True`, puede sustituir el maestro y el entrenamiento al terminar. [Cuaderno de preparación](../notebooks/datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb)
 
@@ -59,6 +64,6 @@ sin normalización y con los sufijos incluidos. Un tema o ancestro puede tener v
 para separar derivados de evaluación. Los prompts v009 son reconstrucciones.
 
 La escritura compara filas, orden, textos y valores previos del maestro antes de sustituirlo.
-Train conserva su selección y las decisiones sus estados previos. Verificamos las copias preparadas de validación y prueba contra las respuestas oficiales.
+Train conserva su selección y las decisiones sus estados previos. Verificamos las copias preparadas de validación y test contra las respuestas oficiales.
 Los recuentos y comprobaciones quedan como salidas del notebook; el constructor histórico
 `research/limpieza_unificada_v001/prepare.py` no es la preparación vigente.
