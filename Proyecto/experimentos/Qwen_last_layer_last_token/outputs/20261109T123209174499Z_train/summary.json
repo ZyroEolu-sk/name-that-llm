@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "command": "train",
+  "started_utc": "2026-11-09T12:32:09.174682+00:00",
+  "model_id": "Qwen/Qwen2.5-32B",
+  "base_model_revision": "1818d35814b8319459f4bd55ed1ac8709630f003",
+  "train_rows_used": 2159,
+  "validation_rows_used": 540,
+  "train_metrics": {
+    "train_runtime": 11112.875,
+    "train_samples_per_second": 1.554,
+    "train_steps_per_second": 0.097,
+    "train_loss": 0.8933690558364172,
+    "epoch": 8.0
+  },
+  "validation_metrics": {
+    "validation_loss": 3.731673002243042,
+    "validation_accuracy": 0.39444444444444443,
+    "validation_balanced_accuracy": 0.39444444444444443,
+    "validation_f1_macro": 0.3851463951399603,
+    "validation_runtime": 62.4115,
+    "validation_samples_per_second": 8.652,
+    "validation_steps_per_second": 8.652
+  },
+  "best_checkpoint": "/data/kaihao3/remoto/outputs/20261109T123209174499Z_train/checkpoints/checkpoint-945",
+  "best_balanced_accuracy": 0.39444444444444443,
+  "best_epoch": 7.0,
+  "adapter_dir": "/data/kaihao3/remoto/outputs/20261109T123209174499Z_train/adapter",
+  "smoke_only": false,
+  "finished_utc": "2026-11-09T15:38:45.280362+00:00",
+  "elapsed_seconds": 11196.105700759217,
+  "gpu_memory": {
+    "allocated_gib": 60.09464120864868,
+    "reserved_gib": 62.865234375,
+    "peak_allocated_gib": 62.28589057922363,
+    "peak_reserved_gib": 62.865234375
+  }
+}
