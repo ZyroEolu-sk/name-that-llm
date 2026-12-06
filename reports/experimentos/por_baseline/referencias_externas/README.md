@@ -4,4 +4,4 @@ Auditoría de logits de terceros: verifica alineación y folds, no reproduce su 
 
 | Campaña | Resultados | Comparaciones | Estado |
 |---|---|---|---|
-| [Referencia pública auditada](../../../../notebooks/experimentos/referencias_externas/referencia_publica_auditada/resultados.ipynb) | 1 | 0 | Resultados registrados |
+| [Referencia pública auditada](../../../../notebooks/experimentos/referencias_externas/referencia_publica_auditada/resultados.csv) | 1 | 0 | Resultados registrados |

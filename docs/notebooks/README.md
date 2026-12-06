@@ -1,6 +1,6 @@
 # Notebooks conservados
 
-**23 notebooks fuente seleccionados**, **54 archivados** y **5 copias retiradas con respaldo**. Conservamos comparaciones favorables y desfavorables, controles y campañas pendientes. Algunos archivos son auditorías, navegación o inferencia: no son 23 ensayos independientes.
+**16 notebooks fuente seleccionados**, **54 archivados** y **5 copias retiradas con respaldo**. Conservamos comparaciones favorables y desfavorables, controles y campañas pendientes. Algunos archivos son auditorías, navegación o inferencia: no son 16 ensayos independientes.
 
 [Todos los experimentos por baseline](../../notebooks/experimentos/README.md) · [Catálogo de fuentes con búsqueda](catalogo.csv) · [CSV](catalogo.csv) · [Archivo y recuperación](archivo.md) · [Registro de experimentos](../../reports/indice.md) · [Resultados completos del 17 de noviembre](../../reports/experimentos/sintesis_historicas/classification_results_20261117/resultados_completos.csv)
 
@@ -10,9 +10,7 @@ Reserva local y Kaggle son evaluaciones distintas. Los pilotos cortos no prueban
 
 | Notebook | Qué contiene | Qué evidencia conserva |
 |---|---|---|
-| [analisis/auditoria_epocas_y_parada.ipynb](../../notebooks/analisis/auditoria_epocas_y_parada.ipynb) | Revisar historiales, épocas, parada y presupuesto de los ajustes. | Presupuesto, épocas y parada; distingue pilotos limitados de convergencia. |
 | [analisis/auditoria_validacion_original.ipynb](../../notebooks/analisis/auditoria_validacion_original.ipynb) | Verificar originales, hashes, particiones por prompt y contaminación. | Hashes, originales y separación por prompt: evidencia sobre la validez de las comparaciones. |
-| [analisis/comparacion_todos_los_experimentos.ipynb](../../notebooks/analisis/comparacion_todos_los_experimentos.ipynb) | Reunir resultados y protocolos de las campañas históricas. | Resultados y protocolos históricos; completar con la tabla del 17 de noviembre enlazada arriba. |
 | [analisis/eda.ipynb](../../notebooks/analisis/eda.ipynb) | Explorar calidad, cobertura, longitud, estilo y grupos de los textos oficiales. | Distribución por autor, longitud, estilo y grupos; contexto de los datos, no una mejora de clasificación. |
 
 ## Baselines
@@ -43,14 +41,3 @@ Reserva local y Kaggle son evaluaciones distintas. Los pilotos cortos no prueban
 | Notebook | Qué contiene | Qué evidencia conserva |
 |---|---|---|
 | [indice.ipynb](../../notebooks/indice.ipynb) | Localizar notebooks y propósitos; contiene solo Markdown. | Solo Markdown: navegación a comparaciones, resultados y archivo. |
-
-## Kaggle
-
-| Notebook | Qué contiene | Qué evidencia conserva |
-|---|---|---|
-| [kaggle/baseline.ipynb](../../notebooks/kaggle/baseline.ipynb) | Baseline CPU autónomo TF-IDF/SVM para la entrega de Kaggle. | Entrega CPU reproducible TF-IDF/SVM; no otro ensayo independiente. |
-| [kaggle/bert/bert_submission.ipynb](../../notebooks/kaggle/bert/bert_submission.ipynb) | Aplicar BERT Mini guardado sobre el test de Kaggle. | Inferencia del BERT Mini guardado; pareja de despliegue del entrenamiento. |
-| [kaggle/modernbert/modernbert_submission.ipynb](../../notebooks/kaggle/modernbert/modernbert_submission.ipynb) | Aplicar la receta seleccionada ModernBERT y TF-IDF con pesos guardados. | Inferencia ModernBERT + TF-IDF con pesos guardados. |
-| [kaggle/ntl_public_0687_reproduction/0-687-it-actually-works.ipynb](../../notebooks/kaggle/ntl_public_0687_reproduction/0-687-it-actually-works.ipynb) | Copia del ensemble público; reproducción histórica con score 0.687. | Reproducción histórica con score Kaggle 0,687; distinta del envío del 0,702 y de las métricas locales. |
-| [kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb](../../notebooks/kaggle/tfidf_tuned/tfidf_tuned_submission.ipynb) | Ajustar la receta TF-IDF experimental fijada y generar la entrega. | Entrega de la receta experimental; conservar junto al resultado negativo del tuning. |
-

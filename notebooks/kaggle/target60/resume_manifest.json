@@ -1,9 +1,0 @@
-{
-  "schema": "ntl-neural-resume-v1",
-  "input_sha256": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57",
-  "source": "kai0806dr/name-that-llm-target60-private-ensemble/1",
-  "members": {
-    "lora_qwen3_14b": "c2aa2efb61fd1471f12eeb5bb67f0093ff5397322af98e2c6efa95b953f81930",
-    "lora_qwen25_14b": "f745ac3022e01dfc98136fb38c9c871c3db560b9a3095391649f1663640374a0"
-  }
-}
