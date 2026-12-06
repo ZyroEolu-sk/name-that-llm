@@ -4,13 +4,16 @@ Estudiamos si se puede identificar cuál de 18 modelos de lenguaje escribió una
 
 | Para | Punto de entrada |
 |---|---|
+| Abrir la entrega | [Informe general](Proyecto/proyecto_general.ipynb) · [Cuaderno de entrenamiento](Proyecto/arquitectura/13_entrenar_modelo_final.ipynb) · [Evaluación de la arquitectura](Proyecto/arquitectura/informe.ipynb) |
 | Consultar las atribuciones | [Autores del borrador, datos, modelos y cuadernos reproducidos](CREDITOS.md) |
 | Orientarse entre los notebooks | [Guía de notebooks](notebooks/README.md) · [Experimentos por tema y familia](notebooks/README.md#campañas-de-investigación) |
 | Revisar los datos | [Procedencia y particiones](docs/datos.md) · [Mezcla inicial de 298.053 pasajes](notebooks/datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb) · [Datos del entrenamiento definitivo (81.864 pasajes)](notebooks/datos/05_datos_del_entrenamiento_definitivo.ipynb) · [Recursos externos y licencias](recursos_concurso/README.md) |
 | Seguir el método | [Guía de la campaña Qwen3-32B](reports/experimentos/qwen32b_v1/README.md) |
 | Contrastar un resultado con su control | [Registro de campañas](reports/indice.md) · [CSV con rutas a evidencia](reports/indice.csv) · [Comparaciones históricas por baseline](reports/experimentos/por_baseline/README.md) |
 
-El registro enlaza las fichas y tablas que se pueden revisar con el repositorio. Los datos del concurso, pesos, paquetes de ejecución y notebooks de archivo requieren la copia local. [Disponibilidad de la evidencia](reports/README.md#disponibilidad-de-la-evidencia).
+El corpus preparado para el entrenamiento definitivo contiene **81.864 textos**, con **4.548 por autor**. El historial y las métricas de Qwen3-32B incluidos en la entrega corresponden al ajuste anterior con **44.447 pasajes**. La entrega permite consultar los datos de ambos trabajos y los resultados de esa ejecución. [Corpus definitivo](Proyecto/data/processed/entrenamiento_definitivo/train.parquet) · [Historial del lector](Proyecto/arquitectura/resultados/history.csv).
+
+En `Proyecto/` se incluyen los datos, las particiones y los resultados de la entrega. Para repetir algunos experimentos históricos hacen falta además los pesos y las cachés que se conservan en la copia de trabajo. [Disponibilidad de la evidencia](reports/README.md#disponibilidad-de-la-evidencia).
 
 ## Resultados de referencia
 
@@ -24,23 +27,25 @@ El registro enlaza las fichas y tablas que se pueden revisar con el repositorio.
 
 | Directorio | Contenido |
 |---|---|
-| [paper/](paper/README.md) | Borradores archivados, fuentes LaTeX y paquetes de Overleaf. |
+| [Proyecto/](Proyecto/) | Entrega con el informe general, los baselines, los experimentos y la arquitectura final. |
 | [data/](docs/datos.md), [recursos_concurso/](recursos_concurso/README.md) | Datos originales y preparados, particiones, procedencia y licencias. |
 | [notebooks/](notebooks/README.md), [research/](research/README.md) | Análisis, baselines, cuadernos de experimentos e implementaciones por campaña. |
-| [models/](models/) | Pesos y bases de los modelos. El [cuaderno del vector temático](docs/arquitectura/vector_tema.ipynb) explica cómo se representa el tema de una respuesta. |
+| [models/](models/) | [Notebook del modelo final](models/13_entrenar_modelo_final.ipynb) y archivos de las proyecciones. El [cuaderno del vector temático](docs/arquitectura/vector_tema.ipynb) explica cómo se representa el tema de una respuesta. |
 | [reports/](reports/README.md), `outputs/` | Informes y registros de evaluación en la primera carpeta. Artefactos de ejecución, predicciones y checkpoints en la segunda. |
-| [tools/](tools/), [config/](config/) | Herramientas de aumento de datos, modelo de referencia y configuración. Las utilidades históricas de `tools/archivo/` y las pruebas de `tests/` se conservan en la copia local. |
+| [tools/](tools/), [config/](config/) | Herramientas de aumento de datos, modelo de referencia y configuración. Las pruebas están en [tests/](tests/). |
 | [docs/](docs/README.md) | Documentación de los datos, el método y la bibliografía. |
 
 La [tabla histórica de clasificación](reports/experimentos/sintesis_historicas/classification_results_20261117/resultados_completos.csv) reúne las mediciones de los primeros experimentos.
 
 ## Mantenimiento
 
-Tras actualizar `reports/indice.csv`, regenera el índice Markdown desde la raíz con `python3 research/20261117/repository_cleanup/build_registry.py`.
+El índice Markdown se genera a partir de `reports/indice.csv` desde la raíz con `python3 research/20261117/repository_cleanup/build_registry.py`.
 
 La [guía de la publicación](docs/publicacion_workspace.md) explica qué datos y artefactos requieren la copia local.
 
-## Documentación del equipo y releases publicadas
+## Campañas y publicaciones históricas
+
+Las secciones siguientes documentan el desarrollo del proyecto y las condiciones de cada campaña. Los enlaces a versiones archivadas permiten consultar el código utilizado en su momento.
 
 Proyecto inicial para https://www.kaggle.com/competitions/name-that-llm.
 Datos y páginas oficiales consultados el 15 de octubre de 2026.
@@ -70,26 +75,9 @@ La receta nueva lee los originales oficiales y uno de los CSV del paquete;
 paquete incluye el comando para reproducir la reserva de 540 ejemplos y excluir
 las variantes derivadas de sus prompts.
 
-## Estructura del proyecto
+## Archivos de la campaña de ampliación
 
-```text
-tools/                  Código Python: baseline, registro y evaluación
-notebooks/
-  benchmark.ipynb      Benchmark local: baseline frente a ampliación con Astra
-  requirements.txt     Dependencias adicionales de Jupyter y gráficos
-  kaggle/              Notebook autónomo y metadatos de Kaggle
-config/                Temas de los prompts de ampliación
-tests/                 Pruebas del registro de datos
-data/                  Catálogo conjunto, datos originales y carpeta augmentation/
-reports/
-  registry/            Recuentos, historial y solicitudes de generación
-  augmentation/        Resúmenes del lote de Astra y su evaluación
-  submissions/         Resultados históricos de los envíos a Kaggle
-outputs/
-  baseline/            Predicciones y métricas originales del baseline
-  astra_augmentation/  Resultados históricos de la comparación
-  benchmark/           Resultados generados al ejecutar el nuevo notebook
-```
+El benchmark de ampliación de datos está en [notebooks/benchmark.ipynb](notebooks/benchmark.ipynb). Los resultados de la campaña se guardaban en los directorios locales `outputs/baseline/`, `outputs/astra_augmentation/` y `outputs/benchmark/`.
 
 Los cinco archivos publicados del lote experimental conservan sus rutas en
 `data/augmentation/`. El `.gitignore` permite esos cinco archivos y el catálogo
@@ -156,8 +144,7 @@ indica las rutas. Cada ejecución entrena los dos modelos en los cinco folds;
 las 50 filas adicionales se usan únicamente en entrenamiento. Las salidas se
 guardan en `outputs/benchmark/` y no sobrescriben los resultados históricos.
 
-El notebook de Kaggle permanece en `notebooks/kaggle/baseline.ipynb`, junto a
-`kernel-metadata.json`; funciona sin importar el paquete local del proyecto.
+La versión autónoma que se preparó para Kaggle se conserva en el historial del repositorio. [Baseline de Kaggle archivado](https://github.com/ZyroEolu-sk/name-that-llm/blob/87835fddd67eb95409ec7f4a8a9c6da85b4f3e1f/notebooks/kaggle/baseline.ipynb).
 
 ## Clasificador con transformers
 
@@ -233,12 +220,9 @@ Resultados locales en `outputs/baseline/metrics.json`, predicciones de validaci�
 `outputs/baseline/oof.csv` y predicciones de las tres filas de ejemplo en
 `outputs/baseline/submission.parquet`. Este archivo local no constituye un envío evaluado.
 
-## Ejecutar en Kaggle
+## Ejecución histórica en Kaggle
 
-Importar `notebooks/kaggle/baseline.ipynb` a un notebook de la competición, adjuntar sus datos,
-desactivar Internet y guardar una versión ejecutada. El notebook es autónomo:
-entrena con `train.csv` y predice todas las filas del `test.csv` que recibe.
-Seleccionar `submission.parquet` para enviar esa versión a evaluación.
+La versión enviada entrenaba en CPU con los datos del concurso y producía `submission.parquet` sobre el test facilitado por Kaggle. El registro recoge las versiones y puntuaciones de los envíos. [Historial de entregas](reports/kaggle/entregas_kaggle.csv).
 
 ## Siguientes experimentos
 
@@ -396,7 +380,7 @@ Las predicciones emparejadas están en `outputs/astra_augmentation/oof.csv`.
 ## Ensemble privado Target60
 
 Notebook: [Name That LLM Target60 Private Ensemble](https://www.kaggle.com/code/kai0806dr/name-that-llm-target60-private-ensemble).
-Código autónomo y constructor en [notebooks/kaggle/target60](notebooks/kaggle/target60).
+[Código y constructor archivados de Target60](https://github.com/ZyroEolu-sk/name-that-llm/tree/87835fddd67eb95409ec7f4a8a9c6da85b4f3e1f/notebooks/kaggle/target60).
 
 Entrena un nuevo SVC con cuatro vistas TF-IDF usando las 2.699 filas oficiales
 y 75.783 textos públicos. Combina sus predicciones con checkpoints públicos de
@@ -445,16 +429,10 @@ El envío autorizado `57571546`, de la versión 5, quedó registrado el 23 de oc
 de 2026. Su estado y puntuación se guardan en
 [reports/submissions/target60-result.json](reports/submissions/target60-result.json).
 
-Para reconstruir el notebook local, conservando sus fuentes y atribuciones:
-
-```bash
-conda run -n kaggle python notebooks/kaggle/target60/build_notebook.py
-```
-
 ## Reliable Ensemble privado
 
 Notebook: [Name That LLM Reliable Private Ensemble](https://www.kaggle.com/code/kai0806dr/name-that-llm-reliable-private-ensemble).
-Fuentes y constructor en [notebooks/kaggle/reliable_ensemble](notebooks/kaggle/reliable_ensemble).
+[Código y constructor archivados de Reliable Ensemble](https://github.com/ZyroEolu-sk/name-that-llm/tree/87835fddd67eb95409ec7f4a8a9c6da85b4f3e1f/notebooks/kaggle/reliable_ensemble).
 Todos los nuevos entrenamientos, validaciones e inferencias se ejecutan en
 notebooks privados de Kaggle; el código se prepara y empaqueta localmente.
 
@@ -477,12 +455,6 @@ requiere una mejora media de al menos 0,003 y ganar al menos dos particiones.
 Los checkpoints neuronales y ATLAS han visto todo el entrenamiento oficial;
 no se presenta una validación independiente del ensemble completo.
 
-Para empaquetar la versión sin el SVC experimental, sin ejecutar modelos:
-
-```bash
-conda run -n kaggle python notebooks/kaggle/reliable_ensemble/build_notebook.py
-```
-
 La opción `--with-domain` adjunta el experimento SVC privado terminado y activa
 la verificación de su criterio de aceptación antes de utilizar sus pesos.
 
@@ -501,7 +473,3 @@ con 77.627 textos y verificación de recarga. Informe en
 La versión 2 del ensemble completó la comprobación de las tres filas en
 231,5 segundos y se envió como **57711301**. Su evaluación se registra en
 [reports/submissions/reliable-domain-ensemble-result.json](reports/submissions/reliable-domain-ensemble-result.json).
-
-```bash
-conda run -n kaggle python notebooks/kaggle/reliable_ensemble/build_notebook.py --with-domain --domain-version 1
-```
