@@ -6,7 +6,7 @@ Estudiamos cómo identificar el modelo de lenguaje que escribió un texto. Para 
 |---|---|---|
 | 1. Conocer los datos | Comparamos la cobertura por autor y las longitudes de los textos oficiales con las de las fuentes adicionales. | [EDA de los datos oficiales](analisis/eda_datos_oficiales.ipynb) · [EDA de todas las fuentes](analisis/eda_fuentes_de_datos.ipynb) |
 | 2. Reconstruir la selección | Explicamos cómo pasamos de las fuentes disponibles a los 44.447 pasajes del paquete de entrenamiento de Qwen3-32B. | [Selección del corpus final](analisis/seleccion_del_corpus_final.ipynb) |
-| 3. Revisar la preparación | Documentamos la auditoría, la limpieza, las particiones y la revisión de los textos. | [Cuadernos de datos en orden de ejecución](datos/) · [Preparación para entrenamiento](datos/03_preparacion_entrenamiento.ipynb) |
+| 3. Revisar la preparación | Documentamos la auditoría, la limpieza, las particiones y la revisión de los textos. | [Cuadernos de datos en orden de ejecución](datos/) · [Preparación para entrenamiento](datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb) |
 | 4. Entender las referencias | Comparamos TF-IDF/SVM con y sin los 50 textos adicionales de Astra. En los demás cuadernos estudiamos el ajuste de TF-IDF, BERT y ModernBERT. | [Comparación con datos adicionales](baselines/benchmark_ampliacion_datos.ipynb) · [Todos los baselines](baselines/) |
 | 5. Contrastar un resultado | Localizamos el experimento, su control, la evaluación utilizada y la evidencia guardada. | [Registro de campañas](../reports/indice.md) · [Comparaciones por baseline](../reports/experimentos/por_baseline/README.md) |
 

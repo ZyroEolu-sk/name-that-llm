@@ -29,7 +29,7 @@ En el [registro central](indice.md), el nombre de cada campaña abre una ficha, 
 
 Si un protocolo cita una ubicación anterior, el [mapa de rutas de informes](archivo/rutas_de_informes.csv) indica el destino actual. Para abrir cuadernos y lanzadores congelados en la copia local, usamos `tools/con_datos_historicos.sh`, que presenta las rutas antiguas durante esa ejecución. Las capturas históricas conservan los nombres registrados en su fecha.
 
-Para consultar las fuentes y verificaciones desde el editor, abre el [cuaderno vigente de auditoría](../notebooks/datos/01_auditoria_datos.ipynb).
+Para consultar las fuentes y verificaciones desde el editor, abre el [cuaderno vigente de auditoría](../notebooks/datos/01_exploracion_de_las_fuentes.ipynb).
 
 Los registros históricos están agrupados en [datos sintéticos](archivo/datos_sinteticos/) y [entrenamiento y evaluación](archivo/entrenamiento_y_evaluacion/). El [mapa de movimientos](archivo/ubicaciones.csv) recoge las rutas anteriores, los destinos y las huellas SHA-256 en el momento del traslado. El [cuaderno del vector temático](../docs/arquitectura/vector_tema.ipynb) recibió una revisión posterior de su Markdown.
 

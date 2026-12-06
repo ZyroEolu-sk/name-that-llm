@@ -17,4 +17,4 @@ La preparación de datos tiene sus propias implementaciones de [EDA por fuente](
 
 Las ocho carpetas con fecha, de [20261108](20261108/) a [20261117](20261117/), agrupan implementaciones y herramientas históricas. Conservamos esas rutas porque aparecen en protocolos, manifiestos y lanzadores. Por ejemplo, el [generador del registro de informes](20261117/repository_cleanup/build_registry.py) sigue en la carpeta del 17 de noviembre.
 
-El archivo [preparacion_entrenamiento_v001.py](preparacion_entrenamiento_v001.py) es el generador histórico de un cuaderno: al ejecutarlo, escribe y ejecuta el notebook de preparación. Para revisar los datos y las decisiones aplicadas, abrimos directamente el [cuaderno de preparación del entrenamiento](../notebooks/datos/03_preparacion_entrenamiento.ipynb).
+El archivo [preparacion_entrenamiento_v001.py](preparacion_entrenamiento_v001.py) es el generador histórico de un cuaderno: al ejecutarlo, escribe y ejecuta el notebook de preparación. Para revisar los datos y las decisiones aplicadas, abrimos directamente el [cuaderno de preparación del entrenamiento](../notebooks/datos/03_preparacion_de_la_mezcla_de_entrenamiento.ipynb).
