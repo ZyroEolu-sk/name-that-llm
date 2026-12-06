@@ -1,7 +1,0 @@
-ATRIBUCIÓN CON QWEN3-32B
-
-Selecciona main.tex como documento principal y compila con XeLaTeX. Las referencias están integradas en el manuscrito y references.bib ofrece su copia reutilizable.
-
-codigo/ contiene exclusivamente el código del paquete de tres corpus, su evaluador y las dependencias fijadas. Para entrenar, utiliza los datos originales del paquete entrenamiento_32b_tres_corpus.zip. Su lanzador ejecuta una época. El lanzador posterior admite --epocas y requiere otra revisión de los módulos. El manifiesto registra la huella de ambos.
-
-tablas/ incluye por_autor.csv y las métricas de los pilotos de decisión y POS. CREDITOS.md da la atribución por fuente. evidence_manifest.json identifica los archivos usados y validation.json resume las comprobaciones del PDF. El resultado integral del lector de 32B está pendiente de verificación.
