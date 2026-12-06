@@ -1,6 +1,6 @@
 # Notebooks conservados
 
-**16 notebooks fuente seleccionados**, **54 archivados** y **5 copias retiradas con respaldo**. Conservamos comparaciones favorables y desfavorables, controles y campañas pendientes. Algunos archivos son auditorías, navegación o inferencia: no son 16 ensayos independientes.
+**15 notebooks fuente seleccionados**, **54 archivados** y **5 copias retiradas con respaldo**. Conservamos comparaciones favorables y desfavorables, controles y campañas pendientes. Algunos archivos son auditorías, navegación o inferencia: no son 15 ensayos independientes.
 
 [Todos los experimentos por baseline](../../notebooks/experimentos/README.md) · [Catálogo de fuentes con búsqueda](catalogo.csv) · [CSV](catalogo.csv) · [Archivo y recuperación](archivo.md) · [Registro de experimentos](../../reports/indice.md) · [Resultados completos del 17 de noviembre](../../reports/experimentos/sintesis_historicas/classification_results_20261117/resultados_completos.csv)
 
@@ -36,8 +36,3 @@ Reserva local y Kaggle son evaluaciones distintas. Los pilotos cortos no prueban
 | [convergencia/qwen_generativo_por_autor.ipynb](../../notebooks/convergencia/qwen_generativo_por_autor.ipynb) | Ajustar 18 adaptadores Qwen y clasificar por probabilidad media del texto. | 18 adaptadores generativos y clasificación por log-probabilidad. En curso al organizar; consultar estado vivo, sin resultado final atribuido. |
 | [convergencia/qwen_pca_angulos_fc.ipynb](../../notebooks/convergencia/qwen_pca_angulos_fc.ipynb) | Ajustar LoRA limpio y comparar capas, PCA y cabezas geométricas. | LoRA limpio y comparación de capas, PCA y cabezas FC; referencia de representaciones y controles. |
 
-## Generales
-
-| Notebook | Qué contiene | Qué evidencia conserva |
-|---|---|---|
-| [indice.ipynb](../../notebooks/indice.ipynb) | Localizar notebooks y propósitos; contiene solo Markdown. | Solo Markdown: navegación a comparaciones, resultados y archivo. |

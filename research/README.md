@@ -5,7 +5,7 @@ En esta carpeta conservamos el código, los cuadernos y los materiales con los q
 | Para revisar | Implementación | Evidencia |
 |---|---|---|
 | Cómo cambia la atribución al disponer de otras respuestas al mismo prompt | [Entrenamiento del modelo propio v1](../notebooks/experimentos/qwen/modelo_propio_v1/01_entrenamiento.ipynb) | [Métricas por receta en desarrollo](../reports/experimentos/modelo_propio_v1/metricas_desarrollo.csv) · [Aciertos con una y con 18 respuestas](../reports/experimentos/pca_kaggle_v1/mejor_modelo_global.csv) |
-| Cómo pasamos de los tokens a una predicción de autor y qué componentes del 32B llegaron a evaluarse | [Guía del modelo Qwen](../notebooks/experimentos/qwen/qwen32b_v1/00_guia_de_lectura.ipynb) | [Controles y evaluaciones guardados](../reports/experimentos/qwen32b_v1/README.md) |
+| Cómo pasamos de los tokens a una predicción de autor y qué componentes del 32B llegaron a evaluarse | [Entrada y particiones de Qwen](../notebooks/experimentos/qwen/qwen32b_v1/01_entrada.ipynb) | [Controles y evaluaciones guardados](../reports/experimentos/qwen32b_v1/README.md) |
 | Cómo comparamos señales de estilo, desde pérdidas por autor hasta agregación por token | [Campaña de pilotos de estilo](../notebooks/experimentos/comparaciones_entre_modelos/estilo_papers_v1/) | [Controles y diferencias en desarrollo](../reports/experimentos/estilo_papers_v1/README.md) |
 | Cómo adaptamos seis propuestas de la literatura y qué resultados dieron | [Cuaderno de resultados de los seis pilotos](../notebooks/experimentos/comparaciones_entre_modelos/seis_papers_v1/07_resultados.ipynb) | [Comparaciones de los seis pilotos](../reports/experimentos/seis_papers_v1/comparaciones.csv) |
 
