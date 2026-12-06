@@ -1,0 +1,9 @@
+{
+  "validation_loss": 3.731673002243042,
+  "validation_accuracy": 0.39444444444444443,
+  "validation_balanced_accuracy": 0.39444444444444443,
+  "validation_f1_macro": 0.3851463951399603,
+  "validation_runtime": 62.4115,
+  "validation_samples_per_second": 8.652,
+  "validation_steps_per_second": 8.652
+}

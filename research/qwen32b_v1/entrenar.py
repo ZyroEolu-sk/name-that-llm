@@ -4,6 +4,7 @@ import argparse
 from contextlib import contextmanager
 import fcntl
 from pathlib import Path
+from atribucion import EPOCAS
 
 
 # El notebook y este programa comparten checkpoints. Mientras uno escribe en resultados/, el otro
@@ -21,33 +22,38 @@ def uso_exclusivo(salida):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--datos", type=Path, help="Carpeta de los cinco archivos de entrada.")
+    parser.add_argument("--datos", type=Path, help="Carpeta con ampliado.parquet y las señales oficiales.")
     parser.add_argument(
-        "--resultados", type=Path, help="Carpeta para checkpoints, historial y métricas."
+        "--resultados", type=Path, help="Carpeta para checkpoints, historial y métricas de esta prueba."
+    )
+    parser.add_argument(
+        "--epocas", type=int, default=EPOCAS,
+        help="Número total de épocas del lector, incluidas las ya completadas (por defecto %(default)s).",
     )
     args = parser.parse_args()
+    if args.epocas < 1:
+        parser.error("--epocas debe ser un entero positivo")
 
     import torch
     from atribucion.datos import cargar, rutas
-    from atribucion.lector import obtener_lecturas
+    from atribucion.lector import DROPOUT_LORA, obtener_lecturas
     from atribucion.decision import entrenar_decision
 
     torch.set_num_threads(2)
     with rutas(Path(__file__).resolve().parent, args.datos, args.resultados) as (carpeta, salida):
         with uso_exclusivo(salida):
             print(f"Verificando los datos. Resultados en {salida.resolve()}", flush=True)
-            # Partimos de cinco archivos. datos.py comprueba qué pasaje y qué autor ocupa cada fila
-            # y columna antes de entregar las tablas.
             datos = cargar(carpeta)
-            print("Lector de autor y extracción de vectores", flush=True)
-            # Primera etapa. Ajustamos Qwen con los 298.053 pasajes y guardamos un vector h por
-            # respuesta oficial de FIT y desarrollo.
-            lecturas = obtener_lecturas(datos, salida)
+            print(f"Pasajes de ampliado.parquet por época: {len(datos.ampliado)}. "
+                  f"LoRA dropout: {DROPOUT_LORA}. Desarrollo oficial: {len(datos.validation)}.", flush=True)
+            lecturas = obtener_lecturas(datos, salida, args.epocas)
             print("Proyección temática, fusión y evaluación de desarrollo", flush=True)
             # Segunda etapa. Con h ya fijo, ajustamos el tema y las cabezas en FIT y medimos la
             # decisión final sobre desarrollo.
             metricas = entrenar_decision(datos, lecturas, salida)
             print(metricas.to_string())
+            if (salida / "progreso.pt").is_file():
+                print(f"Puedes continuar el entrenamiento con {salida / 'progreso.pt'}", flush=True)
 
 
 if __name__ == "__main__":

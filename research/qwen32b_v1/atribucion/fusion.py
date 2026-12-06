@@ -29,7 +29,7 @@ def ajustar_cabeza(entradas, objetivos, autores):
         torch.manual_seed(SEMILLA)
         # Esta cabeza aprende sobre vectores h ya calculados. En este ajuste el gradiente actualiza
         # los pesos de la cabeza.
-        cabeza = crear_cabeza_individual(entradas.shape[1], autores)
+        cabeza = crear_cabeza_individual(entradas.shape[1], autores, normalizar=True)
         optimizador = torch.optim.AdamW(cabeza.parameters(), lr=TASA)
         for _ in range(PASOS):
             optimizador.zero_grad()
@@ -98,9 +98,10 @@ class EstiloPOS(nn.Module):
 
 
 class FusionConRamas(nn.Module):
-    def __init__(self, ancho_base, ancho_auxiliar):
+    def __init__(self, ancho_base, ancho_auxiliar, *, normalizar=True):
         super().__init__()
-        self.entrada = nn.Linear(ancho_base, 64)
+        self.entrada = nn.Linear(ancho_base, 64, bias=not normalizar)
+        self.normalizacion = nn.BatchNorm1d(64, momentum=1.0) if normalizar else nn.Identity()
         self.oculta = nn.Sequential(nn.GELU(), nn.Dropout(0.15), nn.Linear(64, 18))
         self.pesos_auxiliares = nn.Parameter(torch.zeros(64, ancho_auxiliar))
 
@@ -111,7 +112,7 @@ class FusionConRamas(nn.Module):
         oculto = self.entrada(base) + nn.functional.linear(auxiliar, self.pesos_auxiliares)
         if pos is not None:
             oculto = oculto + self.proyectar_pos(self.encoder_pos(pos))
-        return self.oculta(oculto)
+        return self.oculta(self.normalizacion(oculto))
 
 
 def ajustar_fusion(datos, h_train, h_validation, grupos_train, grupos_dev):
@@ -142,16 +143,24 @@ def ajustar_fusion(datos, h_train, h_validation, grupos_train, grupos_dev):
         nn.functional.cross_entropy(red(x, extra, pos), objetivos).backward()
         opt.step()
     red.eval()
+    logits_dev = logits_contextuales(red, h_validation, grupos_dev, votos_validation,
+                                     datos.aux_validation * mascara, datos.pos_validation)
+    return Fusion(individual, red, logits_dev, votos_validation, base_train.shape[1])
+
+
+
+def logits_contextuales(red, h, grupos_por_escenario, votos, aux, pos):
+    """Aplica la misma ruta individual o contextual en validación y test."""
     logits_dev = {}
     with torch.no_grad():
-        for k, grupos in grupos_dev.items():
-            base, ruta = entradas_contextuales(h_validation, grupos, votos_validation)
+        for k, grupos in grupos_por_escenario.items():
+            base, ruta = entradas_contextuales(h, grupos, votos)
             # Para un pasaje aislado conservamos la predicción individual en esta fase. Sustituimos
             # las puntuaciones de las filas con contexto y enviamos el conjunto a decision.py.
-            logits = votos_validation.clone()
+            logits = votos.clone()
             if ruta.any():
                 logits[ruta] = red(
-                    base[ruta], (datos.aux_validation * mascara)[ruta], datos.pos_validation[ruta]
+                    base[ruta], aux[ruta], pos[ruta]
                 )
             logits_dev[k] = logits.numpy()
-    return Fusion(individual, red, logits_dev, votos_validation, base_train.shape[1])
+    return logits_dev

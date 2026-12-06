@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "command": "train",
+  "started_utc": "2026-12-04T19:30:21.791816+00:00",
+  "model_id": "Qwen/Qwen3-32B",
+  "base_model_revision": "9216db5781bf21249d130ec9da846c4624c16137",
+  "train_rows_used": 2159,
+  "validation_rows_used": 540,
+  "train_metrics": {
+    "train_runtime": 80897.3144,
+    "train_samples_per_second": 1.334,
+    "train_steps_per_second": 0.083,
+    "train_loss": 0.7278285492738811,
+    "epoch": 50.0
+  },
+  "validation_metrics": {
+    "validation_loss": 10.551159858703613,
+    "validation_accuracy": 0.4222222222222222,
+    "validation_balanced_accuracy": 0.4222222222222222,
+    "validation_f1_macro": 0.4123749645872335,
+    "validation_runtime": 77.2307,
+    "validation_samples_per_second": 6.992,
+    "validation_steps_per_second": 6.992
+  },
+  "checkpoints_saved": false,
+  "model_selection": "last_epoch",
+  "completed_epochs": 50.0,
+  "validation_history_csv": "/data/kaihao3/remoto5_2/outputs/20261204T193021791582Z_train/validation_history.csv",
+  "adapter_dir": "/data/kaihao3/remoto5_2/outputs/20261204T193021791582Z_train/adapter",
+  "smoke_only": false,
+  "finished_utc": "2026-12-05T18:00:19.413717+00:00",
+  "elapsed_seconds": 80997.62193447491,
+  "gpu_memory": {
+    "allocated_gib": 60.11503076553345,
+    "reserved_gib": 62.822265625,
+    "peak_allocated_gib": 62.33351993560791,
+    "peak_reserved_gib": 62.822265625
+  }
+}

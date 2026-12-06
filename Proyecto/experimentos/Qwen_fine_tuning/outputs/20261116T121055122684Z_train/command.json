@@ -1,0 +1,19 @@
+{
+  "command": "train",
+  "cache_dir": "/data/kaihao3/remoto3/models/hf_cache",
+  "output_root": "/data/kaihao3/remoto3/outputs",
+  "batch_size": 1,
+  "data_dir": "/data/kaihao3/remoto3/data",
+  "model_id": "Qwen/Qwen2.5-14B",
+  "revision": "main",
+  "offline": false,
+  "max_length": 768,
+  "eval_batch_size": 1,
+  "gradient_accumulation": 16,
+  "epochs": 50,
+  "learning_rate": 1e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "seed": 42,
+  "logging_steps": 20
+}

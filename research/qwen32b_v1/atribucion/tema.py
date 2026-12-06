@@ -116,7 +116,7 @@ def preparar_contexto(h, grupos):
     return torch.cat([h, residual], dim=1), tamanos, tamanos > 1
 
 
-def escenarios(validation, z_validation, umbral):
+def lotes_por_escenario(validation):
     # Aquí conocemos las preguntas reales para simular cuántas compañeras llegan juntas. Después el
     # agrupador recibe exclusivamente los vectores z del lote.
     preguntas = validation.prompt_id.to_numpy()
@@ -133,13 +133,17 @@ def escenarios(validation, z_validation, umbral):
             for inicio in range(0, 18, k)
         ]
 
-    def grupos_del_escenario(k):
+    return {k: lotes_de_escenario(k) for k in (1, 2, 3, 18)}
+
+
+def escenarios(validation, z_validation, umbral):
+    def grupos_del_escenario(lotes):
         grupos = np.full(len(validation), -1)
-        for indices in lotes_de_escenario(k):
+        for indices in lotes:
             locales = estimar_grupos(z_validation[indices], umbral, MAX_GRUPO)
             # El identificador local es la posición de un miembro; este índice lo vuelve único en validation.
             grupos[indices] = indices[locales]
         assert (grupos >= 0).all()
         return grupos
 
-    return {k: grupos_del_escenario(k) for k in (1, 2, 3, 18)}
+    return {k: grupos_del_escenario(lotes) for k, lotes in lotes_por_escenario(validation).items()}

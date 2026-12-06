@@ -4,12 +4,27 @@ import numpy as np
 import pandas as pd
 import torch
 from .gauss import fit, scores
-from .lector import MODELO, REVISION, VENTANA, FIRMA, guardar, crear_cabeza_individual
-from .tema import MAX_GRUPO, ajustar_proyeccion, estimar_grupos, escenarios
-from .fusion import ajustar_fusion
+from .lector import MODELO, REVISION, VENTANA, guardar, crear_cabeza_individual
+from .tema import MAX_GRUPO, ajustar_proyeccion, crear_proyeccion_tematica, estimar_grupos, escenarios
+from .fusion import EstiloPOS, FusionConRamas, ajustar_fusion
 from .evaluacion import guardar_metricas
 
 PESO_GAUSSIANO = 0.70 / 3
+
+
+def cargar_cabezas_decision(modelo):
+    """Reconstruye en CPU las tres redes que intervienen en la decisión."""
+    ancho = modelo["proyeccion"]["weight"].shape[1]
+    normalizar = modelo.get("batch_norm_cabezas", False)
+    individual = crear_cabeza_individual(ancho, modelo["autores"], normalizar=normalizar)
+    individual.load_state_dict(modelo["individual"])
+    proyeccion = crear_proyeccion_tematica(ancho, modelo["proyeccion"]["weight"].shape[0])
+    proyeccion.load_state_dict(modelo["proyeccion"])
+    fusion = FusionConRamas(modelo["ancho_base"], modelo["ancho_auxiliar"], normalizar=normalizar)
+    fusion.encoder_pos = EstiloPOS(len(modelo["vocabulario_pos"]) + 2)
+    fusion.proyectar_pos = torch.nn.Linear(fusion.encoder_pos.dimension, 64, bias=False)
+    fusion.load_state_dict(modelo["fusion"])
+    return individual.eval(), proyeccion.eval(), fusion.eval()
 
 
 def sumar_gaussiana(logits, vectores, grupos, ajuste):
@@ -26,8 +41,8 @@ def sumar_gaussiana(logits, vectores, grupos, ajuste):
     return salida
 
 
-def aplicar_vetos(textos, logits, clases):
-    """Devuelve índices de autor después de los tres vetos, en el orden público."""
+def resolver_vetos(textos, logits, clases):
+    """Devuelve el ganador, sus alternativas efectivas y los cambios de candidato."""
     textos = pd.Series(textos, dtype="string").fillna("")
     clases = pd.Index(clases)
     solo_con_raya = clases.isin(["claude-opus-4-6", "claude-opus-5", "glm-5.3", "glm-5.3-flash"])
@@ -40,12 +55,24 @@ def aplicar_vetos(textos, logits, clases):
     # elegimos el mejor que siga permitido y pasamos a la siguiente regla.
     pred = logits.argmax(axis=1)
     permitidos = np.ones(logits.shape, dtype=bool)
+    ultimo_con_candidatos = permitidos.copy()
+    cambios = []
     for signo, prohibidos in reglas:
         cambiar = textos.str.contains(signo, regex=False).to_numpy(dtype=bool) & prohibidos[pred]
         permitidos &= ~(cambiar[:, None] & prohibidos[None, :])
         filas = cambiar & permitidos.any(axis=1)
+        antes = pred[filas]
         pred[filas] = np.where(permitidos[filas], logits[filas], -np.inf).argmax(axis=1)
-    return pred
+        # Si una regla agotara las opciones, el evaluador conservaría el ganador
+        # anterior. Su rival procede de la última comparación efectiva.
+        ultimo_con_candidatos[filas] = permitidos[filas]
+        cambios.append((signo, np.flatnonzero(filas), antes, pred[filas]))
+    return pred, ultimo_con_candidatos, cambios
+
+
+def aplicar_vetos(textos, logits, clases):
+    """Devuelve índices de autor después de los tres vetos, en el orden público."""
+    return resolver_vetos(textos, logits, clases)[0]
 
 
 def predecir_autor_final(textos, vectores, grupos, logits_expertos, ajuste, clases):
@@ -69,24 +96,34 @@ def normalizar_fila(x):
     return (x - x.mean(1, keepdims=True)) / x.std(1, keepdims=True).clip(1e-8)
 
 
+def mezclar_expertos(logits_fusion, glm, generativo):
+    return 0.9 * normalizar_fila(logits_fusion + 0.25 * glm) + 0.1 * normalizar_fila(generativo)
+
+
 def combinar(lecturas, datos, fusion, grupos_dev, ajuste_gauss):
-    h_validation = lecturas["h_validation"]
-    autores, validation = datos.autores, datos.validation
-    glm, generativo = datos.glm, datos.generativo
+    return combinar_predicciones(
+        lecturas["h_validation"], lecturas["cabeza_autor"], datos.autores, datos.validation,
+        datos.glm, datos.generativo, fusion.logits_dev, fusion.votos_dev, grupos_dev, ajuste_gauss
+    )
+
+
+def combinar_predicciones(h_validation, estado_cabeza, autores, validation, glm, generativo,
+                          logits_fusion, votos_individuales, grupos_dev, ajuste_gauss):
+    """Combina los expertos con la receta fija para cualquier partición etiquetada."""
     cabeza_lector = crear_cabeza_individual(h_validation.shape[1], autores).eval()
     # Recuperamos la cabeza aprendida con LoRA para medir cuánto acierta por sí sola. La tabla
     # posterior permite compararla con la cabeza individual reajustada en FIT.
-    cabeza_lector.load_state_dict(lecturas["cabeza_autor"])
+    cabeza_lector.load_state_dict(estado_cabeza)
     with torch.inference_mode():
         logits_lector = cabeza_lector(h_validation).numpy()
 
     salidas = []
     componentes = []
     for k in grupos_dev:
-        x = fusion.logits_dev[k]
+        x = logits_fusion[k]
         # Sumamos primero a la fusión un cuarto del voto GLM. Estandarizamos ese resultado y el voto
         # generativo 8B por separado, y los combinamos con pesos 90 % y 10 %.
-        mezcla = 0.9 * normalizar_fila(x + 0.25 * glm) + 0.1 * normalizar_fila(generativo)
+        mezcla = mezclar_expertos(x, glm, generativo)
         pred = predecir_autor_final(
             validation.text, h_validation.numpy(), grupos_dev[k], mezcla, ajuste_gauss, autores
         )
@@ -94,7 +131,7 @@ def combinar(lecturas, datos, fusion, grupos_dev, ajuste_gauss):
         # propone cada componente antes de la decisión final.
         variantes = {
             "lector_lora": logits_lector,
-            "individual_fit": fusion.votos_dev.numpy(),
+            "individual_fit": votos_individuales.numpy(),
             "fusion_pos": x,
             "experto_glm": glm,
             "experto_8b": generativo,
@@ -133,17 +170,18 @@ def entrenar_decision(datos, lecturas, salida):
     }
     # El checkpoint reúne las partes aprendidas y el orden de sus entradas. La revisión identifica
     # el lector base y el vocabulario POS indica qué representa cada índice gramatical.
-    modelo = {k: lecturas[k] for k in ("adaptadores", "cabeza_autor", "lora")}
+    modelo = {k: lecturas[k] for k in ("adaptadores", "cabeza_autor", "lora", "pca")}
     modelo.update(
         modelo_base=MODELO,
         revision=REVISION,
-        firma=FIRMA,
+        firma=lecturas["firma"],
         ventana=VENTANA,
         autores=datos.autores.tolist(),
         ancho_lector=h_train.shape[1],
         proyeccion=proyeccion.state_dict(),
         umbral=umbral,
         max_grupo=MAX_GRUPO,
+        batch_norm_cabezas=True,
         individual=fusion.individual.state_dict(),
         fusion=fusion.red.state_dict(),
         ancho_base=fusion.ancho_base,
@@ -165,7 +203,7 @@ def entrenar_decision(datos, lecturas, salida):
         verificado["autores"] == datos.autores.tolist()
         and verificado["adaptadores"].keys() == modelo["adaptadores"].keys()
     )
-    for nombre in ("fusion", "individual", "proyeccion"):
+    for nombre in ("pca", "fusion", "individual", "proyeccion"):
         for clave, peso in modelo[nombre].items():
             torch.testing.assert_close(verificado[nombre][clave], peso)
     return guardar_metricas(predicciones, evaluaciones, datos.validation, datos.autores, salida)

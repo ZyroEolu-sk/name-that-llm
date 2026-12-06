@@ -57,7 +57,7 @@ def exportar_historial(registros, salida):
         plt.close(figura)
 
 
-def guardar_metricas(predicciones, evaluaciones, validation, autores, salida):
+def guardar_metricas(predicciones, evaluaciones, validation, autores, salida, particion="dev"):
     resumen, por_autor, confusiones = [], [], []
     # Cada comparación usa las mismas 432 respuestas. k indica cuántas respuestas por pregunta
     # estaban disponibles y componente identifica quién hizo la predicción.
@@ -116,10 +116,10 @@ def guardar_metricas(predicciones, evaluaciones, validation, autores, salida):
     metricas = (
         por_componente.query("componente == 'final'").drop(columns="componente").set_index("disponibles")
     )
-    predicciones.to_parquet(salida / "predicciones_dev.parquet", index=False)
-    metricas.to_csv(salida / "metricas_dev.csv")
-    por_componente.to_csv(salida / "metricas_por_componente_dev.csv", index=False)
-    estadisticas_autor.to_csv(salida / "metricas_por_autor_dev.csv", index=False)
-    pd.concat(confusiones).sort_index().to_csv(salida / "confusion_final_dev.csv")
+    predicciones.to_parquet(salida / f"predicciones_{particion}.parquet", index=False)
+    metricas.to_csv(salida / f"metricas_{particion}.csv")
+    por_componente.to_csv(salida / f"metricas_por_componente_{particion}.csv", index=False)
+    estadisticas_autor.to_csv(salida / f"metricas_por_autor_{particion}.csv", index=False)
+    pd.concat(confusiones).sort_index().to_csv(salida / f"confusion_final_{particion}.csv")
 
     return metricas

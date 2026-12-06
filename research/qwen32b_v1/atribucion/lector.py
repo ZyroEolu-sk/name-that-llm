@@ -1,4 +1,4 @@
-"""Ajuste LoRA, checkpoints reanudables y extracción del último token válido."""
+"""Ajuste LoRA y extracción de vectores con PCA en ocho capas distribuidas de Qwen3-32B."""
 
 import os
 from uuid import uuid4
@@ -10,20 +10,38 @@ from huggingface_hub import snapshot_download
 from peft import LoraConfig, get_peft_model, get_peft_model_state_dict, set_peft_model_state_dict
 from transformers import AutoModel, AutoTokenizer
 from tqdm.auto import tqdm
-from .datos import HUELLAS
+from . import EPOCAS
+from .datos import HUELLAS, HUELLA_EQUILIBRADO
 from .evaluacion import exportar_historial
+from .pca import CAPAS, CAPAS_SELECCIONADAS, COMPONENTES, PCAPorCapa, ajustar_pca, ultimos_tokens
 
 MODELO = "Qwen/Qwen3-32B"
 REVISION = "9216db5781bf21249d130ec9da846c4624c16137"
+CACHE_HF = Path(__file__).resolve().parents[1] / "models" / "hf_cache"
 VENTANA = 384
 SEMILLA = 44
 TASA_LECTOR = 2e-5
+DROPOUT_LORA = 0.2
+DROPOUT_CABEZA_LECTOR = 0.2
 GUARDAR_CADA = 500
 VALIDAR_CADA = 5000
+FIRMA_PCA = (
+    MODELO, REVISION, SEMILLA, VENTANA, TASA_LECTOR, tuple(HUELLAS.values()),
+    "pca-capas-distribuidas-fit-v1", CAPAS_SELECCIONADAS, COMPONENTES, DROPOUT_LORA,
+    DROPOUT_CABEZA_LECTOR,
+)
 
-# Esta firma vincula los checkpoints con la revisión de Qwen, la receta y los cinco archivos de
-# entrada. El notebook 13 utiliza la misma firma.
-FIRMA = (MODELO, REVISION, SEMILLA, VENTANA, TASA_LECTOR, tuple(HUELLAS.values()), "receta-13-v1")
+
+def epocas_de_firma(firma, huella_equilibrado=None):
+    """Valida las capas, los datos y la receta antes de recuperar cualquier checkpoint."""
+    recetas = (FIRMA_PCA, FIRMA_PCA + (HUELLA_EQUILIBRADO,))
+    if huella_equilibrado is not None:
+        recetas = (FIRMA_PCA + ((huella_equilibrado,) if huella_equilibrado else ()),)
+    if isinstance(firma, tuple) and firma[:-1] in recetas:
+        epocas = firma[-1]
+        if type(epocas) is int and epocas > 0:
+            return epocas
+    raise ValueError("La firma del archivo no corresponde a los datos y la receta de este paquete.")
 
 
 def guardar(ruta, datos):
@@ -62,67 +80,55 @@ def preparar_lote(tokenizador, textos, limite=VENTANA):
     )
 
 
-def estados_de_tokens(lector, lote):
-    """Devuelve los estados tras el último bloque y la normalización final del lector."""
-    # El lote ya contiene toda la respuesta. Podemos prescindir de la caché de generación.
-    salida = lector(
-        input_ids=lote["input_ids"],
-        attention_mask=lote["attention_mask"],
-        use_cache=False,
-        return_dict=True,
-    )
-    return salida.last_hidden_state
+def crear_cabeza_individual(coordenadas, autores, *, normalizar=False, dropout=0.0):
+    """El lector se ajusta con un pasaje por paso y la cabeza FIT con el pliegue completo."""
+    capas = [nn.Linear(coordenadas, 128, bias=not normalizar)]
+    if normalizar:
+        capas.append(nn.BatchNorm1d(128, momentum=1.0))
+    activacion = nn.GELU()
+    if dropout:
+        # Agrupar GELU y dropout conserva las claves de la lineal de salida de los checkpoints previos.
+        activacion = nn.Sequential(activacion, nn.Dropout(dropout))
+    return nn.Sequential(*capas, activacion, nn.Linear(128, len(autores)))
 
 
-def ultimo_token_valido(estados, mascara):
-    """Selecciona el estado de la última posición de texto de cada fila."""
-    if estados.ndim != 3 or mascara.shape != estados.shape[:2]:
-        raise ValueError("La máscara debe coincidir con las dos primeras dimensiones de los estados.")
-    validos = mascara.to(device=estados.device, dtype=torch.bool)
-    if not validos.any(dim=1).all():
-        raise ValueError("Cada respuesta necesita al menos un token válido.")
-    # Ejemplo: con máscara [1, 1, 0, 0] elegimos el estado de la posición 1. En un lector causal,
-    # ese último token válido ya ha atendido a los anteriores.
-    posiciones = torch.arange(estados.shape[1], device=estados.device)
-    ultimo = posiciones.expand_as(validos).masked_fill(~validos, -1).amax(dim=1)
-    filas_lote = torch.arange(estados.shape[0], device=estados.device)
-    return estados[filas_lote, ultimo]
-
-
-def crear_cabeza_individual(coordenadas, autores):
-    """Construye la cabeza de autor con 128 unidades ocultas y activación GELU."""
-    return nn.Sequential(
-        nn.Linear(coordenadas, 128),
-        nn.GELU(),
-        nn.Linear(128, len(autores)),
-    )
-
-
-def crear_alumno(base, autores):
+def crear_alumno(base, autores, dropout_lora=DROPOUT_LORA):
     torch.manual_seed(44)
     # LoRA aprende pequeños ajustes en las proyecciones de consulta y valor de la atención. El
     # optimizador actualizará esos adaptadores y la cabeza de autor.
-    adaptadores = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.0, target_modules=["q_proj", "v_proj"])
+    adaptadores = LoraConfig(r=8, lora_alpha=16, lora_dropout=dropout_lora, target_modules=["q_proj", "v_proj"])
     lector = get_peft_model(base, adaptadores)
-    cabeza = crear_cabeza_individual(lector.config.hidden_size, autores)
+    cabeza = crear_cabeza_individual(CAPAS * COMPONENTES, autores, dropout=DROPOUT_CABEZA_LECTOR)
     return lector, cabeza.to(lector.get_input_embeddings().weight.device)
 
 
-def representar_lote(tokenizador, autores, lector, cabeza, tabla):
+@torch.no_grad()
+def calibrar_pca(tokenizador, lector, train):
+    """Aprende las bases con el Qwen inicial y solo los pasajes oficiales de FIT."""
+    dispositivo = lector.get_input_embeddings().weight.device
+    muestras = torch.empty(len(train), CAPAS, lector.config.hidden_size, dtype=torch.float32, device="cpu")
+    lector.eval()
+    with lector.disable_adapter():
+        for i, texto in enumerate(tqdm(train.text, desc="Calibración PCA en FIT")):
+            entrada = preparar_lote(tokenizador, [texto]).to(dispositivo)
+            muestras[i].copy_(ultimos_tokens(lector, entrada)[0])
+    return ajustar_pca(muestras, SEMILLA)
+
+
+def representar_lote(tokenizador, autores, lector, cabeza, pca, tabla):
     dispositivo = lector.get_input_embeddings().weight.device
     entrada = preparar_lote(tokenizador, tabla.text.tolist()).to(dispositivo)
-    estados = estados_de_tokens(lector, entrada)
-    # Por cada pasaje obtenemos h (5.120 coordenadas) y cabeza(h) (18 puntuaciones). h también será
-    # la entrada de la segunda etapa.
-    h = ultimo_token_valido(estados, entrada.attention_mask).to(cabeza[0].weight)
+    h = pca(ultimos_tokens(lector, entrada))
     objetivos = torch.tensor(autores.get_indexer(tabla.model), device=h.device)
     return h, cabeza(h), objetivos
 
 
-def cargar_lector(autores):
+def cargar_lector(autores, cache_hf=CACHE_HF, *, dropout_lora=DROPOUT_LORA):
     if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
         raise RuntimeError("El ajuste Qwen3-32B requiere una GPU CUDA con soporte BF16.")
-    carpeta = snapshot_download(MODELO, revision=REVISION, allow_patterns=["*.json", "*.safetensors"])
+    carpeta = snapshot_download(
+        MODELO, revision=REVISION, cache_dir=cache_hf, allow_patterns=["*.json", "*.safetensors"]
+    )
     tokenizador = AutoTokenizer.from_pretrained(
         carpeta, local_files_only=True, split_special_tokens=True
     )
@@ -131,29 +137,32 @@ def cargar_lector(autores):
         carpeta, local_files_only=True, use_safetensors=True, dtype=torch.bfloat16, device_map={"": 0}
     )
     assert base.config.hidden_size == 5120
-    lector, cabeza = crear_alumno(base, autores)
+    lector, cabeza = crear_alumno(base, autores, dropout_lora)
     parametros = [p for p in lector.parameters() if p.requires_grad] + list(cabeza.parameters())
     optimizador = torch.optim.AdamW(parametros, lr=TASA_LECTOR)
     return tokenizador, lector, cabeza, optimizador
 
 
-def estado_lector(lector, cabeza):
+def estado_lector(lector, cabeza, pca):
     # La revisión de Qwen identifica los pesos base. Del lector guardamos los parámetros LoRA
     # aprendidos y de la cabeza guardamos todos sus pesos.
     lora = get_peft_model_state_dict(lector, save_embedding_layers=False)
     return {
         "adaptadores": {k: v.detach().cpu() for k, v in lora.items()},
         "cabeza_autor": {k: v.detach().cpu() for k, v in cabeza.state_dict().items()},
-        "lora": {"r": 8, "lora_alpha": 16, "lora_dropout": 0.0, "target_modules": ["q_proj", "v_proj"]},
+        "pca": {k: v.cpu() for k, v in pca.state_dict().items()},
+        "lora": {
+            "r": 8,
+            "lora_alpha": 16,
+            "lora_dropout": lector.peft_config["default"].lora_dropout,
+            "target_modules": ["q_proj", "v_proj"],
+        },
     }
 
 
-def reanudar(ruta_paso, lector, cabeza, optimizador):
-    if not ruta_paso.exists():
+def reanudar(previo, lector, cabeza, optimizador):
+    if previo is None:
         return 0, []
-    previo = torch.load(ruta_paso, map_location="cpu", weights_only=True)
-    if previo["firma"] != FIRMA:
-        raise ValueError("El punto de reanudación corresponde a otra receta o a otros datos.")
     esperadas = get_peft_model_state_dict(lector, save_embedding_layers=False)
     assert esperadas.keys() == previo["adaptadores"].keys()
     set_peft_model_state_dict(lector, previo["adaptadores"])
@@ -168,14 +177,14 @@ def reanudar(ruta_paso, lector, cabeza, optimizador):
 
 
 @torch.no_grad()
-def evaluar(tokenizador, autores, lector, cabeza, tabla, lote, devolver_vectores=False):
+def evaluar(tokenizador, autores, lector, cabeza, pca, tabla, lote, devolver_vectores=False):
     lector.eval()
     cabeza.eval()
     perdida_total, aciertos = 0.0, 0
     vectores = []
     for inicio in range(0, len(tabla), lote):
         h, logits, objetivos = representar_lote(
-            tokenizador, autores, lector, cabeza, tabla.iloc[inicio : inicio + lote]
+            tokenizador, autores, lector, cabeza, pca, tabla.iloc[inicio : inicio + lote]
         )
         perdida_total += nn.functional.cross_entropy(logits.float(), objetivos, reduction="sum").item()
         aciertos += logits.argmax(1).eq(objetivos).sum().item()
@@ -184,47 +193,58 @@ def evaluar(tokenizador, autores, lector, cabeza, tabla, lote, devolver_vectores
     return perdida_total / len(tabla), aciertos / len(tabla), torch.cat(vectores) if vectores else None
 
 
-def ajustar_lector(datos, salida, ruta_paso, ruta_vectores):
-    tokenizador, lector, cabeza, optimizador = cargar_lector(datos.autores)
+def pasajes_pendientes(pasos_por_epoca, epocas, inicio):
+    epoca_inicial, posicion = divmod(inicio, pasos_por_epoca)
+    for epoca in range(epoca_inicial, epocas):
+        orden = np.random.default_rng(SEMILLA + epoca).permutation(pasos_por_epoca)
+        yield from orden[posicion:]
+        posicion = 0
+
+
+def ajustar_lector(datos, salida, ruta_paso, ruta_vectores, previo, epocas, cache_hf):
+    tokenizador, lector, cabeza, optimizador = cargar_lector(datos.autores, cache_hf)
     ampliado = datos.ampliado
     validation = datos.validation
-    # Una época visita una vez cada pasaje del ampliado. La semilla reconstruye el mismo orden al
-    # reanudar y «inicio» señala cuántos ya procesamos.
-    orden = np.random.default_rng(SEMILLA).permutation(len(ampliado))
-    inicio, historial = reanudar(ruta_paso, lector, cabeza, optimizador)
+    firma = FIRMA_PCA + ((datos.huella_equilibrado,) if datos.huella_equilibrado else ()) + (epocas,)
+    pca = calibrar_pca(tokenizador, lector, datos.train) if previo is None else PCAPorCapa(**previo["pca"])
+    pca.to(lector.get_input_embeddings().weight.device)
+    inicio, historial = reanudar(previo, lector, cabeza, optimizador)
     exportar_historial(historial, salida)
     perdida_acumulada, aciertos_intervalo, n_intervalo = 0.0, 0, 0
-    assert 0 <= inicio <= len(orden)
     lector.train()
     cabeza.train()
-    for i in tqdm(range(inicio, len(orden)), initial=inicio, total=len(orden), desc="Respuestas"):
+    pendientes = pasajes_pendientes(len(ampliado), epocas, inicio)
+    barra = tqdm(pendientes, initial=inicio, total=len(ampliado) * epocas, desc="Respuestas")
+    for paso, fila in enumerate(barra, start=inicio + 1):
         optimizador.zero_grad(set_to_none=True)
         _, logits, objetivo = representar_lote(
-            tokenizador, datos.autores, lector, cabeza, ampliado.iloc[[orden[i]]]
+            tokenizador, datos.autores, lector, cabeza, pca, ampliado.iloc[[fila]]
         )
         # Aunque un autor sea el primero por puntuación, la pérdida también tiene en cuenta con qué
         # margen lo hemos favorecido. Su gradiente ajusta LoRA y la cabeza.
         perdida = nn.functional.cross_entropy(logits.float(), objetivo)
         if not perdida.isfinite():
-            raise FloatingPointError(f"Pérdida no finita en el paso {i + 1}")
+            raise FloatingPointError(f"Pérdida no finita en el paso {paso}")
         perdida.backward()
         optimizador.step()
         perdida_acumulada += perdida.detach().item()
         aciertos_intervalo += logits.detach().argmax(1).eq(objetivo).sum().item()
         n_intervalo += len(objetivo)
-        # Cada 500 pasos resumimos el intervalo. Cada 5.000 y al final medimos también el lector
-        # sobre las 432 respuestas de desarrollo con los pesos de ese momento.
-        if (i + 1) % GUARDAR_CADA == 0 or i + 1 == len(orden):
+        # En el último paso de cada época guardamos y validamos aunque caiga entre intervalos.
+        fin_epoca = paso % len(ampliado) == 0
+        if paso % GUARDAR_CADA == 0 or fin_epoca:
             dev_loss, dev_accuracy = None, None
-            if (i + 1) % VALIDAR_CADA == 0 or i + 1 == len(orden):
+            if paso % VALIDAR_CADA == 0 or fin_epoca:
                 dev_loss, dev_accuracy, _ = evaluar(
-                    tokenizador, datos.autores, lector, cabeza, validation, 1
+                    tokenizador, datos.autores, lector, cabeza, pca, validation, 1
                 )
                 lector.train()
                 cabeza.train()
             historial.append(
                 dict(
-                    paso=i + 1,
+                    paso=paso,
+                    lora_dropout=DROPOUT_LORA,
+                    dropout_cabeza=DROPOUT_CABEZA_LECTOR,
                     train_n=n_intervalo,
                     train_loss=perdida_acumulada / n_intervalo,
                     train_accuracy=aciertos_intervalo / n_intervalo,
@@ -236,9 +256,9 @@ def ajustar_lector(datos, salida, ruta_paso, ruta_vectores):
             guardar(
                 ruta_paso,
                 dict(
-                    estado_lector(lector, cabeza),
-                    paso=i + 1,
-                    firma=FIRMA,
+                    estado_lector(lector, cabeza, pca),
+                    paso=paso,
+                    firma=firma,
                     optimizador=optimizador.state_dict(),
                     rng_cpu=torch.get_rng_state(),
                     rng_cuda=torch.cuda.get_rng_state() if torch.cuda.is_available() else None,
@@ -251,37 +271,51 @@ def ajustar_lector(datos, salida, ruta_paso, ruta_vectores):
     # La segunda etapa necesita una fila h por pasaje oficial. Leemos FIT y desarrollo con el mismo
     # lector ya ajustado y conservamos el orden de las tablas.
     _, _, h_train = evaluar(
-        tokenizador, datos.autores, lector, cabeza, datos.train, 1, devolver_vectores=True
+        tokenizador, datos.autores, lector, cabeza, pca, datos.train, 1, devolver_vectores=True
     )
     _, _, h_validation = evaluar(
-        tokenizador, datos.autores, lector, cabeza, validation, 1, devolver_vectores=True
+        tokenizador, datos.autores, lector, cabeza, pca, validation, 1, devolver_vectores=True
     )
     assert h_train.isfinite().all() and h_validation.isfinite().all()
     guardar(
         ruta_vectores,
-        dict(estado_lector(lector, cabeza), firma=FIRMA, h_train=h_train, h_validation=h_validation),
+        dict(estado_lector(lector, cabeza, pca), firma=firma, h_train=h_train, h_validation=h_validation),
     )
 
 
-def obtener_lecturas(datos, salida):
+def obtener_lecturas(datos, salida, epocas=EPOCAS, *, cache_hf=CACHE_HF):
+    if type(epocas) is not int or epocas < 1:
+        raise ValueError("El número total de épocas debe ser un entero positivo.")
     ruta_paso = salida / "progreso.pt"
     ruta_vectores = salida / "lecturas.pt"
-    # Si el corte ocurrió durante el ajuste, se retoma progreso.pt. Una vez guardado lecturas.pt,
-    # las cabezas pueden entrenarse directamente con esos vectores.
-    if not ruta_vectores.exists():
-        ajustar_lector(datos, salida, ruta_paso, ruta_vectores)
-        torch.cuda.empty_cache()
-    elif ruta_paso.exists():
+    total = epocas * len(datos.ampliado)
+    previo = None
+    if ruta_paso.exists():
         previo = torch.load(ruta_paso, map_location="cpu", weights_only=True)
-        if previo["firma"] != FIRMA:
-            raise ValueError("El checkpoint de progreso corresponde a otros datos o receta.")
+        paso = previo["paso"]
+        limite_previo = epocas_de_firma(previo["firma"], datos.huella_equilibrado) * len(datos.ampliado)
+        if type(paso) is not int or not 0 <= paso <= limite_previo:
+            raise ValueError("El paso de progreso.pt está fuera del intervalo de su receta.")
+        if paso > total:
+            raise ValueError(f"progreso.pt ya lleva {paso} pasos. Aumenta el total de épocas o usa otra carpeta.")
+
+    lecturas = None
+    if ruta_vectores.exists():
+        candidatas = torch.load(ruta_vectores, map_location="cpu", weights_only=True)
+        completadas = epocas_de_firma(candidatas["firma"], datos.huella_equilibrado)
+        if completadas > epocas:
+            raise ValueError(f"lecturas.pt ya contiene {completadas} épocas. Aumenta el total o usa otra carpeta.")
+        if completadas == epocas and (previo is None or previo["paso"] == total):
+            lecturas = candidatas
+        elif previo is None:
+            raise FileNotFoundError(f"Para ampliar el entrenamiento se necesita {ruta_paso}.")
+    if lecturas is None:
+        ajustar_lector(datos, salida, ruta_paso, ruta_vectores, previo, epocas, cache_hf)
+        torch.cuda.empty_cache()
+        lecturas = torch.load(ruta_vectores, map_location="cpu", weights_only=True)
+    elif previo is not None:
         exportar_historial(previo.get("historial", []), salida)
-    lecturas = torch.load(ruta_vectores, map_location="cpu", weights_only=True)
-    if lecturas["firma"] != FIRMA:
-        raise ValueError("Las lecturas corresponden a otros datos o receta.")
     h = lecturas["h_train"]
-    assert h.shape[0] == len(datos.train) and lecturas["h_validation"].shape == (
-        len(datos.validation),
-        h.shape[1],
-    )
+    assert h.shape == (len(datos.train), CAPAS * COMPONENTES)
+    assert lecturas["h_validation"].shape == (len(datos.validation), CAPAS * COMPONENTES)
     return lecturas

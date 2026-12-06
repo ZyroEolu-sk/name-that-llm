@@ -17,9 +17,12 @@ HUELLAS = {
     "07_ramas_por_id.npz": "0614bb5a76a83d2d88dd01e6b679ba43a9e09231eed49ed6455bf5a9c2ea9aaa",
     "07_secuencias_pos.npz": "d03d6246ba626230ac0ebaff7ccee854c43e002888789e76c9e99ee090b076a0",
     "10_expertos_votos.npz": "1330355e2f13cc05d9f0ae9dd7ad398e2c3c5674737b6811c042cea22a93e65e",
-    "ampliado.parquet": "2107596a8036433edd63c1750d5fa08295ccec02eeab4c63d01f7e15abd2c3a2",
+    "ampliado.parquet": "beb5e10b563577f13afdcd4536d12d6f905e8d33e685e9efabf673d26ddb394d",
     "oficial.parquet": "5f4ee746b9493cd4d63af3df05d2eb7bfc3f7a1c7591447e35e87d3844670d94",
 }
+
+
+HUELLA_EQUILIBRADO = "2d8fe942333d03908f609b0509f1bd3013963c833eefcbacd3433b31fed1f8b3"
 
 
 @dataclass
@@ -41,54 +44,69 @@ class Datos:
     vocabulario_pos: list
     glm: np.ndarray
     generativo: np.ndarray
+    huella_equilibrado: str = ""
 
 
 @contextmanager
 def rutas(raiz, datos, salida):
+    salida = salida or raiz / "resultados"
+    datos_entrega = raiz.parents[1] / "Proyecto/arquitectura/datos"
+    if datos is None and not (raiz / "datos").is_dir() and datos_entrega.is_dir():
+        datos = datos_entrega
     if datos is not None or (raiz / "datos").is_dir():
-        yield datos or raiz / "datos", salida or raiz / "resultados"
+        yield datos or raiz / "datos", salida
         return
     # Cuando ejecutamos desde el repositorio, los datos también pueden estar dentro del ZIP. Solo
     # los extraemos durante la ejecución.
-    paquete = next(
-        (
-            p / "outputs/qwen32b_v1/entrenamiento_32b.zip"
-            for p in raiz.parents
-            if (p / "outputs/qwen32b_v1/entrenamiento_32b.zip").is_file()
-        ),
-        None,
-    )
+    nombre_zip = "entrenamiento_32b_tres_corpus.zip"
+    candidatos = [raiz.parent / nombre_zip]
+    candidatos.extend(p / "outputs/qwen32b_v1" / nombre_zip for p in raiz.parents)
+    paquete = next((p for p in candidatos if p.is_file()), None)
     if paquete is None:
         raise FileNotFoundError("Descomprime el ZIP completo o indica --datos RUTA.")
     with TemporaryDirectory() as temporal, zipfile.ZipFile(paquete) as archivo:
         carpeta = Path(temporal)
         for nombre in HUELLAS:
-            with archivo.open("entrenamiento_32b/datos/" + nombre) as origen, (carpeta / nombre).open(
+            with archivo.open("entrenamiento_32b_tres_corpus/datos/" + nombre) as origen, (carpeta / nombre).open(
                 "wb"
             ) as destino:
                 shutil.copyfileobj(origen, destino)
-        yield carpeta, salida or paquete.parent / "resultados"
+        yield carpeta, salida
 
 
-def cargar(carpeta):
+def archivo_datos(carpeta, nombre):
+    ruta = carpeta / nombre
+    if ruta.is_file() or carpeta.resolve() != Path(__file__).resolve().parents[3] / "Proyecto/arquitectura/datos":
+        return ruta
+    return Path(__file__).resolve().parents[3] / "reports/experimentos/qwen32b_v1" / nombre
+
+
+def cargar(carpeta, *, corpus_equilibrado=None):
     for nombre, esperada in HUELLAS.items():
-        with (carpeta / nombre).open("rb") as archivo:
+        ruta = archivo_datos(carpeta, nombre)
+        if nombre == "ampliado.parquet" and corpus_equilibrado is not None:
+            ruta = corpus_equilibrado
+            esperada = HUELLA_EQUILIBRADO
+        with ruta.open("rb") as archivo:
             if hashlib.file_digest(archivo, "sha256").hexdigest() != esperada:
                 raise ValueError(
                     f"El archivo {nombre} difiere del que se preparó para este entrenamiento."
                 )
 
-    # El entrenamiento ampliado incluye 1.727 respuestas oficiales y 296.326 adicionales. El lector
-    # ve las 298.053. En la segunda etapa retomamos las 1.727 oficiales junto con sus preguntas y
-    # señales de estilo.
+    # Las cabezas y el PCA usan las mismas particiones oficiales con ambos corpus.
     filas = pd.read_parquet(carpeta / "oficial.parquet")
     train = filas.loc[filas.particion.eq("train")]
     validation = filas.loc[filas.particion.eq("validation")]
-    ampliado = pd.read_parquet(carpeta / "ampliado.parquet")
+    ruta_corpus = carpeta / "ampliado.parquet" if corpus_equilibrado is None else corpus_equilibrado
+    ampliado = pd.read_parquet(ruta_corpus, columns=["text", "model"])
     # Ordenamos los 18 autores una vez. Así, el índice de la etiqueta y la columna de cada experto
     # significan siempre el mismo autor.
     autores = pd.Index(sorted(train.model.unique()))
-    assert filas.id.is_unique and len(autores) == 18 and len(ampliado) == 298053
+    assert filas.id.is_unique and len(autores) == 18
+    if corpus_equilibrado is None:
+        assert len(ampliado) == 44447
+    else:
+        assert len(ampliado) == 81864 and ampliado.model.value_counts().reindex(autores).eq(4548).all()
     assert (len(train), len(validation), train.prompt_id.nunique()) == (1727, 432, 96)
     assert (
         # Todas las respuestas a una misma pregunta oficial deben quedar en la misma partición.
@@ -104,7 +122,7 @@ def cargar(carpeta):
     # fusion.py active las columnas correspondientes.
     nombres = ["palabras", "caracteres", "forma", "funcionales", "distorsion", "numericos", "familia"]
     elegidas = ["palabras", "caracteres", "forma", "distorsion", "numericos", "familia"]
-    with np.load(carpeta / "07_ramas_por_id.npz", allow_pickle=False) as ramas:
+    with np.load(archivo_datos(carpeta, "07_ramas_por_id.npz"), allow_pickle=False) as ramas:
         assert np.array_equal(ramas["ids"], filas.id) and np.array_equal(ramas["autores"], autores)
         # Cada fila reúne las señales de un pasaje. Las primeras 18 columnas son las puntuaciones de
         # palabras, las 18 siguientes son las de caracteres. Los límites permiten recuperar cada
@@ -113,13 +131,13 @@ def cargar(carpeta):
         auxiliares = torch.from_numpy(np.column_stack([ramas[n] for n in nombres]))
     # Guardamos la gramática como una secuencia de etiquetas. «sustantivo, verbo» y «verbo,
     # sustantivo» tendrán entradas distintas en el encoder POS.
-    with np.load(carpeta / "07_secuencias_pos.npz", allow_pickle=False) as pos:
+    with np.load(archivo_datos(carpeta, "07_secuencias_pos.npz"), allow_pickle=False) as pos:
         assert np.array_equal(pos["ids"], filas.id)
         vocabulario_pos = pos["vocabulario"].tolist()
         secuencias_pos = torch.from_numpy(pos["secuencias"])
     # Aquí llegan votos ya calculados para desarrollo. Cada experto aporta una matriz de 432 pasajes
     # por 18 autores.
-    with np.load(carpeta / "10_expertos_votos.npz", allow_pickle=False) as expertos:
+    with np.load(archivo_datos(carpeta, "10_expertos_votos.npz"), allow_pickle=False) as expertos:
         assert np.array_equal(expertos["ids"], validation.id) and np.array_equal(
             expertos["autores"], autores
         )
@@ -147,4 +165,5 @@ def cargar(carpeta):
         vocabulario_pos,
         glm,
         generativo,
+        HUELLA_EQUILIBRADO if corpus_equilibrado is not None else "",
     )

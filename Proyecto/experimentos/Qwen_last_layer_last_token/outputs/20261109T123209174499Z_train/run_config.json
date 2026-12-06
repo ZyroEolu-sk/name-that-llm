@@ -1,0 +1,65 @@
+{
+  "mode": "train",
+  "model_id": "Qwen/Qwen2.5-32B",
+  "classes": [
+    "claude-fable-5",
+    "claude-opus-4-6",
+    "claude-opus-4-8",
+    "claude-opus-5",
+    "claude-sonnet-5",
+    "gemini-3.1-pro-preview",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.5",
+    "gpt-5.6-luna",
+    "gpt-5.6-sol",
+    "gpt-5.6-terra",
+    "gpt-6-astra",
+    "kimi-k3",
+    "qwen3.8-max"
+  ],
+  "data_sha256": {
+    "train": "d1866539b93ad3a092812567ff59a54d92ea55860bf886e5fbc3be01d46607de",
+    "val": "a63e255ba029b484ff2d5c6afcf3fca74c01dc94ca73aa7027dd9019bfe4365d",
+    "test": "4545aa3a3459f4c0724f97ad5bd06c4caa3506bdfea5fab905e8203184fc0c57"
+  },
+  "base_weights_dtype": "bfloat16",
+  "training": {
+    "max_length": 768,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "batch_size": 1,
+    "eval_batch_size": 1,
+    "gradient_accumulation": 16,
+    "epochs": 8,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "early_stopping_patience": 2,
+    "seed": 42
+  },
+  "created_utc": "2026-11-09T12:32:12.780172+00:00",
+  "package_versions": {
+    "torch": "2.7.1+cu118",
+    "transformers": "4.57.6",
+    "peft": "0.19.1",
+    "accelerate": "1.15.0",
+    "huggingface-hub": "0.36.2",
+    "scikit-learn": "1.8.0"
+  },
+  "base_model_revision": "1818d35814b8319459f4bd55ed1ac8709630f003",
+  "trainable_parameters": 134309888
+}
