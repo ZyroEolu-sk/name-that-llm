@@ -21,10 +21,10 @@ Desde esta carpeta, usa Python 3.12 y una GPU NVIDIA con CUDA y soporte BF16. El
 
 ```bash
 conda run -n kaggle python -m pip install -r requirements.txt
-conda run --no-capture-output -n kaggle python ../../research/qwen32b_v1/entrenar.py --datos datos --resultados resultados
+conda run --no-capture-output -n kaggle python entrenar.py
 ```
 
-La ejecución comienza en la época 1. El objetivo predeterminado es de **11 épocas** (488.917 pasos). Para cambiarlo, indica el total con `--epocas`. El [notebook de entrenamiento](../../research/qwen32b_v1/13_entrenar_modelo_final.ipynb) prepara otro ajuste con el [corpus equilibrado de 81.864 textos](../../data/processed/entrenamiento_definitivo/train.parquet). Guarda sus checkpoints y métricas en `resultados_81864/`.
+La ejecución comienza en la época 1. El objetivo predeterminado es de **11 épocas** (488.917 pasos). Para cambiarlo, indica el total con `--epocas`. El notebook `13_entrenar_modelo_final.ipynb` prepara otro ajuste con el [corpus equilibrado de 81.864 textos](../data/processed/entrenamiento_definitivo/train.parquet). Guarda sus checkpoints y métricas en `resultados_81864/`.
 
 ## Reanudar y evaluar
 

@@ -2,14 +2,10 @@
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import torch
-
-# Los módulos de entrenamiento se mantienen en el paquete del repositorio.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research/qwen32b_v1"))
 
 from atribucion.decision import aplicar_vetos, mezclar_expertos
 from atribucion.lector import CACHE_HF, crear_cabeza_individual, preparar_lote

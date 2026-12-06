@@ -1,15 +1,11 @@
 """Genera un mapa de influencia por oclusión para cada texto del test oficial."""
 
 import argparse
-import sys
 from pathlib import Path
 
 import torch
 from threadpoolctl import threadpool_limits
 from tqdm.auto import tqdm
-
-# Los módulos de entrenamiento se mantienen en el paquete del repositorio.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research/qwen32b_v1"))
 
 from atribucion.fragmentos import preparar_pasaje
 from atribucion.informe_oclusiones import guardar_informe

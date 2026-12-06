@@ -2,16 +2,12 @@
 
 import argparse
 import hashlib
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 from peft import get_peft_model_state_dict, set_peft_model_state_dict
-
-# Los módulos de entrenamiento se mantienen en el paquete del repositorio.
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research/qwen32b_v1"))
 
 from atribucion import lector
 from atribucion.decision import cargar_cabezas_decision, combinar_predicciones

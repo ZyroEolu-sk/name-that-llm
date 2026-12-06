@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "command": "train",
+  "started_utc": "2026-11-16T12:10:55.122864+00:00",
+  "model_id": "Qwen/Qwen2.5-14B",
+  "base_model_revision": "97e1e76335b7017d8f67c08a19d103c0504298c9",
+  "train_rows_used": 2159,
+  "validation_rows_used": 540,
+  "train_metrics": {
+    "train_runtime": 10485.805,
+    "train_samples_per_second": 10.295,
+    "train_steps_per_second": 0.644,
+    "train_loss": 0.22951902569281926,
+    "epoch": 50.0
+  },
+  "validation_metrics": {
+    "validation_loss": 5.353340148925781,
+    "validation_accuracy": 0.29444444444444445,
+    "validation_balanced_accuracy": 0.2944444444444445,
+    "validation_f1_macro": 0.27495416322979394,
+    "validation_runtime": 29.5067,
+    "validation_samples_per_second": 18.301,
+    "validation_steps_per_second": 18.301
+  },
+  "checkpoints_saved": false,
+  "model_selection": "last_epoch",
+  "completed_epochs": 50.0,
+  "model_dir": "/data/kaihao3/remoto3/outputs/20261116T121055122684Z_train/model",
+  "smoke_only": false,
+  "finished_utc": "2026-11-16T15:07:05.132811+00:00",
+  "elapsed_seconds": 10570.009981060022,
+  "gpu_memory": {
+    "allocated_gib": 30.180147647857666,
+    "reserved_gib": 60.353515625,
+    "peak_allocated_gib": 59.83500051498413,
+    "peak_reserved_gib": 60.353515625
+  }
+}
